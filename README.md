@@ -109,5 +109,5 @@ The requested architecture is **two complete, parallel implementations**, not a 
 
 The repository's inspected `main` baseline is static HTML/CSS/JavaScript, and no Astro source was found in that tree or the reviewed branch inventory. Therefore, locating and preserving the actual Astro source is a prerequisite. If the source is stored elsewhere, bring it into the project as a separate implementation; do not silently relabel the static baseline as Astro.
 
-Detailed scope, sequencing, and acceptance gates: `docs/PROJECT_ARCHITECTURE.md` and `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.
+Detailed scope, sequencing, and acceptance gates: `docs/PROJECT_ARCHITECTURE.md` and `docs/ASTRO_HUGO_MIGRATION_PLAN.md`. The MRecipes content inventory is in `migration/content-manifest.json`; Astro source discovery findings are in `docs/ASTRO_SOURCE_DISCOVERY.md`.
 
