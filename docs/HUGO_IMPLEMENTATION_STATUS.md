@@ -23,7 +23,7 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 - The CI workflow runs the migration only in its temporary checkout. The committed `static/` snapshot is not modified.
 - CI now compares every generated page against its source SHA-256 to enforce byte-for-byte output parity.
 
-## Current scope boundary
+## Stage 2 validation result\n\n- Hugo content migration completed successfully in GitHub Actions run [46193186984](https://github.com/gpldroid/mrecipes/actions/runs/46193186984).\n- 281 complete HTML pages were converted to Hugo-managed content files; the Google verification file remains static.\n- All 281 rendered page outputs passed byte-for-byte SHA-256 comparison against their preserved source documents.\n- Required locale roots, recipe routes, sitemap, robots, and assets passed the workflow checks.\n\n## Current scope boundary
 
 Hugo now manages the page inventory and output routes, but the page bodies are still preserved full HTML documents. This is a safe migration bridge, not the final native recipe Markdown model or reusable design system.
 
