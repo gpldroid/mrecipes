@@ -27,11 +27,11 @@ jobs:
         with:
           hugo-version: "0.152.2"
           extended: false
-      - name: Convert preserved HTML snapshot into Hugo-managed content
+      - name: Extract structured recipe data and migrate pages
         run: python3 hugo-site/migrate_html_to_hugo.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
-      - name: Verify route coverage and byte preservation
+      - name: Verify route coverage, recipe extraction, and byte preservation
         shell: bash
         run: |
           set -euo pipefail
@@ -51,6 +51,13 @@ jobs:
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
           assert report["page_count"] >= 270, report["page_count"]
+          assert report["recipe_route_count"] > 0, report
+          assert report["recipe_count"] == report["recipe_route_count"], (
+              report["recipe_count"], report["recipe_route_count"], report["recipe_warnings"][:10]
+          )
+          for recipe in report["recipes"]:
+              assert recipe["ingredient_count"] > 0, recipe
+              assert recipe["instruction_count"] > 0, recipe
           mismatches = []
           for page in report["pages"]:
               output = Path("hugo-preview") / page["url"].lstrip("/")
@@ -64,5 +71,8 @@ jobs:
                   mismatches.append((page["url"], "content hash differs"))
           if mismatches:
               raise SystemExit(f"HTML parity failures: {mismatches[:20]}")
-          print(f"Verified {report['page_count']} Hugo routes byte-for-byte.")
+          print(
+              f"Verified {report['page_count']} routes byte-for-byte and "
+              f"{report['recipe_count']} structured recipes."
+          )
           PY
