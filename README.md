@@ -1,67 +1,118 @@
 # MRecipes
 
-Mobile-first recipe website for **https://mrecipes.online/**. Preserve the existing recipe content and Supabase fallback behavior while using the shared architecture below.
+A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**.
 
-## Project structure
+> **Architecture status (reviewed 2026-11-28):** the current `main` branch is a static HTML/CSS/JavaScript website. It is **not currently an Astro or Hugo project**. No `astro.config.*`, `.astro` source files, `package.json`, Hugo configuration, or Hugo content/layout directories were found in the inspected `main` tree. Do not assume an Astro source copy exists until its repository, branch, or local archive is identified.
 
-- `index.html` — English homepage
-- `ar/index.html` — Arabic landing page
-- `recipes/recipe-template.html` — noindex editorial starter; replace placeholders before creating a recipe
-- `recipes/*.html` — crawlable recipe pages with Recipe JSON-LD
-- `pages/about.html`, `pages/contact.html`, `pages/privacy-policy.html`, `pages/terms.html`, `pages/disclaimer.html` — organized information/legal pages
-- Informational and legal pages live only under `pages/`; keep canonical URLs and navigation links aligned with these paths.
-- `assets/css/main.css` — shared site styling
-- `assets/css/mobile-nav.css` — mobile navigation accessibility and safe-area rules
-- `assets/js/components/header.js` and `assets/js/components/footer.js` — shared header/footer
-- `assets/js/main.js` — search, recipe queries, comments, and common behavior
-- `assets/images/recipes/` — licensed, optimized recipe photography
-- `supabase/schema.sql` — schema and RLS policies
-- `robots.txt`, `sitemap.xml`, `CNAME` — crawl and custom-domain configuration
-- `.github/workflows/pages.yml` — structure/SEO validation and GitHub Pages deployment
+## Current production architecture
 
-Every recipe must have original tested instructions, accurate quantities, JSON-LD that matches visible content, and author attribution to **Imad Limrani**. Avoid publishing the template as a recipe.
+- Hosting: GitHub Pages, deployed by `.github/workflows/pages.yml`.
+- Domain: `mrecipes.online`, configured by the root `CNAME` file.
+- Rendering: static HTML pages with shared CSS and browser JavaScript; there is no current Node-based site build manifest.
+- Languages: English (default), Arabic (RTL), French, Spanish, and Russian.
+- English recipes: `recipes/<slug>.html`; localized recipes: `<locale>/article/<slug>.html`.
+- English homepage/index: `index.html`, `recipes.html`; localized home/index pages live under each locale directory.
+- Information/legal pages: `pages/` and localized `<locale>/pages/`.
+- Shared front-end: `assets/css/`, `assets/js/`, and `assets/images/`.
+- Locale configuration and UI dictionaries: `i18n/config.json` and `i18n/locales/*.json`.
+- Backend integration: optional Supabase client integration; schema and row-level security policies are in `supabase/schema.sql`.
+- SEO: per-page metadata and Recipe JSON-LD, generated metadata/hreflang/sitemap helpers in `scripts/`, and root `robots.txt` / `sitemap.xml`.
 
-## Supabase (Free Tier)
+## Repository structure
 
-Run `supabase/schema.sql` in the Supabase SQL Editor. Configure only the project URL and public publishable key in `assets/js/main.js`; never put a secret or service-role key in browser code. When Supabase is not configured or unavailable, static recipe cards remain available. Comments are submitted as pending for moderation.
+```text
+.
+├── .github/workflows/       # GitHub Pages, SEO, and image workflows
+├── assets/
+│   ├── css/                 # Shared and page-specific styles
+│   ├── images/              # Logos, recipe photos, generated image assets
+│   └── js/                  # Header/footer, search, recipes, consent, integrations
+├── ar/                      # Arabic pages and articles (RTL)
+├── es/                      # Spanish pages and articles
+├── fr/                      # French pages and articles
+├── ru/                      # Russian pages and articles
+├── docs/                    # SEO, localization, and project documentation
+├── i18n/
+│   ├── config.json          # Locale routing and hreflang configuration
+│   └── locales/             # Shared UI translations
+├── pages/                   # English information/legal pages
+├── recipes/                 # English recipe articles and editorial template
+├── scripts/                 # SEO, validation, image, and content automation
+├── supabase/schema.sql      # Optional database schema and RLS policies
+├── index.html               # English homepage
+├── recipes.html             # English recipe directory
+├── sitemap.xml              # Generated sitemap (tracked)
+├── robots.txt
+└── CNAME
+```
 
-## Deployment
+## Local development and validation
 
-Set GitHub Pages source to **GitHub Actions** in repository settings. The workflow checks required files, page metadata, canonical URLs, recipe JSON-LD, local assets, and sitemap targets. A passing validation is not proof that deployment completed; verify the workflow's deploy job and custom-domain HTTPS status.
+The production site is static. You can preview it with any local static HTTP server; use a local server rather than opening pages as `file://` because shared assets and browser APIs expect HTTP.
 
-## Compatibility note
+Recommended pre-PR checks (run from the repository root):
 
-Legacy root-level legal pages and existing `recipes.html` remain available so older links are not broken. New navigation and editorial work should use the structured `pages/` and shared-component paths.
+```bash
+python3 scripts/seo-build-v2.py
+python3 scripts/seo-description-fix.py
+python3 scripts/seo-geo-keywords.py
+python3 scripts/enhance-recipe-schema.py
+python3 scripts/validate-recipe-structured-data.py
+python3 scripts/validate-i18n.py
+python3 scripts/apply-author-attribution.py
+python3 scripts/audit-i18n-content.py
+python3 scripts/seo_audit.py
+node --check assets/js/components/header.js
+node --check assets/js/components/footer.js
+node --check assets/js/main.js
+```
 
-## Recipe photography
+The Pages workflow also checks local links/assets, required files, metadata, canonical URLs, sitemap targets, selected inline JavaScript, and responsive image generation. A successful static check does **not** prove that production URLs return HTTP 200, that Google indexed them, or that every translation is editorially complete.
 
-- Recipe image files are stored locally at `assets/images/recipes/<recipe-slug>.webp`; the filename follows the recipe page slug.
-- `scripts/import-public-domain-recipe-photos.py` prefers a recipe-slug match from [based.cooking](https://github.com/lukesmithxyz/based.cooking), then tries verified dish-specific photo filenames from that repository and the curated [public-domain-recipes collection](https://github.com/ronaldl29/public-domain-recipes).
-- Both source repositories declare their content public domain under the Unlicense. The importer validates the downloaded WebP files before replacing local assets.
-- Exact dish matches are preferred. Where neither source has an exact photo, the curated mapping remains a closest-available fallback and should be reviewed rather than described as an exact match.
-- Shared CSS keeps recipe-card and article images within their containers on mobile, tablet, and large desktop screens.
+## GitHub Pages deployment
 
-## Responsive image delivery
+1. In repository Settings → Pages, use **GitHub Actions** as the deployment source.
+2. The current Pages workflow requires the repository secret `YOUTUBE_API_KEY` for non-pull-request builds (push to `main` and manual runs). The workflow generates an ignored browser configuration file during the build; never commit that generated file or a secret/service-role key.
+3. Google/Bing verification values are read from their corresponding repository secrets when supplied; review `scripts/site-verification.py` before changing this behavior.
+4. The workflow deploys the checked-out site artifact to GitHub Pages. Confirm the deploy job and live domain separately after a successful run.
 
-The GitHub Pages build runs `scripts/optimize-responsive-images.py` after the recipe-photo import and SEO steps. It generates delivery derivatives in the build workspace; canonical source photos remain WebP files under `assets/images/recipes/` so generated files do not inflate the Git repository.
+Other workflows:
+- `seo-audit.yml`: scheduled and PR/push SEO preflight.
+- `generate-responsive-images.yml`: creates image derivatives using `sharp`.
+- `gemini-recipe-image.yml`: manual single-recipe illustration workflow; it explicitly refuses to write directly to `main`.
 
-- Featured recipe images: 1200×675 (16:9), with 480/800/1200-pixel WebP candidates.
-- Recipe cards and grids: 600×400, with 320/600-pixel WebP candidates.
-- Additional recipe-step images: 800×600, with 400/800-pixel WebP candidates.
-- Local images use a `<picture>` WebP source and a generated JPEG fallback. Existing Unsplash images use responsive `srcset`/ `sizes` and Unsplash's `auto=format` content negotiation.
-- Images below the initial viewport use `loading="lazy"` and `decoding="async"`; featured images use eager loading and high fetch priority to protect Largest Contentful Paint.
-- The build validates local image references after optimization. Generated derivatives are present in the deployed Pages artifact, not necessarily in the source tree when browsing GitHub.
+## Content, attribution, and image rules
 
+- Recipe instructions, ingredient quantities, yield, and times must be accurate and consistent with the visible article.
+- Recipe JSON-LD must reflect visible page content. Never invent ratings, reviews, nutrition facts, or recipe testing claims.
+- Recipe author attribution is **Imad Limrani** where the source content establishes that attribution. Do not invent translator/reviewer credits.
+- Preserve image source/licensing records in `assets/images/` documentation. Do not replace licensed imagery without checking attribution and source terms.
+- `recipes/recipe-template.html` is an editorial starter and must remain noindex; do not publish it as a recipe.
+- Localized pages require full-content review, not just translated titles or metadata. See `docs/i18n-full-content-audit.md`.
 
-## Internationalization (i18n)
+## Supabase and browser security
 
-The site is a static HTML/CSS/JavaScript project deployed with GitHub Pages. Localized pages are maintained as HTML files so existing recipe URLs and content remain crawlable. The supported locales are English (`en`, default), Arabic (`ar`, RTL), French (`fr`), Spanish (`es`), and Russian (`ru`).
+Run `supabase/schema.sql` in the Supabase SQL editor only when using the optional database features. Configure only the project URL and public publishable/anon key in browser code. **Never** expose a Supabase service-role key, secret key, or other privileged credential in HTML, JavaScript, Git history, or a public build artifact. Keep row-level security enabled and review policies before changing permissions.
 
-- `i18n/config.json` documents locale metadata, route patterns, and the SEO `hreflang` codes.
-- `i18n/locales/<locale>.json` contains shared UI, recipe, footer, and consent translations. The shared header and footer read these catalogs at runtime and retain inline fallback strings if a catalog cannot be loaded.
-- `scripts/validate-i18n.py` checks catalog key parity, sitemap targets, per-locale page inventory, HTML language and Arabic direction, titles/descriptions, canonical URLs, and alternate-language links.
-- The Pages workflow runs the i18n validator after SEO metadata and sitemap generation. It does not rewrite or delete the source recipe pages.
+Static recipe content must remain usable if Supabase is unavailable or unconfigured. Public comments are submitted as pending for moderation; do not add public update/delete permissions without a deliberate security review.
 
-### Local validation
+## Astro / Hugo parallel migration policy
 
-Run `python3 scripts/validate-i18n.py` after running `python3 scripts/seo-build-v2.py` and `python3 scripts/seo-description-fix.py`. The validator expects the generated sitemap and `hreflang` metadata to reflect the current set of translated pages.
+The requested Astro/Hugo dual-version work is a separate, not-yet-implemented migration. The current repository does not contain the claimed Astro source project in `main`; no Astro-named branch was found in the branch inventory reviewed on 2026-11-28. Before implementation:
+
+1. Identify and verify the actual Astro source repository, branch, or local archive. If it cannot be found, record that fact and decide whether the existing static website is the only source of truth.
+2. Preserve the production static site and its existing URLs. Do not replace `main`, `CNAME`, GitHub Pages settings, or production workflows during the prototype stage.
+3. Build Hugo in an isolated branch and a separate preview path/site. Do not publish it over the production root.
+4. Inventory and map every page, locale, image, script, integration, metadata field, canonical, hreflang, structured-data block, redirect, and sitemap URL before porting.
+5. Validate content and route parity, functionality, accessibility, performance, and SEO before considering a public switcher.
+6. Prevent duplicate-indexing problems: define canonical/noindex policy for the preview and only expose a public engine switch after both implementations have been approved.
+7. Keep rollback instructions and a known-good production reference.
+
+Detailed status and acceptance criteria: `docs/PROJECT_ARCHITECTURE.md` and `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.
+
+## Compatibility and change policy
+
+- Do not rename or remove existing public URLs without an approved redirect and sitemap/canonical plan.
+- Do not change the domain, default language, locale route patterns, Supabase schema, ad/analytics consent behavior, or GitHub Pages deployment path as an incidental part of a design or framework migration.
+- Work on a dedicated branch, run the validators, inspect the complete diff, and merge only after review.
+- Update this README and the architecture/migration documents whenever the deployment or application architecture materially changes.
