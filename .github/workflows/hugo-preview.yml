@@ -49,7 +49,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
-          report = json.loads(Path("hugo-site/.migration-report.json").read_text())
+          report = json.loads(Path("hugo-preview/hugo-content-migration.json").read_text())
           assert report["page_count"] >= 270, report["page_count"]
           mismatches = []
           for page in report["pages"]:
