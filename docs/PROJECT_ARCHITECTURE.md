@@ -74,8 +74,28 @@ The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The
 8. Run all validators and inspect generated diffs before creating a PR.
 9. Do not merge or switch production hosting until explicit parity acceptance and rollback are ready.
 
-## 7. Migration architecture decision
+## 7. Astro + Hugo parallel architecture
 
-The intended Astro/Hugo dual-version architecture is not yet implementable from this repository alone because no Astro source project was found in the inspected `main` tree or branch inventory. The original Astro source must be located and snapshotted first. If it cannot be located, the owner must explicitly approve treating the current static site as the only source baseline.
+The required end state is two independent implementations, not a one-way migration:
 
-A safe prototype should use a separate Hugo project in an isolated branch and preview destination. It must not alter the root Pages artifact or custom domain. Engine switching is a later step, after page-level route mapping, content parity, runtime parity, and SEO policy have passed review.
+- Preserve the original Astro project as a complete, independently buildable website.
+- Create a separate Hugo project and copy the complete website content into it: recipes, information/legal pages, all five locales, images, metadata, structured data, author credits, attribution, and required runtime behavior.
+- Keep the two implementations independent. Shared data or assets are acceptable only through a deliberate, lossless shared contract.
+- Implement one consistent visitor-facing switcher in both versions. It must preserve locale and equivalent page/recipe through a verified route map, with a safe localized fallback where no counterpart exists.
+- Serve both implementations under the same public domain only after choosing and testing a routing design compatible with the actual hosting platform.
+
+### Source-discovery blocker
+
+The inspected baseline `main` is static HTML/CSS/JavaScript; no Astro source files or configuration were found in that tree, and no Astro-named branch was found in the branch inventory reviewed on 2026-11-28. The static site must not be mislabeled as Astro. Locate the real Astro source repository, branch, or archive and preserve it before implementation proceeds.
+
+### Implementation sequence
+
+1. Locate and snapshot Astro source; verify its build.
+2. Produce a complete content/route/asset/functionality manifest from the current site and Astro source.
+3. Create Hugo independently and port/copy the full content with no omissions.
+4. Validate content, routes, metadata, structured data, assets, and behavior in both builds.
+5. Implement and test the shared engine switcher and route mapping.
+6. Approve same-domain routing, canonical/hreflang/sitemap policy, preview isolation, and rollback.
+7. Only then request approval for public exposure. Keep production unchanged before that approval.
+
+The detailed acceptance gates and safeguards are maintained in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.
