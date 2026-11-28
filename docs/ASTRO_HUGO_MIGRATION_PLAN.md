@@ -1,119 +1,164 @@
-# Astro + Hugo parallel-version migration plan
+# Astro + Hugo — parallel implementations and shared appearance switch
 
-**Status:** PREPARATION / BLOCKED ON ASTRO SOURCE IDENTIFICATION  
+**Status:** DESIGN / SOURCE DISCOVERY  
 **Reviewed:** 2026-11-28  
-**Production branch:** `main` — do not modify for the prototype  
+**Production branch:** `main` — preserve unchanged during implementation  
 **Working branch:** `migration/hugo-parallel`  
-**Backup branch:** `backup/pre-hugo-migration-2026-11-28`
+**Backup branch:** `backup/pre-hugo-migration-2026-11-28`  
+**Production domain:** `mrecipes.online`
 
-## 1. Objective
+## 1. Correct objective
 
-Create and maintain two complete website implementations (Astro and Hugo), preserve the current public website and URLs, and eventually offer a safe switch between engines. The switch must preserve the visitor's locale and equivalent page/recipe where a corresponding route exists.
+This project is **not** moving from Astro to Hugo and is **not** replacing one website with another.
 
-## 2. Verified blocker
+The required result is two complete, independent website implementations:
 
-The inspected repository baseline is static HTML/CSS/JavaScript. The recursive tree did not contain:
-- `astro.config.*` or `.astro` files;
-- `package.json` or a Node lockfile;
-- Hugo config files such as `hugo.toml`, `hugo.yaml`, or `config.toml`;
-- Hugo `content/` or `layouts/` directories.
+1. **Astro version:** preserve the original Astro source, content, configuration, routes, assets, and behavior. It remains buildable and usable as its own implementation.
+2. **Hugo version:** create a separate Hugo project and copy the complete website content into it, including every recipe, information/legal page, translation, image, author credit, metadata field, structured-data block, and required front-end behavior.
+3. **Shared appearance/engine switch:** provide a common visitor-facing control to switch between Astro and Hugo. Where an equivalent page exists, preserve the visitor's locale and current page/recipe. Provide a safe fallback when it does not.
+4. **One public domain:** make both versions available through `mrecipes.online` using an explicit routing design. The current production site must remain intact throughout development and validation.
 
-No Astro-named branch was found in the branch inventory reviewed on 2026-11-28. Therefore, no Astro application has yet been copied or preserved by this migration. Do not label the current static website as Astro.
+The switch changes the rendered implementation/appearance, not the site's content identity or language.
 
-**Required prerequisite:** identify the Astro repository/branch/archive, or obtain explicit owner approval that the current static website is the only available source of truth and that Astro must be reconstructed separately.
+## 2. Verified repository baseline and source discovery
+
+The inspected `main` tree is a static HTML/CSS/JavaScript website. The reviewed tree did not contain `astro.config.*`, `.astro` files, a Node package manifest/lockfile, Hugo configuration, or Hugo content/layout directories. No Astro-named branch was found in the branch inventory reviewed on 2026-11-28.
+
+This is a source-discovery issue, not a reason to abandon the Astro + Hugo requirement. The actual Astro project may be in another repository, branch, archive, or local copy.
+
+**Do not treat the existing static website as Astro. Do not reconstruct or replace the Astro version without first locating its source or obtaining an explicit decision from the owner.**
+
+The currently tracked site remains an important content and behavior reference. Its baseline includes five locales (English, Arabic, French, Spanish, Russian) and 275 sitemap URLs.
 
 ## 3. Non-negotiable safeguards
 
-- Never replace or force-push `main`.
-- Keep the production custom domain `mrecipes.online`, root `CNAME`, Pages source, and production deployment workflow unchanged during prototype work.
-- Keep the current live website as the rollback baseline.
-- Do not rename existing public routes without a complete redirect and sitemap plan.
-- Do not publish two indexable copies of the same content without an approved canonical/noindex strategy.
-- Never copy credentials into the new source tree; preserve secret management and least privilege.
-- Preserve image attribution/licensing and all original editorial content.
+- Keep the original Astro source intact and independently buildable.
+- Keep the existing production website, root paths, custom domain, and current deployment unchanged during prototype work.
+- Build Hugo in a separate project directory and isolated preview deployment.
+- Do not use generated output from Astro as Hugo's source of truth; copy/migrate the underlying content and assets into Hugo-managed source files.
+- Preserve all existing public URL semantics unless a complete, tested route mapping and redirect plan is approved.
+- Preserve image licensing/attribution, author credits, recipe quantities/instructions, locale direction, metadata, JSON-LD, consent behavior, and optional integrations.
+- Never copy secrets into source files or public bundles.
+- Do not expose the switcher until both implementations pass content, route, behavior, and accessibility parity checks.
+- Do not publish two indexable copies without an explicit canonical/indexing strategy.
 
-## 4. Inventory required before porting
+## 4. Full content and functionality inventory
 
-Build a machine-readable manifest containing, for every page:
-- source path and public URL;
-- locale, language direction, title, description, canonical and hreflang set;
-- page type (home, recipe index, recipe, legal/information, video/search, 404);
-- headings, body content, author/byline, images and alt text;
-- Recipe/Organization/WebSite JSON-LD and all visible/schema ingredient and instruction data;
-- inbound/outbound internal links and asset dependencies;
-- scripts/data attributes required for runtime behavior;
-- indexability, sitemap inclusion, redirects and query-string behavior.
+Before porting, generate a machine-readable manifest for every existing page and asset. It must record:
 
-Also inventory:
-- all shared CSS/JS and third-party scripts;
-- Supabase tables/RLS and fallback behavior;
-- cookie/analytics/advertising consent flows;
-- YouTube integration and required secrets;
-- image pipelines, generated derivatives, and attribution files;
-- GitHub Actions, Pages environment, CNAME, robots and sitemap generation.
+- source path, current public URL, page type, locale, language direction;
+- title, description, canonical, hreflang, robots directives;
+- headings, full body content, author/byline and image alt text;
+- images, asset dependencies, attribution/licensing records;
+- Recipe, Organization, and WebSite structured data;
+- recipe ingredients, quantities, yield, times, and instructions;
+- internal links, external links, redirects, query-string behavior;
+- JavaScript selectors, data attributes, events, and runtime dependencies;
+- sitemap inclusion and indexability.
 
-## 5. Target parallel architecture
+Also inventory shared CSS/JS, search/navigation, recipe listing, consent, analytics/advertising, YouTube integration, Supabase schema/RLS and fallback behavior, image workflows, and GitHub Actions.
 
-The preferred initial proof of concept is an isolated Hugo build under a preview destination, not the production root. The current static production site remains untouched. The eventual Astro and Hugo builds should be independently reproducible from source, with shared content/data where feasible rather than maintaining two manually divergent copies.
+The initial route baseline to map includes:
+- English home: `/`
+- localized home: `/<locale>/`
+- English recipe index: `/recipes.html`
+- localized recipe index: `/<locale>/recipes.html`
+- English recipe: `/recipes/<slug>.html`
+- localized recipe: `/<locale>/article/<slug>.html`
+- English information page: `/pages/<slug>.html`
+- localized information page: `/<locale>/pages/<slug>.html`
 
-The eventual switcher should:
-- identify the current locale and page/recipe slug;
-- map to the equivalent route in the other engine;
-- fall back to that engine's localized homepage or recipe index when no exact equivalent exists;
-- be accessible by keyboard and screen reader;
-- never imply that a page exists when it does not;
-- avoid sending visitors to a broken URL.
+The 275 URLs in the current sitemap must each receive a deliberate mapping or documented exception.
 
-Do not add the switcher until both targets pass parity tests.
+## 5. Target project structure
 
-## 6. SEO and indexing policy
+Keep the two engines separate and recognizable, for example:
 
-For the preview phase, keep the Hugo preview out of search indexing and prevent it from entering the production sitemap. Prefer a staging hostname or protected preview deployment over a public subdirectory when the hosting architecture makes that safer.
+```text
+/
+├── astro-site/                 # original Astro source, preserved
+├── hugo-site/                  # new independent Hugo implementation
+├── shared/                     # only deliberately shared data/assets/contracts
+├── migration/
+│   ├── route-map.json          # source URL ↔ Astro ↔ Hugo mapping
+│   └── content-manifest.json   # audited content inventory
+└── .github/workflows/          # independent validation/build/preview workflows
+```
 
-Before enabling public dual-version access, decide whether the versions are:
-1. alternate implementations of identical content (one canonical/indexable version, the other noindex), or
-2. deliberately separate user-facing versions with unique value and a carefully designed indexing policy.
+This is a target design, not a claim that these directories already exist. Final placement must be adapted after the actual Astro source is located and its current structure is inspected.
 
-Do not set cross-engine canonicals or hreflang automatically. Validate reciprocal hreflang only between true localized equivalents. Keep existing production canonicals unchanged until a cutover is explicitly approved.
+Content should be represented in Hugo-native content/data structures. Preserve original editorial text and locale relationships; avoid lossy HTML-to-Markdown conversion. If raw HTML is required for fidelity, use it deliberately and validate its output.
 
-## 7. Acceptance gates
+## 6. Shared switcher and route behavior
 
-### Gate A — source and baseline
-- [ ] Astro source located and ownership/version identified, or owner approves reconstruction from current static baseline.
-- [ ] Backup branch and production commit recorded.
-- [ ] Full page/asset/route manifest generated.
-- [ ] Current CI and live representative URLs pass baseline checks.
+The switcher must be a shared, consistent visitor-facing component available in both implementations. It must:
 
-### Gate B — Hugo build
-- [ ] Hugo project builds reproducibly in isolation.
-- [ ] All locales and route patterns are mapped.
-- [ ] All 275 current sitemap URLs have a deliberate mapping (or documented exclusion/redirect).
-- [ ] Content, images, author attribution, metadata, structured data, and accessibility parity reviewed.
-- [ ] Search, navigation, consent, ads/analytics, video, and Supabase fallback behavior tested.
+- clearly identify the two choices (Astro and Hugo);
+- retain locale and current page/recipe when the equivalent route exists;
+- use an explicit, tested route map rather than guessing slugs;
+- fall back to the corresponding localized homepage or recipe index if no equivalent exists;
+- preserve accessibility, keyboard operation, focus visibility, and screen-reader labels;
+- avoid loops, broken links, and accidental language changes;
+- remember the visitor's choice only if persistence is privacy-compatible and does not override an explicit later choice.
 
-### Gate C — Astro preservation and parity
-- [ ] Astro source remains buildable and independently deployable.
-- [ ] Both engines produce expected equivalent content and page behavior.
-- [ ] Route switch mapping tested for every page class and locale.
-- [ ] Missing equivalent routes have safe fallbacks.
+The switcher must not be a superficial theme toggle that only changes CSS while leaving the engine unchanged. It selects the parallel implementation.
 
-### Gate D — preview, SEO, and release
-- [ ] Preview deployment does not overwrite production or pollute production sitemap.
-- [ ] Canonical/noindex/hreflang policy reviewed.
-- [ ] Mobile, desktop, keyboard, accessibility, link, and performance checks pass.
-- [ ] Production rollback procedure tested.
-- [ ] Owner approves the final public switcher and release plan.
+## 7. Same-domain routing and SEO
 
-## 8. Current work completed
+The same-domain requirement needs a deliberate deployment design. Possible patterns include path namespaces, reverse-proxy routing, or a controlled primary/alternate route scheme. Choose only after reviewing GitHub Pages constraints and the actual hosting arrangement. GitHub Pages alone may not provide the routing flexibility needed for arbitrary engine selection under identical paths.
 
-- [x] Reviewed current `main` recursive Git tree and key deployment/configuration files.
-- [x] Confirmed current site is static HTML/CSS/JavaScript, not Astro or Hugo.
+During development, Hugo must use a separate preview target and remain out of the production sitemap. Do not change the root `CNAME`, Pages settings, or production deployment workflow during this stage.
+
+Before public release:
+- decide which implementation owns each canonical URL, or define a valid alternate-version policy;
+- ensure hreflang links only true localized equivalents;
+- prevent preview URLs from being indexed;
+- generate and validate the correct sitemap(s);
+- test redirects and deep links;
+- ensure the same-domain switch does not create duplicate or contradictory canonical tags.
+
+## 8. Acceptance gates
+
+### Gate A — locate and preserve Astro
+- [ ] Locate the actual Astro source repository/branch/archive.
+- [ ] Record its source commit and preserve an untouched snapshot.
+- [ ] Confirm it builds independently.
+- [ ] Inventory the current production content, routes, assets, integrations, and behavior.
+
+### Gate B — build the independent Hugo copy
+- [ ] Create a separate Hugo project without overwriting Astro or production.
+- [ ] Copy all site content and assets with locale and attribution relationships intact.
+- [ ] Map every current sitemap URL.
+- [ ] Build all five locales and validate RTL/LTR behavior.
+- [ ] Reproduce metadata, structured data, navigation, search, consent, and required integrations.
+- [ ] Confirm Hugo output is reproducible and independently deployable.
+
+### Gate C — parity and shared switcher
+- [ ] Compare every page against the content manifest.
+- [ ] Test recipe data and structured data equivalence.
+- [ ] Test all route mappings and safe fallbacks.
+- [ ] Implement the same switcher behavior in both versions.
+- [ ] Test desktop, mobile, keyboard, screen readers, and language preservation.
+
+### Gate D — same-domain release readiness
+- [ ] Confirm the hosting/routing design can serve both implementations on the same domain.
+- [ ] Approve canonical, hreflang, robots, and sitemap policy.
+- [ ] Validate all deep links, assets, redirects, and query behavior.
+- [ ] Test rollback to the unchanged production implementation.
+- [ ] Obtain explicit approval before exposing the switcher or changing production routing.
+
+## 9. Work already completed
+
+- [x] Reviewed the current `main` recursive tree and key deployment/configuration files.
+- [x] Confirmed the inspected `main` baseline is static HTML/CSS/JavaScript, not Astro or Hugo.
 - [x] Created backup branch `backup/pre-hugo-migration-2026-11-28`.
-- [x] Created isolated work branch `migration/hugo-parallel`.
-- [ ] Locate the Astro source or obtain explicit approval to reconstruct it.
-- [ ] Generate full route/content/asset manifest.
-- [ ] Implement Hugo only after the prerequisite and inventory are complete.
+- [x] Created isolated working branch `migration/hugo-parallel`.
+- [ ] Locate and preserve the actual Astro source.
+- [ ] Generate the complete content/route/asset manifest.
+- [ ] Implement the independent Hugo copy.
+- [ ] Implement and validate the shared switcher.
+- [ ] Approve same-domain routing and release.
 
-## 9. Rollback
+## 10. Rollback
 
-Until the public cutover is approved, rollback is simply to leave production `main` and the current GitHub Pages deployment unchanged. The backup branch points to the baseline commit recorded above. Never use a force push to restore production; use a reviewed revert or restore PR if production changes are ever introduced.
+Until the owner approves public routing changes, production remains on its existing deployment and domain configuration. The backup branch preserves the reviewed baseline. Do not force-push production. Any future production change must have a reviewed revert/restore procedure and a verified deployment rollback.
