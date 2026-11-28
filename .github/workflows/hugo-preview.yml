@@ -1,0 +1,46 @@
+name: Hugo parallel preview validation
+
+on:
+  pull_request:
+    paths:
+      - "hugo-site/**"
+      - ".github/workflows/hugo-preview.yml"
+      - "migration/content-manifest.json"
+  push:
+    branches:
+      - migration/hugo-parallel
+    paths:
+      - "hugo-site/**"
+      - ".github/workflows/hugo-preview.yml"
+      - "migration/content-manifest.json"
+
+permissions:
+  contents: read
+
+jobs:
+  build-hugo-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.152.2"
+          extended: false
+      - name: Build isolated Hugo output
+        run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir --minify
+      - name: Verify critical routes and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s hugo-preview/index.html
+          test -s hugo-preview/recipes.html
+          test -s hugo-preview/ar/index.html
+          test -s hugo-preview/fr/index.html
+          test -s hugo-preview/es/index.html
+          test -s hugo-preview/ru/index.html
+          test -s hugo-preview/sitemap.xml
+          test -s hugo-preview/robots.txt
+          test -d hugo-preview/assets
+          test -d hugo-preview/recipes
+          echo "Hugo compatibility output contains required locale roots, recipe routes, sitemap, robots, and assets."

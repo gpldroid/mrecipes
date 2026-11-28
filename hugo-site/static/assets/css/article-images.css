@@ -1,0 +1,111 @@
+/* MRecipes — responsive article images.
+   Rendered width stays comfortable on desktop and fluid on phones.
+   Images reserve their aspect-ratio to reduce layout shift (CLS).
+*/
+.content-page {
+  width: min(100%, 1024px) !important;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-body img,
+.article-body img,
+.recipe-body img,
+.entry-content img,
+.article-content img,
+.content-page img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1024px !important;
+  height: auto !important;
+  margin: 24px auto !important;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.post-body figure,
+.article-body figure,
+.recipe-body figure,
+.entry-content figure,
+.article-content figure,
+.content-page figure.recipe-image {
+  width: 100% !important;
+  max-width: 1024px !important;
+  margin: 24px auto !important;
+}
+
+/* Featured image: 16:9 on desktop/tablet, with a stable box before the image loads. */
+.content-page > figure.recipe-image {
+  aspect-ratio: 1024 / 550 !important;
+  overflow: hidden;
+  background: #f2f1eb;
+}
+
+.content-page > figure.recipe-image img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+}
+
+.content-page figure.recipe-image figcaption {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Phones: use the full available content width; never force a fixed desktop height. */
+@media (max-width: 760px) {
+  .content-page {
+    width: 100% !important;
+  }
+
+  .post-body img,
+  .article-body img,
+  .recipe-body img,
+  .entry-content img,
+  .article-content img,
+  .content-page img {
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 18px auto !important;
+    border-radius: 12px;
+  }
+
+  .content-page > figure.recipe-image {
+    margin: 18px auto 24px !important;
+    border-radius: 12px;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .content-page > figure.recipe-image img {
+    height: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+/* Very large displays: do not let article images become unnecessarily huge. */
+@media (min-width: 1200px) {
+  .content-page,
+  .post-body img,
+  .article-body img,
+  .recipe-body img,
+  .entry-content img,
+  .article-content img,
+  .content-page figure.recipe-image {
+    max-width: 1024px !important;
+  }
+}
+
+.post-body figcaption,
+.article-body figcaption,
+.recipe-body figcaption,
+.entry-content figcaption,
+.article-content figcaption {
+  margin-top: 8px;
+  text-align: center;
+}
