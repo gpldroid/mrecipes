@@ -1,37 +1,40 @@
 # Hugo implementation status
 
-**Working branch:** `migration/hugo-parallel`  
-**Current Hugo commit:** `2fc0fc7d8ca1dce9af321526f224db101227f0ab`  
-**Production:** unchanged; no Pages deployment or domain cutover performed.
+**Working branch:** `migration/hugo-parallel`
 
 ## Owner decision
 
-The owner approved skipping discovery of the missing Astro source and proceeding with Hugo. The existing MRecipes website is the accepted content/route baseline for this Hugo work. No files from the unrelated FastSEO Astro project are used.
+The owner approved skipping discovery of the missing Astro source. The existing MRecipes website is the accepted content and route baseline. No files from the unrelated FastSEO Astro project are used.
 
-## Completed — Hugo compatibility foundation
+## Completed Hugo stages
 
-- Added an independent Hugo project at `hugo-site/`.
-- Added `hugo-site/hugo.toml` with an isolated output directory (`hugo-preview/`).
-- Mirrored 365 existing site files into `hugo-site/static/` by reusing their exact Git blobs: 282 HTML pages, 74 asset files, and 6 i18n resources, plus root SEO/verification resources.
-- Preserved the current public path structure, including the English root, `/ar/`, `/fr/`, `/es/`, `/ru/`, recipe paths, legal pages, and asset URLs.
-- Added an independent GitHub Actions workflow, `.github/workflows/hugo-preview.yml`, that installs Hugo, builds the isolated output, and checks the five locale roots, recipe index, sitemap, robots file, and assets.
-- The Hugo preview workflow completed successfully on 2026-11-28 (run 46192341501).
+### Stage 1 — isolated compatibility build
 
-## Important scope boundary
+- Added an independent Hugo project.
+- Preserved the five-language site snapshot and original public paths.
+- Added a separate preview workflow. The initial Hugo build and route checks passed.
 
-This is a **working Hugo-generated compatibility build**, not the final native Hugo content/theme refactor. Existing HTML is intentionally retained as static source in this first phase to avoid changing recipe text, structured data, attribution, JavaScript behavior, or SEO URLs through a rushed conversion.
+### Stage 2 — Hugo-managed page inventory
 
-The next Hugo phase is to move page content into Hugo-managed content/data structures and implement reusable layouts/partials while comparing generated output against the preserved compatibility baseline. That work must preserve the original 282 HTML routes and all current behavior. The static snapshot remains available until each route passes parity checks.
+- Added `migrate_html_to_hugo.py`, which turns every eligible source HTML page into a Hugo content file with front matter for title, description, language, and exact URL.
+- Added a `raw-document` layout. It emits the complete original HTML document so all existing metadata, JSON-LD, hreflang, scripts, markup, and attribution remain unchanged during this transitional phase.
+- The Google verification HTML remains an unchanged static file.
+- Assets and root sitemap/robots/i18n resources remain static.
+- The CI workflow runs the migration only in its temporary checkout. The committed `static/` snapshot is not modified.
+- CI now compares every generated page against its source SHA-256 to enforce byte-for-byte output parity.
 
-## Not yet completed
+## Current scope boundary
 
-- Native Hugo content model and reusable layouts for all page types.
-- Automated page-by-page HTML/metadata/JSON-LD/internal-link parity comparison.
-- Full runtime checks for search, navigation, consent, YouTube integration, and Supabase-dependent behavior.
-- A visitor-facing engine switcher.
-- Same-domain dual-engine routing and SEO/canonical policy.
-- Public deployment or production cutover.
+Hugo now manages the page inventory and output routes, but the page bodies are still preserved full HTML documents. This is a safe migration bridge, not the final native recipe Markdown model or reusable design system.
 
-## Safety
+## Remaining work
 
-The Hugo build writes only to the isolated `hugo-preview/` output in CI. The production `main` branch, `CNAME`, GitHub Pages settings, and live `mrecipes.online` deployment were not changed. The preview workflow does not deploy to GitHub Pages.
+1. Run and pass the updated Hugo content migration and byte-parity workflow.
+2. Convert recipe documents into structured Hugo front matter/data (ingredients, instructions, times, servings, images, JSON-LD) while retaining the same output.
+3. Build reusable layouts and partials incrementally, with route and HTML regression checks.
+4. Audit all five locales, JavaScript behavior, Supabase integration, search, consent, and internal links.
+5. Only after parity, plan a non-production preview and then discuss same-domain routing and the engine switcher.
+
+## Production safety
+
+The production `main`, `CNAME`, GitHub Pages settings, and live domain have not been changed. The Hugo workflow builds only an isolated preview and never deploys to Pages.

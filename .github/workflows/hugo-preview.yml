@@ -27,9 +27,11 @@ jobs:
         with:
           hugo-version: "0.152.2"
           extended: false
+      - name: Convert preserved HTML snapshot into Hugo-managed content
+        run: python3 hugo-site/migrate_html_to_hugo.py
       - name: Build isolated Hugo output
-        run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir --minify
-      - name: Verify critical routes and assets
+        run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+      - name: Verify route coverage and byte preservation
         shell: bash
         run: |
           set -euo pipefail
@@ -42,5 +44,25 @@ jobs:
           test -s hugo-preview/sitemap.xml
           test -s hugo-preview/robots.txt
           test -d hugo-preview/assets
-          test -d hugo-preview/recipes
-          echo "Hugo compatibility output contains required locale roots, recipe routes, sitemap, robots, and assets."
+          test -s hugo-preview/recipes/chocolate-chip-cookies.html
+          test -s hugo-preview/ar/article/chocolate-chip-cookies.html
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          report = json.loads(Path("hugo-preview/hugo-content-migration.json").read_text())
+          assert report["page_count"] >= 270, report["page_count"]
+          mismatches = []
+          for page in report["pages"]:
+              output = Path("hugo-preview") / page["url"].lstrip("/")
+              if page["url"].endswith("/"):
+                  output = output / "index.html"
+              if not output.is_file():
+                  mismatches.append((page["url"], "missing"))
+                  continue
+              actual = hashlib.sha256(output.read_bytes()).hexdigest()
+              if actual != page["source_sha256"]:
+                  mismatches.append((page["url"], "content hash differs"))
+          if mismatches:
+              raise SystemExit(f"HTML parity failures: {mismatches[:20]}")
+          print(f"Verified {report['page_count']} Hugo routes byte-for-byte.")
+          PY
