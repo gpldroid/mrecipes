@@ -96,23 +96,18 @@ Run `supabase/schema.sql` in the Supabase SQL editor only when using the optiona
 
 Static recipe content must remain usable if Supabase is unavailable or unconfigured. Public comments are submitted as pending for moderation; do not add public update/delete permissions without a deliberate security review.
 
-## Astro / Hugo parallel migration policy
+## Astro + Hugo dual-version policy
 
-The requested Astro/Hugo dual-version work is a separate, not-yet-implemented migration. The current repository does not contain the claimed Astro source project in `main`; no Astro-named branch was found in the branch inventory reviewed on 2026-11-28. Before implementation:
+The requested architecture is **two complete, parallel implementations**, not a migration that replaces one engine with the other:
 
-1. Identify and verify the actual Astro source repository, branch, or local archive. If it cannot be found, record that fact and decide whether the existing static website is the only source of truth.
-2. Preserve the production static site and its existing URLs. Do not replace `main`, `CNAME`, GitHub Pages settings, or production workflows during the prototype stage.
-3. Build Hugo in an isolated branch and a separate preview path/site. Do not publish it over the production root.
-4. Inventory and map every page, locale, image, script, integration, metadata field, canonical, hreflang, structured-data block, redirect, and sitemap URL before porting.
-5. Validate content and route parity, functionality, accessibility, performance, and SEO before considering a public switcher.
-6. Prevent duplicate-indexing problems: define canonical/noindex policy for the preview and only expose a public engine switch after both implementations have been approved.
-7. Keep rollback instructions and a known-good production reference.
+- Preserve the original Astro project as an independent, buildable implementation. Do not delete, rewrite, or move its source.
+- Create a separate Hugo implementation and copy the complete site content into it: all recipes, pages, translations, images, metadata, structured data, attribution, and required behavior.
+- Keep both implementations independently buildable and testable. Shared content/data may be introduced only through a deliberate, lossless design; do not make one engine dependent on the other's generated output.
+- Add a common visitor-facing appearance/engine switch only after both versions are complete. It must map the current locale and page/recipe to its equivalent in the other engine, with safe fallbacks when no equivalent exists.
+- Make both versions accessible under the same public domain through a reviewed routing/deployment design. Do not overwrite the current root site or change Pages/CNAME during prototype work.
+- Define canonical, hreflang, sitemap, and indexing rules before exposing both versions publicly, so alternate implementations do not create duplicate-indexing or conflicting URL behavior.
 
-Detailed status and acceptance criteria: `docs/PROJECT_ARCHITECTURE.md` and `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.
+The repository's inspected `main` baseline is static HTML/CSS/JavaScript, and no Astro source was found in that tree or the reviewed branch inventory. Therefore, locating and preserving the actual Astro source is a prerequisite. If the source is stored elsewhere, bring it into the project as a separate implementation; do not silently relabel the static baseline as Astro.
 
-## Compatibility and change policy
+Detailed scope, sequencing, and acceptance gates: `docs/PROJECT_ARCHITECTURE.md` and `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.
 
-- Do not rename or remove existing public URLs without an approved redirect and sitemap/canonical plan.
-- Do not change the domain, default language, locale route patterns, Supabase schema, ad/analytics consent behavior, or GitHub Pages deployment path as an incidental part of a design or framework migration.
-- Work on a dedicated branch, run the validators, inspect the complete diff, and merge only after review.
-- Update this README and the architecture/migration documents whenever the deployment or application architecture materially changes.
