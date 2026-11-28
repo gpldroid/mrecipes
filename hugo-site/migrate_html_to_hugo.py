@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 CONTENT = ROOT / "generated-content"
-REPORT = ROOT.parent / "hugo-preview" / "hugo-content-migration.json"
+REPORT = ROOT / ".migration-report.json"
 VERIFICATION = {"googledd5a51d8de510678.html"}
 class Metadata(HTMLParser):
     def __init__(self):
