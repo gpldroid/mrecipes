@@ -150,6 +150,8 @@ Before public release:
 ## 9. Work already completed
 
 - [x] Reviewed the current `main` recursive tree and key deployment/configuration files.
+- [x] Created `migration/content-manifest.json` from the working-branch Git tree: 397 tracked files, 282 HTML files, five locale groups, and 70 image/style/script/font assets.
+- [x] Documented source discovery in `docs/ASTRO_SOURCE_DISCOVERY.md`; verified that Astro branches in `gpldroid/mseo` belong to FastSEO (`fastseo.site`) and are not MRecipes source.
 - [x] Confirmed the inspected `main` baseline is static HTML/CSS/JavaScript, not Astro or Hugo.
 - [x] Created backup branch `backup/pre-hugo-migration-2026-11-28`.
 - [x] Created isolated working branch `migration/hugo-parallel`.
