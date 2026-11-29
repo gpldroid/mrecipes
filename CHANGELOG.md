@@ -102,3 +102,16 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 ### Pending
 - External live-domain HTTP and browser verification, plus review of the generated taxonomy artifact before approving any new taxonomy routes.
+
+## [2026-11-29] — All managed public routes rendered through native Hugo layouts
+
+### Changed
+- Moved all 281 Hugo-managed public routes from the full-document compatibility renderer to native Hugo document layouts.
+- Added a native recipe document layout for all 241 recipe routes; Recipe JSON-LD is generated from normalized multilingual Hugo recipe data.
+- Preserved original body/main markup, head metadata, canonical/hreflang, locale direction, scripts, public URLs, and the static Search Console verification file.
+- Updated production and isolated-preview validation to require native-layout coverage and exact body/main-fragment hash preservation.
+
+### Verified
+- PR #51 merged as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`.
+- Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build passed on the PR head.
+- Post-merge production deployment and external browser/domain QA remain pending verification.
