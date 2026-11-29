@@ -2,6 +2,17 @@
 
 ## Current authoritative status — 2026-11-29 (post production deployment)
 
+## Current authoritative status — 2026-11-29 (live SEO mismatch under diagnosis)
+
+- PR #62 merged as `8d69ac82ced89d50d606ac88e52bfc8801d0bf40`.
+- Production run [46282096044](https://github.com/gpldroid/mrecipes/actions/runs/46282096044) passed Hugo build and deployment, but the new live SEO audit failed with 235 metadata issues across 281 routes. The same run's route HTTP checks had already confirmed 281/281 HTTP 200 responses.
+- Failures included missing robots directives, localized duplicate recipe pages not marked noindex, missing titles, and meta descriptions outside the 50–160 character policy. The audit is not accepted as passed.
+- PR #63's initial build exposed a validator-path mistake: the Hugo migration intentionally consumes the temporary `hugo-site/static` snapshot, so it is not available for post-build comparison.
+- Corrected the parity checker to compare against the preserved, SEO-prepared root HTML source instead. This correction does not modify or delete source content.
+
+- The next change adds final Hugo head-metadata parity validation and deployment-specific cache-busting for live requests to distinguish output regressions from stale CDN responses.
+- Hugo 0.152.2 remains the only production generator and the project retains one unified architecture.
+
 ## Current authoritative status — 2026-11-29 (281 live routes verified)
 
 - PR #61 merged as `c04da31aea54bbe2d40c15ec732c468370a71647`.

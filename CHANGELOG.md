@@ -1,5 +1,24 @@
 # Changelog
 
+## [2026-11-29] — Diagnose live SEO parity after deployment
+
+### Verified
+- PR #62 merged as `8d69ac82ced89d50d606ac88e52bfc8801d0bf40`.
+- Production run [46282096044](https://github.com/gpldroid/mrecipes/actions/runs/46282096044) passed Hugo build and GitHub Pages deployment, but the live SEO audit failed.
+- The live audit reported 235 metadata issues across 281 routes: missing robots directives, localized duplicate recipes not carrying noindex, missing titles, and descriptions outside the expected length. These are live-response findings, not HTTP availability failures.
+
+### Validator path correction
+- The first PR validation exposed a path mistake in the new parity checker: `migrate_html_to_hugo.py` intentionally consumes and removes the temporary `hugo-site/static` HTML snapshot after generating Hugo content.
+- Corrected the checker to compare the final Hugo artifact against the preserved, SEO-prepared repository source files instead. No production content or route was changed by this correction.
+
+### Added for diagnosis
+- Add a build-time parity validator comparing prepared source head metadata with the final Hugo artifact for every managed route.
+- Add a cache-busting query token plus no-store request headers to the live crawler so CDN-stale HTML cannot masquerade as current deployment output.
+- Keep the SEO audit gate failing until the final artifact and cache-busted live responses both satisfy the current SEO policy.
+
+### Architecture
+- Hugo remains the sole production generator. This is a validation/diagnostic improvement to the existing Hugo deployment.
+
 ## [2026-11-29] — Full Hugo-managed route crawl passed
 
 ### Verified

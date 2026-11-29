@@ -193,17 +193,24 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
     return None
 
 
-def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None) -> tuple[str, str | None]:
+def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, cache_buster: str = "") -> tuple[str, str | None]:
     last_error = "unknown failure"
     for attempt in range(attempts):
         try:
+            request_url = url
+            if cache_buster:
+                parsed = urllib.parse.urlsplit(url)
+                query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+                query.append(("__mrecipes_audit", cache_buster))
+                request_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(query), parsed.fragment))
             request = urllib.request.Request(
-                url,
+                request_url,
                 headers={
                     "User-Agent": USER_AGENT,
                     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                     "Accept-Language": "en-US,en;q=0.9",
-                    "Cache-Control": "no-cache",
+                    "Cache-Control": "no-cache, no-store, max-age=0",
+                    "Pragma": "no-cache",
                 },
             )
             with urllib.request.urlopen(request, timeout=20) as response:
@@ -278,6 +285,7 @@ def main() -> int:
     parser.add_argument("--manifest-file", help="Also crawl every Hugo-managed route in the canonical content manifest")
     parser.add_argument("--exclude-path", action="append", default=[], help="Explicit non-HTTP route to exclude from the manifest crawl (repeatable)")
     parser.add_argument("--seo-audit", action="store_true", help="Audit title, description, robots, canonical and hreflang on every fetched route")
+    parser.add_argument("--cache-buster", default="", help="Append a query token to bypass stale CDN cache entries")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -300,7 +308,7 @@ def main() -> int:
     route_paths = {urllib.parse.urlsplit(url).path for url in urls}
     failures: list[tuple[str, str]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths) for url in urls]
+        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, args.cache_buster) for url in urls]
         for future in as_completed(futures):
             url, error = future.result()
             if error:
