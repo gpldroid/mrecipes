@@ -1,3 +1,13 @@
+## [2026-11-29] — Unify the homepage with the Hugo production renderer
+
+### Changed
+- The root homepage now delegates to the same shared Hugo document renderer used by recipe, recipe-index, video, static, and general document layouts.
+- Added a mandatory architecture gate after Hugo content generation. It checks the six page-family layouts, shared header/footer/design partials, normalized Recipe data/JSON-LD path, and 281-route native-layout inventory.
+- This removes the final separate homepage rendering path without rewriting or dropping any source editorial body content.
+
+### Acceptance
+- The new architecture gate runs before the Hugo production build; merge and deployment remain conditional on the full Pages workflow and live-domain verification.
+
 ## [2026-11-29] — Add dedicated Hugo layouts for each page family
 
 ### Added
