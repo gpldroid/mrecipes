@@ -1,0 +1,5154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29",
+  "repository": "gpldroid/mrecipes",
+  "baselineCommit": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
+  "baselineTreeSha": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
+  "note": "Immutable Phase 2 source baseline. Git blob SHA-1 values identify exact tracked file contents at baselineCommit; they are not SHA-256 digests.",
+  "summary": {
+    "trackedFiles": 1015,
+    "htmlFiles": 575,
+    "htmlByLocale": {
+      "en": 355,
+      "ar": 55,
+      "es": 55,
+      "fr": 55,
+      "ru": 55
+    },
+    "htmlByType": {
+      "homepage": 5,
+      "information-or-legal-page": 50,
+      "not-found": 1,
+      "other-html": 263,
+      "recipe-detail": 241,
+      "recipe-index": 11,
+      "template": 2,
+      "video-page": 2
+    },
+    "fileExtensions": {
+      "[no-extension]": 1,
+      "avif": 114,
+      "css": 12,
+      "gitignore": 1,
+      "html": 575,
+      "jpg": 2,
+      "js": 24,
+      "json": 13,
+      "md": 23,
+      "mjs": 1,
+      "py": 19,
+      "sql": 1,
+      "svg": 6,
+      "toml": 1,
+      "txt": 4,
+      "version": 1,
+      "webp": 210,
+      "xml": 2,
+      "yml": 5
+    },
+    "criticalFiles": [
+      {
+        "path": "ads.txt",
+        "bytes": 59,
+        "gitBlobSha": "ea99b72b4149c177b68ce9850bdba40f960b348e"
+      },
+      {
+        "path": "CNAME",
+        "bytes": 16,
+        "gitBlobSha": "ed52f56e731d0a01e37ac3d105194900ce82db84"
+      },
+      {
+        "path": "googledd5a51d8de510678.html",
+        "bytes": 53,
+        "gitBlobSha": "27aa7b260fc66f172edbb377fd17d33db3f76942"
+      },
+      {
+        "path": "robots.txt",
+        "bytes": 69,
+        "gitBlobSha": "1a6afa4131549e9f1f5ff441d2ee06e8bfda2cf5"
+      },
+      {
+        "path": "sitemap.xml",
+        "bytes": 16485,
+        "gitBlobSha": "3726f05c9d26c1e3885912da42ca217d6e9ad6f2"
+      }
+    ]
+  },
+  "trackedFiles": [
+    {
+      "path": ".github/workflows/gemini-recipe-image.yml",
+      "bytes": 2007,
+      "gitBlobSha": "b96f2ce1bcce10b0659e53b291949b5dc91dda53"
+    },
+    {
+      "path": ".github/workflows/generate-responsive-images.yml",
+      "bytes": 1580,
+      "gitBlobSha": "4da7c7a3cf7103c5ded68a2440e7dc92378585b3"
+    },
+    {
+      "path": ".github/workflows/hugo-preview.yml",
+      "bytes": 5999,
+      "gitBlobSha": "82b7825815227429afbb6933ba7e409cf104499a"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 18045,
+      "gitBlobSha": "99acc29afbc97efa9b9c47aafd47d21c13ef45fd"
+    },
+    {
+      "path": ".github/workflows/seo-audit.yml",
+      "bytes": 841,
+      "gitBlobSha": "417da6764ae5b11fed6d3a80f40f880b94de2f30"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 28,
+      "gitBlobSha": "9ac52be7ff191584b6260c153c695efe692f279d"
+    },
+    {
+      "path": "404.html",
+      "bytes": 891,
+      "gitBlobSha": "880aae39d9960050190aa86cabed1059b7210824"
+    },
+    {
+      "path": "ads.txt",
+      "bytes": 59,
+      "gitBlobSha": "ea99b72b4149c177b68ce9850bdba40f960b348e"
+    },
+    {
+      "path": "ar/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 13026,
+      "gitBlobSha": "20ce3c5c5da3541282ee2947eac0d237de1714a6"
+    },
+    {
+      "path": "ar/article/avocado-toast.html",
+      "bytes": 11249,
+      "gitBlobSha": "816d30e237bb8a20be702aec1ba7b69b507c70cb"
+    },
+    {
+      "path": "ar/article/beef-vegetable-stir-fry.html",
+      "bytes": 11211,
+      "gitBlobSha": "2547bfee1ad80c0b27124178d79b113b8541654a"
+    },
+    {
+      "path": "ar/article/blueberry-muffins.html",
+      "bytes": 1385,
+      "gitBlobSha": "36e5953a37d36f805fc1ca8b193bbe14e2fa8fe3"
+    },
+    {
+      "path": "ar/article/cauliflower-cheese-bake.html",
+      "bytes": 1271,
+      "gitBlobSha": "a695ee46429531fc6c862a3a2bfab0207c4ef588"
+    },
+    {
+      "path": "ar/article/chicken-broccoli-mash.html",
+      "bytes": 1422,
+      "gitBlobSha": "67f2bbe19158ae8b899bc773e50b7729e484c8f1"
+    },
+    {
+      "path": "ar/article/chicken-curry-rice.html",
+      "bytes": 10730,
+      "gitBlobSha": "d39983224c48309395071a81753e54b3febbcda5"
+    },
+    {
+      "path": "ar/article/chicken-fried-rice.html",
+      "bytes": 1404,
+      "gitBlobSha": "b3553ea527b30c3a04e15d289ae2ba2423a8a488"
+    },
+    {
+      "path": "ar/article/chicken-tomato-stew.html",
+      "bytes": 1362,
+      "gitBlobSha": "f27f41ece44004018e47b937cda9ac8caeab3732"
+    },
+    {
+      "path": "ar/article/chocolate-chip-cookies.html",
+      "bytes": 5596,
+      "gitBlobSha": "c6630541523a9b4a815fb1a875a579fb112311a2"
+    },
+    {
+      "path": "ar/article/classic-pancakes.html",
+      "bytes": 5290,
+      "gitBlobSha": "ad9982102ff389d3592a58b20e91a394aaa1a266"
+    },
+    {
+      "path": "ar/article/coconut-lime-rice-bowl.html",
+      "bytes": 6694,
+      "gitBlobSha": "9286186793df5730c78a576c766afb5678eb941f"
+    },
+    {
+      "path": "ar/article/creamy-garlic-chicken.html",
+      "bytes": 5959,
+      "gitBlobSha": "1da092a8f2509051fa0cca929d95a6422dcdf6d1"
+    },
+    {
+      "path": "ar/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 7436,
+      "gitBlobSha": "0fda83734db9349d96b6dd4b083bc6b45b23ae1d"
+    },
+    {
+      "path": "ar/article/creamy-pasta.html",
+      "bytes": 1230,
+      "gitBlobSha": "1d9556c2759fff0e35e22fa7bdf6d62b56fb5ecb"
+    },
+    {
+      "path": "ar/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 1335,
+      "gitBlobSha": "d9c49b8856c8bff30195632dba5962ac9f66801c"
+    },
+    {
+      "path": "ar/article/crispy-baked-chicken-thighs.html",
+      "bytes": 1299,
+      "gitBlobSha": "ab9510c5f5005fe3ee472eacb6c08e1dd5c932ba"
+    },
+    {
+      "path": "ar/article/crispy-oven-potato-wedges.html",
+      "bytes": 1293,
+      "gitBlobSha": "e7a6d4de6647aeefcb9d8f7ad76a58720664d642"
+    },
+    {
+      "path": "ar/article/easy-chickpea-curry.html",
+      "bytes": 1448,
+      "gitBlobSha": "10a966a168fd5e6f2d3c3d1875c51f1a9c049cfe"
+    },
+    {
+      "path": "ar/article/easy-fudgy-brownies.html",
+      "bytes": 1214,
+      "gitBlobSha": "051ce2196b8e2a20b952b0fc57eaba549e27b731"
+    },
+    {
+      "path": "ar/article/easy-shakshuka.html",
+      "bytes": 1371,
+      "gitBlobSha": "1bc3242ab4c3cb68e9a3a82a1982a523353a8cff"
+    },
+    {
+      "path": "ar/article/fresh-greek-salad.html",
+      "bytes": 7285,
+      "gitBlobSha": "c787ea46749c21ed2fa2d88577ca010c0550f499"
+    },
+    {
+      "path": "ar/article/garlic-butter-pasta.html",
+      "bytes": 12866,
+      "gitBlobSha": "9a18d7a0123bc2e0c5b0985879ea1ced851bc647"
+    },
+    {
+      "path": "ar/article/ground-beef-tacos.html",
+      "bytes": 1347,
+      "gitBlobSha": "fe60a4309a0c7778121387723f527d85d88ada75"
+    },
+    {
+      "path": "ar/article/homemade-margherita-pizza.html",
+      "bytes": 7012,
+      "gitBlobSha": "f591b1503b7a0364b21f189156f814e36492f6c5"
+    },
+    {
+      "path": "ar/article/honey-mustard-roasted-carrots.html",
+      "bytes": 6247,
+      "gitBlobSha": "9354233f6b2e0bc12842b753e0fb98034db8b3bb"
+    },
+    {
+      "path": "ar/article/juicy-baked-chicken-breast.html",
+      "bytes": 1284,
+      "gitBlobSha": "cbe00f13002a10d8fc236781ca96d1b988e02cba"
+    },
+    {
+      "path": "ar/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 1323,
+      "gitBlobSha": "b03ad1445455ed26bc10f3d4ea4b5024739a118e"
+    },
+    {
+      "path": "ar/article/lemon-herb-lentil-salad.html",
+      "bytes": 1297,
+      "gitBlobSha": "ec75ec6bd4c8f1053bc17ae7fa24cc57d2c8b925"
+    },
+    {
+      "path": "ar/article/lemon-ricotta-gnocchi.html",
+      "bytes": 6828,
+      "gitBlobSha": "d66b9cded96679f150a6c0d4f6197fd852b58f0f"
+    },
+    {
+      "path": "ar/article/marry-me-chicken.html",
+      "bytes": 1385,
+      "gitBlobSha": "e0c654aff751a789783d4cf59a3f8fd18da8519b"
+    },
+    {
+      "path": "ar/article/mediterranean-pasta.html",
+      "bytes": 8068,
+      "gitBlobSha": "d3fefab2e84a54d5352c93f497e3ce3fd1a08c30"
+    },
+    {
+      "path": "ar/article/miso-glazed-salmon.html",
+      "bytes": 6862,
+      "gitBlobSha": "69ab9f031717b06e02e04fde42d20c1125727d8e"
+    },
+    {
+      "path": "ar/article/moist-banana-bread.html",
+      "bytes": 1400,
+      "gitBlobSha": "3008c56d48ebbd267defe0b566b2286ff88f3039"
+    },
+    {
+      "path": "ar/article/mushroom-barley-soup.html",
+      "bytes": 6569,
+      "gitBlobSha": "4f78a7116810415ddbd537a17a680c94ebf37918"
+    },
+    {
+      "path": "ar/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 1328,
+      "gitBlobSha": "b262b1b259b72df68fc8eaffb116eb00b5b72e4d"
+    },
+    {
+      "path": "ar/article/one-pot-chicken-orzo.html",
+      "bytes": 1274,
+      "gitBlobSha": "e2ab460dc4606c0913aba1aae0bdaac1589226da"
+    },
+    {
+      "path": "ar/article/overnight-oats.html",
+      "bytes": 10709,
+      "gitBlobSha": "bb5f17c03bc456264bf9ba033dabf0f816116f3b"
+    },
+    {
+      "path": "ar/article/pear-walnut-oatmeal.html",
+      "bytes": 6250,
+      "gitBlobSha": "ca5cf183947014562822cc5f309205e1251fb590"
+    },
+    {
+      "path": "ar/article/roasted-chickpea-bowl.html",
+      "bytes": 1279,
+      "gitBlobSha": "6a3dbfae8f87af8b327390afff521f0071bc9fd0"
+    },
+    {
+      "path": "ar/article/roasted-red-pepper-hummus.html",
+      "bytes": 6654,
+      "gitBlobSha": "328e893dcdd9dfda76a18b2d6780672818ea8ed9"
+    },
+    {
+      "path": "ar/article/roasted-vegetable-salad.html",
+      "bytes": 1263,
+      "gitBlobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37"
+    },
+    {
+      "path": "ar/article/scrambled-eggs-on-toast.html",
+      "bytes": 1287,
+      "gitBlobSha": "abc86b43205cfb0ab98ed8246555162befb3dcfe"
+    },
+    {
+      "path": "ar/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 6578,
+      "gitBlobSha": "265afef6ce148334405b68e954d58f84e38fa199"
+    },
+    {
+      "path": "ar/article/spaghetti-pasta.html",
+      "bytes": 1217,
+      "gitBlobSha": "6eb4ada0ab9518b5d97201b74ecbd40b6aca05de"
+    },
+    {
+      "path": "ar/article/stuffed-bell-peppers.html",
+      "bytes": 1400,
+      "gitBlobSha": "a675ca4c94fc1ecdce7240035c50aa4dc3bb358f"
+    },
+    {
+      "path": "ar/article/tomato-pasta-soup.html",
+      "bytes": 1265,
+      "gitBlobSha": "00be55450c37371633e21d485e03727e42039550"
+    },
+    {
+      "path": "ar/article/turkey-spinach-meatballs.html",
+      "bytes": 6564,
+      "gitBlobSha": "81f8765786ab52006abfa8aff7cbe7c6aa80085e"
+    },
+    {
+      "path": "ar/index.html",
+      "bytes": 3622,
+      "gitBlobSha": "cadbfc2f2fc2906e7211e45150cf48e1cc392a5c"
+    },
+    {
+      "path": "ar/pages/about.html",
+      "bytes": 2402,
+      "gitBlobSha": "d1e72efb4c71647986db9d647ad48a91f34a10bb"
+    },
+    {
+      "path": "ar/pages/contact.html",
+      "bytes": 1774,
+      "gitBlobSha": "a85fb17e3ee78ebc3b917f21fc3bf9afbe85c37e"
+    },
+    {
+      "path": "ar/pages/disclaimer.html",
+      "bytes": 2090,
+      "gitBlobSha": "b1ea4729817abc126429921fd201af3edd376903"
+    },
+    {
+      "path": "ar/pages/privacy-policy.html",
+      "bytes": 2975,
+      "gitBlobSha": "34fc434c46b88a3333dafe328c97f2ce86215fa0"
+    },
+    {
+      "path": "ar/pages/terms.html",
+      "bytes": 1965,
+      "gitBlobSha": "dd294d3464c7736e160d3c740bafeef265d735c9"
+    },
+    {
+      "path": "ar/recipes.html",
+      "bytes": 4219,
+      "gitBlobSha": "5f1775868e5ada0bb85989b13dae433b2b5a9316"
+    },
+    {
+      "path": "assets/css/article-images.css",
+      "bytes": 2564,
+      "gitBlobSha": "828647b0edb76ef014ff215ab3747f2b2f0cf701"
+    },
+    {
+      "path": "assets/css/clip-recipe-videos.css",
+      "bytes": 1945,
+      "gitBlobSha": "242a34229cbba15a392a7f5f56b3f0c71c086467"
+    },
+    {
+      "path": "assets/css/main.css",
+      "bytes": 89808,
+      "gitBlobSha": "fb0fe911cf453195aaad25c556bd3c310d23b3c0"
+    },
+    {
+      "path": "assets/css/mobile-nav.css",
+      "bytes": 408,
+      "gitBlobSha": "1dc12670372200c443ee71122d6456fa72c3e3b7"
+    },
+    {
+      "path": "assets/css/seo-enhancements.css",
+      "bytes": 974,
+      "gitBlobSha": "16cabcfa62d05e2f58fcf77f6e9cc4c406184c4d"
+    },
+    {
+      "path": "assets/css/style.css",
+      "bytes": 9625,
+      "gitBlobSha": "6d055af83c529d706891651ff6e7536a411e45ef"
+    },
+    {
+      "path": "assets/images/mrecipes-favicon.svg",
+      "bytes": 735,
+      "gitBlobSha": "c02dd1458e8398099ed10a43b43663475106171c"
+    },
+    {
+      "path": "assets/images/mrecipes-logo.svg",
+      "bytes": 1139,
+      "gitBlobSha": "cdeb5adf1a9bd59d0400c8ca914c7037e1078bdb"
+    },
+    {
+      "path": "assets/images/README.md",
+      "bytes": 680,
+      "gitBlobSha": "b430bb507607903e926a478408ae5137c47c13c1"
+    },
+    {
+      "path": "assets/images/recipehub/ATTRIBUTION.md",
+      "bytes": 3238,
+      "gitBlobSha": "e4357ba3fda6031d8cfd090e6ca25690ee36d1a4"
+    },
+    {
+      "path": "assets/images/recipehub/avocado-toast.webp",
+      "bytes": 28832,
+      "gitBlobSha": "55f147daaea8226a2154f5d84ef76e46e8fb5376"
+    },
+    {
+      "path": "assets/images/recipehub/beef-vegetable-stir-fry.webp",
+      "bytes": 34062,
+      "gitBlobSha": "b3bc871843f53d2f68e5f19b99c97e592e605b30"
+    },
+    {
+      "path": "assets/images/recipehub/cauliflower-bake.webp",
+      "bytes": 45162,
+      "gitBlobSha": "78904fe530d1767f2e8f0d8bc5f5371a52bb12cb"
+    },
+    {
+      "path": "assets/images/recipehub/chicken-curry-rice.jpg",
+      "bytes": 139657,
+      "gitBlobSha": "41f1e0501af8bf3805dd5c6c33f08590a8db208f"
+    },
+    {
+      "path": "assets/images/recipehub/chicken-dinner-plate.webp",
+      "bytes": 13444,
+      "gitBlobSha": "745a14d37696e7180421469195ba7d47be88f486"
+    },
+    {
+      "path": "assets/images/recipehub/chicken-tomato-stew.webp",
+      "bytes": 79660,
+      "gitBlobSha": "913400b885394a6cd1c157a1cf7317c41ed7c8f8"
+    },
+    {
+      "path": "assets/images/recipehub/creamy-pasta.webp",
+      "bytes": 23334,
+      "gitBlobSha": "38c34312a417ec38150426424b4ca6afd2b82991"
+    },
+    {
+      "path": "assets/images/recipehub/pasta-spaghetti.webp",
+      "bytes": 37538,
+      "gitBlobSha": "3d4a7f992dd8bd00020eed871ad572daafc4bb83"
+    },
+    {
+      "path": "assets/images/recipehub/roasted-vegetable-salad.webp",
+      "bytes": 56756,
+      "gitBlobSha": "569d751e4ebade8dfc93d4ad24d872e36ac48cc8"
+    },
+    {
+      "path": "assets/images/recipehub/stuffed-peppers.webp",
+      "bytes": 75488,
+      "gitBlobSha": "939e743c001b4eef15648cfa647939b2972754fe"
+    },
+    {
+      "path": "assets/images/recipehub/tomato-pasta-soup.webp",
+      "bytes": 38322,
+      "gitBlobSha": "e18ecd34911914308d87a82c4fd6e1edf4b7add9"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast-1200.avif",
+      "bytes": 86864,
+      "gitBlobSha": "0f6c42af58bdeab7208173c8fa42a6fa67700678"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast-1200.webp",
+      "bytes": 130000,
+      "gitBlobSha": "61a5154d18e0f6b84627da1a691470520dd1ac73"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast-480.avif",
+      "bytes": 17175,
+      "gitBlobSha": "e04932396b20ec62b37cbccea265c6b8db6e13b8"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast-480.webp",
+      "bytes": 28880,
+      "gitBlobSha": "ee59d105d80551e463ac5c827ea6bb891cb1efdd"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast-768.avif",
+      "bytes": 37367,
+      "gitBlobSha": "617673843f40a3fb7608731fae181522f6202452"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast-768.webp",
+      "bytes": 63046,
+      "gitBlobSha": "d1fb30ff9babb26e3467a1e78050e0d70e4b4257"
+    },
+    {
+      "path": "assets/images/recipes/avocado-toast.webp",
+      "bytes": 129110,
+      "gitBlobSha": "420e907a5b993d10fdad028f13f832f27c0dfe7b"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry-1200.avif",
+      "bytes": 50792,
+      "gitBlobSha": "98a881e9b47e4b8fc14e6d04c78f86157c9b2234"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry-1200.webp",
+      "bytes": 71232,
+      "gitBlobSha": "0034f25a505d3aa80e05e2e307bda39be5267018"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry-480.avif",
+      "bytes": 20698,
+      "gitBlobSha": "cd5cb1a0a93e3dacb1493daccb0d4298c88f6936"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry-480.webp",
+      "bytes": 30912,
+      "gitBlobSha": "5f7b5a9eca2e132226accb1e4e8ae4faccf09a9f"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry-768.avif",
+      "bytes": 37574,
+      "gitBlobSha": "8eebca1d253c4c9b794c4992bc3e06a2603ab582"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry-768.webp",
+      "bytes": 54554,
+      "gitBlobSha": "84b9f44cb7b9920c07187427d6f95aa1de70f4b9"
+    },
+    {
+      "path": "assets/images/recipes/beef-vegetable-stir-fry.webp",
+      "bytes": 71824,
+      "gitBlobSha": "7b9ab9d1f2aa40b9d3754e113e3b615fbfa3db88"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins-1200.avif",
+      "bytes": 37696,
+      "gitBlobSha": "bab016e8294f9f3c9c037a0f9d099e1aea75ec45"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins-1200.webp",
+      "bytes": 52982,
+      "gitBlobSha": "3a09db86576614e7742174ff9f06b443fa3eba68"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins-480.avif",
+      "bytes": 10384,
+      "gitBlobSha": "2de5a1546bdc3a48ef4f13925e7b955bda12a8d2"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins-480.webp",
+      "bytes": 16062,
+      "gitBlobSha": "1bb7c037210909b24da1a2d40eb646c5d1b67bcb"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins-768.avif",
+      "bytes": 20831,
+      "gitBlobSha": "86f01a680a1accf691738658d12d37a16fbbbbf0"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins-768.webp",
+      "bytes": 30342,
+      "gitBlobSha": "25fa0cc6bf45f7351b93fc0a5f692e19c80a1004"
+    },
+    {
+      "path": "assets/images/recipes/blueberry-muffins.webp",
+      "bytes": 89752,
+      "gitBlobSha": "5605c244683ebc6d55cc110855015a451e177f55"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake-1200.avif",
+      "bytes": 74888,
+      "gitBlobSha": "b52cadd69f1827e7a2bfe50be28e91f5efb4a8a1"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake-1200.webp",
+      "bytes": 94452,
+      "gitBlobSha": "84b0264562ccf9a6709fab4d37cbaa33881ffa7a"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake-480.avif",
+      "bytes": 18105,
+      "gitBlobSha": "45efe24376d2adeb93a53684f611eeda1347f7cb"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake-480.webp",
+      "bytes": 26454,
+      "gitBlobSha": "12c627a8a44f5d3750fb7003e309d9a0750bc27a"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake-768.avif",
+      "bytes": 37994,
+      "gitBlobSha": "906718a8b46687b4743f5604908014913fb0b335"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake-768.webp",
+      "bytes": 51552,
+      "gitBlobSha": "c033f419b75e090175a97d3a132f520796f793cf"
+    },
+    {
+      "path": "assets/images/recipes/cauliflower-cheese-bake.webp",
+      "bytes": 95742,
+      "gitBlobSha": "90a54a6e799049550540069404713bff09e0764e"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash-1200.avif",
+      "bytes": 93643,
+      "gitBlobSha": "68cb4899c909c3045b1bdf271df7f864129bd63f"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash-1200.webp",
+      "bytes": 126064,
+      "gitBlobSha": "b5f504da472b3a15c1a2a7edd82a8f6cf81ba93a"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash-480.avif",
+      "bytes": 16827,
+      "gitBlobSha": "030a9f0beaa91d05db8475a744bab045266f220e"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash-480.webp",
+      "bytes": 26260,
+      "gitBlobSha": "27c8726c5b012756cc9e3e0712503f44576ca555"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash-768.avif",
+      "bytes": 38152,
+      "gitBlobSha": "693ff69c220e894604948c0b3f747e37683dae4d"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash-768.webp",
+      "bytes": 57266,
+      "gitBlobSha": "9463ffa0b2c815a6535b0a1cec3ae6d39dd8be29"
+    },
+    {
+      "path": "assets/images/recipes/chicken-broccoli-mash.webp",
+      "bytes": 130012,
+      "gitBlobSha": "e030e100d2bedd34c457df02396400df3f114ced"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice-1200.avif",
+      "bytes": 34936,
+      "gitBlobSha": "679bae6c45cd118d15b223beadd1ec0cfb408c82"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice-1200.webp",
+      "bytes": 37714,
+      "gitBlobSha": "38d5840e5c4a1635bf165c01382118ca05ab6f2e"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice-480.avif",
+      "bytes": 11661,
+      "gitBlobSha": "3bf13d27eca22af6ae4cf51853d8e58cb7ada4cb"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice-480.webp",
+      "bytes": 15490,
+      "gitBlobSha": "dcb757ec690d0382ab90d38efb501bed8d7e709f"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice-768.avif",
+      "bytes": 22080,
+      "gitBlobSha": "5a526b31eb55ef03ac3caddf6fc9f8f3c3124c06"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice-768.webp",
+      "bytes": 28748,
+      "gitBlobSha": "ec1672dbf48a623579d818a07f70aa0c20de4499"
+    },
+    {
+      "path": "assets/images/recipes/chicken-curry-rice.webp",
+      "bytes": 43682,
+      "gitBlobSha": "c4647dcbe605f29dcc08503bfa5bb267aa113ac4"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice-1200.avif",
+      "bytes": 36324,
+      "gitBlobSha": "214ac9fef559e3fdfcb5b788c9fd1d2a4fb81a03"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice-1200.webp",
+      "bytes": 52688,
+      "gitBlobSha": "7b93ed3013e611c8563dbe2a089f340a15de938b"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice-480.avif",
+      "bytes": 9458,
+      "gitBlobSha": "8e307c1ecc16306e43019914d61aebe311cc399b"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice-480.webp",
+      "bytes": 15024,
+      "gitBlobSha": "0ef5f0bbf04ce6f0ba5869656bc3683f95c63690"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice-768.avif",
+      "bytes": 18794,
+      "gitBlobSha": "73d97709685ae33e24c0851a369a15af99cc46b7"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice-768.webp",
+      "bytes": 28878,
+      "gitBlobSha": "81e92c19819e7879acedd38d57f64d0c13d3408c"
+    },
+    {
+      "path": "assets/images/recipes/chicken-fried-rice.webp",
+      "bytes": 99604,
+      "gitBlobSha": "dd109fafef0a7ab58265e0e1477f6a4814905120"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew-1200.avif",
+      "bytes": 50602,
+      "gitBlobSha": "f413bbcc47f6c4d8d3f61e64c48d34aa1b7adeda"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew-1200.webp",
+      "bytes": 69210,
+      "gitBlobSha": "d8bcb25dc1a8c552042bbb076fea69125dc19b8b"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew-480.avif",
+      "bytes": 12081,
+      "gitBlobSha": "f49bcc02deb9d3d5fc2fed456908044f218785e9"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew-480.webp",
+      "bytes": 16882,
+      "gitBlobSha": "ce5782ea7963eae2821362000047955be946c898"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew-768.avif",
+      "bytes": 25536,
+      "gitBlobSha": "8fb5cdb306c45adc0c7227025458e1af96f131e2"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew-768.webp",
+      "bytes": 35538,
+      "gitBlobSha": "422ccb07b4bb63464a989fa10e5817f2310b7ea8"
+    },
+    {
+      "path": "assets/images/recipes/chicken-tomato-stew.webp",
+      "bytes": 123726,
+      "gitBlobSha": "e2b3d65a2c0506f1d57d3410769652360d8c023b"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies-1200.avif",
+      "bytes": 42372,
+      "gitBlobSha": "ba3e8431a04cae93d53e20eb546c71392543314e"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies-1200.webp",
+      "bytes": 53334,
+      "gitBlobSha": "64f43d5f606e9d697bfb2b30d3ecfdb5574c69c7"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies-480.avif",
+      "bytes": 12524,
+      "gitBlobSha": "4eadd152b97b401a58623383e11a97f7d7f8ad29"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies-480.webp",
+      "bytes": 16622,
+      "gitBlobSha": "52c4450b0c24ea73366b6bb5d6bbf5c92db4754e"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies-768.avif",
+      "bytes": 24725,
+      "gitBlobSha": "1e6f098d44289e5612acdaef7ba3599a9bb4e5e9"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies-768.webp",
+      "bytes": 31602,
+      "gitBlobSha": "a19d5d331cfb5949272a06763719d761250f73f1"
+    },
+    {
+      "path": "assets/images/recipes/chocolate-chip-cookies.webp",
+      "bytes": 69734,
+      "gitBlobSha": "eb11563abe45327b99304cfb9fb62b32f7fd4df9"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes-1200.avif",
+      "bytes": 43497,
+      "gitBlobSha": "4961b3b6cb2f7707fe7160aabfd0bc7fdcd7e041"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes-1200.webp",
+      "bytes": 52850,
+      "gitBlobSha": "f79b4849b5550657a74423e4cb838d212cf32c1f"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes-480.avif",
+      "bytes": 11361,
+      "gitBlobSha": "6fb3ed4592e7fc53bcf8ec380df090ed8bd43e43"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes-480.webp",
+      "bytes": 15230,
+      "gitBlobSha": "48a64a668e368bb20da639acd6f635976cdd2638"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes-768.avif",
+      "bytes": 22264,
+      "gitBlobSha": "e24e769576c5e9d9f115a52d780a4f850df86fac"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes-768.webp",
+      "bytes": 29054,
+      "gitBlobSha": "efa83e2af535bbabec4c5502a8d706bdd7a653ee"
+    },
+    {
+      "path": "assets/images/recipes/classic-pancakes.webp",
+      "bytes": 125230,
+      "gitBlobSha": "3f63f3554ecddf97dd0ce8a79e0362473d705bc6"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken-1200.avif",
+      "bytes": 29962,
+      "gitBlobSha": "c49212534604e856c95ef89f9626ea7d1c62a744"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken-1200.webp",
+      "bytes": 46588,
+      "gitBlobSha": "2f9b63b172ba3606b1c8edabf2e64fd31739dfcb"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken-480.avif",
+      "bytes": 29962,
+      "gitBlobSha": "c49212534604e856c95ef89f9626ea7d1c62a744"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken-480.webp",
+      "bytes": 46588,
+      "gitBlobSha": "2f9b63b172ba3606b1c8edabf2e64fd31739dfcb"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken-768.avif",
+      "bytes": 29962,
+      "gitBlobSha": "c49212534604e856c95ef89f9626ea7d1c62a744"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken-768.webp",
+      "bytes": 46588,
+      "gitBlobSha": "2f9b63b172ba3606b1c8edabf2e64fd31739dfcb"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-chicken.webp",
+      "bytes": 45668,
+      "gitBlobSha": "10ab93db80a13d0ee366435f7bb4be16c7be99c7"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken-1200.avif",
+      "bytes": 40241,
+      "gitBlobSha": "e476cf749550914ab28afdf31c8157a745676b67"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken-1200.webp",
+      "bytes": 55342,
+      "gitBlobSha": "d4ee907a17934e230a27208ccef7402c22de8663"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken-480.avif",
+      "bytes": 21900,
+      "gitBlobSha": "d8c8cf6c97ac5cec60b8569797dfcff9a584e82a"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken-480.webp",
+      "bytes": 30410,
+      "gitBlobSha": "bc508b595f8f11dc7f3f44d95b2780bbd79d1559"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken-768.avif",
+      "bytes": 40241,
+      "gitBlobSha": "e476cf749550914ab28afdf31c8157a745676b67"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken-768.webp",
+      "bytes": 55342,
+      "gitBlobSha": "d4ee907a17934e230a27208ccef7402c22de8663"
+    },
+    {
+      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken.webp",
+      "bytes": 81718,
+      "gitBlobSha": "4ab11860b0914743b5161cee2b2db069f62f4d4e"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta-1200.avif",
+      "bytes": 33504,
+      "gitBlobSha": "ee9465c5637adadf6ebb880b10b278253a155116"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta-1200.webp",
+      "bytes": 37888,
+      "gitBlobSha": "517efc01a70afa34134f52570fa9d28c29924053"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta-480.avif",
+      "bytes": 20665,
+      "gitBlobSha": "813cee5beb4e4d50a5ebd620e3fff3d7aa34bb7d"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta-480.webp",
+      "bytes": 27160,
+      "gitBlobSha": "df84c60ca5e55ae4d56a9feba61fb0b41fe4c8c6"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta-768.avif",
+      "bytes": 33504,
+      "gitBlobSha": "ee9465c5637adadf6ebb880b10b278253a155116"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta-768.webp",
+      "bytes": 37888,
+      "gitBlobSha": "517efc01a70afa34134f52570fa9d28c29924053"
+    },
+    {
+      "path": "assets/images/recipes/creamy-pasta.webp",
+      "bytes": 65704,
+      "gitBlobSha": "6921d9f52016994611391497368d5469562f36c2"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup-1200.avif",
+      "bytes": 32190,
+      "gitBlobSha": "f6dd8be1364415bdc06323f5e3e6a87ad014539b"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup-1200.webp",
+      "bytes": 39550,
+      "gitBlobSha": "8122d4cef38fa67a30841ec7a29f13d7fc79bc4d"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup-480.avif",
+      "bytes": 8003,
+      "gitBlobSha": "309e4cc549bf166f77646080e215aa6247f502d0"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup-480.webp",
+      "bytes": 10526,
+      "gitBlobSha": "6882bcbbc40fabb884fbed2d21fbb36530781a34"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup-768.avif",
+      "bytes": 16080,
+      "gitBlobSha": "ce9fb0f8a0d7f926d4ced70cf9a82d2c77de057b"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup-768.webp",
+      "bytes": 21010,
+      "gitBlobSha": "d9446621924d26f18ac8285f82a394f221256e9f"
+    },
+    {
+      "path": "assets/images/recipes/creamy-tomato-tortellini-soup.webp",
+      "bytes": 60970,
+      "gitBlobSha": "3ffc0d3b83de8b3a931e65b14508a1dde91f5b29"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs-1200.avif",
+      "bytes": 74725,
+      "gitBlobSha": "e8a846abfeb465bf41fa8d578a7cbd99e5c26964"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs-1200.webp",
+      "bytes": 101028,
+      "gitBlobSha": "fd53b1d2246ef297f9663e3f14305085d5b8da4b"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs-480.avif",
+      "bytes": 19338,
+      "gitBlobSha": "69763fd47495c5987d49c66b99207c3c7d006292"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs-480.webp",
+      "bytes": 27192,
+      "gitBlobSha": "c22ec558ee43bf3514a448ac980136106c9ae84d"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs-768.avif",
+      "bytes": 39819,
+      "gitBlobSha": "693819b313156e696c728f07f52c1f40ebc62bad"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs-768.webp",
+      "bytes": 57460,
+      "gitBlobSha": "6cb85af0369718ecc868c8d332bff32ab76f839c"
+    },
+    {
+      "path": "assets/images/recipes/crispy-baked-chicken-thighs.webp",
+      "bytes": 101118,
+      "gitBlobSha": "064c379a10e241854ec3a7c79e971949b0e84fdf"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges-1200.avif",
+      "bytes": 36328,
+      "gitBlobSha": "3346428a58238b6ab31a9020d1c0922450e04b71"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges-1200.webp",
+      "bytes": 54894,
+      "gitBlobSha": "7a95a3fda3d1487d78ca1a04c0a27d586b3f0830"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges-480.avif",
+      "bytes": 36328,
+      "gitBlobSha": "3346428a58238b6ab31a9020d1c0922450e04b71"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges-480.webp",
+      "bytes": 54894,
+      "gitBlobSha": "7a95a3fda3d1487d78ca1a04c0a27d586b3f0830"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges-768.avif",
+      "bytes": 36328,
+      "gitBlobSha": "3346428a58238b6ab31a9020d1c0922450e04b71"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges-768.webp",
+      "bytes": 54894,
+      "gitBlobSha": "7a95a3fda3d1487d78ca1a04c0a27d586b3f0830"
+    },
+    {
+      "path": "assets/images/recipes/crispy-oven-potato-wedges.webp",
+      "bytes": 51786,
+      "gitBlobSha": "62bec8ab73fc206827ed932eba540cd9cd08a02a"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry-1200.avif",
+      "bytes": 115130,
+      "gitBlobSha": "df15be93da25c08cf3cea99500898dac8f952f8b"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry-1200.webp",
+      "bytes": 128764,
+      "gitBlobSha": "3fde2d78ab93155d6bb946e01a4dc76d8268b44d"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry-480.avif",
+      "bytes": 26150,
+      "gitBlobSha": "da4f3d799ab7484c3f380d0134fbdd072bdd8d5b"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry-480.webp",
+      "bytes": 34612,
+      "gitBlobSha": "8fed8f12f2f20c11f5f2036a18fbbe47418978cb"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry-768.avif",
+      "bytes": 56841,
+      "gitBlobSha": "15ae846fe925da5aa60a634e10cbc8c22b6c4503"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry-768.webp",
+      "bytes": 67128,
+      "gitBlobSha": "1dd03a533d2a31b1778cba5425b6bd17e1451574"
+    },
+    {
+      "path": "assets/images/recipes/easy-chickpea-curry.webp",
+      "bytes": 74258,
+      "gitBlobSha": "1350ecba03e79b232086557d42e18c1f763e848b"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies-1200.avif",
+      "bytes": 48628,
+      "gitBlobSha": "ce9d360a644eb6e887bea0cd8aaac55f081b3104"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies-1200.webp",
+      "bytes": 65090,
+      "gitBlobSha": "463bcdc8c61772f4fead6f6386b956039fc814a8"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies-480.avif",
+      "bytes": 13910,
+      "gitBlobSha": "3e0d0b6435a7c719407012e9c4b1ea6db5c11951"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies-480.webp",
+      "bytes": 20782,
+      "gitBlobSha": "da9a4c869fdc2ac6f49f2649cf8b4c59bdb5c06e"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies-768.avif",
+      "bytes": 26264,
+      "gitBlobSha": "fec4122c1da211c481e23d1e22992f76bc83927b"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies-768.webp",
+      "bytes": 37876,
+      "gitBlobSha": "d98ed31b7eee3b85e52cacdbf8e0f0382a571d01"
+    },
+    {
+      "path": "assets/images/recipes/easy-fudgy-brownies.webp",
+      "bytes": 119266,
+      "gitBlobSha": "252267ea32b56772bce8b98d3ee039d2d7cbe200"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka-1200.avif",
+      "bytes": 85316,
+      "gitBlobSha": "9d4bb1440b46f88ff53ac7cc9daaadf3607b3d86"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka-1200.webp",
+      "bytes": 90712,
+      "gitBlobSha": "be15450bd0552d8d3d3fedd8f0e4dd59d01e12f5"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka-480.avif",
+      "bytes": 26501,
+      "gitBlobSha": "f39759276bf0553ca40f81cf3152d2760d1711c9"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka-480.webp",
+      "bytes": 34320,
+      "gitBlobSha": "418db0715b9d2aee5ee3d70950ed7be958988595"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka-768.avif",
+      "bytes": 51688,
+      "gitBlobSha": "878e4c072a94d6b154b4a24a32f16dcbf2c72ca5"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka-768.webp",
+      "bytes": 64836,
+      "gitBlobSha": "e39ab4e15b9319bad2e19e3778bcb9e1b6a9f71b"
+    },
+    {
+      "path": "assets/images/recipes/easy-shakshuka.webp",
+      "bytes": 92492,
+      "gitBlobSha": "34237e960cd7fad2c178492b9b179bc3801d8cec"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad-1200.avif",
+      "bytes": 88323,
+      "gitBlobSha": "e7dee54d059a1d9fe1cacda28d935ad3e1aaa67e"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad-1200.webp",
+      "bytes": 118586,
+      "gitBlobSha": "c540a48a1f59606ad96aee45d52cd1c6c0fc0715"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad-480.avif",
+      "bytes": 22434,
+      "gitBlobSha": "5130f8cd52cbffade250ae5bf0bb9cf36951e677"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad-480.webp",
+      "bytes": 36382,
+      "gitBlobSha": "44803ad6d6189fd54e4189f40ede9db9a55cf893"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad-768.avif",
+      "bytes": 46125,
+      "gitBlobSha": "74113587f1e47f386a5e7e52ab05e77585da901b"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad-768.webp",
+      "bytes": 69238,
+      "gitBlobSha": "7fc3463d7a5a27e993683e6654fc181cbd8a9b36"
+    },
+    {
+      "path": "assets/images/recipes/fresh-greek-salad.webp",
+      "bytes": 119080,
+      "gitBlobSha": "c32679d9efa4826e661727e2d900a803dfb9933a"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta-1200.avif",
+      "bytes": 93011,
+      "gitBlobSha": "c131e251740123947f761e16f0fe24cd61793f28"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta-1200.webp",
+      "bytes": 118334,
+      "gitBlobSha": "888396b6448ee960df5875f718e692583a009ebb"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta-480.avif",
+      "bytes": 28811,
+      "gitBlobSha": "218a96a34b0fb690775fcc72f01b5751c7ab7924"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta-480.webp",
+      "bytes": 40294,
+      "gitBlobSha": "230d9cae2c9843e2a112dd798d03b303961097e8"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta-768.avif",
+      "bytes": 55181,
+      "gitBlobSha": "f0caeb5933b2fc32c622189b6177df61bad92b22"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta-768.webp",
+      "bytes": 72296,
+      "gitBlobSha": "4fa5a9981ca69fafe389f3d5ab36505020ff0a05"
+    },
+    {
+      "path": "assets/images/recipes/garlic-butter-pasta.webp",
+      "bytes": 127792,
+      "gitBlobSha": "ee6445f37d701b1ab58e525e641a9726924dcea3"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos-1200.avif",
+      "bytes": 33308,
+      "gitBlobSha": "ef675056e8e604b5afd375f116e08f10cd9d4ebc"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos-1200.webp",
+      "bytes": 39378,
+      "gitBlobSha": "33bec8506b90c1f3623952bd9f5c86a73482580b"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos-480.avif",
+      "bytes": 9494,
+      "gitBlobSha": "fe3348f5ad37705dd3d3794bc01d01e17ed583ab"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos-480.webp",
+      "bytes": 11450,
+      "gitBlobSha": "a87ccc76c2938ca8fa42cc5bc4f2a5e32107f12e"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos-768.avif",
+      "bytes": 18376,
+      "gitBlobSha": "12fffa5e766ddde39275ed277b722f91e9abfce1"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos-768.webp",
+      "bytes": 21672,
+      "gitBlobSha": "8fd06635725d2819c13a4c7fbfba7b6214c48dc8"
+    },
+    {
+      "path": "assets/images/recipes/ground-beef-tacos.webp",
+      "bytes": 126550,
+      "gitBlobSha": "103d80a3b3dcc1f89ddab9ab78e2838369131c7e"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza-1200.avif",
+      "bytes": 53086,
+      "gitBlobSha": "c06a9282ac833fcc54fdf944268efb6b85987974"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza-1200.webp",
+      "bytes": 69118,
+      "gitBlobSha": "50b8b3d217c9aa2286ad730384412de96ad9f738"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza-480.avif",
+      "bytes": 14654,
+      "gitBlobSha": "b83494fd43d1e0e8f3883cb577085ca6b2224435"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza-480.webp",
+      "bytes": 19790,
+      "gitBlobSha": "886d76e24e5812c4e03890a416b4c153cc922f89"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza-768.avif",
+      "bytes": 28562,
+      "gitBlobSha": "80362708683fe9fb2a97e031985b7723b839f2f5"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza-768.webp",
+      "bytes": 38826,
+      "gitBlobSha": "876e0a419dab5d518555ca4ebdd91f48cc668bc7"
+    },
+    {
+      "path": "assets/images/recipes/homemade-margherita-pizza.webp",
+      "bytes": 109438,
+      "gitBlobSha": "22a1d54f5a3a7a58236401cf3fb04d870d438918"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast-1200.avif",
+      "bytes": 93643,
+      "gitBlobSha": "68cb4899c909c3045b1bdf271df7f864129bd63f"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast-1200.webp",
+      "bytes": 126064,
+      "gitBlobSha": "b5f504da472b3a15c1a2a7edd82a8f6cf81ba93a"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast-480.avif",
+      "bytes": 16827,
+      "gitBlobSha": "030a9f0beaa91d05db8475a744bab045266f220e"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast-480.webp",
+      "bytes": 26260,
+      "gitBlobSha": "27c8726c5b012756cc9e3e0712503f44576ca555"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast-768.avif",
+      "bytes": 38152,
+      "gitBlobSha": "693ff69c220e894604948c0b3f747e37683dae4d"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast-768.webp",
+      "bytes": 57266,
+      "gitBlobSha": "9463ffa0b2c815a6535b0a1cec3ae6d39dd8be29"
+    },
+    {
+      "path": "assets/images/recipes/juicy-baked-chicken-breast.webp",
+      "bytes": 130012,
+      "gitBlobSha": "e030e100d2bedd34c457df02396400df3f114ced"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta-1200.avif",
+      "bytes": 65544,
+      "gitBlobSha": "5d59b6db6b8748a3f1647379600574bdd7e32c9a"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta-1200.webp",
+      "bytes": 104174,
+      "gitBlobSha": "d552153b570be33447bfe31cd7e7f464851a46a3"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta-480.avif",
+      "bytes": 15055,
+      "gitBlobSha": "29c54a99ac94fa93c3e1bd7331caa7ad4dd9bcb4"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta-480.webp",
+      "bytes": 24806,
+      "gitBlobSha": "55bc904d26a73dd5285488d7df7d04f61dc185e4"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta-768.avif",
+      "bytes": 34643,
+      "gitBlobSha": "12da283b3e7ece298318f2840326f5cdf472aa33"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta-768.webp",
+      "bytes": 57106,
+      "gitBlobSha": "a8ad50a3a94e6a91969d839304571e481b276e66"
+    },
+    {
+      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta.webp",
+      "bytes": 106470,
+      "gitBlobSha": "5b5ba74c6548c11ae84cd5c798698ba0efb3066b"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad-1200.avif",
+      "bytes": 10241,
+      "gitBlobSha": "2b0bfa814bfd120255be322bb2ee58fa55e36b48"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad-1200.webp",
+      "bytes": 15854,
+      "gitBlobSha": "8972d7c063aa996b25c8d6d1842a6f4083fe2843"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad-480.avif",
+      "bytes": 10241,
+      "gitBlobSha": "2b0bfa814bfd120255be322bb2ee58fa55e36b48"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad-480.webp",
+      "bytes": 15854,
+      "gitBlobSha": "8972d7c063aa996b25c8d6d1842a6f4083fe2843"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad-768.avif",
+      "bytes": 10241,
+      "gitBlobSha": "2b0bfa814bfd120255be322bb2ee58fa55e36b48"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad-768.webp",
+      "bytes": 15854,
+      "gitBlobSha": "8972d7c063aa996b25c8d6d1842a6f4083fe2843"
+    },
+    {
+      "path": "assets/images/recipes/lemon-herb-lentil-salad.webp",
+      "bytes": 28030,
+      "gitBlobSha": "9f652bd8e8520342a2908bf293a77e44c45525f6"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken-1200.avif",
+      "bytes": 49427,
+      "gitBlobSha": "6974146e4c9d6c97a18d12531d9e1ccab4ea41fb"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken-1200.webp",
+      "bytes": 87194,
+      "gitBlobSha": "c748d27b48ce56e4aa690273febcd70b215efc3a"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken-480.avif",
+      "bytes": 21244,
+      "gitBlobSha": "3dfa59a7aa8a860e9cb3e3a167670081b621c90a"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken-480.webp",
+      "bytes": 32498,
+      "gitBlobSha": "d9be8983941da461244fafcd95b340b01490c994"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken-768.avif",
+      "bytes": 49427,
+      "gitBlobSha": "6974146e4c9d6c97a18d12531d9e1ccab4ea41fb"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken-768.webp",
+      "bytes": 87194,
+      "gitBlobSha": "c748d27b48ce56e4aa690273febcd70b215efc3a"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chicken.webp",
+      "bytes": 98686,
+      "gitBlobSha": "51745c033257477b03eaf327447a32a144a77abe"
+    },
+    {
+      "path": "assets/images/recipes/marry-me-chickpeas.svg",
+      "bytes": 2993,
+      "gitBlobSha": "8f9443c0cfdd4539ece172f9bade11486dc9386d"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta-1200.avif",
+      "bytes": 28586,
+      "gitBlobSha": "088b0b641a05c88016ab5cc7d481e2f7f8a3bacf"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta-1200.webp",
+      "bytes": 35950,
+      "gitBlobSha": "4a07f1d1361212477a9e66093645752fd8f747ad"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta-480.avif",
+      "bytes": 7927,
+      "gitBlobSha": "32a6eb7c4eb88c59f774e12938d77e34ecb966af"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta-480.webp",
+      "bytes": 10096,
+      "gitBlobSha": "aab852a79d05a820dd0273949f31e70664ee3cbc"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta-768.avif",
+      "bytes": 15425,
+      "gitBlobSha": "a6c49f2ef353eb27b928548a37708360888ab73e"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta-768.webp",
+      "bytes": 19098,
+      "gitBlobSha": "c0aff557f176c60dc1dfea6a1cd7a6b36c486ce1"
+    },
+    {
+      "path": "assets/images/recipes/mediterranean-pasta.webp",
+      "bytes": 127068,
+      "gitBlobSha": "126c9015ea8b3af318fcf13fb54643b0e7bcb858"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread-1200.avif",
+      "bytes": 29970,
+      "gitBlobSha": "08b4a539a3f433d0b24d4310117e6ca5eb19c632"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread-1200.webp",
+      "bytes": 42272,
+      "gitBlobSha": "a7cc7b0918359597f1b59ff9d1bc5ea7be04450c"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread-480.avif",
+      "bytes": 13674,
+      "gitBlobSha": "e688bda22d74b9305f8cddb67d086a0b5ce45fb9"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread-480.webp",
+      "bytes": 19580,
+      "gitBlobSha": "479efffe366418138470ede98a59e2d2814bb46f"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread-768.avif",
+      "bytes": 24965,
+      "gitBlobSha": "4ab3636c1a372417b55c5e58bd09ab7b8e110c88"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread-768.webp",
+      "bytes": 35112,
+      "gitBlobSha": "424d192a8802f3e6a095a9832c1d0b87e5e6dea8"
+    },
+    {
+      "path": "assets/images/recipes/moist-banana-bread.webp",
+      "bytes": 50964,
+      "gitBlobSha": "807f38405640c94bca31905320e1746012a985b5"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars-1200.avif",
+      "bytes": 111864,
+      "gitBlobSha": "50c4a0e69e1dcc90f2e67b51736dd6d445fce0be"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars-1200.webp",
+      "bytes": 135572,
+      "gitBlobSha": "9d0980225e60ca835545a444dccc2f1f7244b349"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars-480.avif",
+      "bytes": 22116,
+      "gitBlobSha": "42a27a46c014c714e225282491c4ffe56dddf46a"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars-480.webp",
+      "bytes": 33232,
+      "gitBlobSha": "c915e10b2f02fbe93ef9a3f8b1765580c95fa87d"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars-768.avif",
+      "bytes": 64732,
+      "gitBlobSha": "51d1bf1fcfd01117f1713875a44b137075cee4bf"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars-768.webp",
+      "bytes": 78044,
+      "gitBlobSha": "6b5b5c89da02d2b578b2a39e0aa040b4ef445824"
+    },
+    {
+      "path": "assets/images/recipes/no-bake-chocolate-oat-bars.webp",
+      "bytes": 95922,
+      "gitBlobSha": "96fb601fc0e4483ec7a7bf7cc8871f57ccf038e7"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo-1200.avif",
+      "bytes": 151758,
+      "gitBlobSha": "c0239ce565937ed583af087d214a0859ae95005a"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo-1200.webp",
+      "bytes": 225774,
+      "gitBlobSha": "7bc2336a902a6110a3122171e6722e2d87f0d3e7"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo-480.avif",
+      "bytes": 30074,
+      "gitBlobSha": "16547ac7463793fcd99374a77820dd3d54c86be1"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo-480.webp",
+      "bytes": 46004,
+      "gitBlobSha": "5697369a10c9fa3600818b0d6ec95e6a4020db84"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo-768.avif",
+      "bytes": 69402,
+      "gitBlobSha": "289b11bb6bbf3acf5c358a791812d95d1f87fead"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo-768.webp",
+      "bytes": 105116,
+      "gitBlobSha": "ee50176b275603ba1817b0eac70e7ccec58c722b"
+    },
+    {
+      "path": "assets/images/recipes/one-pot-chicken-orzo.webp",
+      "bytes": 4340300,
+      "gitBlobSha": "eb15f718111f6c1c2b2c03c67001a5286943d40f"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats-1200.avif",
+      "bytes": 81188,
+      "gitBlobSha": "83c50438209ed1d146a1ab1527b0dd33e171ba7b"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats-1200.webp",
+      "bytes": 148916,
+      "gitBlobSha": "d74febe4001ee59558382ce34fdfbf9935599686"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats-480.avif",
+      "bytes": 9199,
+      "gitBlobSha": "4dfc05689e7c32d213addb0e996534f2362f7331"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats-480.webp",
+      "bytes": 12350,
+      "gitBlobSha": "c5ef3f1b79913048e9e1fd5c0005a9e856a9f272"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats-768.avif",
+      "bytes": 21430,
+      "gitBlobSha": "c72e2ac6a567474b65534a16672de5725866adeb"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats-768.webp",
+      "bytes": 30864,
+      "gitBlobSha": "aeb11ac85b9dde935858eeff15c26b6aaa9f510b"
+    },
+    {
+      "path": "assets/images/recipes/overnight-oats.webp",
+      "bytes": 2957148,
+      "gitBlobSha": "7e2d568b13984c553202f48a3a1150ce06b545b6"
+    },
+    {
+      "path": "assets/images/recipes/PHOTO-SOURCES.md",
+      "bytes": 1466,
+      "gitBlobSha": "00e63fe774e36fc060e3307d745d3d30ed39f068"
+    },
+    {
+      "path": "assets/images/recipes/README.md",
+      "bytes": 234,
+      "gitBlobSha": "375ed24af1e89d7e96c3cf488590d8c8e3ea8876"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl-1200.avif",
+      "bytes": 85405,
+      "gitBlobSha": "24f1e629668d66b74f012c7bed0c5cba9d0cb48a"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl-1200.webp",
+      "bytes": 99920,
+      "gitBlobSha": "4e9201ea77753e336ebc9141349059a0d7a16093"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl-480.avif",
+      "bytes": 30234,
+      "gitBlobSha": "2fbec01c8b675d070a9461a6530d3954722c5abe"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl-480.webp",
+      "bytes": 41330,
+      "gitBlobSha": "baa09b72c8e642bd315848994e71ea7d83b43887"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl-768.avif",
+      "bytes": 55042,
+      "gitBlobSha": "bd8abd26100a1cb3337d5d9b75993ca465c0791f"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl-768.webp",
+      "bytes": 74122,
+      "gitBlobSha": "3877cc0388d8dc92d66ff86da88caa071ad69047"
+    },
+    {
+      "path": "assets/images/recipes/roasted-chickpea-bowl.webp",
+      "bytes": 99792,
+      "gitBlobSha": "0b0bf7720e8ebcdef60dc1216c02f3208f927cf5"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad-1200.avif",
+      "bytes": 56128,
+      "gitBlobSha": "daf191c4e2f2ae39e6ef5bbab55ebcd778cb82d6"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad-1200.webp",
+      "bytes": 78040,
+      "gitBlobSha": "6aa9e91e64333e16727600138197712cedb291da"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad-480.avif",
+      "bytes": 23203,
+      "gitBlobSha": "f998b3926f351c53cb6fd832346080637d8aa19f"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad-480.webp",
+      "bytes": 35322,
+      "gitBlobSha": "8546a36c40a66c409248ed23a9cbf85959c061d0"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad-768.avif",
+      "bytes": 56128,
+      "gitBlobSha": "daf191c4e2f2ae39e6ef5bbab55ebcd778cb82d6"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad-768.webp",
+      "bytes": 78040,
+      "gitBlobSha": "6aa9e91e64333e16727600138197712cedb291da"
+    },
+    {
+      "path": "assets/images/recipes/roasted-vegetable-salad.webp",
+      "bytes": 77834,
+      "gitBlobSha": "b0f96337d5911a57c602fa9d5cc34932cf5f3eb2"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast-1200.avif",
+      "bytes": 37847,
+      "gitBlobSha": "8246536ae77cdd21a6145a2e4ee5aceffa373c0a"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast-1200.webp",
+      "bytes": 52990,
+      "gitBlobSha": "ed015238167c48fab238f6b7a62a33c66cdaca45"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast-480.avif",
+      "bytes": 22979,
+      "gitBlobSha": "6689355a6efc1dde3bc3687c32d0a61d76c32ccf"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast-480.webp",
+      "bytes": 31566,
+      "gitBlobSha": "da32ff0a4f5e44aac5fda6849677bc7f057642bf"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast-768.avif",
+      "bytes": 37847,
+      "gitBlobSha": "8246536ae77cdd21a6145a2e4ee5aceffa373c0a"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast-768.webp",
+      "bytes": 52990,
+      "gitBlobSha": "ed015238167c48fab238f6b7a62a33c66cdaca45"
+    },
+    {
+      "path": "assets/images/recipes/scrambled-eggs-on-toast.webp",
+      "bytes": 83768,
+      "gitBlobSha": "2d409edffb40bb8b85f0189cfa249480fc7c55c1"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta-1200.avif",
+      "bytes": 39779,
+      "gitBlobSha": "ccd74534d916e4c48b5d8e8a8180729299ddcd8f"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta-1200.webp",
+      "bytes": 51422,
+      "gitBlobSha": "d57786b660b57da6eeb1fe8e28f708d9c6de20da"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta-480.avif",
+      "bytes": 25816,
+      "gitBlobSha": "d2ed455442e8ca90be4af0c47895b46c50a372c0"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta-480.webp",
+      "bytes": 38508,
+      "gitBlobSha": "f1f1efe365f90701a58e3df7798e3dbd3b93a278"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta-768.avif",
+      "bytes": 39779,
+      "gitBlobSha": "ccd74534d916e4c48b5d8e8a8180729299ddcd8f"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta-768.webp",
+      "bytes": 51422,
+      "gitBlobSha": "d57786b660b57da6eeb1fe8e28f708d9c6de20da"
+    },
+    {
+      "path": "assets/images/recipes/spaghetti-pasta.webp",
+      "bytes": 51402,
+      "gitBlobSha": "79f653dd7850444e5a769ca6615e2f875d4ee82a"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers-1200.avif",
+      "bytes": 54244,
+      "gitBlobSha": "05f8231b149a636c1f592a81cfed96dbe089d5c2"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers-1200.webp",
+      "bytes": 84720,
+      "gitBlobSha": "b1e08e472677ab9a5c7fd17eb892a509bad1fe3b"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers-480.avif",
+      "bytes": 15338,
+      "gitBlobSha": "cb460153552a94217dfba89b105078cb95deb18c"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers-480.webp",
+      "bytes": 25520,
+      "gitBlobSha": "8158af97aff4a0d32aa5b3e264673a0675ce3c76"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers-768.avif",
+      "bytes": 29613,
+      "gitBlobSha": "b1cfff055fc451522d1746f3b539ecfd9efe50d1"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers-768.webp",
+      "bytes": 48578,
+      "gitBlobSha": "9b22706c4ed8aced9aeee0818661dee0131b20ae"
+    },
+    {
+      "path": "assets/images/recipes/stuffed-bell-peppers.webp",
+      "bytes": 120638,
+      "gitBlobSha": "c82836e295b7d85ffb794740be6e941a637c429b"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup-1200.avif",
+      "bytes": 68582,
+      "gitBlobSha": "2c99763371daa9a6eed744804371aac9d38def16"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup-1200.webp",
+      "bytes": 79222,
+      "gitBlobSha": "1a16f7d8a90c05a4ff0af675b12a01c7f0fe7efe"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup-480.avif",
+      "bytes": 20226,
+      "gitBlobSha": "fcf0db2166f009241f126c0f4b303f948a2283be"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup-480.webp",
+      "bytes": 26788,
+      "gitBlobSha": "d339847ef3a2dee537252c3c4aa80b34b75df8a8"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup-768.avif",
+      "bytes": 40559,
+      "gitBlobSha": "74a5833124dec99462c762c492ff9b406c0fde9a"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup-768.webp",
+      "bytes": 51170,
+      "gitBlobSha": "bc3f590d8b204002c5832d2aff3ad1e7edecd537"
+    },
+    {
+      "path": "assets/images/recipes/tomato-pasta-soup.webp",
+      "bytes": 75624,
+      "gitBlobSha": "d02b41a4c4d98cd16b3c78c2b02b25bacc148f1e"
+    },
+    {
+      "path": "assets/js/adsense.js",
+      "bytes": 352,
+      "gitBlobSha": "0a473bef320cfd6a84773ce2020952b9e3231336"
+    },
+    {
+      "path": "assets/js/ar-recipes.js",
+      "bytes": 39844,
+      "gitBlobSha": "adca975a775399d8139c4a9caf8ab6c240ebdb45"
+    },
+    {
+      "path": "assets/js/article-images.js",
+      "bytes": 13699,
+      "gitBlobSha": "b419c7055c4bd085fa102723c95c879b92040416"
+    },
+    {
+      "path": "assets/js/clip-recipe-videos.js",
+      "bytes": 10702,
+      "gitBlobSha": "77305e35ad523d6908e4deeabd06d7f7d3a91691"
+    },
+    {
+      "path": "assets/js/components/footer.js",
+      "bytes": 15913,
+      "gitBlobSha": "d9c921c96771d8cffd5bbd6216431e809564cde1"
+    },
+    {
+      "path": "assets/js/components/header.js",
+      "bytes": 26644,
+      "gitBlobSha": "948ea46f0159a368bc5aaf1955540ffa86208695"
+    },
+    {
+      "path": "assets/js/footer.js",
+      "bytes": 473,
+      "gitBlobSha": "9d903aba6c7abdb35420d97521b57222a41eeb47"
+    },
+    {
+      "path": "assets/js/header.js",
+      "bytes": 731,
+      "gitBlobSha": "a7d8d4461f20acdfbec590fe17593d16a4abc56a"
+    },
+    {
+      "path": "assets/js/home-slider.js",
+      "bytes": 3776,
+      "gitBlobSha": "9e221fa222ff4811bc6fbfd4d06e8791cbcc1956"
+    },
+    {
+      "path": "assets/js/localized-home.js",
+      "bytes": 10224,
+      "gitBlobSha": "1daf6c40648b89dfc1b44a3dc10abaa2bde483b8"
+    },
+    {
+      "path": "assets/js/main.js",
+      "bytes": 29042,
+      "gitBlobSha": "be7e1ad80d612411937551e5b0ffb3084895e2af"
+    },
+    {
+      "path": "assets/js/recipe-enhancements.js",
+      "bytes": 12143,
+      "gitBlobSha": "092aa38c707b1b6243f880850e444778fa11425d"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 4632,
+      "gitBlobSha": "fc356327751266f0b19e974e29ef6459740041f4"
+    },
+    {
+      "path": "CNAME",
+      "bytes": 16,
+      "gitBlobSha": "ed52f56e731d0a01e37ac3d105194900ce82db84"
+    },
+    {
+      "path": "docs/ASTRO_HUGO_MIGRATION_PLAN.md",
+      "bytes": 12762,
+      "gitBlobSha": "472cd20257af277ab7566b180fa3483361513902"
+    },
+    {
+      "path": "docs/ASTRO_SOURCE_DISCOVERY.md",
+      "bytes": 2772,
+      "gitBlobSha": "0cbe9b11afd774afad346df2f2d774cfd66d3241"
+    },
+    {
+      "path": "docs/HUGO_IMPLEMENTATION_STATUS.md",
+      "bytes": 11034,
+      "gitBlobSha": "9eddd9316fad9801711c4dc31132e67a8c20ac49"
+    },
+    {
+      "path": "docs/HUGO_RECIPE_DATA_MODEL.md",
+      "bytes": 2714,
+      "gitBlobSha": "c4fbba6a0b444b00d86be3e4e932fe57f6da8ebf"
+    },
+    {
+      "path": "docs/i18n-full-content-audit.md",
+      "bytes": 21948,
+      "gitBlobSha": "a745f31b38742f6451e3193fc3d8e895ede99b65"
+    },
+    {
+      "path": "docs/MAINTENANCE_ROADMAP.md",
+      "bytes": 6494,
+      "gitBlobSha": "a4188247079b78979ccb7673cc5e6f9fc95cc585"
+    },
+    {
+      "path": "docs/MAINTENANCE_RUNBOOK.md",
+      "bytes": 3379,
+      "gitBlobSha": "5ed81bb4b106a354437bfaecb015b12932790a03"
+    },
+    {
+      "path": "docs/off-page-seo-outreach.md",
+      "bytes": 4173,
+      "gitBlobSha": "f5d614d341f99634cbe286d1007f2790793e929b"
+    },
+    {
+      "path": "docs/PROJECT_ARCHITECTURE.md",
+      "bytes": 8932,
+      "gitBlobSha": "71c9d36d6775d1a17ddb618e5d27323c42be86cd"
+    },
+    {
+      "path": "docs/recipe-featured-image-manifest.md",
+      "bytes": 35102,
+      "gitBlobSha": "2d93d1958ff3c8e11af946a51ea9c0ec7ac0a072"
+    },
+    {
+      "path": "docs/SEO_ROADMAP.md",
+      "bytes": 6418,
+      "gitBlobSha": "3bfe6d745e04c420515d60670ca9fbdef9d6f3bb"
+    },
+    {
+      "path": "es/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 10294,
+      "gitBlobSha": "30853fbd4373fabefb7e4eef0046c3d3acac0397"
+    },
+    {
+      "path": "es/article/avocado-toast.html",
+      "bytes": 8661,
+      "gitBlobSha": "c3c2a03586ece7e25766d1652b0f2b6679bd10bb"
+    },
+    {
+      "path": "es/article/beef-vegetable-stir-fry.html",
+      "bytes": 8844,
+      "gitBlobSha": "8b5f5febc1ac9aa16488b820d2c928c8bf05fd35"
+    },
+    {
+      "path": "es/article/blueberry-muffins.html",
+      "bytes": 16242,
+      "gitBlobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+    },
+    {
+      "path": "es/article/cauliflower-cheese-bake.html",
+      "bytes": 7209,
+      "gitBlobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+    },
+    {
+      "path": "es/article/chicken-broccoli-mash.html",
+      "bytes": 7398,
+      "gitBlobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+    },
+    {
+      "path": "es/article/chicken-curry-rice.html",
+      "bytes": 8868,
+      "gitBlobSha": "c9051da5a198ad11be52ed9dc93c8f2b9f00e9e6"
+    },
+    {
+      "path": "es/article/chicken-fried-rice.html",
+      "bytes": 16557,
+      "gitBlobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+    },
+    {
+      "path": "es/article/chicken-tomato-stew.html",
+      "bytes": 7214,
+      "gitBlobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+    },
+    {
+      "path": "es/article/chocolate-chip-cookies.html",
+      "bytes": 4721,
+      "gitBlobSha": "2ab77826b889b068300b5211b9ae2ee35bbe45e2"
+    },
+    {
+      "path": "es/article/classic-pancakes.html",
+      "bytes": 4480,
+      "gitBlobSha": "a80711b32b1ea7554f511712c1488b8c70075e76"
+    },
+    {
+      "path": "es/article/coconut-lime-rice-bowl.html",
+      "bytes": 5920,
+      "gitBlobSha": "1ece1866dbc017e7c33924c17eccbc7fdcbf5e8f"
+    },
+    {
+      "path": "es/article/creamy-garlic-chicken.html",
+      "bytes": 4816,
+      "gitBlobSha": "33bc5f527614991c5054a6348f037d4ace3129b0"
+    },
+    {
+      "path": "es/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 5087,
+      "gitBlobSha": "f8dc679f3353692186bc5f84d22260af8ae2f223"
+    },
+    {
+      "path": "es/article/creamy-pasta.html",
+      "bytes": 7015,
+      "gitBlobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+    },
+    {
+      "path": "es/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 16339,
+      "gitBlobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+    },
+    {
+      "path": "es/article/crispy-baked-chicken-thighs.html",
+      "bytes": 16378,
+      "gitBlobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+    },
+    {
+      "path": "es/article/crispy-oven-potato-wedges.html",
+      "bytes": 8263,
+      "gitBlobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+    },
+    {
+      "path": "es/article/easy-chickpea-curry.html",
+      "bytes": 8903,
+      "gitBlobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+    },
+    {
+      "path": "es/article/easy-fudgy-brownies.html",
+      "bytes": 8744,
+      "gitBlobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+    },
+    {
+      "path": "es/article/easy-shakshuka.html",
+      "bytes": 16079,
+      "gitBlobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+    },
+    {
+      "path": "es/article/fresh-greek-salad.html",
+      "bytes": 6245,
+      "gitBlobSha": "de2a78cc5ac23df84dd9658f77b3ba60c15cd6e8"
+    },
+    {
+      "path": "es/article/garlic-butter-pasta.html",
+      "bytes": 10222,
+      "gitBlobSha": "c43997ec3d008529c9fb952782132a1e6e85bf56"
+    },
+    {
+      "path": "es/article/ground-beef-tacos.html",
+      "bytes": 16279,
+      "gitBlobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+    },
+    {
+      "path": "es/article/homemade-margherita-pizza.html",
+      "bytes": 6328,
+      "gitBlobSha": "51766b07540d7ebddd2fdcb0b1d9e426c894e8b9"
+    },
+    {
+      "path": "es/article/honey-mustard-roasted-carrots.html",
+      "bytes": 5779,
+      "gitBlobSha": "53a4c43a47f4d299b4916e516358c826776453da"
+    },
+    {
+      "path": "es/article/juicy-baked-chicken-breast.html",
+      "bytes": 8524,
+      "gitBlobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+    },
+    {
+      "path": "es/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16457,
+      "gitBlobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+    },
+    {
+      "path": "es/article/lemon-herb-lentil-salad.html",
+      "bytes": 8705,
+      "gitBlobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+    },
+    {
+      "path": "es/article/lemon-ricotta-gnocchi.html",
+      "bytes": 6215,
+      "gitBlobSha": "b2bc45bcb7365d8911bc278f05eaa95128e3de27"
+    },
+    {
+      "path": "es/article/marry-me-chicken.html",
+      "bytes": 17057,
+      "gitBlobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+    },
+    {
+      "path": "es/article/mediterranean-pasta.html",
+      "bytes": 6509,
+      "gitBlobSha": "cffe996916108893d3142906f5860028ceacbef3"
+    },
+    {
+      "path": "es/article/miso-glazed-salmon.html",
+      "bytes": 6186,
+      "gitBlobSha": "08b12a8ec71dd30cef2d4c8088c323a69b32b123"
+    },
+    {
+      "path": "es/article/moist-banana-bread.html",
+      "bytes": 16361,
+      "gitBlobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+    },
+    {
+      "path": "es/article/mushroom-barley-soup.html",
+      "bytes": 6171,
+      "gitBlobSha": "46406420dd49e2b9cba773bd0de56ce2d48b51a5"
+    },
+    {
+      "path": "es/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 8097,
+      "gitBlobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+    },
+    {
+      "path": "es/article/one-pot-chicken-orzo.html",
+      "bytes": 17248,
+      "gitBlobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+    },
+    {
+      "path": "es/article/overnight-oats.html",
+      "bytes": 8937,
+      "gitBlobSha": "ff26786f56aae215e7a579a1ef1155932f1eef9c"
+    },
+    {
+      "path": "es/article/pear-walnut-oatmeal.html",
+      "bytes": 5488,
+      "gitBlobSha": "2cdf6f9f7c68272237c409f2ac18147093925e92"
+    },
+    {
+      "path": "es/article/roasted-chickpea-bowl.html",
+      "bytes": 8650,
+      "gitBlobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+    },
+    {
+      "path": "es/article/roasted-red-pepper-hummus.html",
+      "bytes": 6018,
+      "gitBlobSha": "5593da2707184c5d9cfa481372c85dd24f123ef0"
+    },
+    {
+      "path": "es/article/roasted-vegetable-salad.html",
+      "bytes": 7377,
+      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+    },
+    {
+      "path": "es/article/scrambled-eggs-on-toast.html",
+      "bytes": 8415,
+      "gitBlobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+    },
+    {
+      "path": "es/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 6082,
+      "gitBlobSha": "7ecc215d6b5f5b4d15d988dc4359bd62fc9ec315"
+    },
+    {
+      "path": "es/article/spaghetti-pasta.html",
+      "bytes": 7349,
+      "gitBlobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+    },
+    {
+      "path": "es/article/stuffed-bell-peppers.html",
+      "bytes": 7370,
+      "gitBlobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+    },
+    {
+      "path": "es/article/tomato-pasta-soup.html",
+      "bytes": 7103,
+      "gitBlobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+    },
+    {
+      "path": "es/article/turkey-spinach-meatballs.html",
+      "bytes": 5884,
+      "gitBlobSha": "1eec4d82f2e15dbeca0c6357c2c903ec95e8f85a"
+    },
+    {
+      "path": "es/index.html",
+      "bytes": 3272,
+      "gitBlobSha": "f5fc62072c5e3b761d6b5db601193d9cf04d3225"
+    },
+    {
+      "path": "es/pages/about.html",
+      "bytes": 2484,
+      "gitBlobSha": "b163c529f7cea24ae24e94da98168404038a0e2a"
+    },
+    {
+      "path": "es/pages/contact.html",
+      "bytes": 2979,
+      "gitBlobSha": "6d5ba8ad9c3e8f872cdbf8a5275567ec11a7ebd7"
+    },
+    {
+      "path": "es/pages/disclaimer.html",
+      "bytes": 2246,
+      "gitBlobSha": "97a1db25b5c00606434c5f8d4e367cf9dbdc646f"
+    },
+    {
+      "path": "es/pages/privacy-policy.html",
+      "bytes": 3319,
+      "gitBlobSha": "22c83437fa77a0ab9bb267ed9616380fe1583e47"
+    },
+    {
+      "path": "es/pages/terms.html",
+      "bytes": 2514,
+      "gitBlobSha": "26d7277ed6930e90d27e859fb79cf62c0ca6ac57"
+    },
+    {
+      "path": "es/recipes.html",
+      "bytes": 3654,
+      "gitBlobSha": "26f225adab26a207a811f1b7929e9369552d4e4b"
+    },
+    {
+      "path": "fr/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 10768,
+      "gitBlobSha": "243fcd8b8e88ced180b18baa03316d35e268a0a5"
+    },
+    {
+      "path": "fr/article/avocado-toast.html",
+      "bytes": 9164,
+      "gitBlobSha": "ab44d75889c83fcb395f174e2e777a59ac7ae166"
+    },
+    {
+      "path": "fr/article/beef-vegetable-stir-fry.html",
+      "bytes": 9290,
+      "gitBlobSha": "edc1bb02b1ce8fd128d26cb0bcd1878932521151"
+    },
+    {
+      "path": "fr/article/blueberry-muffins.html",
+      "bytes": 16242,
+      "gitBlobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+    },
+    {
+      "path": "fr/article/cauliflower-cheese-bake.html",
+      "bytes": 7209,
+      "gitBlobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+    },
+    {
+      "path": "fr/article/chicken-broccoli-mash.html",
+      "bytes": 7398,
+      "gitBlobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+    },
+    {
+      "path": "fr/article/chicken-curry-rice.html",
+      "bytes": 9163,
+      "gitBlobSha": "d9513827bd1b0a209e75e619d100310b3f7b38a6"
+    },
+    {
+      "path": "fr/article/chicken-fried-rice.html",
+      "bytes": 16557,
+      "gitBlobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+    },
+    {
+      "path": "fr/article/chicken-tomato-stew.html",
+      "bytes": 7214,
+      "gitBlobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+    },
+    {
+      "path": "fr/article/chocolate-chip-cookies.html",
+      "bytes": 4873,
+      "gitBlobSha": "cfc946add2a035260314f1a82f017e5e407ad32d"
+    },
+    {
+      "path": "fr/article/classic-pancakes.html",
+      "bytes": 4607,
+      "gitBlobSha": "4a8e6385f6cd9acef5ea4b2275eea5e579bfb654"
+    },
+    {
+      "path": "fr/article/coconut-lime-rice-bowl.html",
+      "bytes": 6278,
+      "gitBlobSha": "2b038e148b94e7efef3144e877ad0c51a1ad3198"
+    },
+    {
+      "path": "fr/article/creamy-garlic-chicken.html",
+      "bytes": 5099,
+      "gitBlobSha": "9ef69c7f5a6b4a17d15f7444cf6c05c3a35c792d"
+    },
+    {
+      "path": "fr/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 6279,
+      "gitBlobSha": "f4fc9f5f6e10b863b9f4d9c0a1c326eb1a84e57a"
+    },
+    {
+      "path": "fr/article/creamy-pasta.html",
+      "bytes": 7015,
+      "gitBlobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+    },
+    {
+      "path": "fr/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 16339,
+      "gitBlobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+    },
+    {
+      "path": "fr/article/crispy-baked-chicken-thighs.html",
+      "bytes": 16378,
+      "gitBlobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+    },
+    {
+      "path": "fr/article/crispy-oven-potato-wedges.html",
+      "bytes": 8263,
+      "gitBlobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+    },
+    {
+      "path": "fr/article/easy-chickpea-curry.html",
+      "bytes": 8903,
+      "gitBlobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+    },
+    {
+      "path": "fr/article/easy-fudgy-brownies.html",
+      "bytes": 8744,
+      "gitBlobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+    },
+    {
+      "path": "fr/article/easy-shakshuka.html",
+      "bytes": 16079,
+      "gitBlobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+    },
+    {
+      "path": "fr/article/fresh-greek-salad.html",
+      "bytes": 6402,
+      "gitBlobSha": "11b9ec63ccf0ee561588e24cecca4c2181cd2a35"
+    },
+    {
+      "path": "fr/article/garlic-butter-pasta.html",
+      "bytes": 10744,
+      "gitBlobSha": "818fd8282ec93a68507b9d6e36dd6be04c4552f2"
+    },
+    {
+      "path": "fr/article/ground-beef-tacos.html",
+      "bytes": 16279,
+      "gitBlobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+    },
+    {
+      "path": "fr/article/homemade-margherita-pizza.html",
+      "bytes": 6539,
+      "gitBlobSha": "2c1d23c1b58b9061f01f59d17a1d4aebe9930219"
+    },
+    {
+      "path": "fr/article/honey-mustard-roasted-carrots.html",
+      "bytes": 6190,
+      "gitBlobSha": "08d36759e417e08a5d4c9d67c978d8fcbc5f2cce"
+    },
+    {
+      "path": "fr/article/juicy-baked-chicken-breast.html",
+      "bytes": 8524,
+      "gitBlobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+    },
+    {
+      "path": "fr/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16457,
+      "gitBlobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+    },
+    {
+      "path": "fr/article/lemon-herb-lentil-salad.html",
+      "bytes": 8705,
+      "gitBlobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+    },
+    {
+      "path": "fr/article/lemon-ricotta-gnocchi.html",
+      "bytes": 6405,
+      "gitBlobSha": "7c828e20c05249580bb09e2c8db59e9bde04c891"
+    },
+    {
+      "path": "fr/article/marry-me-chicken.html",
+      "bytes": 17057,
+      "gitBlobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+    },
+    {
+      "path": "fr/article/mediterranean-pasta.html",
+      "bytes": 6730,
+      "gitBlobSha": "17914b3ac759b57c6d7439bcc5a6232a3c4f8cd8"
+    },
+    {
+      "path": "fr/article/miso-glazed-salmon.html",
+      "bytes": 6430,
+      "gitBlobSha": "35477ee53cce16f57035d712a23340fa68596744"
+    },
+    {
+      "path": "fr/article/moist-banana-bread.html",
+      "bytes": 16361,
+      "gitBlobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+    },
+    {
+      "path": "fr/article/mushroom-barley-soup.html",
+      "bytes": 6222,
+      "gitBlobSha": "3d17c601b8b7a72f8d59d64fb0d5f3d7035faf7e"
+    },
+    {
+      "path": "fr/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 8097,
+      "gitBlobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+    },
+    {
+      "path": "fr/article/one-pot-chicken-orzo.html",
+      "bytes": 17248,
+      "gitBlobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+    },
+    {
+      "path": "fr/article/overnight-oats.html",
+      "bytes": 9488,
+      "gitBlobSha": "44bd749ccc50851bb00d48b8aee5f106750433db"
+    },
+    {
+      "path": "fr/article/pear-walnut-oatmeal.html",
+      "bytes": 5895,
+      "gitBlobSha": "2f8c89ee182317defdfcb8a5ff228207e6c8b531"
+    },
+    {
+      "path": "fr/article/roasted-chickpea-bowl.html",
+      "bytes": 8650,
+      "gitBlobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+    },
+    {
+      "path": "fr/article/roasted-red-pepper-hummus.html",
+      "bytes": 6060,
+      "gitBlobSha": "f1297afc9d181502250e5d797ea1041e9d5b1f18"
+    },
+    {
+      "path": "fr/article/roasted-vegetable-salad.html",
+      "bytes": 7377,
+      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+    },
+    {
+      "path": "fr/article/scrambled-eggs-on-toast.html",
+      "bytes": 8415,
+      "gitBlobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+    },
+    {
+      "path": "fr/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 6205,
+      "gitBlobSha": "428ab4d06774f78f29c3a9455aad42648922e413"
+    },
+    {
+      "path": "fr/article/spaghetti-pasta.html",
+      "bytes": 7349,
+      "gitBlobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+    },
+    {
+      "path": "fr/article/stuffed-bell-peppers.html",
+      "bytes": 7370,
+      "gitBlobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+    },
+    {
+      "path": "fr/article/tomato-pasta-soup.html",
+      "bytes": 7103,
+      "gitBlobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+    },
+    {
+      "path": "fr/article/turkey-spinach-meatballs.html",
+      "bytes": 6024,
+      "gitBlobSha": "11e79626242b917552e8816a9851a086ca37ecef"
+    },
+    {
+      "path": "fr/index.html",
+      "bytes": 3466,
+      "gitBlobSha": "8567d73c547c9c29b1c4925173bed9e4eadc50a8"
+    },
+    {
+      "path": "fr/pages/about.html",
+      "bytes": 2581,
+      "gitBlobSha": "e01dceb79718b140f978b604e8a9f21621bf1975"
+    },
+    {
+      "path": "fr/pages/contact.html",
+      "bytes": 3006,
+      "gitBlobSha": "0ebd65aeb6dfaa01bf5814919ab6d6b799d10b41"
+    },
+    {
+      "path": "fr/pages/disclaimer.html",
+      "bytes": 2296,
+      "gitBlobSha": "53e57d1cf965abed6a7f35115cb20741b503961d"
+    },
+    {
+      "path": "fr/pages/privacy-policy.html",
+      "bytes": 3450,
+      "gitBlobSha": "7ecf670d0bd661e1b4c616f18f21d143e9416690"
+    },
+    {
+      "path": "fr/pages/terms.html",
+      "bytes": 2591,
+      "gitBlobSha": "1930436adef82d564e3bbe513e5608262a8539ee"
+    },
+    {
+      "path": "fr/recipes.html",
+      "bytes": 3786,
+      "gitBlobSha": "3880147f7e89d3da0f43a33c519af32c6493f3f4"
+    },
+    {
+      "path": "googledd5a51d8de510678.html",
+      "bytes": 53,
+      "gitBlobSha": "27aa7b260fc66f172edbb377fd17d33db3f76942"
+    },
+    {
+      "path": "hugo-site/hugo.toml",
+      "bytes": 530,
+      "gitBlobSha": "12ef01bb709c74d0330dc69c32cffc664cc07dc2"
+    },
+    {
+      "path": "hugo-site/layouts/_default/raw-document.html",
+      "bytes": 385,
+      "gitBlobSha": "22bdb6dcd0936ca3cb144609528554f33a2e7ee2"
+    },
+    {
+      "path": "hugo-site/layouts/index.html",
+      "bytes": 30,
+      "gitBlobSha": "a9aafa1ac33208586b2b64cde7877217ef771cd2"
+    },
+    {
+      "path": "hugo-site/layouts/native-recipe-preview/list.html",
+      "bytes": 1641,
+      "gitBlobSha": "05f2a55c356efa628e0b4999e7e47b9d2fa48758"
+    },
+    {
+      "path": "hugo-site/layouts/native-recipe-preview/section.html",
+      "bytes": 1641,
+      "gitBlobSha": "05f2a55c356efa628e0b4999e7e47b9d2fa48758"
+    },
+    {
+      "path": "hugo-site/layouts/native-recipe-preview/single.html",
+      "bytes": 1635,
+      "gitBlobSha": "e348b9d3d262a18502beb1ab5a0bebc1207b8ac2"
+    },
+    {
+      "path": "hugo-site/layouts/partials/recipes/card.html",
+      "bytes": 677,
+      "gitBlobSha": "c7722bb43396ffe75408615bb68d8a0b5a1308b8"
+    },
+    {
+      "path": "hugo-site/layouts/partials/recipes/data.html",
+      "bytes": 413,
+      "gitBlobSha": "a4006864cbd41ecbec1ddecc75327b7bfb8a8aa2"
+    },
+    {
+      "path": "hugo-site/layouts/partials/recipes/detail.html",
+      "bytes": 3162,
+      "gitBlobSha": "36a12f3c9b02e4e1e348fdb484812a90ffbc44ef"
+    },
+    {
+      "path": "hugo-site/layouts/partials/recipes/image-url.html",
+      "bytes": 269,
+      "gitBlobSha": "9a2f84a6fc0b5764d180ceef8ec961eeb368f481"
+    },
+    {
+      "path": "hugo-site/layouts/partials/recipes/lookup.html",
+      "bytes": 377,
+      "gitBlobSha": "7e36f52626c473c78c510b719e1a9a434d8b48bb"
+    },
+    {
+      "path": "hugo-site/layouts/partials/recipes/structured-data.html",
+      "bytes": 563,
+      "gitBlobSha": "e356c8c5b98445652ceba5b8ef394bb53c263ee3"
+    },
+    {
+      "path": "hugo-site/migrate_html_to_hugo.py",
+      "bytes": 22235,
+      "gitBlobSha": "359cb58005c3b91a8fad68bd86749cb695874b1e"
+    },
+    {
+      "path": "hugo-site/README.md",
+      "bytes": 3317,
+      "gitBlobSha": "e628eae14a1884f8d3b0c650af5eb5bd1ea97f23"
+    },
+    {
+      "path": "hugo-site/static/404.html",
+      "bytes": 891,
+      "gitBlobSha": "880aae39d9960050190aa86cabed1059b7210824"
+    },
+    {
+      "path": "hugo-site/static/ads.txt",
+      "bytes": 59,
+      "gitBlobSha": "ea99b72b4149c177b68ce9850bdba40f960b348e"
+    },
+    {
+      "path": "hugo-site/static/ar/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 13026,
+      "gitBlobSha": "20ce3c5c5da3541282ee2947eac0d237de1714a6"
+    },
+    {
+      "path": "hugo-site/static/ar/article/avocado-toast.html",
+      "bytes": 11249,
+      "gitBlobSha": "816d30e237bb8a20be702aec1ba7b69b507c70cb"
+    },
+    {
+      "path": "hugo-site/static/ar/article/beef-vegetable-stir-fry.html",
+      "bytes": 11211,
+      "gitBlobSha": "2547bfee1ad80c0b27124178d79b113b8541654a"
+    },
+    {
+      "path": "hugo-site/static/ar/article/blueberry-muffins.html",
+      "bytes": 1385,
+      "gitBlobSha": "36e5953a37d36f805fc1ca8b193bbe14e2fa8fe3"
+    },
+    {
+      "path": "hugo-site/static/ar/article/cauliflower-cheese-bake.html",
+      "bytes": 1271,
+      "gitBlobSha": "a695ee46429531fc6c862a3a2bfab0207c4ef588"
+    },
+    {
+      "path": "hugo-site/static/ar/article/chicken-broccoli-mash.html",
+      "bytes": 1422,
+      "gitBlobSha": "67f2bbe19158ae8b899bc773e50b7729e484c8f1"
+    },
+    {
+      "path": "hugo-site/static/ar/article/chicken-curry-rice.html",
+      "bytes": 10730,
+      "gitBlobSha": "d39983224c48309395071a81753e54b3febbcda5"
+    },
+    {
+      "path": "hugo-site/static/ar/article/chicken-fried-rice.html",
+      "bytes": 1404,
+      "gitBlobSha": "b3553ea527b30c3a04e15d289ae2ba2423a8a488"
+    },
+    {
+      "path": "hugo-site/static/ar/article/chicken-tomato-stew.html",
+      "bytes": 1362,
+      "gitBlobSha": "f27f41ece44004018e47b937cda9ac8caeab3732"
+    },
+    {
+      "path": "hugo-site/static/ar/article/chocolate-chip-cookies.html",
+      "bytes": 5596,
+      "gitBlobSha": "c6630541523a9b4a815fb1a875a579fb112311a2"
+    },
+    {
+      "path": "hugo-site/static/ar/article/classic-pancakes.html",
+      "bytes": 5290,
+      "gitBlobSha": "ad9982102ff389d3592a58b20e91a394aaa1a266"
+    },
+    {
+      "path": "hugo-site/static/ar/article/coconut-lime-rice-bowl.html",
+      "bytes": 6694,
+      "gitBlobSha": "9286186793df5730c78a576c766afb5678eb941f"
+    },
+    {
+      "path": "hugo-site/static/ar/article/creamy-garlic-chicken.html",
+      "bytes": 5959,
+      "gitBlobSha": "1da092a8f2509051fa0cca929d95a6422dcdf6d1"
+    },
+    {
+      "path": "hugo-site/static/ar/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 7436,
+      "gitBlobSha": "0fda83734db9349d96b6dd4b083bc6b45b23ae1d"
+    },
+    {
+      "path": "hugo-site/static/ar/article/creamy-pasta.html",
+      "bytes": 1230,
+      "gitBlobSha": "1d9556c2759fff0e35e22fa7bdf6d62b56fb5ecb"
+    },
+    {
+      "path": "hugo-site/static/ar/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 1335,
+      "gitBlobSha": "d9c49b8856c8bff30195632dba5962ac9f66801c"
+    },
+    {
+      "path": "hugo-site/static/ar/article/crispy-baked-chicken-thighs.html",
+      "bytes": 1299,
+      "gitBlobSha": "ab9510c5f5005fe3ee472eacb6c08e1dd5c932ba"
+    },
+    {
+      "path": "hugo-site/static/ar/article/crispy-oven-potato-wedges.html",
+      "bytes": 1293,
+      "gitBlobSha": "e7a6d4de6647aeefcb9d8f7ad76a58720664d642"
+    },
+    {
+      "path": "hugo-site/static/ar/article/easy-chickpea-curry.html",
+      "bytes": 1448,
+      "gitBlobSha": "10a966a168fd5e6f2d3c3d1875c51f1a9c049cfe"
+    },
+    {
+      "path": "hugo-site/static/ar/article/easy-fudgy-brownies.html",
+      "bytes": 1214,
+      "gitBlobSha": "051ce2196b8e2a20b952b0fc57eaba549e27b731"
+    },
+    {
+      "path": "hugo-site/static/ar/article/easy-shakshuka.html",
+      "bytes": 1371,
+      "gitBlobSha": "1bc3242ab4c3cb68e9a3a82a1982a523353a8cff"
+    },
+    {
+      "path": "hugo-site/static/ar/article/fresh-greek-salad.html",
+      "bytes": 7285,
+      "gitBlobSha": "c787ea46749c21ed2fa2d88577ca010c0550f499"
+    },
+    {
+      "path": "hugo-site/static/ar/article/garlic-butter-pasta.html",
+      "bytes": 12866,
+      "gitBlobSha": "9a18d7a0123bc2e0c5b0985879ea1ced851bc647"
+    },
+    {
+      "path": "hugo-site/static/ar/article/ground-beef-tacos.html",
+      "bytes": 1347,
+      "gitBlobSha": "fe60a4309a0c7778121387723f527d85d88ada75"
+    },
+    {
+      "path": "hugo-site/static/ar/article/homemade-margherita-pizza.html",
+      "bytes": 7012,
+      "gitBlobSha": "f591b1503b7a0364b21f189156f814e36492f6c5"
+    },
+    {
+      "path": "hugo-site/static/ar/article/honey-mustard-roasted-carrots.html",
+      "bytes": 6247,
+      "gitBlobSha": "9354233f6b2e0bc12842b753e0fb98034db8b3bb"
+    },
+    {
+      "path": "hugo-site/static/ar/article/juicy-baked-chicken-breast.html",
+      "bytes": 1284,
+      "gitBlobSha": "cbe00f13002a10d8fc236781ca96d1b988e02cba"
+    },
+    {
+      "path": "hugo-site/static/ar/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 1323,
+      "gitBlobSha": "b03ad1445455ed26bc10f3d4ea4b5024739a118e"
+    },
+    {
+      "path": "hugo-site/static/ar/article/lemon-herb-lentil-salad.html",
+      "bytes": 1297,
+      "gitBlobSha": "ec75ec6bd4c8f1053bc17ae7fa24cc57d2c8b925"
+    },
+    {
+      "path": "hugo-site/static/ar/article/lemon-ricotta-gnocchi.html",
+      "bytes": 6828,
+      "gitBlobSha": "d66b9cded96679f150a6c0d4f6197fd852b58f0f"
+    },
+    {
+      "path": "hugo-site/static/ar/article/marry-me-chicken.html",
+      "bytes": 1385,
+      "gitBlobSha": "e0c654aff751a789783d4cf59a3f8fd18da8519b"
+    },
+    {
+      "path": "hugo-site/static/ar/article/mediterranean-pasta.html",
+      "bytes": 8068,
+      "gitBlobSha": "d3fefab2e84a54d5352c93f497e3ce3fd1a08c30"
+    },
+    {
+      "path": "hugo-site/static/ar/article/miso-glazed-salmon.html",
+      "bytes": 6862,
+      "gitBlobSha": "69ab9f031717b06e02e04fde42d20c1125727d8e"
+    },
+    {
+      "path": "hugo-site/static/ar/article/moist-banana-bread.html",
+      "bytes": 1400,
+      "gitBlobSha": "3008c56d48ebbd267defe0b566b2286ff88f3039"
+    },
+    {
+      "path": "hugo-site/static/ar/article/mushroom-barley-soup.html",
+      "bytes": 6569,
+      "gitBlobSha": "4f78a7116810415ddbd537a17a680c94ebf37918"
+    },
+    {
+      "path": "hugo-site/static/ar/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 1328,
+      "gitBlobSha": "b262b1b259b72df68fc8eaffb116eb00b5b72e4d"
+    },
+    {
+      "path": "hugo-site/static/ar/article/one-pot-chicken-orzo.html",
+      "bytes": 1274,
+      "gitBlobSha": "e2ab460dc4606c0913aba1aae0bdaac1589226da"
+    },
+    {
+      "path": "hugo-site/static/ar/article/overnight-oats.html",
+      "bytes": 10709,
+      "gitBlobSha": "bb5f17c03bc456264bf9ba033dabf0f816116f3b"
+    },
+    {
+      "path": "hugo-site/static/ar/article/pear-walnut-oatmeal.html",
+      "bytes": 6250,
+      "gitBlobSha": "ca5cf183947014562822cc5f309205e1251fb590"
+    },
+    {
+      "path": "hugo-site/static/ar/article/roasted-chickpea-bowl.html",
+      "bytes": 1279,
+      "gitBlobSha": "6a3dbfae8f87af8b327390afff521f0071bc9fd0"
+    },
+    {
+      "path": "hugo-site/static/ar/article/roasted-red-pepper-hummus.html",
+      "bytes": 6654,
+      "gitBlobSha": "328e893dcdd9dfda76a18b2d6780672818ea8ed9"
+    },
+    {
+      "path": "hugo-site/static/ar/article/roasted-vegetable-salad.html",
+      "bytes": 1263,
+      "gitBlobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37"
+    },
+    {
+      "path": "hugo-site/static/ar/article/scrambled-eggs-on-toast.html",
+      "bytes": 1287,
+      "gitBlobSha": "abc86b43205cfb0ab98ed8246555162befb3dcfe"
+    },
+    {
+      "path": "hugo-site/static/ar/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 6578,
+      "gitBlobSha": "265afef6ce148334405b68e954d58f84e38fa199"
+    },
+    {
+      "path": "hugo-site/static/ar/article/spaghetti-pasta.html",
+      "bytes": 1217,
+      "gitBlobSha": "6eb4ada0ab9518b5d97201b74ecbd40b6aca05de"
+    },
+    {
+      "path": "hugo-site/static/ar/article/stuffed-bell-peppers.html",
+      "bytes": 1400,
+      "gitBlobSha": "a675ca4c94fc1ecdce7240035c50aa4dc3bb358f"
+    },
+    {
+      "path": "hugo-site/static/ar/article/tomato-pasta-soup.html",
+      "bytes": 1265,
+      "gitBlobSha": "00be55450c37371633e21d485e03727e42039550"
+    },
+    {
+      "path": "hugo-site/static/ar/article/turkey-spinach-meatballs.html",
+      "bytes": 6564,
+      "gitBlobSha": "81f8765786ab52006abfa8aff7cbe7c6aa80085e"
+    },
+    {
+      "path": "hugo-site/static/ar/index.html",
+      "bytes": 3622,
+      "gitBlobSha": "cadbfc2f2fc2906e7211e45150cf48e1cc392a5c"
+    },
+    {
+      "path": "hugo-site/static/ar/pages/about.html",
+      "bytes": 2402,
+      "gitBlobSha": "d1e72efb4c71647986db9d647ad48a91f34a10bb"
+    },
+    {
+      "path": "hugo-site/static/ar/pages/contact.html",
+      "bytes": 1774,
+      "gitBlobSha": "a85fb17e3ee78ebc3b917f21fc3bf9afbe85c37e"
+    },
+    {
+      "path": "hugo-site/static/ar/pages/disclaimer.html",
+      "bytes": 2090,
+      "gitBlobSha": "b1ea4729817abc126429921fd201af3edd376903"
+    },
+    {
+      "path": "hugo-site/static/ar/pages/privacy-policy.html",
+      "bytes": 2975,
+      "gitBlobSha": "34fc434c46b88a3333dafe328c97f2ce86215fa0"
+    },
+    {
+      "path": "hugo-site/static/ar/pages/terms.html",
+      "bytes": 1965,
+      "gitBlobSha": "dd294d3464c7736e160d3c740bafeef265d735c9"
+    },
+    {
+      "path": "hugo-site/static/ar/recipes.html",
+      "bytes": 4219,
+      "gitBlobSha": "5f1775868e5ada0bb85989b13dae433b2b5a9316"
+    },
+    {
+      "path": "hugo-site/static/assets/css/article-images.css",
+      "bytes": 2564,
+      "gitBlobSha": "828647b0edb76ef014ff215ab3747f2b2f0cf701"
+    },
+    {
+      "path": "hugo-site/static/assets/css/clip-recipe-videos.css",
+      "bytes": 1945,
+      "gitBlobSha": "242a34229cbba15a392a7f5f56b3f0c71c086467"
+    },
+    {
+      "path": "hugo-site/static/assets/css/main.css",
+      "bytes": 93811,
+      "gitBlobSha": "94d1f4fc323252ed74f65419c43186a5bdb884ee"
+    },
+    {
+      "path": "hugo-site/static/assets/css/mobile-nav.css",
+      "bytes": 408,
+      "gitBlobSha": "1dc12670372200c443ee71122d6456fa72c3e3b7"
+    },
+    {
+      "path": "hugo-site/static/assets/css/seo-enhancements.css",
+      "bytes": 974,
+      "gitBlobSha": "16cabcfa62d05e2f58fcf77f6e9cc4c406184c4d"
+    },
+    {
+      "path": "hugo-site/static/assets/css/style.css",
+      "bytes": 9625,
+      "gitBlobSha": "6d055af83c529d706891651ff6e7536a411e45ef"
+    },
+    {
+      "path": "hugo-site/static/assets/images/mrecipes-favicon.svg",
+      "bytes": 735,
+      "gitBlobSha": "c02dd1458e8398099ed10a43b43663475106171c"
+    },
+    {
+      "path": "hugo-site/static/assets/images/mrecipes-logo.svg",
+      "bytes": 1139,
+      "gitBlobSha": "cdeb5adf1a9bd59d0400c8ca914c7037e1078bdb"
+    },
+    {
+      "path": "hugo-site/static/assets/images/README.md",
+      "bytes": 680,
+      "gitBlobSha": "b430bb507607903e926a478408ae5137c47c13c1"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/ATTRIBUTION.md",
+      "bytes": 3238,
+      "gitBlobSha": "e4357ba3fda6031d8cfd090e6ca25690ee36d1a4"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/avocado-toast.webp",
+      "bytes": 28832,
+      "gitBlobSha": "55f147daaea8226a2154f5d84ef76e46e8fb5376"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/beef-vegetable-stir-fry.webp",
+      "bytes": 34062,
+      "gitBlobSha": "b3bc871843f53d2f68e5f19b99c97e592e605b30"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/cauliflower-bake.webp",
+      "bytes": 45162,
+      "gitBlobSha": "78904fe530d1767f2e8f0d8bc5f5371a52bb12cb"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/chicken-curry-rice.jpg",
+      "bytes": 139657,
+      "gitBlobSha": "41f1e0501af8bf3805dd5c6c33f08590a8db208f"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/chicken-dinner-plate.webp",
+      "bytes": 13444,
+      "gitBlobSha": "745a14d37696e7180421469195ba7d47be88f486"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/chicken-tomato-stew.webp",
+      "bytes": 79660,
+      "gitBlobSha": "913400b885394a6cd1c157a1cf7317c41ed7c8f8"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/creamy-pasta.webp",
+      "bytes": 23334,
+      "gitBlobSha": "38c34312a417ec38150426424b4ca6afd2b82991"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/pasta-spaghetti.webp",
+      "bytes": 37538,
+      "gitBlobSha": "3d4a7f992dd8bd00020eed871ad572daafc4bb83"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/roasted-vegetable-salad.webp",
+      "bytes": 56756,
+      "gitBlobSha": "569d751e4ebade8dfc93d4ad24d872e36ac48cc8"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/stuffed-peppers.webp",
+      "bytes": 75488,
+      "gitBlobSha": "939e743c001b4eef15648cfa647939b2972754fe"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipehub/tomato-pasta-soup.webp",
+      "bytes": 38322,
+      "gitBlobSha": "e18ecd34911914308d87a82c4fd6e1edf4b7add9"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/avocado-toast.webp",
+      "bytes": 129110,
+      "gitBlobSha": "420e907a5b993d10fdad028f13f832f27c0dfe7b"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/beef-vegetable-stir-fry.webp",
+      "bytes": 71824,
+      "gitBlobSha": "7b9ab9d1f2aa40b9d3754e113e3b615fbfa3db88"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/blueberry-muffins.webp",
+      "bytes": 89752,
+      "gitBlobSha": "5605c244683ebc6d55cc110855015a451e177f55"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/cauliflower-cheese-bake.webp",
+      "bytes": 95742,
+      "gitBlobSha": "90a54a6e799049550540069404713bff09e0764e"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/chicken-broccoli-mash.webp",
+      "bytes": 130012,
+      "gitBlobSha": "e030e100d2bedd34c457df02396400df3f114ced"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/chicken-curry-rice.webp",
+      "bytes": 43682,
+      "gitBlobSha": "c4647dcbe605f29dcc08503bfa5bb267aa113ac4"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/chicken-fried-rice.webp",
+      "bytes": 99604,
+      "gitBlobSha": "dd109fafef0a7ab58265e0e1477f6a4814905120"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/chicken-tomato-stew.webp",
+      "bytes": 123726,
+      "gitBlobSha": "e2b3d65a2c0506f1d57d3410769652360d8c023b"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/chocolate-chip-cookies.webp",
+      "bytes": 69734,
+      "gitBlobSha": "eb11563abe45327b99304cfb9fb62b32f7fd4df9"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/classic-pancakes.webp",
+      "bytes": 125230,
+      "gitBlobSha": "3f63f3554ecddf97dd0ce8a79e0362473d705bc6"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/creamy-garlic-chicken.webp",
+      "bytes": 45668,
+      "gitBlobSha": "10ab93db80a13d0ee366435f7bb4be16c7be99c7"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/creamy-garlic-parmesan-chicken.webp",
+      "bytes": 81718,
+      "gitBlobSha": "4ab11860b0914743b5161cee2b2db069f62f4d4e"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/creamy-pasta.webp",
+      "bytes": 65704,
+      "gitBlobSha": "6921d9f52016994611391497368d5469562f36c2"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/creamy-tomato-tortellini-soup.webp",
+      "bytes": 60970,
+      "gitBlobSha": "3ffc0d3b83de8b3a931e65b14508a1dde91f5b29"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/crispy-baked-chicken-thighs.webp",
+      "bytes": 101118,
+      "gitBlobSha": "064c379a10e241854ec3a7c79e971949b0e84fdf"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/crispy-oven-potato-wedges.webp",
+      "bytes": 51786,
+      "gitBlobSha": "62bec8ab73fc206827ed932eba540cd9cd08a02a"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/easy-chickpea-curry.webp",
+      "bytes": 74258,
+      "gitBlobSha": "1350ecba03e79b232086557d42e18c1f763e848b"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/easy-fudgy-brownies.webp",
+      "bytes": 119266,
+      "gitBlobSha": "252267ea32b56772bce8b98d3ee039d2d7cbe200"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/easy-shakshuka.webp",
+      "bytes": 92492,
+      "gitBlobSha": "34237e960cd7fad2c178492b9b179bc3801d8cec"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/fresh-greek-salad.webp",
+      "bytes": 119080,
+      "gitBlobSha": "c32679d9efa4826e661727e2d900a803dfb9933a"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/garlic-butter-pasta.webp",
+      "bytes": 127792,
+      "gitBlobSha": "ee6445f37d701b1ab58e525e641a9726924dcea3"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/ground-beef-tacos.webp",
+      "bytes": 126550,
+      "gitBlobSha": "103d80a3b3dcc1f89ddab9ab78e2838369131c7e"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/homemade-margherita-pizza.webp",
+      "bytes": 109438,
+      "gitBlobSha": "22a1d54f5a3a7a58236401cf3fb04d870d438918"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/juicy-baked-chicken-breast.webp",
+      "bytes": 130012,
+      "gitBlobSha": "e030e100d2bedd34c457df02396400df3f114ced"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/lemon-garlic-shrimp-pasta.webp",
+      "bytes": 106470,
+      "gitBlobSha": "5b5ba74c6548c11ae84cd5c798698ba0efb3066b"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/lemon-herb-lentil-salad.webp",
+      "bytes": 28030,
+      "gitBlobSha": "9f652bd8e8520342a2908bf293a77e44c45525f6"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/marry-me-chicken.webp",
+      "bytes": 98686,
+      "gitBlobSha": "51745c033257477b03eaf327447a32a144a77abe"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/marry-me-chickpeas.svg",
+      "bytes": 2993,
+      "gitBlobSha": "8f9443c0cfdd4539ece172f9bade11486dc9386d"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/mediterranean-pasta.webp",
+      "bytes": 127068,
+      "gitBlobSha": "126c9015ea8b3af318fcf13fb54643b0e7bcb858"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/moist-banana-bread.webp",
+      "bytes": 50964,
+      "gitBlobSha": "807f38405640c94bca31905320e1746012a985b5"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/no-bake-chocolate-oat-bars.webp",
+      "bytes": 95922,
+      "gitBlobSha": "96fb601fc0e4483ec7a7bf7cc8871f57ccf038e7"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/one-pot-chicken-orzo.webp",
+      "bytes": 4340300,
+      "gitBlobSha": "eb15f718111f6c1c2b2c03c67001a5286943d40f"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/overnight-oats.webp",
+      "bytes": 2957148,
+      "gitBlobSha": "7e2d568b13984c553202f48a3a1150ce06b545b6"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/PHOTO-SOURCES.md",
+      "bytes": 1466,
+      "gitBlobSha": "00e63fe774e36fc060e3307d745d3d30ed39f068"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/README.md",
+      "bytes": 234,
+      "gitBlobSha": "375ed24af1e89d7e96c3cf488590d8c8e3ea8876"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/roasted-chickpea-bowl.webp",
+      "bytes": 99792,
+      "gitBlobSha": "0b0bf7720e8ebcdef60dc1216c02f3208f927cf5"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/roasted-vegetable-salad.webp",
+      "bytes": 77834,
+      "gitBlobSha": "b0f96337d5911a57c602fa9d5cc34932cf5f3eb2"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/scrambled-eggs-on-toast.webp",
+      "bytes": 83768,
+      "gitBlobSha": "2d409edffb40bb8b85f0189cfa249480fc7c55c1"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/spaghetti-pasta.webp",
+      "bytes": 51402,
+      "gitBlobSha": "79f653dd7850444e5a769ca6615e2f875d4ee82a"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/stuffed-bell-peppers.webp",
+      "bytes": 120638,
+      "gitBlobSha": "c82836e295b7d85ffb794740be6e941a637c429b"
+    },
+    {
+      "path": "hugo-site/static/assets/images/recipes/tomato-pasta-soup.webp",
+      "bytes": 75624,
+      "gitBlobSha": "d02b41a4c4d98cd16b3c78c2b02b25bacc148f1e"
+    },
+    {
+      "path": "hugo-site/static/assets/js/adsense.js",
+      "bytes": 352,
+      "gitBlobSha": "0a473bef320cfd6a84773ce2020952b9e3231336"
+    },
+    {
+      "path": "hugo-site/static/assets/js/ar-recipes.js",
+      "bytes": 39844,
+      "gitBlobSha": "adca975a775399d8139c4a9caf8ab6c240ebdb45"
+    },
+    {
+      "path": "hugo-site/static/assets/js/article-images.js",
+      "bytes": 13699,
+      "gitBlobSha": "b419c7055c4bd085fa102723c95c879b92040416"
+    },
+    {
+      "path": "hugo-site/static/assets/js/clip-recipe-videos.js",
+      "bytes": 10702,
+      "gitBlobSha": "77305e35ad523d6908e4deeabd06d7f7d3a91691"
+    },
+    {
+      "path": "hugo-site/static/assets/js/components/footer.js",
+      "bytes": 15913,
+      "gitBlobSha": "d9c921c96771d8cffd5bbd6216431e809564cde1"
+    },
+    {
+      "path": "hugo-site/static/assets/js/components/header.js",
+      "bytes": 29165,
+      "gitBlobSha": "a80c528f15d147bf638ef0df38c8369e9f5f9db2"
+    },
+    {
+      "path": "hugo-site/static/assets/js/footer.js",
+      "bytes": 473,
+      "gitBlobSha": "9d903aba6c7abdb35420d97521b57222a41eeb47"
+    },
+    {
+      "path": "hugo-site/static/assets/js/header.js",
+      "bytes": 731,
+      "gitBlobSha": "a7d8d4461f20acdfbec590fe17593d16a4abc56a"
+    },
+    {
+      "path": "hugo-site/static/assets/js/home-slider.js",
+      "bytes": 3776,
+      "gitBlobSha": "9e221fa222ff4811bc6fbfd4d06e8791cbcc1956"
+    },
+    {
+      "path": "hugo-site/static/assets/js/localized-home.js",
+      "bytes": 10224,
+      "gitBlobSha": "1daf6c40648b89dfc1b44a3dc10abaa2bde483b8"
+    },
+    {
+      "path": "hugo-site/static/assets/js/main.js",
+      "bytes": 29042,
+      "gitBlobSha": "be7e1ad80d612411937551e5b0ffb3084895e2af"
+    },
+    {
+      "path": "hugo-site/static/assets/js/recipe-enhancements.js",
+      "bytes": 12142,
+      "gitBlobSha": "83411f57a8e792518f4b09953836ddf98f7b41f1"
+    },
+    {
+      "path": "hugo-site/static/es/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 10294,
+      "gitBlobSha": "30853fbd4373fabefb7e4eef0046c3d3acac0397"
+    },
+    {
+      "path": "hugo-site/static/es/article/avocado-toast.html",
+      "bytes": 8661,
+      "gitBlobSha": "c3c2a03586ece7e25766d1652b0f2b6679bd10bb"
+    },
+    {
+      "path": "hugo-site/static/es/article/beef-vegetable-stir-fry.html",
+      "bytes": 8844,
+      "gitBlobSha": "8b5f5febc1ac9aa16488b820d2c928c8bf05fd35"
+    },
+    {
+      "path": "hugo-site/static/es/article/blueberry-muffins.html",
+      "bytes": 16242,
+      "gitBlobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+    },
+    {
+      "path": "hugo-site/static/es/article/cauliflower-cheese-bake.html",
+      "bytes": 7209,
+      "gitBlobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+    },
+    {
+      "path": "hugo-site/static/es/article/chicken-broccoli-mash.html",
+      "bytes": 7398,
+      "gitBlobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+    },
+    {
+      "path": "hugo-site/static/es/article/chicken-curry-rice.html",
+      "bytes": 8868,
+      "gitBlobSha": "c9051da5a198ad11be52ed9dc93c8f2b9f00e9e6"
+    },
+    {
+      "path": "hugo-site/static/es/article/chicken-fried-rice.html",
+      "bytes": 16557,
+      "gitBlobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+    },
+    {
+      "path": "hugo-site/static/es/article/chicken-tomato-stew.html",
+      "bytes": 7214,
+      "gitBlobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+    },
+    {
+      "path": "hugo-site/static/es/article/chocolate-chip-cookies.html",
+      "bytes": 4721,
+      "gitBlobSha": "2ab77826b889b068300b5211b9ae2ee35bbe45e2"
+    },
+    {
+      "path": "hugo-site/static/es/article/classic-pancakes.html",
+      "bytes": 4480,
+      "gitBlobSha": "a80711b32b1ea7554f511712c1488b8c70075e76"
+    },
+    {
+      "path": "hugo-site/static/es/article/coconut-lime-rice-bowl.html",
+      "bytes": 5920,
+      "gitBlobSha": "1ece1866dbc017e7c33924c17eccbc7fdcbf5e8f"
+    },
+    {
+      "path": "hugo-site/static/es/article/creamy-garlic-chicken.html",
+      "bytes": 4816,
+      "gitBlobSha": "33bc5f527614991c5054a6348f037d4ace3129b0"
+    },
+    {
+      "path": "hugo-site/static/es/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 5087,
+      "gitBlobSha": "f8dc679f3353692186bc5f84d22260af8ae2f223"
+    },
+    {
+      "path": "hugo-site/static/es/article/creamy-pasta.html",
+      "bytes": 7015,
+      "gitBlobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+    },
+    {
+      "path": "hugo-site/static/es/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 16339,
+      "gitBlobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+    },
+    {
+      "path": "hugo-site/static/es/article/crispy-baked-chicken-thighs.html",
+      "bytes": 16378,
+      "gitBlobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+    },
+    {
+      "path": "hugo-site/static/es/article/crispy-oven-potato-wedges.html",
+      "bytes": 8263,
+      "gitBlobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+    },
+    {
+      "path": "hugo-site/static/es/article/easy-chickpea-curry.html",
+      "bytes": 8903,
+      "gitBlobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+    },
+    {
+      "path": "hugo-site/static/es/article/easy-fudgy-brownies.html",
+      "bytes": 8744,
+      "gitBlobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+    },
+    {
+      "path": "hugo-site/static/es/article/easy-shakshuka.html",
+      "bytes": 16079,
+      "gitBlobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+    },
+    {
+      "path": "hugo-site/static/es/article/fresh-greek-salad.html",
+      "bytes": 6245,
+      "gitBlobSha": "de2a78cc5ac23df84dd9658f77b3ba60c15cd6e8"
+    },
+    {
+      "path": "hugo-site/static/es/article/garlic-butter-pasta.html",
+      "bytes": 10222,
+      "gitBlobSha": "c43997ec3d008529c9fb952782132a1e6e85bf56"
+    },
+    {
+      "path": "hugo-site/static/es/article/ground-beef-tacos.html",
+      "bytes": 16279,
+      "gitBlobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+    },
+    {
+      "path": "hugo-site/static/es/article/homemade-margherita-pizza.html",
+      "bytes": 6328,
+      "gitBlobSha": "51766b07540d7ebddd2fdcb0b1d9e426c894e8b9"
+    },
+    {
+      "path": "hugo-site/static/es/article/honey-mustard-roasted-carrots.html",
+      "bytes": 5779,
+      "gitBlobSha": "53a4c43a47f4d299b4916e516358c826776453da"
+    },
+    {
+      "path": "hugo-site/static/es/article/juicy-baked-chicken-breast.html",
+      "bytes": 8524,
+      "gitBlobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+    },
+    {
+      "path": "hugo-site/static/es/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16457,
+      "gitBlobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+    },
+    {
+      "path": "hugo-site/static/es/article/lemon-herb-lentil-salad.html",
+      "bytes": 8705,
+      "gitBlobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+    },
+    {
+      "path": "hugo-site/static/es/article/lemon-ricotta-gnocchi.html",
+      "bytes": 6215,
+      "gitBlobSha": "b2bc45bcb7365d8911bc278f05eaa95128e3de27"
+    },
+    {
+      "path": "hugo-site/static/es/article/marry-me-chicken.html",
+      "bytes": 17057,
+      "gitBlobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+    },
+    {
+      "path": "hugo-site/static/es/article/mediterranean-pasta.html",
+      "bytes": 6509,
+      "gitBlobSha": "cffe996916108893d3142906f5860028ceacbef3"
+    },
+    {
+      "path": "hugo-site/static/es/article/miso-glazed-salmon.html",
+      "bytes": 6186,
+      "gitBlobSha": "08b12a8ec71dd30cef2d4c8088c323a69b32b123"
+    },
+    {
+      "path": "hugo-site/static/es/article/moist-banana-bread.html",
+      "bytes": 16361,
+      "gitBlobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+    },
+    {
+      "path": "hugo-site/static/es/article/mushroom-barley-soup.html",
+      "bytes": 6171,
+      "gitBlobSha": "46406420dd49e2b9cba773bd0de56ce2d48b51a5"
+    },
+    {
+      "path": "hugo-site/static/es/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 8097,
+      "gitBlobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+    },
+    {
+      "path": "hugo-site/static/es/article/one-pot-chicken-orzo.html",
+      "bytes": 17248,
+      "gitBlobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+    },
+    {
+      "path": "hugo-site/static/es/article/overnight-oats.html",
+      "bytes": 8937,
+      "gitBlobSha": "ff26786f56aae215e7a579a1ef1155932f1eef9c"
+    },
+    {
+      "path": "hugo-site/static/es/article/pear-walnut-oatmeal.html",
+      "bytes": 5488,
+      "gitBlobSha": "2cdf6f9f7c68272237c409f2ac18147093925e92"
+    },
+    {
+      "path": "hugo-site/static/es/article/roasted-chickpea-bowl.html",
+      "bytes": 8650,
+      "gitBlobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+    },
+    {
+      "path": "hugo-site/static/es/article/roasted-red-pepper-hummus.html",
+      "bytes": 6018,
+      "gitBlobSha": "5593da2707184c5d9cfa481372c85dd24f123ef0"
+    },
+    {
+      "path": "hugo-site/static/es/article/roasted-vegetable-salad.html",
+      "bytes": 7377,
+      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+    },
+    {
+      "path": "hugo-site/static/es/article/scrambled-eggs-on-toast.html",
+      "bytes": 8415,
+      "gitBlobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+    },
+    {
+      "path": "hugo-site/static/es/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 6082,
+      "gitBlobSha": "7ecc215d6b5f5b4d15d988dc4359bd62fc9ec315"
+    },
+    {
+      "path": "hugo-site/static/es/article/spaghetti-pasta.html",
+      "bytes": 7349,
+      "gitBlobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+    },
+    {
+      "path": "hugo-site/static/es/article/stuffed-bell-peppers.html",
+      "bytes": 7370,
+      "gitBlobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+    },
+    {
+      "path": "hugo-site/static/es/article/tomato-pasta-soup.html",
+      "bytes": 7103,
+      "gitBlobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+    },
+    {
+      "path": "hugo-site/static/es/article/turkey-spinach-meatballs.html",
+      "bytes": 5884,
+      "gitBlobSha": "1eec4d82f2e15dbeca0c6357c2c903ec95e8f85a"
+    },
+    {
+      "path": "hugo-site/static/es/index.html",
+      "bytes": 3272,
+      "gitBlobSha": "f5fc62072c5e3b761d6b5db601193d9cf04d3225"
+    },
+    {
+      "path": "hugo-site/static/es/pages/about.html",
+      "bytes": 2484,
+      "gitBlobSha": "b163c529f7cea24ae24e94da98168404038a0e2a"
+    },
+    {
+      "path": "hugo-site/static/es/pages/contact.html",
+      "bytes": 2979,
+      "gitBlobSha": "6d5ba8ad9c3e8f872cdbf8a5275567ec11a7ebd7"
+    },
+    {
+      "path": "hugo-site/static/es/pages/disclaimer.html",
+      "bytes": 2246,
+      "gitBlobSha": "97a1db25b5c00606434c5f8d4e367cf9dbdc646f"
+    },
+    {
+      "path": "hugo-site/static/es/pages/privacy-policy.html",
+      "bytes": 3319,
+      "gitBlobSha": "22c83437fa77a0ab9bb267ed9616380fe1583e47"
+    },
+    {
+      "path": "hugo-site/static/es/pages/terms.html",
+      "bytes": 2514,
+      "gitBlobSha": "26d7277ed6930e90d27e859fb79cf62c0ca6ac57"
+    },
+    {
+      "path": "hugo-site/static/es/recipes.html",
+      "bytes": 3654,
+      "gitBlobSha": "26f225adab26a207a811f1b7929e9369552d4e4b"
+    },
+    {
+      "path": "hugo-site/static/fr/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 10768,
+      "gitBlobSha": "243fcd8b8e88ced180b18baa03316d35e268a0a5"
+    },
+    {
+      "path": "hugo-site/static/fr/article/avocado-toast.html",
+      "bytes": 9164,
+      "gitBlobSha": "ab44d75889c83fcb395f174e2e777a59ac7ae166"
+    },
+    {
+      "path": "hugo-site/static/fr/article/beef-vegetable-stir-fry.html",
+      "bytes": 9290,
+      "gitBlobSha": "edc1bb02b1ce8fd128d26cb0bcd1878932521151"
+    },
+    {
+      "path": "hugo-site/static/fr/article/blueberry-muffins.html",
+      "bytes": 16242,
+      "gitBlobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+    },
+    {
+      "path": "hugo-site/static/fr/article/cauliflower-cheese-bake.html",
+      "bytes": 7209,
+      "gitBlobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+    },
+    {
+      "path": "hugo-site/static/fr/article/chicken-broccoli-mash.html",
+      "bytes": 7398,
+      "gitBlobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+    },
+    {
+      "path": "hugo-site/static/fr/article/chicken-curry-rice.html",
+      "bytes": 9163,
+      "gitBlobSha": "d9513827bd1b0a209e75e619d100310b3f7b38a6"
+    },
+    {
+      "path": "hugo-site/static/fr/article/chicken-fried-rice.html",
+      "bytes": 16557,
+      "gitBlobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+    },
+    {
+      "path": "hugo-site/static/fr/article/chicken-tomato-stew.html",
+      "bytes": 7214,
+      "gitBlobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+    },
+    {
+      "path": "hugo-site/static/fr/article/chocolate-chip-cookies.html",
+      "bytes": 4873,
+      "gitBlobSha": "cfc946add2a035260314f1a82f017e5e407ad32d"
+    },
+    {
+      "path": "hugo-site/static/fr/article/classic-pancakes.html",
+      "bytes": 4607,
+      "gitBlobSha": "4a8e6385f6cd9acef5ea4b2275eea5e579bfb654"
+    },
+    {
+      "path": "hugo-site/static/fr/article/coconut-lime-rice-bowl.html",
+      "bytes": 6278,
+      "gitBlobSha": "2b038e148b94e7efef3144e877ad0c51a1ad3198"
+    },
+    {
+      "path": "hugo-site/static/fr/article/creamy-garlic-chicken.html",
+      "bytes": 5099,
+      "gitBlobSha": "9ef69c7f5a6b4a17d15f7444cf6c05c3a35c792d"
+    },
+    {
+      "path": "hugo-site/static/fr/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 6279,
+      "gitBlobSha": "f4fc9f5f6e10b863b9f4d9c0a1c326eb1a84e57a"
+    },
+    {
+      "path": "hugo-site/static/fr/article/creamy-pasta.html",
+      "bytes": 7015,
+      "gitBlobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+    },
+    {
+      "path": "hugo-site/static/fr/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 16339,
+      "gitBlobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+    },
+    {
+      "path": "hugo-site/static/fr/article/crispy-baked-chicken-thighs.html",
+      "bytes": 16378,
+      "gitBlobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+    },
+    {
+      "path": "hugo-site/static/fr/article/crispy-oven-potato-wedges.html",
+      "bytes": 8263,
+      "gitBlobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+    },
+    {
+      "path": "hugo-site/static/fr/article/easy-chickpea-curry.html",
+      "bytes": 8903,
+      "gitBlobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+    },
+    {
+      "path": "hugo-site/static/fr/article/easy-fudgy-brownies.html",
+      "bytes": 8744,
+      "gitBlobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+    },
+    {
+      "path": "hugo-site/static/fr/article/easy-shakshuka.html",
+      "bytes": 16079,
+      "gitBlobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+    },
+    {
+      "path": "hugo-site/static/fr/article/fresh-greek-salad.html",
+      "bytes": 6402,
+      "gitBlobSha": "11b9ec63ccf0ee561588e24cecca4c2181cd2a35"
+    },
+    {
+      "path": "hugo-site/static/fr/article/garlic-butter-pasta.html",
+      "bytes": 10744,
+      "gitBlobSha": "818fd8282ec93a68507b9d6e36dd6be04c4552f2"
+    },
+    {
+      "path": "hugo-site/static/fr/article/ground-beef-tacos.html",
+      "bytes": 16279,
+      "gitBlobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+    },
+    {
+      "path": "hugo-site/static/fr/article/homemade-margherita-pizza.html",
+      "bytes": 6539,
+      "gitBlobSha": "2c1d23c1b58b9061f01f59d17a1d4aebe9930219"
+    },
+    {
+      "path": "hugo-site/static/fr/article/honey-mustard-roasted-carrots.html",
+      "bytes": 6190,
+      "gitBlobSha": "08d36759e417e08a5d4c9d67c978d8fcbc5f2cce"
+    },
+    {
+      "path": "hugo-site/static/fr/article/juicy-baked-chicken-breast.html",
+      "bytes": 8524,
+      "gitBlobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+    },
+    {
+      "path": "hugo-site/static/fr/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16457,
+      "gitBlobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+    },
+    {
+      "path": "hugo-site/static/fr/article/lemon-herb-lentil-salad.html",
+      "bytes": 8705,
+      "gitBlobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+    },
+    {
+      "path": "hugo-site/static/fr/article/lemon-ricotta-gnocchi.html",
+      "bytes": 6405,
+      "gitBlobSha": "7c828e20c05249580bb09e2c8db59e9bde04c891"
+    },
+    {
+      "path": "hugo-site/static/fr/article/marry-me-chicken.html",
+      "bytes": 17057,
+      "gitBlobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+    },
+    {
+      "path": "hugo-site/static/fr/article/mediterranean-pasta.html",
+      "bytes": 6730,
+      "gitBlobSha": "17914b3ac759b57c6d7439bcc5a6232a3c4f8cd8"
+    },
+    {
+      "path": "hugo-site/static/fr/article/miso-glazed-salmon.html",
+      "bytes": 6430,
+      "gitBlobSha": "35477ee53cce16f57035d712a23340fa68596744"
+    },
+    {
+      "path": "hugo-site/static/fr/article/moist-banana-bread.html",
+      "bytes": 16361,
+      "gitBlobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+    },
+    {
+      "path": "hugo-site/static/fr/article/mushroom-barley-soup.html",
+      "bytes": 6222,
+      "gitBlobSha": "3d17c601b8b7a72f8d59d64fb0d5f3d7035faf7e"
+    },
+    {
+      "path": "hugo-site/static/fr/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 8097,
+      "gitBlobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+    },
+    {
+      "path": "hugo-site/static/fr/article/one-pot-chicken-orzo.html",
+      "bytes": 17248,
+      "gitBlobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+    },
+    {
+      "path": "hugo-site/static/fr/article/overnight-oats.html",
+      "bytes": 9488,
+      "gitBlobSha": "44bd749ccc50851bb00d48b8aee5f106750433db"
+    },
+    {
+      "path": "hugo-site/static/fr/article/pear-walnut-oatmeal.html",
+      "bytes": 5895,
+      "gitBlobSha": "2f8c89ee182317defdfcb8a5ff228207e6c8b531"
+    },
+    {
+      "path": "hugo-site/static/fr/article/roasted-chickpea-bowl.html",
+      "bytes": 8650,
+      "gitBlobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+    },
+    {
+      "path": "hugo-site/static/fr/article/roasted-red-pepper-hummus.html",
+      "bytes": 6060,
+      "gitBlobSha": "f1297afc9d181502250e5d797ea1041e9d5b1f18"
+    },
+    {
+      "path": "hugo-site/static/fr/article/roasted-vegetable-salad.html",
+      "bytes": 7377,
+      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+    },
+    {
+      "path": "hugo-site/static/fr/article/scrambled-eggs-on-toast.html",
+      "bytes": 8415,
+      "gitBlobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+    },
+    {
+      "path": "hugo-site/static/fr/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 6205,
+      "gitBlobSha": "428ab4d06774f78f29c3a9455aad42648922e413"
+    },
+    {
+      "path": "hugo-site/static/fr/article/spaghetti-pasta.html",
+      "bytes": 7349,
+      "gitBlobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+    },
+    {
+      "path": "hugo-site/static/fr/article/stuffed-bell-peppers.html",
+      "bytes": 7370,
+      "gitBlobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+    },
+    {
+      "path": "hugo-site/static/fr/article/tomato-pasta-soup.html",
+      "bytes": 7103,
+      "gitBlobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+    },
+    {
+      "path": "hugo-site/static/fr/article/turkey-spinach-meatballs.html",
+      "bytes": 6024,
+      "gitBlobSha": "11e79626242b917552e8816a9851a086ca37ecef"
+    },
+    {
+      "path": "hugo-site/static/fr/index.html",
+      "bytes": 3466,
+      "gitBlobSha": "8567d73c547c9c29b1c4925173bed9e4eadc50a8"
+    },
+    {
+      "path": "hugo-site/static/fr/pages/about.html",
+      "bytes": 2581,
+      "gitBlobSha": "e01dceb79718b140f978b604e8a9f21621bf1975"
+    },
+    {
+      "path": "hugo-site/static/fr/pages/contact.html",
+      "bytes": 3006,
+      "gitBlobSha": "0ebd65aeb6dfaa01bf5814919ab6d6b799d10b41"
+    },
+    {
+      "path": "hugo-site/static/fr/pages/disclaimer.html",
+      "bytes": 2296,
+      "gitBlobSha": "53e57d1cf965abed6a7f35115cb20741b503961d"
+    },
+    {
+      "path": "hugo-site/static/fr/pages/privacy-policy.html",
+      "bytes": 3450,
+      "gitBlobSha": "7ecf670d0bd661e1b4c616f18f21d143e9416690"
+    },
+    {
+      "path": "hugo-site/static/fr/pages/terms.html",
+      "bytes": 2591,
+      "gitBlobSha": "1930436adef82d564e3bbe513e5608262a8539ee"
+    },
+    {
+      "path": "hugo-site/static/fr/recipes.html",
+      "bytes": 3786,
+      "gitBlobSha": "3880147f7e89d3da0f43a33c519af32c6493f3f4"
+    },
+    {
+      "path": "hugo-site/static/googledd5a51d8de510678.html",
+      "bytes": 53,
+      "gitBlobSha": "27aa7b260fc66f172edbb377fd17d33db3f76942"
+    },
+    {
+      "path": "hugo-site/static/i18n/config.json",
+      "bytes": 1294,
+      "gitBlobSha": "a167fedf20788ce91243ed5d8972021664d4fee5"
+    },
+    {
+      "path": "hugo-site/static/i18n/locales/ar.json",
+      "bytes": 4590,
+      "gitBlobSha": "9b480c83cca5a4373b4997fbb8b169687f373c86"
+    },
+    {
+      "path": "hugo-site/static/i18n/locales/en.json",
+      "bytes": 3436,
+      "gitBlobSha": "c2c4970e662eba7d18d00c7b70e4d6cde0426ad7"
+    },
+    {
+      "path": "hugo-site/static/i18n/locales/es.json",
+      "bytes": 3725,
+      "gitBlobSha": "38493e548e2bb687d0d66a1b2460c66531399dc0"
+    },
+    {
+      "path": "hugo-site/static/i18n/locales/fr.json",
+      "bytes": 3892,
+      "gitBlobSha": "d36e19d4002cf871aff1232fa5e69a7efa92e884"
+    },
+    {
+      "path": "hugo-site/static/i18n/locales/ru.json",
+      "bytes": 5140,
+      "gitBlobSha": "5ce8cd34461611a0839cd79bc061bc883cac5c4a"
+    },
+    {
+      "path": "hugo-site/static/index.html",
+      "bytes": 33703,
+      "gitBlobSha": "ad9e7e98cfcd425a0ffcb66e68773049c2217feb"
+    },
+    {
+      "path": "hugo-site/static/pages/about.html",
+      "bytes": 1776,
+      "gitBlobSha": "148dadd348b9834997626330c3e60a279e339b50"
+    },
+    {
+      "path": "hugo-site/static/pages/contact.html",
+      "bytes": 3156,
+      "gitBlobSha": "696f193d59672b3e4e82f1287cfc940dd1d80273"
+    },
+    {
+      "path": "hugo-site/static/pages/disclaimer.html",
+      "bytes": 1859,
+      "gitBlobSha": "8b252ece4f6be4666ed569b5e79ab8efc4120f1e"
+    },
+    {
+      "path": "hugo-site/static/pages/privacy-policy.html",
+      "bytes": 2942,
+      "gitBlobSha": "de5830035e8504b59b0013c2c48b46db64bae050"
+    },
+    {
+      "path": "hugo-site/static/pages/terms.html",
+      "bytes": 2114,
+      "gitBlobSha": "04b2613fba95c094da3c6910045ed5599e243bf7"
+    },
+    {
+      "path": "hugo-site/static/recipes.html",
+      "bytes": 35519,
+      "gitBlobSha": "3fe9b07f93b0ec129a309a1ee752dbedc90232a5"
+    },
+    {
+      "path": "hugo-site/static/recipes/apple-cinnamon-crumble-bars.html",
+      "bytes": 9128,
+      "gitBlobSha": "4c61ee90abc0d5255d158e3c21ab2372ab1f5d58"
+    },
+    {
+      "path": "hugo-site/static/recipes/avocado-toast.html",
+      "bytes": 6963,
+      "gitBlobSha": "41d1f013724d0db8ed1ef97db5e9e75c59498d4e"
+    },
+    {
+      "path": "hugo-site/static/recipes/beef-vegetable-stir-fry.html",
+      "bytes": 7790,
+      "gitBlobSha": "4a2b0b255f17c98e02d3fa72e9a062d5b7f0be95"
+    },
+    {
+      "path": "hugo-site/static/recipes/blueberry-muffins.html",
+      "bytes": 16555,
+      "gitBlobSha": "2c7342095b6a1bf38663320943301760a9e70b7c"
+    },
+    {
+      "path": "hugo-site/static/recipes/cauliflower-cheese-bake.html",
+      "bytes": 7540,
+      "gitBlobSha": "0e8e0d70030ae86aa0c313165bc0b1d6956a030a"
+    },
+    {
+      "path": "hugo-site/static/recipes/chicken-broccoli-mash.html",
+      "bytes": 7723,
+      "gitBlobSha": "e472a912908ca518a007946f62be0809509bcbe7"
+    },
+    {
+      "path": "hugo-site/static/recipes/chicken-curry-rice.html",
+      "bytes": 7959,
+      "gitBlobSha": "bf2cdf46698610f4b3a18cbf185b2996131bded0"
+    },
+    {
+      "path": "hugo-site/static/recipes/chicken-fried-rice.html",
+      "bytes": 16938,
+      "gitBlobSha": "414c6f001b43332ebd8bc0c2e3186382caf1475f"
+    },
+    {
+      "path": "hugo-site/static/recipes/chicken-tomato-stew.html",
+      "bytes": 7533,
+      "gitBlobSha": "279dfdf9a56612d7d34955ca6de3583861267d3c"
+    },
+    {
+      "path": "hugo-site/static/recipes/chocolate-chip-cookies.html",
+      "bytes": 5292,
+      "gitBlobSha": "2f3d8fddc9815243454400b8b942ff75fe1d7390"
+    },
+    {
+      "path": "hugo-site/static/recipes/classic-pancakes.html",
+      "bytes": 4900,
+      "gitBlobSha": "d1bb97b641f24487d824f85a34b5e1a293645241"
+    },
+    {
+      "path": "hugo-site/static/recipes/coconut-lime-rice-bowl.html",
+      "bytes": 8989,
+      "gitBlobSha": "4f072c09264f6d25204a71575a42a3f79b61bdc3"
+    },
+    {
+      "path": "hugo-site/static/recipes/creamy-garlic-chicken.html",
+      "bytes": 5599,
+      "gitBlobSha": "c61b1cacf969cb8ad686622cd8ceebbdd8df9763"
+    },
+    {
+      "path": "hugo-site/static/recipes/creamy-garlic-parmesan-chicken.html",
+      "bytes": 6673,
+      "gitBlobSha": "aed4d53da9110004f9537d64c5454aa48fe080a3"
+    },
+    {
+      "path": "hugo-site/static/recipes/creamy-pasta.html",
+      "bytes": 7313,
+      "gitBlobSha": "53c23feae6a0fc796f8ce2711595c13aebac4f08"
+    },
+    {
+      "path": "hugo-site/static/recipes/creamy-tomato-tortellini-soup.html",
+      "bytes": 16688,
+      "gitBlobSha": "71d4b5dca97c39fd3ccf1a574843b520849395b3"
+    },
+    {
+      "path": "hugo-site/static/recipes/crispy-baked-chicken-thighs.html",
+      "bytes": 16721,
+      "gitBlobSha": "15bf9f8562747391b5f9769d79d2625973d80e29"
+    },
+    {
+      "path": "hugo-site/static/recipes/crispy-oven-potato-wedges.html",
+      "bytes": 8600,
+      "gitBlobSha": "6f6d2b7a4ae64a7e89a852fee1800f497bd0d9cf"
+    },
+    {
+      "path": "hugo-site/static/recipes/easy-chickpea-curry.html",
+      "bytes": 9287,
+      "gitBlobSha": "53e202c3ba93283309b1cc36ba3e682dbe5c09ba"
+    },
+    {
+      "path": "hugo-site/static/recipes/easy-fudgy-brownies.html",
+      "bytes": 9063,
+      "gitBlobSha": "a64848dc08723fb2b268f3eb08df37e69500d709"
+    },
+    {
+      "path": "hugo-site/static/recipes/easy-shakshuka.html",
+      "bytes": 16448,
+      "gitBlobSha": "ed8edd17d162cb92f6c400446e6a22126564384b"
+    },
+    {
+      "path": "hugo-site/static/recipes/fresh-greek-salad.html",
+      "bytes": 5810,
+      "gitBlobSha": "eca6ba8516535758f1cff65d0139f07cf9e68e0d"
+    },
+    {
+      "path": "hugo-site/static/recipes/garlic-butter-pasta.html",
+      "bytes": 8944,
+      "gitBlobSha": "96280465765a900740bdf0dfc61b879b2b20f8b6"
+    },
+    {
+      "path": "hugo-site/static/recipes/ground-beef-tacos.html",
+      "bytes": 16657,
+      "gitBlobSha": "f4d2958cf4f2d1ea5e3d6f81a5bca9b3e5d82928"
+    },
+    {
+      "path": "hugo-site/static/recipes/homemade-margherita-pizza.html",
+      "bytes": 5993,
+      "gitBlobSha": "0e3f5f88792cbedba4ebf62f609c919ae7ce50d5"
+    },
+    {
+      "path": "hugo-site/static/recipes/honey-mustard-roasted-carrots.html",
+      "bytes": 8862,
+      "gitBlobSha": "7d9c2f57dd2997fa2350634dbc8fdecce81e4749"
+    },
+    {
+      "path": "hugo-site/static/recipes/index.html",
+      "bytes": 33161,
+      "gitBlobSha": "b260085ef8c63df70e2d97345cb954ef647a97f7"
+    },
+    {
+      "path": "hugo-site/static/recipes/juicy-baked-chicken-breast.html",
+      "bytes": 8864,
+      "gitBlobSha": "345459dca717cf6fa5ae2d798048107c4cbf0962"
+    },
+    {
+      "path": "hugo-site/static/recipes/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16794,
+      "gitBlobSha": "97054b56c2de9c173d75553dfc5943fa8429b44f"
+    },
+    {
+      "path": "hugo-site/static/recipes/lemon-herb-lentil-salad.html",
+      "bytes": 9036,
+      "gitBlobSha": "1567398f0e6cf4a7448c159ceb64a7a096da68f8"
+    },
+    {
+      "path": "hugo-site/static/recipes/lemon-ricotta-gnocchi.html",
+      "bytes": 9117,
+      "gitBlobSha": "1716126b34491cb5d8ac9991ae9257fa70fc4642"
+    },
+    {
+      "path": "hugo-site/static/recipes/marry-me-chicken.html",
+      "bytes": 17432,
+      "gitBlobSha": "d3bc4f7e93b4fc4f48fd6cffde6d1226f0762fd8"
+    },
+    {
+      "path": "hugo-site/static/recipes/marry-me-chickpeas.html",
+      "bytes": 17849,
+      "gitBlobSha": "6dc5532db8b0cc5072566b89dfb9ee539ff5d749"
+    },
+    {
+      "path": "hugo-site/static/recipes/mediterranean-pasta.html",
+      "bytes": 5056,
+      "gitBlobSha": "03bb08925179f038a5ebe78fa9006d9d37a60f12"
+    },
+    {
+      "path": "hugo-site/static/recipes/miso-glazed-salmon.html",
+      "bytes": 8868,
+      "gitBlobSha": "34b470488f24d4959d4e6a543c2f81c7554a729c"
+    },
+    {
+      "path": "hugo-site/static/recipes/moist-banana-bread.html",
+      "bytes": 16739,
+      "gitBlobSha": "857993be22d641a7d39dbd94b527896a97dbcf3d"
+    },
+    {
+      "path": "hugo-site/static/recipes/mushroom-barley-soup.html",
+      "bytes": 8960,
+      "gitBlobSha": "3595da266adf4bc68666aa2156879f9b083c21e6"
+    },
+    {
+      "path": "hugo-site/static/recipes/no-bake-chocolate-oat-bars.html",
+      "bytes": 8437,
+      "gitBlobSha": "508e60f715c374d5d8ef4bc6490366d8d7cb392a"
+    },
+    {
+      "path": "hugo-site/static/recipes/one-pot-chicken-orzo.html",
+      "bytes": 17570,
+      "gitBlobSha": "c45cb1bbcef9a7cc9dffea85ea7f5c9f49bbbd04"
+    },
+    {
+      "path": "hugo-site/static/recipes/overnight-oats.html",
+      "bytes": 8098,
+      "gitBlobSha": "658299e3f213326078c606ad8c8a984142b2913a"
+    },
+    {
+      "path": "hugo-site/static/recipes/pear-walnut-oatmeal.html",
+      "bytes": 8559,
+      "gitBlobSha": "cdf6ebb571773742b15f4dd4725adf9a0afa7346"
+    },
+    {
+      "path": "hugo-site/static/recipes/recipe-template.html",
+      "bytes": 1665,
+      "gitBlobSha": "12ae059c0367a846dc93a919b3619c60324f5ed3"
+    },
+    {
+      "path": "hugo-site/static/recipes/roasted-chickpea-bowl.html",
+      "bytes": 8975,
+      "gitBlobSha": "fb9e888217db3d68760b7822dd194fce9a58f2a1"
+    },
+    {
+      "path": "hugo-site/static/recipes/roasted-red-pepper-hummus.html",
+      "bytes": 8722,
+      "gitBlobSha": "24700b976dc2797487eadf2b2b1567fcbe5afd00"
+    },
+    {
+      "path": "hugo-site/static/recipes/roasted-vegetable-salad.html",
+      "bytes": 7708,
+      "gitBlobSha": "91359528582a431e731693344274aaaae30a6c20"
+    },
+    {
+      "path": "hugo-site/static/recipes/scrambled-eggs-on-toast.html",
+      "bytes": 8746,
+      "gitBlobSha": "09ce720c72e86831de7a991e8f1664cdaf494d9a"
+    },
+    {
+      "path": "hugo-site/static/recipes/sesame-tofu-lettuce-wraps.html",
+      "bytes": 9106,
+      "gitBlobSha": "d779d856acf40223bc4551f2069e9541fb295893"
+    },
+    {
+      "path": "hugo-site/static/recipes/spaghetti-pasta.html",
+      "bytes": 7656,
+      "gitBlobSha": "9fe52a11db720eeff46bae3d2ee404c3859af3b8"
+    },
+    {
+      "path": "hugo-site/static/recipes/stuffed-bell-peppers.html",
+      "bytes": 7754,
+      "gitBlobSha": "53d8eb34ecbd19cbe8a994efeb9623349b7a8c74"
+    },
+    {
+      "path": "hugo-site/static/recipes/tomato-pasta-soup.html",
+      "bytes": 7416,
+      "gitBlobSha": "b5ea61825890a0f361b9dfd9da286b170ddb4145"
+    },
+    {
+      "path": "hugo-site/static/recipes/turkey-spinach-meatballs.html",
+      "bytes": 8904,
+      "gitBlobSha": "dea4e1fe64c8641f058f6f8c6f5a748faac56aaf"
+    },
+    {
+      "path": "hugo-site/static/robots.txt",
+      "bytes": 69,
+      "gitBlobSha": "1a6afa4131549e9f1f5ff441d2ee06e8bfda2cf5"
+    },
+    {
+      "path": "hugo-site/static/ru/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 14500,
+      "gitBlobSha": "d0feecd86703a14f31c4b18566a10e43f006fb19"
+    },
+    {
+      "path": "hugo-site/static/ru/article/avocado-toast.html",
+      "bytes": 12194,
+      "gitBlobSha": "204b76f7927102bc2c533f715903622a63b6018b"
+    },
+    {
+      "path": "hugo-site/static/ru/article/beef-vegetable-stir-fry.html",
+      "bytes": 12707,
+      "gitBlobSha": "361201b32da8f12350e68610556165c5563d3c5d"
+    },
+    {
+      "path": "hugo-site/static/ru/article/blueberry-muffins.html",
+      "bytes": 16242,
+      "gitBlobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+    },
+    {
+      "path": "hugo-site/static/ru/article/cauliflower-cheese-bake.html",
+      "bytes": 7209,
+      "gitBlobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+    },
+    {
+      "path": "hugo-site/static/ru/article/chicken-broccoli-mash.html",
+      "bytes": 7398,
+      "gitBlobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+    },
+    {
+      "path": "hugo-site/static/ru/article/chicken-curry-rice.html",
+      "bytes": 12438,
+      "gitBlobSha": "0e26395fad8bfa5b78b194404b9f5ea08eab59b4"
+    },
+    {
+      "path": "hugo-site/static/ru/article/chicken-fried-rice.html",
+      "bytes": 16557,
+      "gitBlobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+    },
+    {
+      "path": "hugo-site/static/ru/article/chicken-tomato-stew.html",
+      "bytes": 7214,
+      "gitBlobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+    },
+    {
+      "path": "hugo-site/static/ru/article/chocolate-chip-cookies.html",
+      "bytes": 6408,
+      "gitBlobSha": "eeed3435798127eb7cce376f5d9be6b509e0956d"
+    },
+    {
+      "path": "hugo-site/static/ru/article/classic-pancakes.html",
+      "bytes": 6059,
+      "gitBlobSha": "112ac894145ec3fb48f8460cdbce17d1a11bdaf3"
+    },
+    {
+      "path": "hugo-site/static/ru/article/coconut-lime-rice-bowl.html",
+      "bytes": 7348,
+      "gitBlobSha": "7d4ec67cbb03cd230ae2078b191d0263a10b35aa"
+    },
+    {
+      "path": "hugo-site/static/ru/article/creamy-garlic-chicken.html",
+      "bytes": 6911,
+      "gitBlobSha": "01b969cf6859daa97bf81197d7088eaad2cd706a"
+    },
+    {
+      "path": "hugo-site/static/ru/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 7201,
+      "gitBlobSha": "1f11716651c2ded569dd89c4e6523ba40acd2073"
+    },
+    {
+      "path": "hugo-site/static/ru/article/creamy-pasta.html",
+      "bytes": 7015,
+      "gitBlobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+    },
+    {
+      "path": "hugo-site/static/ru/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 16339,
+      "gitBlobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+    },
+    {
+      "path": "hugo-site/static/ru/article/crispy-baked-chicken-thighs.html",
+      "bytes": 16378,
+      "gitBlobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+    },
+    {
+      "path": "hugo-site/static/ru/article/crispy-oven-potato-wedges.html",
+      "bytes": 8263,
+      "gitBlobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+    },
+    {
+      "path": "hugo-site/static/ru/article/easy-chickpea-curry.html",
+      "bytes": 8903,
+      "gitBlobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+    },
+    {
+      "path": "hugo-site/static/ru/article/easy-fudgy-brownies.html",
+      "bytes": 8744,
+      "gitBlobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+    },
+    {
+      "path": "hugo-site/static/ru/article/easy-shakshuka.html",
+      "bytes": 16079,
+      "gitBlobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+    },
+    {
+      "path": "hugo-site/static/ru/article/fresh-greek-salad.html",
+      "bytes": 7926,
+      "gitBlobSha": "5042ad5f8f86fb4ea91e976554be87ec083fc72b"
+    },
+    {
+      "path": "hugo-site/static/ru/article/garlic-butter-pasta.html",
+      "bytes": 14825,
+      "gitBlobSha": "847e84dbb6f14b105fed2cd3864bd08368c0100d"
+    },
+    {
+      "path": "hugo-site/static/ru/article/ground-beef-tacos.html",
+      "bytes": 16279,
+      "gitBlobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+    },
+    {
+      "path": "hugo-site/static/ru/article/homemade-margherita-pizza.html",
+      "bytes": 8092,
+      "gitBlobSha": "632a4ff11029b8ee7dc9e17488602fc001a2cb86"
+    },
+    {
+      "path": "hugo-site/static/ru/article/honey-mustard-roasted-carrots.html",
+      "bytes": 7251,
+      "gitBlobSha": "339087c66aa8c34a90fffcca3d16ad8d13b7e7b0"
+    },
+    {
+      "path": "hugo-site/static/ru/article/juicy-baked-chicken-breast.html",
+      "bytes": 8524,
+      "gitBlobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+    },
+    {
+      "path": "hugo-site/static/ru/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16457,
+      "gitBlobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+    },
+    {
+      "path": "hugo-site/static/ru/article/lemon-herb-lentil-salad.html",
+      "bytes": 8705,
+      "gitBlobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+    },
+    {
+      "path": "hugo-site/static/ru/article/lemon-ricotta-gnocchi.html",
+      "bytes": 7682,
+      "gitBlobSha": "df41a157337828dffb6e8e1056a6f1e0c1d599a3"
+    },
+    {
+      "path": "hugo-site/static/ru/article/marry-me-chicken.html",
+      "bytes": 17057,
+      "gitBlobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+    },
+    {
+      "path": "hugo-site/static/ru/article/mediterranean-pasta.html",
+      "bytes": 8682,
+      "gitBlobSha": "7e5c24af26ff2da4904b4c921ca1ab524e446979"
+    },
+    {
+      "path": "hugo-site/static/ru/article/miso-glazed-salmon.html",
+      "bytes": 7719,
+      "gitBlobSha": "e1066b12926ded3cd8841f3cad04ae820016f9ea"
+    },
+    {
+      "path": "hugo-site/static/ru/article/moist-banana-bread.html",
+      "bytes": 16361,
+      "gitBlobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+    },
+    {
+      "path": "hugo-site/static/ru/article/mushroom-barley-soup.html",
+      "bytes": 7284,
+      "gitBlobSha": "8297065778eaa31162f4215245deb1130913febe"
+    },
+    {
+      "path": "hugo-site/static/ru/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 8097,
+      "gitBlobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+    },
+    {
+      "path": "hugo-site/static/ru/article/one-pot-chicken-orzo.html",
+      "bytes": 17248,
+      "gitBlobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+    },
+    {
+      "path": "hugo-site/static/ru/article/overnight-oats.html",
+      "bytes": 12185,
+      "gitBlobSha": "7d942e5304959669da1deee7d1b8554537dc884e"
+    },
+    {
+      "path": "hugo-site/static/ru/article/pear-walnut-oatmeal.html",
+      "bytes": 7024,
+      "gitBlobSha": "04ce2852f6911e7da7dec8b0ea51414cdecef289"
+    },
+    {
+      "path": "hugo-site/static/ru/article/roasted-chickpea-bowl.html",
+      "bytes": 8650,
+      "gitBlobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+    },
+    {
+      "path": "hugo-site/static/ru/article/roasted-red-pepper-hummus.html",
+      "bytes": 7269,
+      "gitBlobSha": "9a15f455747f5abad910000497b8c2a72481d0ff"
+    },
+    {
+      "path": "hugo-site/static/ru/article/roasted-vegetable-salad.html",
+      "bytes": 7377,
+      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+    },
+    {
+      "path": "hugo-site/static/ru/article/scrambled-eggs-on-toast.html",
+      "bytes": 8415,
+      "gitBlobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+    },
+    {
+      "path": "hugo-site/static/ru/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 7294,
+      "gitBlobSha": "ea08d6abb096d58fdca214ad71fe7cd07bfd6593"
+    },
+    {
+      "path": "hugo-site/static/ru/article/spaghetti-pasta.html",
+      "bytes": 7349,
+      "gitBlobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+    },
+    {
+      "path": "hugo-site/static/ru/article/stuffed-bell-peppers.html",
+      "bytes": 7370,
+      "gitBlobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+    },
+    {
+      "path": "hugo-site/static/ru/article/tomato-pasta-soup.html",
+      "bytes": 7103,
+      "gitBlobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+    },
+    {
+      "path": "hugo-site/static/ru/article/turkey-spinach-meatballs.html",
+      "bytes": 7376,
+      "gitBlobSha": "c1f2cbcaf109b105d3bfe3c242d4c3361649fdfa"
+    },
+    {
+      "path": "hugo-site/static/ru/index.html",
+      "bytes": 3860,
+      "gitBlobSha": "72677c6282d9379ff6f838ddbc1b3318e380a8d9"
+    },
+    {
+      "path": "hugo-site/static/ru/pages/about.html",
+      "bytes": 3240,
+      "gitBlobSha": "108e7eafc0d9760af451bc570bdafbdbcd576322"
+    },
+    {
+      "path": "hugo-site/static/ru/pages/contact.html",
+      "bytes": 3558,
+      "gitBlobSha": "afd7c978cc33e1fd540481db4a669baa8c63e970"
+    },
+    {
+      "path": "hugo-site/static/ru/pages/disclaimer.html",
+      "bytes": 3394,
+      "gitBlobSha": "c8c2803a2b472f689babf08afd035591ae6fcf13"
+    },
+    {
+      "path": "hugo-site/static/ru/pages/privacy-policy.html",
+      "bytes": 4884,
+      "gitBlobSha": "9453e93df7009f0e29d35b643024b6933a31a734"
+    },
+    {
+      "path": "hugo-site/static/ru/pages/terms.html",
+      "bytes": 3705,
+      "gitBlobSha": "2490e7c01c06bd81e727844d0a81637967c6a2a9"
+    },
+    {
+      "path": "hugo-site/static/ru/recipes.html",
+      "bytes": 4429,
+      "gitBlobSha": "a2b40ee8e431396ddabb14e468ad0f5ef6b78fcd"
+    },
+    {
+      "path": "hugo-site/static/sitemap.xml",
+      "bytes": 16485,
+      "gitBlobSha": "5a983749f123f069e7374528739289d76dee75d7"
+    },
+    {
+      "path": "hugo-site/static/video-recipes.html",
+      "bytes": 51454,
+      "gitBlobSha": "979314ade6dac035713a8d26695254408f56ce26"
+    },
+    {
+      "path": "hugo-site/static/video-search.html",
+      "bytes": 9907,
+      "gitBlobSha": "a96f81a65bd71eb6c590c0729f141c04bf650453"
+    },
+    {
+      "path": "i18n/config.json",
+      "bytes": 1294,
+      "gitBlobSha": "a167fedf20788ce91243ed5d8972021664d4fee5"
+    },
+    {
+      "path": "i18n/locales/ar.json",
+      "bytes": 4590,
+      "gitBlobSha": "9b480c83cca5a4373b4997fbb8b169687f373c86"
+    },
+    {
+      "path": "i18n/locales/en.json",
+      "bytes": 3436,
+      "gitBlobSha": "c2c4970e662eba7d18d00c7b70e4d6cde0426ad7"
+    },
+    {
+      "path": "i18n/locales/es.json",
+      "bytes": 3725,
+      "gitBlobSha": "38493e548e2bb687d0d66a1b2460c66531399dc0"
+    },
+    {
+      "path": "i18n/locales/fr.json",
+      "bytes": 3892,
+      "gitBlobSha": "d36e19d4002cf871aff1232fa5e69a7efa92e884"
+    },
+    {
+      "path": "i18n/locales/ru.json",
+      "bytes": 5140,
+      "gitBlobSha": "5ce8cd34461611a0839cd79bc061bc883cac5c4a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 33703,
+      "gitBlobSha": "ad9e7e98cfcd425a0ffcb66e68773049c2217feb"
+    },
+    {
+      "path": "migration/content-manifest.json",
+      "bytes": 117895,
+      "gitBlobSha": "78e0715f35e60431ff898e8541ba3e3cabf56ea9"
+    },
+    {
+      "path": "pages/about.html",
+      "bytes": 1776,
+      "gitBlobSha": "148dadd348b9834997626330c3e60a279e339b50"
+    },
+    {
+      "path": "pages/contact.html",
+      "bytes": 3156,
+      "gitBlobSha": "696f193d59672b3e4e82f1287cfc940dd1d80273"
+    },
+    {
+      "path": "pages/disclaimer.html",
+      "bytes": 1859,
+      "gitBlobSha": "8b252ece4f6be4666ed569b5e79ab8efc4120f1e"
+    },
+    {
+      "path": "pages/privacy-policy.html",
+      "bytes": 2942,
+      "gitBlobSha": "de5830035e8504b59b0013c2c48b46db64bae050"
+    },
+    {
+      "path": "pages/terms.html",
+      "bytes": 2114,
+      "gitBlobSha": "04b2613fba95c094da3c6910045ed5599e243bf7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9722,
+      "gitBlobSha": "4a481b21354c1e140ec22bd55fffcc0e7772917a"
+    },
+    {
+      "path": "recipes.html",
+      "bytes": 35519,
+      "gitBlobSha": "3fe9b07f93b0ec129a309a1ee752dbedc90232a5"
+    },
+    {
+      "path": "recipes/apple-cinnamon-crumble-bars.html",
+      "bytes": 9128,
+      "gitBlobSha": "4c61ee90abc0d5255d158e3c21ab2372ab1f5d58"
+    },
+    {
+      "path": "recipes/avocado-toast.html",
+      "bytes": 6963,
+      "gitBlobSha": "41d1f013724d0db8ed1ef97db5e9e75c59498d4e"
+    },
+    {
+      "path": "recipes/beef-vegetable-stir-fry.html",
+      "bytes": 7790,
+      "gitBlobSha": "4a2b0b255f17c98e02d3fa72e9a062d5b7f0be95"
+    },
+    {
+      "path": "recipes/blueberry-muffins.html",
+      "bytes": 16555,
+      "gitBlobSha": "2c7342095b6a1bf38663320943301760a9e70b7c"
+    },
+    {
+      "path": "recipes/cauliflower-cheese-bake.html",
+      "bytes": 7540,
+      "gitBlobSha": "0e8e0d70030ae86aa0c313165bc0b1d6956a030a"
+    },
+    {
+      "path": "recipes/chicken-broccoli-mash.html",
+      "bytes": 7723,
+      "gitBlobSha": "e472a912908ca518a007946f62be0809509bcbe7"
+    },
+    {
+      "path": "recipes/chicken-curry-rice.html",
+      "bytes": 7959,
+      "gitBlobSha": "bf2cdf46698610f4b3a18cbf185b2996131bded0"
+    },
+    {
+      "path": "recipes/chicken-fried-rice.html",
+      "bytes": 16938,
+      "gitBlobSha": "414c6f001b43332ebd8bc0c2e3186382caf1475f"
+    },
+    {
+      "path": "recipes/chicken-tomato-stew.html",
+      "bytes": 7533,
+      "gitBlobSha": "279dfdf9a56612d7d34955ca6de3583861267d3c"
+    },
+    {
+      "path": "recipes/chocolate-chip-cookies.html",
+      "bytes": 5292,
+      "gitBlobSha": "2f3d8fddc9815243454400b8b942ff75fe1d7390"
+    },
+    {
+      "path": "recipes/classic-pancakes.html",
+      "bytes": 4900,
+      "gitBlobSha": "d1bb97b641f24487d824f85a34b5e1a293645241"
+    },
+    {
+      "path": "recipes/coconut-lime-rice-bowl.html",
+      "bytes": 8989,
+      "gitBlobSha": "4f072c09264f6d25204a71575a42a3f79b61bdc3"
+    },
+    {
+      "path": "recipes/creamy-garlic-chicken.html",
+      "bytes": 5599,
+      "gitBlobSha": "c61b1cacf969cb8ad686622cd8ceebbdd8df9763"
+    },
+    {
+      "path": "recipes/creamy-garlic-parmesan-chicken.html",
+      "bytes": 6673,
+      "gitBlobSha": "aed4d53da9110004f9537d64c5454aa48fe080a3"
+    },
+    {
+      "path": "recipes/creamy-pasta.html",
+      "bytes": 7313,
+      "gitBlobSha": "53c23feae6a0fc796f8ce2711595c13aebac4f08"
+    },
+    {
+      "path": "recipes/creamy-tomato-tortellini-soup.html",
+      "bytes": 16688,
+      "gitBlobSha": "71d4b5dca97c39fd3ccf1a574843b520849395b3"
+    },
+    {
+      "path": "recipes/crispy-baked-chicken-thighs.html",
+      "bytes": 16721,
+      "gitBlobSha": "15bf9f8562747391b5f9769d79d2625973d80e29"
+    },
+    {
+      "path": "recipes/crispy-oven-potato-wedges.html",
+      "bytes": 8600,
+      "gitBlobSha": "6f6d2b7a4ae64a7e89a852fee1800f497bd0d9cf"
+    },
+    {
+      "path": "recipes/easy-chickpea-curry.html",
+      "bytes": 9287,
+      "gitBlobSha": "53e202c3ba93283309b1cc36ba3e682dbe5c09ba"
+    },
+    {
+      "path": "recipes/easy-fudgy-brownies.html",
+      "bytes": 9063,
+      "gitBlobSha": "a64848dc08723fb2b268f3eb08df37e69500d709"
+    },
+    {
+      "path": "recipes/easy-shakshuka.html",
+      "bytes": 16448,
+      "gitBlobSha": "ed8edd17d162cb92f6c400446e6a22126564384b"
+    },
+    {
+      "path": "recipes/fresh-greek-salad.html",
+      "bytes": 5810,
+      "gitBlobSha": "eca6ba8516535758f1cff65d0139f07cf9e68e0d"
+    },
+    {
+      "path": "recipes/garlic-butter-pasta.html",
+      "bytes": 8944,
+      "gitBlobSha": "96280465765a900740bdf0dfc61b879b2b20f8b6"
+    },
+    {
+      "path": "recipes/ground-beef-tacos.html",
+      "bytes": 16657,
+      "gitBlobSha": "f4d2958cf4f2d1ea5e3d6f81a5bca9b3e5d82928"
+    },
+    {
+      "path": "recipes/homemade-margherita-pizza.html",
+      "bytes": 5993,
+      "gitBlobSha": "0e3f5f88792cbedba4ebf62f609c919ae7ce50d5"
+    },
+    {
+      "path": "recipes/honey-mustard-roasted-carrots.html",
+      "bytes": 8862,
+      "gitBlobSha": "7d9c2f57dd2997fa2350634dbc8fdecce81e4749"
+    },
+    {
+      "path": "recipes/index.html",
+      "bytes": 33161,
+      "gitBlobSha": "b260085ef8c63df70e2d97345cb954ef647a97f7"
+    },
+    {
+      "path": "recipes/juicy-baked-chicken-breast.html",
+      "bytes": 8864,
+      "gitBlobSha": "345459dca717cf6fa5ae2d798048107c4cbf0962"
+    },
+    {
+      "path": "recipes/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16794,
+      "gitBlobSha": "97054b56c2de9c173d75553dfc5943fa8429b44f"
+    },
+    {
+      "path": "recipes/lemon-herb-lentil-salad.html",
+      "bytes": 9036,
+      "gitBlobSha": "1567398f0e6cf4a7448c159ceb64a7a096da68f8"
+    },
+    {
+      "path": "recipes/lemon-ricotta-gnocchi.html",
+      "bytes": 9117,
+      "gitBlobSha": "1716126b34491cb5d8ac9991ae9257fa70fc4642"
+    },
+    {
+      "path": "recipes/marry-me-chicken.html",
+      "bytes": 17432,
+      "gitBlobSha": "d3bc4f7e93b4fc4f48fd6cffde6d1226f0762fd8"
+    },
+    {
+      "path": "recipes/marry-me-chickpeas.html",
+      "bytes": 17849,
+      "gitBlobSha": "6dc5532db8b0cc5072566b89dfb9ee539ff5d749"
+    },
+    {
+      "path": "recipes/mediterranean-pasta.html",
+      "bytes": 5056,
+      "gitBlobSha": "03bb08925179f038a5ebe78fa9006d9d37a60f12"
+    },
+    {
+      "path": "recipes/miso-glazed-salmon.html",
+      "bytes": 8868,
+      "gitBlobSha": "34b470488f24d4959d4e6a543c2f81c7554a729c"
+    },
+    {
+      "path": "recipes/moist-banana-bread.html",
+      "bytes": 16739,
+      "gitBlobSha": "857993be22d641a7d39dbd94b527896a97dbcf3d"
+    },
+    {
+      "path": "recipes/mushroom-barley-soup.html",
+      "bytes": 8960,
+      "gitBlobSha": "3595da266adf4bc68666aa2156879f9b083c21e6"
+    },
+    {
+      "path": "recipes/no-bake-chocolate-oat-bars.html",
+      "bytes": 8437,
+      "gitBlobSha": "508e60f715c374d5d8ef4bc6490366d8d7cb392a"
+    },
+    {
+      "path": "recipes/one-pot-chicken-orzo.html",
+      "bytes": 17570,
+      "gitBlobSha": "c45cb1bbcef9a7cc9dffea85ea7f5c9f49bbbd04"
+    },
+    {
+      "path": "recipes/overnight-oats.html",
+      "bytes": 8098,
+      "gitBlobSha": "658299e3f213326078c606ad8c8a984142b2913a"
+    },
+    {
+      "path": "recipes/pear-walnut-oatmeal.html",
+      "bytes": 8559,
+      "gitBlobSha": "cdf6ebb571773742b15f4dd4725adf9a0afa7346"
+    },
+    {
+      "path": "recipes/recipe-template.html",
+      "bytes": 1665,
+      "gitBlobSha": "12ae059c0367a846dc93a919b3619c60324f5ed3"
+    },
+    {
+      "path": "recipes/roasted-chickpea-bowl.html",
+      "bytes": 8975,
+      "gitBlobSha": "fb9e888217db3d68760b7822dd194fce9a58f2a1"
+    },
+    {
+      "path": "recipes/roasted-red-pepper-hummus.html",
+      "bytes": 8722,
+      "gitBlobSha": "24700b976dc2797487eadf2b2b1567fcbe5afd00"
+    },
+    {
+      "path": "recipes/roasted-vegetable-salad.html",
+      "bytes": 7708,
+      "gitBlobSha": "91359528582a431e731693344274aaaae30a6c20"
+    },
+    {
+      "path": "recipes/scrambled-eggs-on-toast.html",
+      "bytes": 8746,
+      "gitBlobSha": "09ce720c72e86831de7a991e8f1664cdaf494d9a"
+    },
+    {
+      "path": "recipes/sesame-tofu-lettuce-wraps.html",
+      "bytes": 9106,
+      "gitBlobSha": "d779d856acf40223bc4551f2069e9541fb295893"
+    },
+    {
+      "path": "recipes/spaghetti-pasta.html",
+      "bytes": 7656,
+      "gitBlobSha": "9fe52a11db720eeff46bae3d2ee404c3859af3b8"
+    },
+    {
+      "path": "recipes/stuffed-bell-peppers.html",
+      "bytes": 7754,
+      "gitBlobSha": "53d8eb34ecbd19cbe8a994efeb9623349b7a8c74"
+    },
+    {
+      "path": "recipes/tomato-pasta-soup.html",
+      "bytes": 7416,
+      "gitBlobSha": "b5ea61825890a0f361b9dfd9da286b170ddb4145"
+    },
+    {
+      "path": "recipes/turkey-spinach-meatballs.html",
+      "bytes": 8904,
+      "gitBlobSha": "dea4e1fe64c8641f058f6f8c6f5a748faac56aaf"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 69,
+      "gitBlobSha": "1a6afa4131549e9f1f5ff441d2ee06e8bfda2cf5"
+    },
+    {
+      "path": "ru/article/apple-cinnamon-crumble-bars.html",
+      "bytes": 14500,
+      "gitBlobSha": "d0feecd86703a14f31c4b18566a10e43f006fb19"
+    },
+    {
+      "path": "ru/article/avocado-toast.html",
+      "bytes": 12194,
+      "gitBlobSha": "204b76f7927102bc2c533f715903622a63b6018b"
+    },
+    {
+      "path": "ru/article/beef-vegetable-stir-fry.html",
+      "bytes": 12707,
+      "gitBlobSha": "361201b32da8f12350e68610556165c5563d3c5d"
+    },
+    {
+      "path": "ru/article/blueberry-muffins.html",
+      "bytes": 16242,
+      "gitBlobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+    },
+    {
+      "path": "ru/article/cauliflower-cheese-bake.html",
+      "bytes": 7209,
+      "gitBlobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+    },
+    {
+      "path": "ru/article/chicken-broccoli-mash.html",
+      "bytes": 7398,
+      "gitBlobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+    },
+    {
+      "path": "ru/article/chicken-curry-rice.html",
+      "bytes": 12438,
+      "gitBlobSha": "0e26395fad8bfa5b78b194404b9f5ea08eab59b4"
+    },
+    {
+      "path": "ru/article/chicken-fried-rice.html",
+      "bytes": 16557,
+      "gitBlobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+    },
+    {
+      "path": "ru/article/chicken-tomato-stew.html",
+      "bytes": 7214,
+      "gitBlobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+    },
+    {
+      "path": "ru/article/chocolate-chip-cookies.html",
+      "bytes": 6408,
+      "gitBlobSha": "eeed3435798127eb7cce376f5d9be6b509e0956d"
+    },
+    {
+      "path": "ru/article/classic-pancakes.html",
+      "bytes": 6059,
+      "gitBlobSha": "112ac894145ec3fb48f8460cdbce17d1a11bdaf3"
+    },
+    {
+      "path": "ru/article/coconut-lime-rice-bowl.html",
+      "bytes": 7348,
+      "gitBlobSha": "7d4ec67cbb03cd230ae2078b191d0263a10b35aa"
+    },
+    {
+      "path": "ru/article/creamy-garlic-chicken.html",
+      "bytes": 6911,
+      "gitBlobSha": "01b969cf6859daa97bf81197d7088eaad2cd706a"
+    },
+    {
+      "path": "ru/article/creamy-garlic-parmesan-chicken.html",
+      "bytes": 7201,
+      "gitBlobSha": "1f11716651c2ded569dd89c4e6523ba40acd2073"
+    },
+    {
+      "path": "ru/article/creamy-pasta.html",
+      "bytes": 7015,
+      "gitBlobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+    },
+    {
+      "path": "ru/article/creamy-tomato-tortellini-soup.html",
+      "bytes": 16339,
+      "gitBlobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+    },
+    {
+      "path": "ru/article/crispy-baked-chicken-thighs.html",
+      "bytes": 16378,
+      "gitBlobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+    },
+    {
+      "path": "ru/article/crispy-oven-potato-wedges.html",
+      "bytes": 8263,
+      "gitBlobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+    },
+    {
+      "path": "ru/article/easy-chickpea-curry.html",
+      "bytes": 8903,
+      "gitBlobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+    },
+    {
+      "path": "ru/article/easy-fudgy-brownies.html",
+      "bytes": 8744,
+      "gitBlobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+    },
+    {
+      "path": "ru/article/easy-shakshuka.html",
+      "bytes": 16079,
+      "gitBlobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+    },
+    {
+      "path": "ru/article/fresh-greek-salad.html",
+      "bytes": 7926,
+      "gitBlobSha": "5042ad5f8f86fb4ea91e976554be87ec083fc72b"
+    },
+    {
+      "path": "ru/article/garlic-butter-pasta.html",
+      "bytes": 14825,
+      "gitBlobSha": "847e84dbb6f14b105fed2cd3864bd08368c0100d"
+    },
+    {
+      "path": "ru/article/ground-beef-tacos.html",
+      "bytes": 16279,
+      "gitBlobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+    },
+    {
+      "path": "ru/article/homemade-margherita-pizza.html",
+      "bytes": 8092,
+      "gitBlobSha": "632a4ff11029b8ee7dc9e17488602fc001a2cb86"
+    },
+    {
+      "path": "ru/article/honey-mustard-roasted-carrots.html",
+      "bytes": 7251,
+      "gitBlobSha": "339087c66aa8c34a90fffcca3d16ad8d13b7e7b0"
+    },
+    {
+      "path": "ru/article/juicy-baked-chicken-breast.html",
+      "bytes": 8524,
+      "gitBlobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+    },
+    {
+      "path": "ru/article/lemon-garlic-shrimp-pasta.html",
+      "bytes": 16457,
+      "gitBlobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+    },
+    {
+      "path": "ru/article/lemon-herb-lentil-salad.html",
+      "bytes": 8705,
+      "gitBlobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+    },
+    {
+      "path": "ru/article/lemon-ricotta-gnocchi.html",
+      "bytes": 7682,
+      "gitBlobSha": "df41a157337828dffb6e8e1056a6f1e0c1d599a3"
+    },
+    {
+      "path": "ru/article/marry-me-chicken.html",
+      "bytes": 17057,
+      "gitBlobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+    },
+    {
+      "path": "ru/article/mediterranean-pasta.html",
+      "bytes": 8682,
+      "gitBlobSha": "7e5c24af26ff2da4904b4c921ca1ab524e446979"
+    },
+    {
+      "path": "ru/article/miso-glazed-salmon.html",
+      "bytes": 7719,
+      "gitBlobSha": "e1066b12926ded3cd8841f3cad04ae820016f9ea"
+    },
+    {
+      "path": "ru/article/moist-banana-bread.html",
+      "bytes": 16361,
+      "gitBlobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+    },
+    {
+      "path": "ru/article/mushroom-barley-soup.html",
+      "bytes": 7284,
+      "gitBlobSha": "8297065778eaa31162f4215245deb1130913febe"
+    },
+    {
+      "path": "ru/article/no-bake-chocolate-oat-bars.html",
+      "bytes": 8097,
+      "gitBlobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+    },
+    {
+      "path": "ru/article/one-pot-chicken-orzo.html",
+      "bytes": 17248,
+      "gitBlobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+    },
+    {
+      "path": "ru/article/overnight-oats.html",
+      "bytes": 12185,
+      "gitBlobSha": "7d942e5304959669da1deee7d1b8554537dc884e"
+    },
+    {
+      "path": "ru/article/pear-walnut-oatmeal.html",
+      "bytes": 7024,
+      "gitBlobSha": "04ce2852f6911e7da7dec8b0ea51414cdecef289"
+    },
+    {
+      "path": "ru/article/roasted-chickpea-bowl.html",
+      "bytes": 8650,
+      "gitBlobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+    },
+    {
+      "path": "ru/article/roasted-red-pepper-hummus.html",
+      "bytes": 7269,
+      "gitBlobSha": "9a15f455747f5abad910000497b8c2a72481d0ff"
+    },
+    {
+      "path": "ru/article/roasted-vegetable-salad.html",
+      "bytes": 7377,
+      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+    },
+    {
+      "path": "ru/article/scrambled-eggs-on-toast.html",
+      "bytes": 8415,
+      "gitBlobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+    },
+    {
+      "path": "ru/article/sesame-tofu-lettuce-wraps.html",
+      "bytes": 7294,
+      "gitBlobSha": "ea08d6abb096d58fdca214ad71fe7cd07bfd6593"
+    },
+    {
+      "path": "ru/article/spaghetti-pasta.html",
+      "bytes": 7349,
+      "gitBlobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+    },
+    {
+      "path": "ru/article/stuffed-bell-peppers.html",
+      "bytes": 7370,
+      "gitBlobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+    },
+    {
+      "path": "ru/article/tomato-pasta-soup.html",
+      "bytes": 7103,
+      "gitBlobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+    },
+    {
+      "path": "ru/article/turkey-spinach-meatballs.html",
+      "bytes": 7376,
+      "gitBlobSha": "c1f2cbcaf109b105d3bfe3c242d4c3361649fdfa"
+    },
+    {
+      "path": "ru/index.html",
+      "bytes": 3860,
+      "gitBlobSha": "72677c6282d9379ff6f838ddbc1b3318e380a8d9"
+    },
+    {
+      "path": "ru/pages/about.html",
+      "bytes": 3240,
+      "gitBlobSha": "108e7eafc0d9760af451bc570bdafbdbcd576322"
+    },
+    {
+      "path": "ru/pages/contact.html",
+      "bytes": 3558,
+      "gitBlobSha": "afd7c978cc33e1fd540481db4a669baa8c63e970"
+    },
+    {
+      "path": "ru/pages/disclaimer.html",
+      "bytes": 3394,
+      "gitBlobSha": "c8c2803a2b472f689babf08afd035591ae6fcf13"
+    },
+    {
+      "path": "ru/pages/privacy-policy.html",
+      "bytes": 4884,
+      "gitBlobSha": "9453e93df7009f0e29d35b643024b6933a31a734"
+    },
+    {
+      "path": "ru/pages/terms.html",
+      "bytes": 3705,
+      "gitBlobSha": "2490e7c01c06bd81e727844d0a81637967c6a2a9"
+    },
+    {
+      "path": "ru/recipes.html",
+      "bytes": 4429,
+      "gitBlobSha": "a2b40ee8e431396ddabb14e468ad0f5ef6b78fcd"
+    },
+    {
+      "path": "scripts/add-seo-css.py",
+      "bytes": 556,
+      "gitBlobSha": "54db7ce0b5025ba02166ac6211f09e70cb8b2c8d"
+    },
+    {
+      "path": "scripts/apply-author-attribution.py",
+      "bytes": 3560,
+      "gitBlobSha": "ec4a5643845f5fad6d45f6c600a33088d453516a"
+    },
+    {
+      "path": "scripts/apply-github-pages-project-path.py",
+      "bytes": 11815,
+      "gitBlobSha": "e8e8013f814c1d8ce2c039c8c5b9dfee366df1e3"
+    },
+    {
+      "path": "scripts/audit-i18n-content.py",
+      "bytes": 10059,
+      "gitBlobSha": "33782de8ac72bfc8415cad6b027a20850015a255"
+    },
+    {
+      "path": "scripts/enhance-recipe-schema.py",
+      "bytes": 8431,
+      "gitBlobSha": "7bcde458a2aa86c899fcad5767d7c2a25eab2dbc"
+    },
+    {
+      "path": "scripts/generate_recipe_image.py",
+      "bytes": 9862,
+      "gitBlobSha": "d5f93e0da53ffd9ad8de3c50bdc4142209615be3"
+    },
+    {
+      "path": "scripts/generate-responsive-images.mjs",
+      "bytes": 918,
+      "gitBlobSha": "80172e4387de65479c37164af46645c0e4ec455d"
+    },
+    {
+      "path": "scripts/import-public-domain-recipe-photos.py",
+      "bytes": 7914,
+      "gitBlobSha": "864b40bbb0eb097ea407c976112d2e321f110218"
+    },
+    {
+      "path": "scripts/optimize-responsive-images.py",
+      "bytes": 9389,
+      "gitBlobSha": "6551ba8090395eb22b9abde5e4b790b4e9b67f07"
+    },
+    {
+      "path": "scripts/seo_audit.py",
+      "bytes": 8257,
+      "gitBlobSha": "159e83276dbb5aae6efbb63e690653866edd0707"
+    },
+    {
+      "path": "scripts/seo-build-v2.py",
+      "bytes": 10017,
+      "gitBlobSha": "5bc5fa46953b8a5fc518a4348d1fe5094e2fd974"
+    },
+    {
+      "path": "scripts/seo-build.py",
+      "bytes": 13176,
+      "gitBlobSha": "f0767cf7fd4f1ca61c7df2f9c4eba5fa2719f2b4"
+    },
+    {
+      "path": "scripts/seo-description-fix.py",
+      "bytes": 1766,
+      "gitBlobSha": "96634331816b4c18817cc6143f0f7f6961de8660"
+    },
+    {
+      "path": "scripts/seo-geo-keywords.py",
+      "bytes": 12682,
+      "gitBlobSha": "a0aa0d9dbc695a457df1da112c359e4c130b6a93"
+    },
+    {
+      "path": "scripts/seo-pipeline.version",
+      "bytes": 40,
+      "gitBlobSha": "9522e53513ae34508760b208f5ac6b0dc82087c3"
+    },
+    {
+      "path": "scripts/site-verification.py",
+      "bytes": 1572,
+      "gitBlobSha": "18df725b7fc3dbf10a18bffe08996011b9c7f52d"
+    },
+    {
+      "path": "scripts/sync-site-to-hugo.py",
+      "bytes": 1970,
+      "gitBlobSha": "b1e9d05189d7ff8e4519d86bec675869fc27f5f5"
+    },
+    {
+      "path": "scripts/validate-hugo-preview-links.py",
+      "bytes": 3805,
+      "gitBlobSha": "a22f56ba34f9ecd1bfc033e11fdbbd739ab2812c"
+    },
+    {
+      "path": "scripts/validate-i18n.py",
+      "bytes": 11717,
+      "gitBlobSha": "2f26e082829ebe6afef8f7a905acb19026660245"
+    },
+    {
+      "path": "scripts/validate-recipe-structured-data.py",
+      "bytes": 9681,
+      "gitBlobSha": "2906dfc9bad16047ce88c0c545b4fb044da754de"
+    },
+    {
+      "path": "SEO_AUDIT.md",
+      "bytes": 7155,
+      "gitBlobSha": "87df80b89846e129a9642192b56ce6ea3f06a773"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 16485,
+      "gitBlobSha": "3726f05c9d26c1e3885912da42ca217d6e9ad6f2"
+    },
+    {
+      "path": "supabase/schema.sql",
+      "bytes": 3235,
+      "gitBlobSha": "1a9a85604cf7b5c88546a18d5c233e75f8be0ef5"
+    },
+    {
+      "path": "video-recipes.html",
+      "bytes": 51454,
+      "gitBlobSha": "979314ade6dac035713a8d26695254408f56ce26"
+    },
+    {
+      "path": "video-search.html",
+      "bytes": 9907,
+      "gitBlobSha": "a96f81a65bd71eb6c590c0729f141c04bf650453"
+    }
+  ]
+}

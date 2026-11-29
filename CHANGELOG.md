@@ -63,3 +63,13 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Deferred
 - No Astro source was found in the repository or reviewed branches. Per owner direction, Astro discovery is skipped; no Astro project is fabricated and no Astro/Hugo switcher is claimed.
 - Native Hugo layouts are available on the isolated noindex review surface. Replacing original route HTML with fully native layouts remains a separate visual/functional parity task.
+
+## 2026-11-29 — Phase 2 architecture baseline
+
+- Started the Hugo-only production architecture work on `migration/phase-2-architecture-baseline`; `main` and the live deployment were not modified.
+- Recorded a fresh immutable baseline at `6859d4efe5f4f79c86a0016283b6d4b01053bfc0`: 1015 tracked files and 575 HTML documents.
+- Added a complete route compatibility map for all 575 HTML documents. Each mapped Hugo permalink preserves the current public path.
+- Added the Hugo architecture contract covering content models, five locales, RTL, taxonomies, video metadata, protected SEO/ad/analytics assets, consent gates, and rollback rules.
+- Added a baseline validator that checks Git blob SHA-1 values against the working tree. It is intended to detect accidental edits or deletions before native route migration.
+- No existing recipe, video, page, asset, verification, SEO, analytics, or advertising file was modified or deleted in this phase.
+- Hugo configuration and production workflow are intentionally unchanged until the baseline and migration contracts are reviewed and validated.

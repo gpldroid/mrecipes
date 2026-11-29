@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "MRecipes",
+    "domain": "https://mrecipes.online/",
+    "repository": "gpldroid/mrecipes",
+    "productionEngine": "Hugo",
+    "productionBranch": "main",
+    "deployment": "GitHub Pages"
+  },
+  "decisions": {
+    "singleProductionEngine": "Hugo builds and deploys the only production artifact.",
+    "transition": "Incremental page-by-page migration. Existing HTML is a read-only compatibility source until the corresponding native Hugo page passes parity and regression gates.",
+    "noParallelDeployment": "Do not introduce a second production engine or deploy a second site.",
+    "rollback": "Each migration batch must be independently revertible; preserve the pre-migration source and CI route-parity evidence."
+  },
+  "directories": {
+    "hugoProject": "hugo-site/",
+    "hugoConfig": "hugo-site/hugo.toml",
+    "content": "hugo-site/content/",
+    "data": "hugo-site/data/",
+    "layouts": "hugo-site/layouts/",
+    "static": "hugo-site/static/",
+    "translations": "i18n/",
+    "sourceSnapshot": "Existing root-level public directories and files remain authoritative migration inputs until each route is accepted.",
+    "migrationMetadata": "migration/"
+  },
+  "locales": {
+    "default": "en",
+    "supported": [
+      "en",
+      "ar",
+      "fr",
+      "es",
+      "ru"
+    ],
+    "rtl": [
+      "ar"
+    ],
+    "routePolicy": "Keep every current public path exactly as recorded in migration/phase-2-route-map.json.",
+    "languageSwitching": "Only link to a translated counterpart when the counterpart is explicitly mapped; retain current route behavior until Hugo language mapping is verified."
+  },
+  "contentModels": {
+    "recipe": {
+      "required": [
+        "locale",
+        "slug",
+        "originalPath",
+        "name"
+      ],
+      "optional": [
+        "description",
+        "image",
+        "author",
+        "datePublished",
+        "dateModified",
+        "prepTime",
+        "cookTime",
+        "totalTime",
+        "recipeYield",
+        "recipeCategory",
+        "recipeCuisine",
+        "keywords",
+        "recipeIngredient",
+        "recipeInstructions",
+        "nutrition",
+        "aggregateRating",
+        "video",
+        "inLanguage"
+      ],
+      "normalization": "Ingredients are ordered strings; instructions are ordered HowToStep records; omit unknown optional fields rather than inventing values."
+    },
+    "page": {
+      "required": [
+        "locale",
+        "slug",
+        "originalPath",
+        "title"
+      ],
+      "types": [
+        "about",
+        "contact",
+        "privacy-policy",
+        "terms",
+        "disclaimer",
+        "other"
+      ]
+    },
+    "video": {
+      "required": [
+        "idOrSourceUrl",
+        "title"
+      ],
+      "optional": [
+        "description",
+        "thumbnail",
+        "embedUrl",
+        "contentUrl",
+        "publisher",
+        "uploadDate",
+        "duration",
+        "associatedRecipe",
+        "locale"
+      ],
+      "normalization": "Preserve existing provider identifiers, embeds, thumbnails and metadata. Never fabricate metadata."
+    },
+    "taxonomy": {
+      "planned": [
+        "categories",
+        "tags",
+        "cuisines"
+      ],
+      "rule": "Enable Hugo taxonomy output only after a source inventory and validated term-to-content mapping exist. Do not infer cuisine from a recipe title."
+    }
+  },
+  "routePolicy": {
+    "authoritativeMap": "migration/phase-2-route-map.json",
+    "preserveExtensions": true,
+    "preserveLocalePrefixes": true,
+    "preserveSlugs": true,
+    "preserveTrailingSlashSemantics": true,
+    "redirects": "Add explicit redirects only for owner-approved route changes; no route changes are part of Phase 2."
+  },
+  "protectedAssets": {
+    "preservePaths": [
+      "ads.txt",
+      "robots.txt",
+      "sitemap.xml",
+      "CNAME",
+      "googledd5a51d8de510678.html"
+    ],
+    "adsense": "Preserve ads.txt, publisher ID, ad slot IDs, loader behavior, and consent-gated marketing category.",
+    "analytics": "Preserve GA4 measurement ID and consent-gated analytics behavior/Consent Mode.",
+    "searchConsole": "Preserve the verification HTML and existing meta verification injection path; secrets remain in GitHub Secrets.",
+    "sitemap": "Preserve sitemap generation, canonical host, locale alternates, and exclude verification artifacts where currently required.",
+    "robots": "Preserve existing robots.txt behavior until the Hugo replacement is proven equivalent.",
+    "domain": "Preserve CNAME and custom-domain configuration."
+  },
+  "sensitiveRuntime": {
+    "consent": "No analytics or advertising code may execute before the corresponding user consent state permits it.",
+    "credentials": "Never commit API keys, verification tokens, or generated secrets.",
+    "thirdParty": "Preserve YouTube integration and optional backend fallbacks; native static reading must not depend on optional services."
+  },
+  "acceptanceGates": [
+    "All baseline tracked files remain present and byte-identical during Phase 2.",
+    "All 575 HTML source routes have an explicit entry in the route map.",
+    "Every mapped route retains its existing public permalink.",
+    "All five locales remain represented; Arabic direction remains RTL.",
+    "ads.txt, robots.txt, sitemap.xml, CNAME, and Search Console verification file remain byte-identical.",
+    "No production deployment or modification of main occurs in Phase 2."
+  ]
+}
