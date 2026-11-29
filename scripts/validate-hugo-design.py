@@ -25,6 +25,26 @@ class Stylesheets(HTMLParser):
         if "stylesheet" in rel and (href == ASSET or href == ASSET.lstrip("/") or href.endswith(ASSET)):
             self.matches.append(values.get("href", ""))
 
+
+class SharedShell(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.header_roots = 0
+        self.footer_roots = 0
+        self.headers = 0
+        self.footers = 0
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        classes = set(values.get("class", "").split())
+        if "data-site-header" in values:
+            self.header_roots += 1
+        if "data-site-footer" in values:
+            self.footer_roots += 1
+        if tag.lower() == "header" and "site-header" in classes:
+            self.headers += 1
+        if tag.lower() == "footer" and "site-footer" in classes:
+            self.footers += 1
+
 def output_path(site: Path, route: str) -> Path:
     target = site / route.lstrip("/")
     if route.endswith("/") or target.is_dir():
@@ -36,6 +56,9 @@ def self_test() -> None:
         parser = Stylesheets()
         parser.feed(f'<html><head><link rel="stylesheet" href="{href}?v=test"></head></html>')
         assert len(parser.matches) == expected
+    shell = SharedShell()
+    shell.feed('<div data-site-header><header class="site-header"></header></div><div data-site-footer><footer class="site-footer"></footer></div>')
+    assert (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) == (1, 1, 1, 1)
     print("Hugo design validator self-test passed.")
 
 def inject(site: Path, pages: list[dict]) -> int:
@@ -93,10 +116,15 @@ def validate(site: Path, pages: list[dict]) -> int:
         if not target.is_file():
             errors.append(f"{route}: Hugo output is missing")
             continue
+        html = target.read_text(encoding="utf-8")
         parser = Stylesheets()
-        parser.feed(target.read_text(encoding="utf-8"))
+        parser.feed(html)
         if len(parser.matches) != 1:
             errors.append(f"{route}: expected exactly one unified design stylesheet, found {len(parser.matches)}")
+        shell = SharedShell()
+        shell.feed(html)
+        if (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) != (1, 1, 1, 1):
+            errors.append(f"{route}: expected one Hugo-rendered header/footer shell; found roots={shell.header_roots}/{shell.footer_roots}, elements={shell.headers}/{shell.footers}")
         checked += 1
     if errors:
         print("\n".join("ERROR: " + item for item in errors))
