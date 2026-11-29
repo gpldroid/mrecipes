@@ -1,0 +1,99 @@
+{{- $lang := .Params.language | default "en" -}}
+{{- $prefix := cond (eq $lang "en") "" (printf "/%s" $lang) -}}
+{{- $home := cond (eq $lang "en") "/" (printf "%s/" $prefix) -}}
+{{- $recipes := cond (eq $lang "en") "/recipes.html" (printf "%s/recipes.html" $prefix) -}}
+{{- $about := printf "%s/pages/about.html" $prefix -}}
+{{- $contact := printf "%s/pages/contact.html" $prefix -}}
+{{- $path := .RelPermalink -}}
+{{- $slug := "" -}}
+{{- if findRE "^/recipes/[^/]+\\.html$" $path -}}
+  {{- $slug = replaceRE "^/recipes/([^/]+)\\.html$" "$1" $path -}}
+{{- else if findRE "^/(ar|es|fr|ru)/article/[^/]+\\.html$" $path -}}
+  {{- $slug = replaceRE "^/(ar|es|fr|ru)/article/([^/]+)\\.html$" "$2" $path -}}
+{{- end -}}
+{{- $pageSlug := "" -}}
+{{- if findRE "^/pages/[^/]+\\.html$" $path -}}
+  {{- $pageSlug = replaceRE "^/pages/([^/]+)\\.html$" "$1" $path -}}
+{{- else if findRE "^/(ar|es|fr|ru)/pages/[^/]+\\.html$" $path -}}
+  {{- $pageSlug = replaceRE "^/(ar|es|fr|ru)/pages/([^/]+)\\.html$" "$2" $path -}}
+{{- end -}}
+{{- $labels := dict
+  "en" (dict "home" "Home" "recipes" "Recipes" "videos" "Video Recipes" "about" "About" "contact" "Contact" "skip" "Skip to content" "nav" "Main navigation" "search" "Search recipes" "placeholder" "Find a recipe…" "language" "Language" "openLanguage" "Open language selector" "browseAll" "Browse all recipes" "byMeal" "By meal" "byType" "By dish type" "byDiet" "By diet" "byTime" "By prep time" "breakfast" "Breakfast" "lunch" "Lunch" "dinner" "Dinner" "snacks" "Snacks" "soup" "Soups" "salad" "Salads" "pasta" "Pasta" "dessert" "Desserts" "vegetarian" "Vegetarian" "plantBased" "Plant-based" "under15" "Under 15 minutes" "under30" "30 minutes or less" "openRecipes" "Open recipe categories")
+  "ar" (dict "home" "الرئيسية" "recipes" "الوصفات" "videos" "وصفات بالفيديو" "about" "من نحن" "contact" "اتصل بنا" "skip" "تجاوز إلى المحتوى" "nav" "التنقل الرئيسي" "search" "بحث عن وصفة" "placeholder" "ابحث عن وصفة…" "language" "اللغة" "openLanguage" "فتح اختيار اللغة" "browseAll" "تصفح جميع الوصفات" "byMeal" "حسب الوجبة" "byType" "حسب نوع الطبق" "byDiet" "حسب النظام الغذائي" "byTime" "حسب وقت التحضير" "breakfast" "الفطور" "lunch" "الغداء" "dinner" "العشاء" "snacks" "وجبات خفيفة" "soup" "الشوربات" "salad" "السلطات" "pasta" "المعكرونة" "dessert" "الحلويات" "vegetarian" "نباتي" "plantBased" "نباتي بالكامل" "under15" "أقل من 15 دقيقة" "under30" "30 دقيقة أو أقل" "openRecipes" "فتح تصنيفات الوصفات")
+  "es" (dict "home" "Inicio" "recipes" "Recetas" "videos" "Recetas en vídeo" "about" "Nosotros" "contact" "Contacto" "skip" "Saltar al contenido" "nav" "Navegación principal" "search" "Buscar recetas" "placeholder" "Buscar una receta…" "language" "Idioma" "openLanguage" "Abrir selector de idioma" "browseAll" "Ver todas las recetas" "byMeal" "Por comida" "byType" "Por tipo de plato" "byDiet" "Por dieta" "byTime" "Por tiempo de preparación" "breakfast" "Desayuno" "lunch" "Almuerzo" "dinner" "Cena" "snacks" "Aperitivos" "soup" "Sopas" "salad" "Ensaladas" "pasta" "Pasta" "dessert" "Postres" "vegetarian" "Vegetariano" "plantBased" "Basado en plantas" "under15" "Menos de 15 minutos" "under30" "30 minutos o menos" "openRecipes" "Abrir categorías de recetas")
+  "fr" (dict "home" "Accueil" "recipes" "Recettes" "videos" "Recettes vidéo" "about" "À propos" "contact" "Contact" "skip" "Aller au contenu" "nav" "Navigation principale" "search" "Rechercher des recettes" "placeholder" "Rechercher une recette…" "language" "Langue" "openLanguage" "Ouvrir le sélecteur de langue" "browseAll" "Toutes les recettes" "byMeal" "Par repas" "byType" "Par type de plat" "byDiet" "Par régime" "byTime" "Par temps de préparation" "breakfast" "Petit-déjeuner" "lunch" "Déjeuner" "dinner" "Dîner" "snacks" "En-cas" "soup" "Soupes" "salad" "Salades" "pasta" "Pâtes" "dessert" "Desserts" "vegetarian" "Végétarien" "plantBased" "Végétal" "under15" "Moins de 15 minutes" "under30" "30 minutes ou moins" "openRecipes" "Ouvrir les catégories de recettes")
+  "ru" (dict "home" "Главная" "recipes" "Рецепты" "videos" "Видео-рецепты" "about" "О нас" "contact" "Контакты" "skip" "Перейти к содержимому" "nav" "Основная навигация" "search" "Поиск рецептов" "placeholder" "Найти рецепт…" "language" "Язык" "openLanguage" "Открыть выбор языка" "browseAll" "Все рецепты" "byMeal" "По приёму пищи" "byType" "По типу блюда" "byDiet" "По диете" "byTime" "По времени приготовления" "breakfast" "Завтрак" "lunch" "Обед" "dinner" "Ужин" "snacks" "Закуски" "soup" "Супы" "salad" "Салаты" "pasta" "Паста" "dessert" "Десерты" "vegetarian" "Вегетарианское" "plantBased" "Растительное питание" "under15" "Менее 15 минут" "under30" "30 минут или меньше" "openRecipes" "Открыть категории рецептов")
+-}}
+{{- $t := index $labels $lang | default (index $labels "en") -}}
+{{- $videoHref := "/video-recipes.html" -}}
+{{- $recipesActive := or (eq $path $recipes) (hasPrefix $path "/recipes/") (and (ne $prefix "") (hasPrefix $path (printf "%s/article/" $prefix))) -}}
+{{- $videoActive := eq $path $videoHref -}}
+{{- $aboutActive := eq $path $about -}}
+{{- $contactActive := eq $path $contact -}}
+{{- $mealItems := slice (dict "label" $t.breakfast "en" "breakfast" "ar" "فطور") (dict "label" $t.lunch "en" "lunch" "ar" "الغداء") (dict "label" $t.dinner "en" "dinner" "ar" "العشاء") (dict "label" $t.snacks "en" "snack" "ar" "وجبة خفيفة") -}}
+{{- $typeItems := slice (dict "label" $t.soup "en" "soup" "ar" "شوربة") (dict "label" $t.salad "en" "salad" "ar" "سلطة") (dict "label" $t.pasta "en" "pasta" "ar" "pasta") (dict "label" $t.dessert "en" "dessert" "ar" "الحلويات") -}}
+{{- $dietItems := slice (dict "label" $t.vegetarian "en" "vegetarian" "ar" "نباتي") (dict "label" $t.plantBased "en" "plant-based" "ar" "plant-based") -}}
+{{- $timeItems := slice (dict "label" $t.under15 "en" "15 min" "ar" "15 min") (dict "label" $t.under30 "en" "30 min" "ar" "30 min") -}}
+{{- $groups := slice (dict "title" $t.byMeal "items" $mealItems) (dict "title" $t.byType "items" $typeItems) (dict "title" $t.byDiet "items" $dietItems) (dict "title" $t.byTime "items" $timeItems) -}}
+<div data-site-header>
+  <a class="skip-link" href="#main-content">{{ $t.skip }}</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ $home }}" aria-label="MRecipes {{ $t.home }}"><img class="brand-logo" src="/assets/images/mrecipes-logo.svg" alt="" width="184" height="48"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="{{ if eq $lang "ar" }}فتح القائمة{{ else }}Open navigation{{ end }}"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="{{ $t.nav }}">
+        <a href="{{ $home }}"{{ if eq $path $home }} aria-current="page"{{ end }}>{{ $t.home }}</a>
+        <div class="recipes-menu">
+          <button class="recipes-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="recipes-mega-menu" aria-label="{{ $t.openRecipes }}">{{ $t.recipes }}<span class="recipes-chevron" aria-hidden="true">⌄</span></button>
+          <div class="recipes-mega-menu" id="recipes-mega-menu" aria-label="{{ $t.recipes }}">
+            {{- range $group := $groups }}
+              <section class="recipes-menu-group"><h2>{{ $group.title }}</h2><ul>
+                {{- range $item := $group.items }}
+                  {{- $term := $item.en -}}
+                  {{- if eq $lang "ar" }}{{ $term = $item.ar }}{{ end -}}
+                  {{- $menuBase := $recipes -}}
+                  {{- if and (ne $lang "en") (in (slice "pasta" "plant-based" "15 min" "30 min") $term) }}{{ $menuBase = "/recipes.html" }}{{ end -}}
+                  <li><a href="{{ printf "%s?search=%s" $menuBase (urlquery $term) }}">{{ $item.label }}</a></li>
+                {{- end }}
+              </ul></section>
+            {{- end }}
+            <a class="recipes-menu-all" href="{{ $recipes }}">{{ $t.browseAll }}<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a href="{{ $videoHref }}"{{ if $videoActive }} aria-current="page"{{ end }}>{{ $t.videos }}</a>
+        <a href="{{ $about }}"{{ if $aboutActive }} aria-current="page"{{ end }}>{{ $t.about }}</a>
+        <a href="{{ $contact }}"{{ if $contactActive }} aria-current="page"{{ end }}>{{ $t.contact }}</a>
+        <div class="language-menu">
+          <button class="language-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="language-options" aria-label="{{ $t.openLanguage }}" title="{{ $t.language }}"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="language-chevron" aria-hidden="true">⌄</span></button>
+          <div class="language-options" id="language-options" role="menu" aria-label="{{ $t.language }}">
+            {{- $localeHomes := dict "en" "/" "ar" "/ar/" "es" "/es/" "fr" "/fr/" "ru" "/ru/" -}}
+            {{- $localeNames := dict "en" "English" "ar" "العربية" "es" "Español" "fr" "Français" "ru" "Русский" -}}
+            {{- $flags := dict "en" "🇬🇧" "ar" "🇸🇦" "es" "🇪🇸" "fr" "🇫🇷" "ru" "🇷🇺" -}}
+            {{- range $code := slice "en" "ar" "es" "fr" "ru" }}
+              {{- $href := index $localeHomes $code -}}
+              {{- if ne $slug "" }}
+                {{- if eq $code "en" }}{{ $href = printf "/recipes/%s.html" $slug }}{{ else }}{{ $href = printf "/%s/article/%s.html" $code $slug }}{{ end -}}
+              {{- else if ne $pageSlug "" }}
+                {{- if eq $code "en" }}{{ $href = printf "/pages/%s.html" $pageSlug }}{{ else }}{{ $href = printf "/%s/pages/%s.html" $code $pageSlug }}{{ end -}}
+              {{- end }}
+              {{- $current := eq $code $lang -}}
+              <a class="language-option" href="{{ $href }}" lang="{{ $code }}" hreflang="{{ $code }}" aria-label="{{ index $localeNames $code }}" title="{{ index $localeNames $code }}"{{ if $current }} aria-current="true"{{ end }}><span class="language-code">{{ upper $code }}</span><span class="language-flag" aria-hidden="true">{{ index $flags $code }}</span>{{ if $current }}<span class="language-check" aria-hidden="true">✓</span>{{ end }}</a>
+            {{- end }}
+          </div>
+        </div>
+      </nav>
+      <form class="header-search" action="{{ $recipes }}" role="search">
+        <label class="visually-hidden" for="header-search-input">{{ $t.search }}</label>
+        <input id="header-search-input" name="search" type="search" placeholder="{{ $t.placeholder }}" autocomplete="off">
+        <button type="submit" aria-label="{{ $t.search }}">⌕</button>
+      </form>
+    </div>
+  </header>
+  <nav class="mobile-tab-bar" aria-label="{{ $t.nav }}">
+    <a href="{{ $home }}"{{ if eq $path $home }} aria-current="page"{{ end }}><i class="fa-solid fa-house" aria-hidden="true"></i><small>{{ $t.home }}</small></a>
+    <a href="{{ $recipes }}"{{ if $recipesActive }} aria-current="page"{{ end }}><i class="fa-solid fa-utensils" aria-hidden="true"></i><small>{{ $t.recipes }}</small></a>
+    <a href="{{ $videoHref }}"{{ if $videoActive }} aria-current="page"{{ end }}><i class="fa-solid fa-circle-play" aria-hidden="true"></i><small>{{ if eq $lang "ar" }}فيديو{{ else }}Videos{{ end }}</small></a>
+    <a href="{{ $about }}"{{ if $aboutActive }} aria-current="page"{{ end }}><i class="fa-solid fa-circle-info" aria-hidden="true"></i><small>{{ $t.about }}</small></a>
+    <a href="{{ $contact }}"{{ if $contactActive }} aria-current="page"{{ end }}><i class="fa-solid fa-envelope" aria-hidden="true"></i><small>{{ $t.contact }}</small></a>
+  </nav>
+</div>

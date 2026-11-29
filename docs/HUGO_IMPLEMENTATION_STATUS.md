@@ -1,3 +1,14 @@
+## Hugo-native shared site shell — 2026-11-29
+
+- Added reusable localized Hugo partials for the shared header and footer: `site/header.html` and `site/footer.html`.
+- The homepage, native document layout, and native recipe layout now replace the legacy empty header/footer placeholders with server-rendered Hugo markup.
+- Header output includes localized primary navigation, recipe mega-menu, language selector, search form, and mobile tab navigation for EN/AR/FR/ES/RU.
+- Footer output includes localized recipe-category links, information links, privacy-preference entry point, and copyright/author attribution.
+- Updated the existing header/footer JavaScript to enhance the Hugo-rendered markup rather than replacing it. The consent-management runtime remains active and unchanged in behavior.
+- This removes runtime-generated shared header/footer markup from managed production pages; JavaScript remains responsible for interactions only.
+- The existing content-hash, SEO metadata, and route validation gates remain required. A new shell audit checks for exactly one Hugo header and footer on every managed route.
+- Production browser verification is pending; the change is not accepted until the full 281-route shell audit and five-locale browser regression pass.
+
 # MRecipes — Hugo implementation status
 
 ## Visual redesign implementation — 2026-11-29

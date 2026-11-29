@@ -1,3 +1,15 @@
+## [2026-11-29] — Move shared header and footer rendering into Hugo
+
+### Added
+- Added localized Hugo partials for the shared header and footer and applied them to the homepage, document pages, and recipe pages.
+- Moved primary navigation, recipe mega-menu, language selector, search form, mobile tab bar, footer navigation, and category links into server-rendered Hugo markup for all five locales.
+- Changed the existing header/footer JavaScript to bind behavior to server-rendered elements instead of rebuilding and replacing the shared shell.
+- Kept the cookie-consent state, preference controls, analytics/ad consent integration, and existing interaction behavior in the current runtime.
+
+### Validation
+- Extended the all-route design validator to require exactly one Hugo-rendered header and footer on every managed route.
+- Preserve source editorial content, main-content hashes, canonical/hreflang policy, recipe structured data, and public route URLs.
+
 # Changelog
 
 ## [2026-11-29] — Establish unified Hugo visual design system
