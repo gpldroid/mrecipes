@@ -3,8 +3,8 @@
   "generatedAt": "2026-11-29",
   "repository": "gpldroid/mrecipes",
   "baselineCommit": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
-  "baselineTreeSha": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
-  "note": "Immutable Phase 2 source baseline. Git blob SHA-1 values identify exact tracked file contents at baselineCommit; they are not SHA-256 digests.",
+  "baselineTreeSha": "77e4a5b3d81c6f121120922f106db42d06a42d00",
+  "note": "Immutable source baseline at baselineCommit. Git blob SHA-1 values identify exact tracked file contents; the one explicitly documented append-only CHANGELOG.md update is validated separately through allowedChanges.",
   "summary": {
     "trackedFiles": 1015,
     "htmlFiles": 575,
@@ -5150,5 +5150,11 @@
       "bytes": 9907,
       "gitBlobSha": "a96f81a65bd71eb6c590c0729f141c04bf650453"
     }
-  ]
+  ],
+  "allowedChanges": {
+    "CHANGELOG.md": {
+      "expectedGitBlobSha": "3fd83e77b59fb7ac4de53c395e2cedc9268e0fd4",
+      "reason": "Append-only Phase 2 entry documenting the new architecture baseline; all historical changelog content is retained."
+    }
+  }
 }
