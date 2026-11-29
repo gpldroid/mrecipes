@@ -225,3 +225,16 @@ html[dir=rtl] .content-page blockquote{border-inline-start:0;border-inline-end:4
 html[dir=rtl] .sidebar-recipe-card{direction:rtl}
 html[dir=rtl] .latest-slider-controls{margin-inline-start:0;margin-inline-end:auto}
 html[dir=rtl] .brand{letter-spacing:0}
+
+/* Homepage sidebar and newsletter composition. */
+.sidebar-panel{padding:1.15rem;border:1px solid var(--mr-line);border-radius:20px;background:var(--mr-surface);box-shadow:0 7px 24px rgba(28,43,33,.045)}
+.sidebar-heading{display:grid;gap:.25rem;margin-bottom:.9rem}
+.sidebar-heading h2{margin:0;font-size:1.35rem}
+.sidebar-card-list{display:grid;gap:.8rem}
+.sidebar-categories{display:grid;gap:1rem}
+.newsletter{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:clamp(1.5rem,4vw,3rem);border-radius:26px;background:radial-gradient(circle at 90% 10%,rgba(216,173,105,.22),transparent 30%),linear-gradient(120deg,#173b2d,#345c42);box-shadow:0 20px 55px rgba(22,56,44,.16);color:#fff}
+.newsletter h2{margin:0 0 .5rem;color:#fff}
+.newsletter p{margin:0;color:rgba(255,255,255,.78)}
+.newsletter .button-light{background:#f4e7cc;color:#234a37;border:0;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.newsletter .button-light:hover{background:#fff;color:#173b2d}
+@media(max-width:760px){.newsletter{align-items:flex-start;flex-direction:column}.newsletter .button{width:100%}}
