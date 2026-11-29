@@ -55,7 +55,7 @@ p{color:inherit}
 .hero-panel .button{margin-top:.8rem;background:var(--mr-paprika);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px rgba(0,0,0,.16);padding:.9rem 1.45rem}
 .hero-panel .button:hover{background:#bd583d;transform:translateY(-2px)}
 .hero-art{position:relative;z-index:1;min-height:18rem}
-.hero-plate{width:min(24rem,88%);filter:saturate(1.08);box-shadow:0 32px 70px rgba(0,0,0,.28),inset 0 0 0 10px rgba(255,255,255,.35);transform:rotate(-9deg)}
+.hero-plate{width:min(24rem,88%);background:url('/assets/images/recipehub/chicken-dinner-plate.webp') center/cover no-repeat;border:10px solid rgba(255,255,255,.82);filter:saturate(1.08);box-shadow:0 32px 70px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.45);transform:rotate(-9deg)}
 .hero-plate:after{color:#f0c47d;text-shadow:0 8px 20px rgba(0,0,0,.25)}
 .section{padding:2rem 0 clamp(3.5rem,7vw,6rem)}
 .section-heading{align-items:end;margin-bottom:1.8rem}
