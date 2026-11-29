@@ -1,7 +1,7 @@
 # MRecipes — Hugo completion roadmap
 
 **Audit date:** 2026-11-29  
-**Production engine:** Hugo 0.152.2  
+**Production engine (upgrade PR):** Hugo 0.170.1; production remains on the last merged version until this upgrade passes CI and is merged.  
 **Production branch:** `main`  
 **Production domain:** https://mrecipes.online/
 
