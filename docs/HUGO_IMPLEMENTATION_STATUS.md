@@ -2,6 +2,14 @@
 
 ## Current authoritative status — 2026-11-29 (post production deployment)
 
+## Current authoritative status — 2026-11-29 (281 live routes verified)
+
+- PR #61 merged as `c04da31aea54bbe2d40c15ec732c468370a71647`.
+- Production Pages run [46281522824](https://github.com/gpldroid/mrecipes/actions/runs/46281522824) passed the Hugo build, deployment, representative smoke, and expanded live route crawl.
+- The live sitemap returned HTTP 200 for 135/135 URLs; the canonical content manifest returned HTTP 200 HTML for 281/281 Hugo-managed public routes. The Google verification HTML remains static and excluded.
+- The next QA increment adds a live SEO metadata audit across those routes: title, description, robots, canonical target, and hreflang target/uniqueness. It is pending its post-deploy result.
+- Hugo 0.152.2 remains the sole production generator; no second framework or parallel production architecture is being introduced.
+
 ## Current authoritative status — 2026-11-29 (sitemap crawl passed; full route crawl next)
 
 - PR #60 merged as `47826650ef8496d7d33a000787acf84861af01a7`.

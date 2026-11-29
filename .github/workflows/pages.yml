@@ -476,4 +476,4 @@ jobs:
           assert not missing, f"Missing locale homepages from sitemap: {missing}"
           print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
           PY
-          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html
+          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit
