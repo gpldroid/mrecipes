@@ -5157,8 +5157,8 @@
       "reason": "Record dedicated Hugo layouts for home, recipe index, recipe detail, video, and static pages."
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
-      "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
+      "expectedGitBlobSha": "187f460269fdf6cf6ece5af5620de5572505ad86",
+      "reason": "Extend the Hugo preview route-parity gate to every dedicated native layout and normalize only marked Hugo header/footer replacements."
     },
     ".github/workflows/pages.yml": {
       "expectedGitBlobSha": "5c13972d5a4e3e1d4bed530472b56122b0cac968",
