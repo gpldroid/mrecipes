@@ -131,3 +131,14 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Pending
 - Playwright checks must pass on the PR and merged main build.
 - Live custom-domain HTTP verification, manual visual QA, full multilingual editorial review, and incremental native content decomposition remain open.
+
+## [2026-11-29] — Production verification and taxonomy source audit
+
+### Verified
+- Production Pages run 46274123175 completed successfully on merge commit `ac50ee51c04af7ff1687890a10cba63b32f7be39`; build and deploy jobs both succeeded.
+- 281/281 managed routes rendered through native Hugo layouts with exact source body/main hashes; 241/241 recipe records validated with zero recipe warnings.
+- SEO preflight 46273791495 passed on the production merge commit.
+
+### Added
+- Added `docs/TAXONOMY_AUDIT.md` with the source-faithful review of 48 category labels and 25 cuisine labels.
+- Kept public taxonomy URLs disabled because the source values are not yet a consistent multilingual taxonomy.
