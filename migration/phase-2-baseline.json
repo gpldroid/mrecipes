@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "79183fb3483068790a76f3c3433e66d75b6d70ad",
-      "reason": "Intentional QA changelog: document native Hugo partials, taxonomy review, static hreflang preservation, and source-locale metadata handling for noindex duplicates."
+      "expectedGitBlobSha": "675331674a90a5c74ee8de766d6f25d8b3f25c13",
+      "reason": "Record merged PR #53 QA, Pages concurrency isolation, and post-deploy live-domain smoke validation."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a6146caf8bb0809dacb31163321e710a33bacaeb",
-      "reason": "Intentional Hugo QA improvement: run Playwright browser regression against the built public artifact before Pages upload."
+      "expectedGitBlobSha": "17b151016f463978b9ae6a7e69b7a3be01d38755",
+      "reason": "Intentional release-safety improvement: isolate PR workflow concurrency from main deployment and add post-deploy live HTTP/sitemap smoke checks for the custom domain."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "ff72c2d3c6b6585f7d6ae2596e4df348bdb475c3",
-      "reason": "Intentional implementation status update: record native recipe section partial extraction and current Hugo QA gates."
+      "expectedGitBlobSha": "f29cafc7b6fef8401584d4e2509e0c4272ce4d2a",
+      "reason": "Record PR #53 merge, successful browser/SEO/Hugo checks, and explicitly outstanding post-merge deployment/live-domain acceptance."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "304c3395e26b3fada5d05b3725cdc4eea3e9d737",
-      "reason": "Intentional maintenance roadmap update: record safe Hugo recipe partial extraction while preserving source-body content."
+      "expectedGitBlobSha": "38b6e9dbba3b93cf559598f7103020c4cf1400e0",
+      "reason": "Update acceptance gates after PR #53 merge and successful Playwright validation; retain unresolved live deployment, visual, accessibility, and editorial gates."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",

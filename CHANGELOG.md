@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026-11-29] — Browser regression passed and Hugo QA PR merged
+
+### Verified
+- PR #53 merged as `8304eb08639ed7b7798d7b689dcdee2dcb479a26` after all required PR checks passed.
+- Pages workflow run [46276230604](https://github.com/gpldroid/mrecipes/actions/runs/46276230604) passed the complete build, Hugo route/recipe validation, responsive image generation, Playwright browser regression, and artifact upload steps. Its deploy job was skipped because this run was triggered by a pull-request event; a post-merge `main` deployment must be confirmed separately.
+- Hugo preview run [46276230610](https://github.com/gpldroid/mrecipes/actions/runs/46276230610), SEO preflight [46276230642](https://github.com/gpldroid/mrecipes/actions/runs/46276230642), and Phase 2 baseline [46276230662](https://github.com/gpldroid/mrecipes/actions/runs/46276230662) all passed.
+
+### Fixed
+- Aligned Playwright hreflang expectations with the current SEO policy: untranslated FR/ES/RU duplicate recipe pages remain noindex and canonicalize to English; English-only video pages retain their authored static hreflang links.
+
+### Remaining
+- Live custom-domain HTTP checks and manual visual/accessibility review remain open because the external inspection environment could not retrieve the domain.
+- Public editorial body decomposition into additional partials remains gated on exact content and behavior parity; the merged partial refactor is limited to the noindex review surface.
+
+
 ## [2026-11-29] — Modularize reusable Hugo recipe preview sections
 
 ### Changed
@@ -165,3 +180,14 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - The browser suite now checks locale/direction, production canonical, hreflang policy, image alt/source presence, and Recipe JSON-LD parity on representative routes.
 
 - Preserved each localized duplicate recipe page's source `lang`/direction while keeping it `noindex,follow` and canonically consolidated to English; non-indexable does not mean its locale metadata should be falsified.
+
+
+## [2026-11-29] — Deployment isolation and live-domain verification
+
+### Fixed
+- Isolated Pages workflow concurrency by pull-request number or Git ref. PR validation can no longer cancel an in-progress production deployment on `main`.
+- Added a post-deploy live-domain smoke job that checks five locale homepages, representative recipe/index/video routes, robots.txt, sitemap.xml, and critical CSS/JavaScript assets.
+- Validate the live sitemap XML and require all five locale homepages to be present.
+
+### Release gate
+- The live-domain smoke job runs only after the GitHub Pages deployment job succeeds on `main` or a manual production workflow run; it is skipped for pull-request builds.
