@@ -23,6 +23,14 @@ This document is the current authoritative work queue. Older migration notes and
 - Treat the expanded crawl as pending until a production deployment reports 281/281. Keep the sitemap result and route-manifest result distinct.
 - Hugo remains the single production generator and the existing unified architecture remains unchanged.
 
+## Live SEO metadata verification
+
+- Production run [46281522824](https://github.com/gpldroid/mrecipes/actions/runs/46281522824) passed the full route crawl: 281/281 Hugo-managed public routes returned HTTP 200 HTML. The sitemap subset passed 135/135.
+- Add a live HTML audit for all 281 routes: one non-empty title, one 50–160 character description, one canonical URL resolving to a managed route on the canonical host, and valid unique hreflang references resolving to managed routes.
+- Enforce the established robots/canonical policy for localized FR/ES/RU recipe duplicates; do not change the policy as part of the audit.
+- Treat the live SEO audit as pending until the next production run reports all 281 routes clean. The Google verification file remains outside the managed-route set.
+- Continue with Hugo as the single production generator and one unified site architecture.
+
 ## Verified architecture and production state
 
 - PR #48 merged the source-faithful Hugo inventory and production workflow.
