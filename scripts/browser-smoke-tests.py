@@ -72,7 +72,9 @@ def main() -> int:
                         fail(f"{path}: local food hero photograph is not active: {hero_image}")
                     columns = page.locator(".recipe-grid").evaluate("(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length")
                     if columns != 3:
-                        fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={page.evaluate(\"window.innerWidth\")}; tracks={page.locator(\".recipe-grid\").evaluate(\"node => getComputedStyle(node).gridTemplateColumns\")}")
+                    viewport_width = page.evaluate("window.innerWidth")
+                    grid_tracks = page.locator(".recipe-grid").evaluate("node => getComputedStyle(node).gridTemplateColumns")
+                    fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={viewport_width}; tracks={grid_tracks}")
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
                     if footer_color != "rgb(24, 59, 46)":
                         fail(f"{path}: unified footer surface is not active: {footer_color}")
