@@ -153,7 +153,7 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
           import sys, xml.etree.ElementTree as ET
-          root=Path('.'); errors=[]; html_files=sorted(p for p in root.rglob('*.html') if '.git' not in p.parts)
+          root=Path('.'); errors=[]; html_files=sorted(p for p in root.rglob('*.html') if not any(part in {'.git','hugo-site','node_modules'} for part in p.parts) and p.name!='googledd5a51d8de510678.html')
           class P(HTMLParser):
               def __init__(self):
                   super().__init__(convert_charrefs=True); self.title=''; self.on=False; self.buf=[]; self.meta={}; self.canon=[]; self.links=[]; self.schema=False
