@@ -72,9 +72,10 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 
 ### 6. Taxonomy policy
 
-- [ ] Review the retained taxonomy artifact for spelling, duplicates, language variants, and per-term recipe coverage.
-- [ ] Decide whether category/cuisine terms deserve public pages and define stable slugs, canonical URLs, hreflang behavior, and sitemap policy.
-- [ ] Keep Hugo taxonomy and term output disabled until this review and route policy are approved.
+- [x] Reviewed the retained inventory from 241 normalized recipe records: 48 category labels (229 memberships) and 25 cuisine labels (137 memberships); 21 category labels and 9 cuisine labels are single-recipe terms.
+- [x] Recorded the source audit in `docs/TAXONOMY_AUDIT.md`, including mixed-language labels and generic descriptors incorrectly occupying the cuisine field.
+- [x] Decision: do not enable public taxonomy URLs. Keep Hugo taxonomy and term output disabled.
+- [ ] Normalize multilingual vocabulary, separate cuisines from meal/dish/editorial labels, define stable taxonomy IDs and locale display names, then reassess useful indexable coverage.
 
 ### 7. Automation and release hygiene
 
