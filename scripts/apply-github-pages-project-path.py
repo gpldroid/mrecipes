@@ -261,7 +261,7 @@ def self_test() -> None:
         js = (root / "assets/js/app.js").read_text(encoding="utf-8")
         assert html_count == 3 and css_count == 1 and js_count == 1
         assert 'data-mrecipes-base' in home and 'href="assets/css/main.css"' in home
-        assert '<meta charset="utf-8">\\n<script data-mrecipes-base>' in home
+        assert '<meta charset="utf-8">\n<script data-mrecipes-base>' in home
         assert 'href="recipes/demo.html"' in home
         assert 'href="recipes/demo.html#ingredients"' in recipe
         assert 'url("../images/plate.webp")' in css
