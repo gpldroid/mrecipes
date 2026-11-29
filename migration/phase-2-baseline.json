@@ -5153,16 +5153,16 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "75ff786e0f66e59dad89406095117f12529251d5",
-      "reason": "Record merged Hugo QA and the correction to post-deploy live smoke route splitting."
+      "expectedGitBlobSha": "23dc2217aaef14eb37175a83a5ee68fc76e99d91",
+      "reason": "Record live-domain smoke route splitting and request diagnostics."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "fb5c30c063c9733163098fb6e5578deb14465969",
-      "reason": "Intentional release-safety improvement: isolate PR and main Pages concurrency, verify custom-domain routes after deploy, and correctly split each route into an independent live HTTP request."
+      "expectedGitBlobSha": "1efe225f6ecca40f97de6e2a5f22bf3ec3ec8213",
+      "reason": "Intentional live-domain smoke hardening: split route requests, send browser-like request headers, and print diagnostics for non-200 responses."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "f29cafc7b6fef8401584d4e2509e0c4272ce4d2a",
