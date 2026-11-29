@@ -7,6 +7,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ASSET = "/assets/css/hugo-redesign.css"
 
@@ -19,8 +20,9 @@ class Stylesheets(HTMLParser):
             return
         values = dict(attrs)
         rel = {part.lower() for part in values.get("rel", "").split()}
-        href = values.get("href", "").split("?", 1)[0]
-        if "stylesheet" in rel and href == ASSET:
+        href = urlsplit(values.get("href", "")).path
+        # GitHub Pages project-path builds prefix root assets with /mrecipes.
+        if "stylesheet" in rel and (href == ASSET or href.endswith(ASSET)):
             self.matches.append(values.get("href", ""))
 
 def output_path(site: Path, route: str) -> Path:
@@ -32,6 +34,9 @@ def output_path(site: Path, route: str) -> Path:
 def self_test() -> None:
     parser = Stylesheets()
     parser.feed(f'<html><head><link rel="stylesheet" href="{ASSET}?v=test"></head></html>')
+    assert len(parser.matches) == 1
+    parser = Stylesheets()
+    parser.feed(f'<html><head><link rel="stylesheet" href="/mrecipes{ASSET}?v=test"></head></html>')
     assert len(parser.matches) == 1
     parser = Stylesheets()
     parser.feed(f'<html><head><link rel="preload" href="{ASSET}"></head></html>')
