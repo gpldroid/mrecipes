@@ -8,6 +8,7 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 
 - Hosting: GitHub Pages, deployed by `.github/workflows/pages.yml`.
 - Domain: `mrecipes.online`, configured by the root `CNAME` file.
+- Alternate project URL: `https://gpldroid.github.io/mrecipes/` is supported by a deploy-artifact compatibility pass. A runtime base-path bootstrap selects `/mrecipes/` on the GitHub Pages host and `/` on `mrecipes.online`; source canonical URLs, CNAME, sitemap, and original content files remain unchanged.
 - Rendering/build: Hugo manages routes and emits the preserved HTML documents through `hugo-site/layouts/_default/raw-document.html`; CSS and browser JavaScript remain shared static assets. There is no Node-based production build.
 - Languages: English (default), Arabic (RTL), French, Spanish, and Russian.
 - English recipes: `recipes/<slug>.html`; localized recipes: `<locale>/article/<slug>.html`.
@@ -79,7 +80,9 @@ The Pages workflow also checks local links/assets, required files, metadata, can
 1. In repository Settings → Pages, use **GitHub Actions** as the deployment source.
 2. The current Pages workflow requires the repository secret `YOUTUBE_API_KEY` for non-pull-request builds (push to `main` and manual runs). The workflow generates an ignored browser configuration file during the build; never commit that generated file or a secret/service-role key.
 3. Google/Bing verification values are read from their corresponding repository secrets when supplied; review `scripts/site-verification.py` before changing this behavior.
-4. After SEO, verification, attribution, responsive-image generation, and static checks, the workflow synchronizes the public website files into `hugo-site/static/`, generates Hugo content/data, builds the Hugo artifact, validates byte-for-byte route parity, and deploys `public/` to GitHub Pages. Confirm the deploy job and live domain separately after a successful run.
+4. After SEO, verification, attribution, responsive-image generation, and static checks, the workflow synchronizes the public website files into `hugo-site/static/`, generates Hugo content/data, builds the Hugo artifact, and validates byte-for-byte route parity.
+5. Before upload, `scripts/apply-github-pages-project-path.py` rewrites deploy-artifact URLs and injects a host-aware base-path bootstrap so both `https://mrecipes.online/` and `https://gpldroid.github.io/mrecipes/` resolve assets and navigation correctly. This transformation is applied only to `public/`; it does not modify source HTML, canonical metadata, CNAME, or sitemap. The workflow runs an isolated self-test before transforming the production artifact.
+6. Deploy `public/` to GitHub Pages. Confirm the deploy job and test both hostnames, including a recipe page and its CSS/JavaScript, after a successful run.
 
 Other workflows:
 - `seo-audit.yml`: scheduled and PR/push SEO preflight.
