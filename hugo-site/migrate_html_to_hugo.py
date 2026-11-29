@@ -278,9 +278,12 @@ def html_recipe_payload(raw, parser):
             for index, step in enumerate(sections.instructions)
         ]
     heading = " ".join("".join(parser.h1_parts).split())
-    if heading and sections.ingredients and sections.instructions:
+    if heading:
         payload["name"] = heading
-    if parser.description and sections.ingredients and sections.instructions:
+    elif parser.title_parts:
+        page_title = " ".join("".join(parser.title_parts).split())
+        payload["name"] = re.sub(r"\\s*[|—-]\\s*MRecipes.*$", "", page_title).strip()
+    if parser.description:
         payload["description"] = parser.description
     if parser.og_image:
         payload["image"] = [parser.og_image]
