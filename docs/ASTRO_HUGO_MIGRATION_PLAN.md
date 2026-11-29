@@ -1,6 +1,6 @@
 # Astro + Hugo — parallel implementations and shared appearance switch
 
-**Status:** HUGO IMPLEMENTATION — ASTRO SOURCE NOT FOUND / OWNER APPROVED SKIP  
+**Status:** HUGO COMPATIBILITY BUILD DEPLOYED — NATIVE TEMPLATE QA CONTINUES  
 **Reviewed:** 2026-11-28  
 **Production branch:** `main` — preserve unchanged during implementation  
 **Working branch:** `migration/hugo-parallel`  
@@ -159,15 +159,14 @@ Before public release:
 - [x] Confirmed the inspected `main` baseline is static HTML/CSS/JavaScript, not Astro or Hugo.
 - [x] Created backup branch `backup/pre-hugo-migration-2026-11-28`.
 - [x] Created isolated working branch `migration/hugo-parallel`.
-- [ ] Locate and preserve the actual Astro source.
-- [ ] Generate the complete content/route/asset manifest.
-- [ ] Implement the independent Hugo copy.
-- [ ] Implement and validate the shared switcher.
-- [ ] Approve same-domain routing and release.
+- [x] Generate the content/route/asset manifest for the existing site.
+- [x] Implement the Hugo compatibility build and deploy it without changing public routes.
+- [ ] Review native Hugo recipe templates and progressively replace compatibility pages after parity checks.
+- [ ] Reopen Astro discovery and the shared switcher only if a genuine Astro source is supplied.
 
 ## 10. Rollback
 
-Until the owner approves public routing changes, production remains on its existing deployment and domain configuration. The backup branch preserves the reviewed baseline. Do not force-push production. Any future production change must have a reviewed revert/restore procedure and a verified deployment rollback.
+The Hugo compatibility build is now deployed through GitHub Pages. The backup branch preserves the reviewed baseline. If the deployment regresses, revert the Hugo deployment integration commit and let the Pages workflow redeploy the prior build. Do not force-push production or change DNS/CNAME manually.
 
 
 ## Current implementation record (2026-11-29)
@@ -175,5 +174,5 @@ Until the owner approves public routing changes, production remains on its exist
 - Hugo project and content inventory are present under `hugo-site/`.
 - CI extracts and validates 241 normalized recipe records and compares 281 HTML routes byte-for-byte.
 - Native recipe templates are available on a noindex review surface; they have not replaced the original public page bodies.
-- Production deployment is being integrated through the Hugo compatibility build so public routes/content remain unchanged.
+- Hugo compatibility build is deployed to GitHub Pages; production run 46206585230 succeeded and public routes/content remain unchanged.
 - Astro discovery and the visible engine switcher are deferred by explicit owner decision; do not represent either as completed.

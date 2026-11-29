@@ -78,25 +78,22 @@ The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The
 
 ## 7. Hugo production architecture and Astro decision
 
-The required end state is two independent implementations, not a one-way migration:
+The production site is now built by Hugo. The original public HTML remains the editorial source and is synchronized into Hugo during the Pages workflow after SEO and asset preparation.
 
-- Preserve the original Astro project as a complete, independently buildable website.
-- Create a separate Hugo project and copy the complete website content into it: recipes, information/legal pages, all five locales, images, metadata, structured data, author credits, attribution, and required runtime behavior.
-- Keep the two implementations independent. Shared data or assets are acceptable only through a deliberate, lossless shared contract.
-- Implement one consistent visitor-facing switcher in both versions. It must preserve locale and equivalent page/recipe through a verified route map, with a safe localized fallback where no counterpart exists.
-- Serve both implementations under the same public domain only after choosing and testing a routing design compatible with the actual hosting platform.
+- Hugo manages the page inventory and emits the original HTML through a byte-preserving compatibility layout.
+- The existing CSS, JavaScript, metadata, structured data, locale routing, canonical URLs, hreflang, sitemap, robots rules, and CNAME are retained.
+- Native Hugo recipe cards, detail sections, image handling, and Recipe JSON-LD are available on a separate `/__hugo-native/` review surface. Those templates have not yet replaced the original public recipe bodies.
+- The owner approved skipping Astro discovery because no genuine Astro source was found. The original static website is not Astro, and no misleading Astro/Hugo switcher is shipped.
+- Reopen the switcher scope only if an independently buildable Astro project is later supplied.
 
-### Astro source discovery decision
+### Production deployment record
 
-The inspected baseline is static HTML/CSS/JavaScript; no Astro source files or configuration were found in that tree or the reviewed branch inventory. The owner approved skipping Astro discovery and proceeding with Hugo. The static site must not be mislabeled as Astro. Reopen the Astro/switcher scope only if a real Astro source is later supplied.
+PR #40 was merged as `7492cda761f11e72156e2691c0628bf4e27621de`. GitHub Actions run [46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230) built the Hugo artifact, validated all 281 original HTML routes and 241 recipe records, uploaded the artifact, and reported a successful GitHub Pages deployment. The repository CNAME remains `mrecipes.online`.
 
-### Implementation sequence
+### Ongoing acceptance sequence
 
-1. Keep the current content manifest and source route inventory current.
-2. Validate Hugo build output and byte-for-byte compatibility for every original public HTML route.
-3. Review native recipe layouts visually and functionally across all five locales.
-4. Convert original routes to native Hugo templates only after parity is demonstrated.
-5. Keep canonical/hreflang/sitemap policy and rollback checks in every production release.
-6. Revisit a shared engine switcher only if a genuine Astro implementation is later supplied.
-
-The detailed acceptance gates and safeguards are maintained in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.
+1. Visually review the native recipe preview in all five locales and on mobile/desktop.
+2. Test navigation, search, consent, recipe enhancements, video pages, Supabase fallback, and critical assets on the deployed Hugo site.
+3. Replace original compatibility HTML with native Hugo templates only after content, accessibility, metadata, structured-data, and behavior parity passes.
+4. Keep canonical/hreflang/sitemap and rollback checks in every production release.
+5. Add an engine switcher only if a real Astro implementation becomes available.

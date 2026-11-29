@@ -62,15 +62,22 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 ### Stage 8 — Hugo production build integration
 
 - Added a deterministic public-file sync step that refreshes `hugo-site/static/` from the files prepared by the existing Pages workflow.
-- The intended Pages artifact is built by Hugo only after SEO, verification, attribution, responsive-image generation, and existing validation steps.
+- The production Pages artifact is built by Hugo only after SEO, verification, attribution, responsive-image generation, and existing validation steps.
 - The public route inventory, custom domain, metadata, and front-end runtime are preserved by the compatibility layer.
 - The original committed snapshot is retained in Git; CI refreshes its working copy without committing the refreshed snapshot.
 
+## Production release and latest successful validation
+
+- PR #40 was merged into `main` as `7492cda761f11e72156e2691c0628bf4e27621de` on 2026-11-29.
+- [GitHub Pages production run 46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230) completed successfully. The build used Hugo, passed the full production route/data/preview checks, uploaded the Hugo artifact, and the deploy job reported success. GitHub Pages reported the environment URL `https://gpldroid.github.io/mrecipes/`; the repository retains `CNAME` for `mrecipes.online`.
+- The workflow persisted its generated sitemap to `main`; current main at the time of this record was `e6885664cce44334a31b6ed73cf001ffa75cea23`.
+
 ## Latest successful validation
 
-- [Hugo preview – PR run 46205233660](https://github.com/gpldroid/mrecipes/actions/runs/46205233660): build, route checks, normalized data validation, and all 281 byte-for-byte SHA-256 comparisons passed.
-- [SEO preflight – PR run 46205233663](https://github.com/gpldroid/mrecipes/actions/runs/46205233663): locale inventory and static SEO audit passed.
-- [Pages build validation – PR run 46205233672](https://github.com/gpldroid/mrecipes/actions/runs/46205233672): responsive images, JavaScript checks, SEO/local-link validation, site structure, and sitemap validation passed. The deploy job was skipped because this was a pull-request run.
+- [Hugo preview – PR run 46206499644](https://github.com/gpldroid/mrecipes/actions/runs/46206499644) and [push run 46206495763](https://github.com/gpldroid/mrecipes/actions/runs/46206495763): Hugo build and recipe data checks passed on the final PR head.
+- [SEO preflight – PR run 46206499610](https://github.com/gpldroid/mrecipes/actions/runs/46206499610) and [main run 46206585194](https://github.com/gpldroid/mrecipes/actions/runs/46206585194): SEO checks passed.
+- [Pages PR build 46206499651](https://github.com/gpldroid/mrecipes/actions/runs/46206499651): Hugo production artifact and all validation steps passed; deployment was correctly skipped for the PR event.
+- Production run 46206585230: all build and deploy jobs passed.
 - The Hugo test generated and validated **241/241** recipe JSON records and reported **zero recipe-data warnings**.
 
 ## Owner-approved Astro scope decision
@@ -79,7 +86,7 @@ The owner approved skipping Astro source discovery and continuing with Hugo. The
 
 ## Current scope boundary
 
-The Hugo content inventory and multilingual recipe data layer are complete for the current source snapshot. Page bodies still use preserved original HTML; native reusable recipe layouts have not replaced the compatibility layout. No production routing or engine switch has been made.
+The Hugo content inventory and multilingual recipe data layer are complete for the current source snapshot. Production is now built and deployed by Hugo. Existing public page bodies still use preserved original HTML through the compatibility layout; native reusable recipe layouts have not replaced original routes. Public paths and domain remain unchanged.
 
 ## Remaining work
 
@@ -90,4 +97,4 @@ The Hugo content inventory and multilingual recipe data layer are complete for t
 
 ## Production and rollback
 
-The Hugo production build must retain `CNAME` and all existing public routes. Rollback is a revert of the deployment integration commit or a redeploy of the previous `main` revision; do not manually change DNS or Pages settings. Confirm the live homepage, representative recipe routes in each locale, sitemap, robots.txt, verification file, and critical assets after deployment.
+The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTML route checks before deployment. GitHub Pages reported a successful deployment in run 46206585230 and supplied `https://gpldroid.github.io/mrecipes/` as the environment URL. A direct external HTTP check of the custom domain could not be completed from this environment, so confirm `https://mrecipes.online/` in a normal browser. Rollback is a revert of the deployment integration commit or a redeploy of the previous `main` revision; do not manually change DNS or Pages settings.

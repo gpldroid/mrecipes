@@ -2,7 +2,7 @@
 
 All notable project changes are recorded here. Dates use ISO 8601.
 
-## [Unreleased] — 2026-11-29
+## [2026-11-29] — Hugo production deployment
 
 ### Added
 - Independent Hugo project under `hugo-site/`, built from the existing MRecipes static-site baseline.

@@ -55,9 +55,6 @@ The public HTML is preserved for compatibility, but the production artifact is b
 Recommended pre-PR checks (run from the repository root):
 
 ```bash
-python3 scripts/sync-site-to-hugo.py
-python3 hugo-site/migrate_html_to_hugo.py
-hugo --source hugo-site --destination ../public --cleanDestinationDir
 python3 scripts/seo-build-v2.py
 python3 scripts/seo-description-fix.py
 python3 scripts/seo-geo-keywords.py
@@ -67,6 +64,9 @@ python3 scripts/validate-i18n.py
 python3 scripts/apply-author-attribution.py
 python3 scripts/audit-i18n-content.py
 python3 scripts/seo_audit.py
+python3 scripts/sync-site-to-hugo.py
+python3 hugo-site/migrate_html_to_hugo.py
+hugo --source hugo-site --destination ../public --cleanDestinationDir
 node --check assets/js/components/header.js
 node --check assets/js/components/footer.js
 node --check assets/js/main.js
