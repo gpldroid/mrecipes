@@ -176,7 +176,7 @@ def process_html(path: Path, root: Path) -> str:
             if relative == "googledd5a51d8de510678.html":
                 return content
             raise ValueError(f"{relative}: missing <head> element")
-        charset = re.search(r"<meta\b[^>]*charset\s*=", content[head.end():], re.IGNORECASE)
+        charset = re.search(r"<meta\b(?=[^>]*\bcharset\s*=)[^>]*>", content[head.end():], re.IGNORECASE)
         insertion = head.end() + charset.end() if charset else head.end()
         content = content[:insertion] + "\n" + BASE_BOOTSTRAP + content[insertion:]
     return content
@@ -238,7 +238,7 @@ def self_test() -> None:
         (root / "assets/js").mkdir(parents=True)
         (root / "recipes").mkdir()
         (root / "index.html").write_text(
-            '<!doctype html><html><head><link rel="stylesheet" href="/assets/css/main.css">'
+            '<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/main.css">'
             '</head><body><a href="/recipes/demo.html">Recipe</a></body></html>', encoding="utf-8"
         )
         (root / "recipes/demo.html").write_text(
@@ -261,6 +261,7 @@ def self_test() -> None:
         js = (root / "assets/js/app.js").read_text(encoding="utf-8")
         assert html_count == 3 and css_count == 1 and js_count == 1
         assert 'data-mrecipes-base' in home and 'href="assets/css/main.css"' in home
+        assert '<meta charset="utf-8">\n<script data-mrecipes-base>' in home
         assert 'href="recipes/demo.html"' in home
         assert 'href="recipes/demo.html#ingredients"' in recipe
         assert 'url("../images/plate.webp")' in css
