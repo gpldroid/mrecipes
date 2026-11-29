@@ -66,6 +66,10 @@ def validate(site: Path) -> int:
         if len(pages) != 281:
             errors.append(f"Expected 281 managed pages in migration report, found {len(pages)}")
 
+    hero_photo = site / "assets/images/recipehub/chicken-dinner-plate.webp"
+    if "chicken-dinner-plate.webp" in css and not hero_photo.is_file():
+        errors.append(f"Missing local homepage hero photograph: {hero_photo}")
+
     checked = 0
     for page in pages:
         route = page.get("url", "")
