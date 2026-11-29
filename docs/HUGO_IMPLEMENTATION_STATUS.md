@@ -1,13 +1,16 @@
 # MRecipes — Hugo implementation status
 
-## Current authoritative status — 2026-11-29 (post PR #53)
+## Current authoritative status — 2026-11-29 (post production deployment)
 
 - PR #53 merged as `8304eb08639ed7b7798d7b689dcdee2dcb479a26`.
+- PR #56 merged as `534636ef2de8ee870fe4ddfece92297498e0f2fd`; PR #58 merged as `a679a64a1eabf9910a3fee66df2d18a222625695`.
+- Main production Pages run [46279026089](https://github.com/gpldroid/mrecipes/actions/runs/46279026089) completed successfully: Hugo build, GitHub Pages deployment, and post-deploy live-domain smoke all succeeded.
+- Live smoke returned HTTP 200 for 14 representative routes/assets across all five locale homepages, recipe indexes, video routes, a French recipe, robots/sitemap, CSS, and JavaScript. The live sitemap parsed and contained 135 URLs including all five locale homepages.
 - Pages PR validation run [46276230604](https://github.com/gpldroid/mrecipes/actions/runs/46276230604) passed all build steps, including Hugo artifact generation, 281-route/241-recipe validation, responsive images, Playwright browser regression, and artifact upload. Its deploy job was skipped for the PR event; verify the post-merge `main` deployment separately.
 - Hugo preview [46276230610](https://github.com/gpldroid/mrecipes/actions/runs/46276230610), SEO preflight [46276230642](https://github.com/gpldroid/mrecipes/actions/runs/46276230642), and Phase 2 baseline [46276230662](https://github.com/gpldroid/mrecipes/actions/runs/46276230662) passed.
 - Browser regression now covers 16 representative routes across EN/AR/FR/ES/RU, locale direction, headings, SEO title/description, canonical/hreflang policy, image source/alt attributes, Recipe JSON-LD parity, responsive navigation, and consent preferences.
 - The test policy explicitly preserves `noindex` plus English canonical consolidation for untranslated FR/ES/RU recipe duplicates, and authored `en`/`x-default` alternates on English-only video pages.
-- Live custom-domain checks remain open: `mrecipes.online`, `/robots.txt`, and `/sitemap.xml` could not be retrieved by the external inspection tool. This is not evidence of a production outage.
+- The earlier HTTP 403 from a command-line request profile was not reproduced after the smoke test added browser-like User-Agent/Accept/Accept-Language headers. The successful run confirms the sampled live routes, not every route.
 
 - Production build engine: Hugo 0.152.2 on GitHub Pages.
 - PR #51 merged the native document rollout as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`; all 281 Hugo-managed public routes use `native-document` or `native-recipe` layouts.
@@ -18,8 +21,7 @@
 - The source HTML tree is synchronized into the Hugo project during CI; Hugo is the production builder, while the root source files remain the upstream content source for now.
 - Taxonomy output remains disabled. The reviewed inventory contains 48 category labels (229 memberships) and 25 cuisine labels (137 memberships) across 241 recipe records; 21 categories and 9 cuisines are single-recipe labels. Mixed-language labels and non-cuisine descriptors require normalization. See `docs/TAXONOMY_REVIEW.md`; no taxonomy URL, canonical, or sitemap policy has been activated.
 - PR #53 has merged; Playwright browser smoke tests are now required before Pages artifact upload and passed in PR validation run 46276230604.
-- Remaining acceptance gates: post-merge `main` Pages deployment confirmation; live HTTP verification of the custom domain; manual visual and accessibility QA at mobile/desktop sizes; broader interaction coverage; complete localized editorial review; and further lossless public-content decomposition.
-- The available web inspection environment could not retrieve `mrecipes.online`; this is an inspection limitation, not evidence of a production outage.
+- Remaining acceptance gates: full live crawl of all 281 managed routes; recipe and information-page checks across locales; canonical/hreflang and GitHub Pages project-URL verification; manual visual/accessibility QA at mobile/desktop sizes; broader interaction coverage; complete localized editorial review; and further lossless public-content decomposition.
 
 The dated sections below are retained as historical implementation records. Where they conflict with this current status, this section and `docs/MAINTENANCE_ROADMAP.md` are authoritative.
 
