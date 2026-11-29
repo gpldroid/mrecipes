@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "23dc2217aaef14eb37175a83a5ee68fc76e99d91",
-      "reason": "Record live-domain smoke route splitting and request diagnostics."
+      "expectedGitBlobSha": "063cc6a6e23f4c56522b65cdacf556d1ee2bc6ad",
+      "reason": "Record PR #56/#58 merges, successful main Hugo deployment, and live-domain smoke results."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
@@ -5165,12 +5165,12 @@
       "reason": "Intentional live-domain smoke hardening: split route requests, send browser-like request headers, and print diagnostics for non-200 responses."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "f29cafc7b6fef8401584d4e2509e0c4272ce4d2a",
-      "reason": "Record PR #53 merge, successful browser/SEO/Hugo checks, and explicitly outstanding post-merge deployment/live-domain acceptance."
+      "expectedGitBlobSha": "e969020fcab7c17feff47a36a6503e40bb364954",
+      "reason": "Record successful production deployment, sampled live routes/assets, and remaining acceptance work."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "38b6e9dbba3b93cf559598f7103020c4cf1400e0",
-      "reason": "Update acceptance gates after PR #53 merge and successful Playwright validation; retain unresolved live deployment, visual, accessibility, and editorial gates."
+      "expectedGitBlobSha": "856c2d2e3627aa0bbe639d00ec4efc3060f6a041",
+      "reason": "Record successful production deployment and sampled live HTTP/sitemap acceptance while retaining full-crawl and manual QA gates."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
