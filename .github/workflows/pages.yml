@@ -431,9 +431,16 @@ jobs:
             set -euo pipefail
             path="$1"
             out="$(mktemp /tmp/mrecipes-live-check/response.XXXXXX)"
-            code="$(curl --location --silent --show-error --connect-timeout 5 --max-time 20 --retry 2 --retry-delay 3 --retry-all-errors --output "$out" --write-out "%{http_code}" "$base$path")"
+            headers="$(mktemp /tmp/mrecipes-live-check/headers.XXXXXX)"
+            code="$(curl --location --silent --show-error --connect-timeout 5 --max-time 20 --retry 2 --retry-delay 3 --retry-all-errors \
+              --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+              --header "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
+              --header "Accept-Language: en-US,en;q=0.9" \
+              --dump-header "$headers" --output "$out" --write-out "%{http_code}" "$base$path")"
             if [[ "$code" != "200" ]]; then
               echo "::error::HTTP $code for $path"
+              sed -n '1,30p' "$headers"
+              head -c 1200 "$out" || true
               exit 1
             fi
             if [[ "$path" == *.css || "$path" == *.js ]]; then
