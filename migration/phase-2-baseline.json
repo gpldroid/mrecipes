@@ -5153,7 +5153,7 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "943ed04090e01963e39324d3ed685b8d55b04611",
+      "expectedGitBlobSha": "7b9104568da7266142c5249e60f195114e87c1e5",
       "reason": "Record failed live SEO audit and the diagnostic steps to separate artifact parity from stale CDN output."
     },
     ".github/workflows/hugo-preview.yml": {
@@ -5161,15 +5161,15 @@
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "830ccb022b2c007ce064a4e77bfc52e57e072b1d",
+      "expectedGitBlobSha": "f71542d5803d388cf5c571c3f158464f0d5c9a19",
       "reason": "Run final Hugo head metadata parity validation before deployment and use a deployment-specific cache buster for live SEO checks."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "b3eb1e44f27437f78e17d1cf369be825bdaaccaf",
+      "expectedGitBlobSha": "a5ccfe821bdf34b9f0d9e9ce15dd38939ac2f182",
       "reason": "Record live SEO mismatch evidence and the follow-up artifact/cache diagnosis while preserving single-Hugo architecture."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "91e8f39c51f7f33fa49a8c089d18519432b1ab4e",
+      "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
       "reason": "Keep SEO acceptance open and require final Hugo head parity plus cache-busted live validation."
     },
     "migration/content-manifest.json": {
@@ -5209,7 +5209,7 @@
       "reason": "Use a deployment-specific cache-busting query and no-store headers so live SEO checks do not validate stale CDN responses."
     },
     "scripts/validate-hugo-head-metadata.py": {
-      "expectedGitBlobSha": "acd01e128cdef4f15cf9e6e0398b38ada0b49abc",
+      "expectedGitBlobSha": "39f5e5441ac976d4368e952eda836a9cb6f0a857",
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     }
   }
