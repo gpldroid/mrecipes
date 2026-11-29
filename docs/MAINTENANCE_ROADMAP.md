@@ -7,6 +7,14 @@
 
 This document is the current authoritative work queue. Older migration notes and changelog entries are historical evidence; they must not override the current status below.
 
+## Live sitemap crawl — implementation
+
+- Add a bounded, read-only crawler that fetches every URL in the deployed XML sitemap after the Pages deployment succeeds.
+- Validate sitemap host/scheme, uniqueness, five locale homepages, HTTP 200, same-host final redirect, and HTML content type; use bounded concurrency and retries to avoid stressing the origin.
+- Keep the existing representative smoke checks as fast diagnostics. The sitemap crawl is an additional check of all indexable URLs, not a claim that all 281 managed routes are in the sitemap.
+- Run the crawler's parser/self-test during PR build validation. The post-deploy crawl runs only after a successful production deployment.
+- Continue using Hugo 0.152.2 as the single production generator and maintain one shared architecture. No alternate framework, parallel generator, or duplicate production tree is in scope.
+
 ## Verified architecture and production state
 
 - PR #48 merged the source-faithful Hugo inventory and production workflow.
