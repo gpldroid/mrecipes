@@ -174,3 +174,7 @@ For the two newly completed recipes, the source ingredient quantities and method
 - Updated cumulative recipe completion: **12 of 48 recipes** have localized article content across AR/FR/ES/RU with the required structural coverage; **36 recipes per target locale remain**. All 25 informational/legal pages and full homepage/index/UI localization review remain open.
 - CI for merge commit `255db2c59ef7293c6cf9fefcaabeb83d382243f0`: SEO preflight succeeded and the Pages build succeeded; deployment was skipped because the PR is intentionally Draft. CI for the latest content commit is queued and must be checked before treating the latest changes as validated.
 - Keep this PR Draft. Do not publish until all localized articles and informational/legal pages are reviewed and the full validation/browser QA pass is complete.
+
+## Repository recheck note — 2026-11-28
+
+The inventory and CI run references above are historical snapshots from October 2026 and should not be treated as the current repository tree or current CI status. A fresh recursive tree inspection on 2026-11-28 found 395 tracked files and the same five supported locale directories (EN, AR, FR, ES, RU); the current tracked sitemap contains 275 URL entries. The live completeness of translations has not been re-certified by this repository-tree inspection. Re-run `scripts/audit-i18n-content.py` and review its output together with the current CI run before claiming the localization backlog is complete.

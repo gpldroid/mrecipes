@@ -1,0 +1,16 @@
+baseURL = "https://mrecipes.online/"
+title = "MRecipes"
+languageCode = "en"
+defaultContentLanguage = "en"
+contentDir = "generated-content"
+dataDir = "generated-data"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = false
+publishDir = "../hugo-preview"
+[build]
+  writeStats = false
+[outputs]
+  home = ["HTML"]
+[params]
+  implementation = "Hugo-managed page content with byte-preserved HTML compatibility layout and normalized recipe data"
+  sourceBaseline = "gpldroid/mrecipes@496c685e086b27d43764b9bf6dd10b83a764a679"

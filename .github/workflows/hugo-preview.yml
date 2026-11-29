@@ -1,0 +1,119 @@
+name: Hugo parallel preview validation
+
+on:
+  pull_request:
+    paths:
+      - "hugo-site/**"
+      - ".github/workflows/hugo-preview.yml"
+      - "migration/content-manifest.json"
+  push:
+    branches:
+      - migration/hugo-parallel
+    paths:
+      - "hugo-site/**"
+      - ".github/workflows/hugo-preview.yml"
+      - "migration/content-manifest.json"
+
+permissions:
+  contents: read
+
+jobs:
+  build-hugo-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.152.2"
+          extended: false
+      - name: Extract structured recipe data and migrate pages
+        run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Build isolated Hugo output
+        run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+      - name: Verify routes, recipe data recovery, and byte preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s hugo-preview/index.html
+          test -s hugo-preview/recipes.html
+          test -s hugo-preview/ar/index.html
+          test -s hugo-preview/fr/index.html
+          test -s hugo-preview/es/index.html
+          test -s hugo-preview/ru/index.html
+          test -s hugo-preview/sitemap.xml
+          test -s hugo-preview/robots.txt
+          test -d hugo-preview/assets
+          test -s hugo-preview/recipes/chocolate-chip-cookies.html
+          test -s hugo-preview/ar/article/chocolate-chip-cookies.html
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          report = json.loads(Path("hugo-site/.migration-report.json").read_text())
+          assert report["page_count"] >= 270, report["page_count"]
+          assert report["recipe_route_count"] == 241, report["recipe_route_count"]
+          assert len(report["recipes"]) == report["recipe_route_count"], (len(report["recipes"]), report["recipe_route_count"])
+          assert report["recipe_count"] == 241, report["recipe_count"]
+          assert report["data_file_count"] == 241, report["data_file_count"]
+          assert report["arabic_js_source_records"] == 38, report["arabic_js_source_records"]
+          assert not report["recipe_warnings"], report["recipe_warnings"]
+          data_files = list(Path("hugo-site/generated-data/recipes").rglob("*.json"))
+          assert len(data_files) == 241, len(data_files)
+          for recipe in report["recipes"]:
+              assert not recipe.get("missing_required_fields"), recipe
+              data_path = Path("hugo-site") / recipe["data_file"]
+              data = json.loads(data_path.read_text())
+              assert data["locale"] == recipe["language"], recipe
+              assert data["url"] == recipe["url"], recipe
+              assert data["name"], recipe
+              assert data["recipeIngredient"], recipe
+              assert data["recipeInstructions"], recipe
+          assert report["native_preview_count"] == 241, report["native_preview_count"]
+          assert len(report["native_preview_entries"]) == 241, len(report["native_preview_entries"])
+          preview_failures = []
+          localized = {
+              "en": ("Ingredients", "Step-by-step instructions"),
+              "ar": ("المكونات", "طريقة التحضير"),
+              "fr": ("Ingrédients", "Instructions étape par étape"),
+              "es": ("Ingredientes", "Instrucciones paso a paso"),
+              "ru": ("Ингредиенты", "Пошаговое приготовление"),
+          }
+          for item in report["native_preview_entries"]:
+              preview_path = Path("hugo-preview") / item["url"].lstrip("/") / "index.html"
+              if not preview_path.is_file():
+                  preview_failures.append((item["url"], "missing preview"))
+                  continue
+              html = preview_path.read_text(encoding="utf-8")
+              markers = ('name="robots" content="noindex,nofollow"', 'application/ld+json', *localized[item["locale"]], item["original_url"])
+              for marker in markers:
+                  if marker not in html:
+                      preview_failures.append((item["url"], f"missing marker: {marker}"))
+          if preview_failures:
+              raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
+          index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
+          assert index_html.count('<article class="recipe-card">') == 241, "Native recipe card inventory mismatch"
+          mismatches = []
+          for page in report["pages"]:
+              output = Path("hugo-preview") / page["url"].lstrip("/")
+              if page["url"].endswith("/"):
+                  output = output / "index.html"
+              if not output.is_file():
+                  mismatches.append((page["url"], "missing"))
+                  continue
+              actual = hashlib.sha256(output.read_bytes()).hexdigest()
+              if actual != page["source_sha256"]:
+                  mismatches.append((page["url"], "content hash differs"))
+          if mismatches:
+              raise SystemExit(f"HTML parity failures: {mismatches[:20]}")
+          print(
+              f"Verified {report['page_count']} routes byte-for-byte; "
+              f"recipe data available for {report['recipe_count']}/{report['recipe_route_count']} routes."
+          )
+          print(
+              f"Schema.org records: {report['schema_recipe_count']}; "
+              f"Arabic JS supplements: {report['arabic_js_fallback_count']}; "
+              f"source warnings: {len(report['recipe_warnings'])}."
+          )
+          for warning in report["recipe_warnings"]:
+              print("RECIPE_DATA_WARNING " + json.dumps(warning, ensure_ascii=False))
+          PY

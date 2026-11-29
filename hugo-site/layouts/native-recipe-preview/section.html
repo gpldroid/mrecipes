@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Native Hugo recipe previews | MRecipes</title>
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/mobile-nav.css">
+<style>.native-preview-notice{margin:18px auto;padding:12px 16px;border:1px solid #e9e7df;border-radius:12px;background:#fffdf8;color:#555d52}.native-preview-group{padding:28px 0}.native-preview-group h2{margin-bottom:18px}</style>
+</head>
+<body><div data-site-header></div><main id="main-content">
+<section class="container native-preview-notice">Private validation surface for the parallel Hugo build. Preview pages are noindex; production routes remain unchanged.</section>
+{{- range (slice "en" "ar" "fr" "es" "ru") }}
+  {{- $locale := . -}}
+  {{- $records := index $.Site.Data.recipes $locale -}}
+  {{- if $records }}
+  <section class="container native-preview-group" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
+    <h2>{{ $locale | upper }} recipes</h2>
+    <div class="recipe-grid">
+      {{- range $slug, $recipe := $records }}
+        {{- partial "recipes/card.html" $recipe -}}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+{{- end }}
+</main><div data-site-footer></div>
+<script src="/assets/js/components/header.js" defer></script><script src="/assets/js/components/footer.js" defer></script>
+</body></html>

@@ -1,35 +1,90 @@
-# MRecipes SEO audit — initial findings
+# MRecipes SEO and technical audit
 
-This repository-level preflight is intended to check HTML files and the sitemap on every pull request, push to `main`, manual run, and weekly schedule. It does not claim that Google has indexed any URL; that can only be checked in Google Search Console or another verified search-console source.
+**Reviewed:** 2026-11-28  
+**Repository:** `gpldroid/mrecipes`  
+**Branch inspected:** `main`  
+**Tree SHA:** `f01183938f7df7eaf6e32641dadf9a10c01a511f`  
+**Production domain configured in repository:** `https://mrecipes.online/`
 
-## Baseline snapshot
+## Executive summary
 
-- Default branch inspected: `main`
-- Tree SHA at inspection: `3b6a6313db3c727c59921b2f2fa6612e37866798`
-- HTML files in repository tree: 277
-- URLs in `sitemap.xml`: 275
-- Duplicate sitemap URLs found in the initial local content inspection: 0
-- Latest completed CI audit after running the same metadata-generation steps as the Pages build: 276 HTML pages checked, 275 sitemap URLs, 190 Recipe JSON-LD blocks, 0 errors, 13 warnings (all 13 were long title tags; a title-length cap has since been added and is awaiting its next CI run).
-- `recipes/recipe-template.html` is marked `noindex,follow` and was not found in the sitemap.
-- `robots.txt` allows crawling and declares `https://mrecipes.online/sitemap.xml`.
+The current production branch is a static HTML/CSS/JavaScript GitHub Pages site. It is not an Astro or Hugo source tree. The full recursive Git tree contained **395 tracked files** at the inspected commit. No `astro.config.*`, `.astro` files, `package.json`, Hugo configuration, or Hugo `content/` / `layouts/` source structure was found. The branch inventory reviewed on this date also contained no branch named for Astro.
 
-## Confirmed sample-level issues
+The site has five locale editions: English (default), Arabic, French, Spanish, and Russian. The sitemap currently contains 275 URL entries (55 per locale in the existing inventory). Each locale directory contains 55 tracked files, including 48 article pages, five information/legal pages, and two home/index pages. The root English edition contains its corresponding pages and shared site files.
 
-1. Five English recipe pages initially had incomplete Recipe JSON-LD (`creamy-garlic-chicken`, `creamy-garlic-parmesan-chicken`, `classic-pancakes`, `mediterranean-pasta`, and `chocolate-chip-cookies`). Their schema was completed on the audit branch using the ingredient lists, instructions, prep/cook times, and yield already visible on each page; no ratings or nutrition data were invented.
-2. The production Pages build generates reciprocal `hreflang` tags from the available locale inventory. The audit initially misreported localized homepage reciprocity because it treated `/ar/index.html` as the canonical URL instead of `/ar/`; this checker logic has been corrected.
-3. `pages/privacy-policy.html` explicitly describes itself as a starter policy and says it must be customized to reflect the actual services. This is a publication/compliance task, not something that can be safely guessed from HTML alone.
-4. The repository contains language landing pages at `ar/index.html`, `es/index.html`, `fr/index.html`, and `ru/index.html`; sitemap entries use the corresponding trailing-slash URLs. The audit resolves directory URLs to their `index.html` files.
+This audit records repository evidence and risks. It does not claim live production availability, search-engine indexing, legal compliance, or full translation quality.
 
-## Important limitations
+## Verified repository baseline
 
-- A static audit can verify repository markup and local asset paths, but it cannot prove Google indexing, rendered production behavior, HTTP response codes, canonical handling at the CDN, Core Web Vitals, or rich-result eligibility in Google's live systems.
-- Do not add made-up recipe nutrition, ratings, reviews, or publication dates to structured data.
-- Do not remove existing translated pages or alter the site architecture as part of SEO cleanup.
-- Review all warnings from the automated run and repair only confirmed issues. Do not automatically rewrite hundreds of pages without reviewing the resulting diffs.
+| Area | Verified state |
+|---|---|
+| Default branch | `main` |
+| Production host | GitHub Pages |
+| Custom domain | `mrecipes.online` via root `CNAME` |
+| Site implementation | Static HTML, CSS, browser JavaScript |
+| Tracked files | 395 |
+| Locales | en, ar, fr, es, ru |
+| Sitemap entries | 275 |
+| Recipe URL patterns | EN `/recipes/<slug>.html`; localized `/<locale>/article/<slug>.html` |
+| Information pages | `/pages/` and localized `/<locale>/pages/` |
+| Shared UI translations | `i18n/locales/*.json` |
+| Optional backend | Supabase schema with RLS |
+| Astro source in main | Not found |
+| Hugo source in main | Not found |
+| Node project manifest | Not found |
 
-## Current status
+## Deployment and CI observations
 
-- The audit workflow passed with **0 errors** after running the site's metadata generation and locale validation scripts.
-- The remaining warnings in that run were 13 long title tags across English and translated pages. The SEO build script now caps generated titles at 60 characters; the follow-up CI run must confirm the warning count is cleared.
-- The privacy policy still needs owner review against the actual analytics, advertising, hosting, cookie, and contact configuration. Do not represent the generic policy as legally reviewed.
-- Production deployment and live HTTP/Search Console checks remain separate verification steps; a successful static audit does not prove Google indexing.
+1. `.github/workflows/pages.yml` is the production build/deploy workflow. It runs metadata and locale generation/validation, image processing, JavaScript syntax checks, required-file checks, local-link checks, sitemap checks, and GitHub Pages deployment.
+2. Non-PR Pages runs require the `YOUTUBE_API_KEY` repository secret. The workflow creates `assets/js/youtube-config.js` at build time and the file is ignored by Git. Do not commit secrets or generated credential configuration.
+3. The Pages workflow has write permission because it can commit imported photo references and the generated sitemap to `main`. This automation must be reviewed before any build-system changes; it can create commits during deployment.
+4. `.github/workflows/generate-responsive-images.yml` invokes `actions/setup-node` with npm caching, but the repository has no `package.json` or npm lockfile at the reviewed commit. The cache setup expects a dependency lockfile and is therefore a CI reliability risk. This was corrected on the isolated migration branch by removing npm cache configuration; the production branch remains unchanged until review.
+5. `.github/workflows/seo-audit.yml` runs a scheduled SEO preflight. `.github/workflows/gemini-recipe-image.yml` is manually triggered and explicitly blocks writes to `main`.
+
+## SEO and URL safeguards
+
+- `i18n/config.json` defines English as the default locale, the five supported locales, locale route patterns, text direction, domain, and hreflang mapping.
+- `robots.txt` allows crawling and declares the sitemap.
+- `sitemap.xml` is tracked and regenerated by the SEO build process.
+- The Pages workflow checks page titles/descriptions, canonical URLs, robots directives, Recipe JSON-LD presence on recipe pages, local links/assets, and sitemap correspondence.
+- The SEO audit workflow does not prove Google indexing or rich-result eligibility. Use Search Console and Google's live testing tools for those checks.
+- Do not alter current canonical, hreflang, sitemap, or URL patterns during the framework migration until an explicit route-by-route compatibility map and redirect plan are approved.
+
+## Content and localization risks
+
+The existing `docs/i18n-full-content-audit.md` records substantial localized-content gaps and heuristic flags from earlier audits. The current locale inventory and successful structural validation must not be interpreted as proof that all translations are complete. Continue full-page review against the English source, including visible text and localized Recipe JSON-LD.
+
+The privacy policy document previously described itself as a starter policy requiring owner customization. Review it against actual analytics, advertising, consent, hosting, contact, and data-retention practices before treating it as final legal text. Do not invent legal claims.
+
+## Security and integrations
+
+- Supabase row-level security is enabled in `supabase/schema.sql`; public recipe reads are limited to published rows and public comment inserts are pending moderation.
+- Do not place Supabase service-role/secret credentials in browser code or public repository files.
+- AdSense and analytics loading are consent-gated in the browser code. Preserve this behavior and verify it in a browser after any JS or framework port.
+- Review the privacy/cookie policy against the actual behavior before changing consent categories or third-party integrations.
+
+## Astro/Hugo migration readiness
+
+**Status: blocked pending source identification and route/content inventory.**
+
+The current `main` branch is not Astro. An Astro branch was not identified in the branch inventory. A dual-engine switcher cannot responsibly be implemented until the actual Astro source is located or the project owner confirms that the current static site is the only available baseline.
+
+The safe migration approach is:
+1. Keep the current production branch and domain unchanged.
+2. Identify and preserve the actual Astro source if it exists elsewhere.
+3. Create Hugo in an isolated branch and preview destination.
+4. Map every existing URL and localized equivalent; preserve assets, scripts, metadata, structured data, Supabase behavior, consent, and navigation.
+5. Test parity and production-like deployment before adding any public engine switcher.
+6. Keep the preview out of search indexing until canonical/duplicate-content policy is explicitly decided.
+
+## Limitations and next audit
+
+This is a repository-level static audit. It does not include a fresh browser crawl of every production URL, live HTTP status checks, Search Console data, Lighthouse/Core Web Vitals, Supabase live project inspection, or legal review. These require separate access and test runs.
+
+Next checks:
+- Run the existing GitHub Actions workflows on the isolated migration branch and record their run IDs/results.
+- Validate representative URLs in all five languages on the live domain.
+- Compare sitemap entries to live HTTP responses and canonical tags.
+- Perform an accessibility/mobile/browser regression pass.
+- Reconcile the i18n content audit backlog.
+- Confirm the Astro source location before building the dual-engine switcher.

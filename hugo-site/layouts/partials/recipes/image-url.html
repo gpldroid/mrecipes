@@ -1,0 +1,10 @@
+{{- $image := "" -}}
+{{- with .image -}}
+  {{- $first := index . 0 -}}
+  {{- if reflect.IsMap $first -}}
+    {{- $image = $first.url | default $first.contentUrl | default "" -}}
+  {{- else -}}
+    {{- $image = $first -}}
+  {{- end -}}
+{{- end -}}
+{{- return $image -}}
