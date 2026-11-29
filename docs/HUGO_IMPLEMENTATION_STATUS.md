@@ -1,3 +1,10 @@
+## Unified Hugo production rendering — 2026-11-29
+
+- The root homepage now calls `site/render-document.html`, the same renderer used by the five dedicated page-family layouts.
+- Added `scripts/validate-hugo-architecture.py` and made it a required Pages build step after route generation. It checks all six dedicated layout files, the shared header/footer/design partials, Recipe data/JSON-LD wiring, and the complete 281-route layout inventory.
+- This closes the separate homepage rendering path while preserving the original editorial body fragments, public URLs, metadata, localized navigation, and recipe content.
+- The architecture gate is not a substitute for a successful post-merge Pages deployment or live desktop/mobile visual review.
+
 ## Dedicated Hugo page layouts — 2026-11-29
 
 - The migration inventory now assigns a semantic page type and dedicated Hugo layout to each managed route:
