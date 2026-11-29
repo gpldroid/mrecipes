@@ -1,9 +1,2 @@
-{{- $html := .RawContent -}}
-{{- $header := printf "<!-- HUGO-SHELL-HEADER-START -->%s<!-- HUGO-SHELL-HEADER-END -->" (partial "site/header.html" .) -}}
-{{- $footer := printf "<!-- HUGO-SHELL-FOOTER-START -->%s<!-- HUGO-SHELL-FOOTER-END -->" (partial "site/footer.html" .) -}}
-{{- $html = replaceRE "<div data-site-header>\\s*</div>" $header $html -}}
-{{- $html = replaceRE "<div data-site-footer>\\s*</div>" $footer $html -}}
-{{- $html = replaceRE "<body\\b" "<body data-page-type=\"home\"" $html -}}
-{{- $assets := partial "site/design-assets.html" . -}}
-{{- $html = replace $html "</head>" (printf "%s</head>" $assets) -}}
-{{- $html | safeHTML -}}
+{{- /* The homepage uses the same Hugo document renderer as every other page type. */ -}}
+{{- partial "site/render-document.html" (dict "page" . "layout" "home") -}}
