@@ -201,3 +201,10 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 ### Validation
 - Re-run the main Pages deployment and post-deploy live-domain checks after this fix merges.
+
+
+## [2026-11-29] — Improve live-domain smoke diagnostics
+
+### Fixed
+- Send standard browser-like Accept, Accept-Language, and User-Agent headers during live HTTP checks to avoid treating a command-line-client block as a site outage.
+- Print response headers and a short response-body excerpt when a live route still fails, so domain/CDN/GitHub Pages responses can be diagnosed precisely.
