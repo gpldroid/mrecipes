@@ -112,7 +112,7 @@ jobs:
                   continue
               rendered = output.read_text(encoding="utf-8")
               if page.get("native_layout") == "native-recipe":
-                  main = re.search(r"<main\\b[^>]*>.*?</main\\s*>", rendered, re.I | re.S)
+                  main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   if not main:
                       mismatches.append((page["url"], "native recipe main element missing"))
                   elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
