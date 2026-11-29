@@ -5161,8 +5161,8 @@
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "6e8c21efe4964803a34685f197c319f3e7156184",
-      "reason": "Add the unified Hugo visual-system coverage gate to production build validation without changing route or content policy."
+      "expectedGitBlobSha": "8cdd57dca18b90308cb46995aa94387de45a28f3",
+      "reason": "Inject the shared design stylesheet into the final Hugo Pages artifact and validate exact one-per-route coverage after path compatibility rewriting."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "69bf6f97d1240676c9975674b2f859e4f8f78f39",
@@ -5215,6 +5215,10 @@
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "38b1767d2f1ededa6b0db164d1e4fe041e3055a8",
       "reason": "Load the shared Hugo design-asset partial on the homepage while preserving the original homepage main/body content."
+    },
+    "scripts/validate-hugo-design.py": {
+      "expectedGitBlobSha": "de0fe6f126ad3f2c23f7c06e304637f942c2b6b0",
+      "reason": "Inject the unified visual stylesheet into final Hugo output on all managed routes and verify exact coverage plus required responsive, RTL, dark-theme and accessibility rules."
     }
   }
 }
