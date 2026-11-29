@@ -221,6 +221,8 @@ jobs:
           PY
       - name: Validate live sitemap crawler
         run: python3 scripts/check-live-sitemap.py --self-test
+      - name: Validate Hugo head metadata validator
+        run: python3 scripts/validate-hugo-head-metadata.py --self-test
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -321,6 +323,8 @@ jobs:
         run: python3 scripts/apply-github-pages-project-path.py --self-test
       - name: Apply dual-host GitHub Pages project-path compatibility
         run: python3 scripts/apply-github-pages-project-path.py --site-dir public
+      - name: Validate Hugo final head metadata parity
+        run: python3 scripts/validate-hugo-head-metadata.py --source-dir hugo-site/static --site-dir public
       - name: Validate transformed browser JavaScript
         shell: bash
         run: |
@@ -476,4 +480,4 @@ jobs:
           assert not missing, f"Missing locale homepages from sitemap: {missing}"
           print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
           PY
-          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit
+          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit --cache-buster "${{ github.sha }}"
