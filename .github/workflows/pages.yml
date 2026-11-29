@@ -259,6 +259,7 @@ jobs:
           assert report["native_preview_count"] == 241, report["native_preview_count"]
           assert not report["recipe_warnings"], report["recipe_warnings"]
           mismatches = []
+          import re
           for page in report["pages"]:
               output = Path("public") / page["url"].lstrip("/")
               if page["url"].endswith("/"):
@@ -266,7 +267,18 @@ jobs:
               if not output.is_file():
                   mismatches.append((page["url"], "missing"))
                   continue
-              if hashlib.sha256(output.read_bytes()).hexdigest() != page["source_sha256"]:
+              rendered = output.read_text(encoding="utf-8")
+              if page.get("native_layout") == "native-recipe":
+                  main = re.search(r"<main\\b[^>]*>.*?</main\\s*>", rendered, re.I | re.S)
+                  if not main:
+                      mismatches.append((page["url"], "native recipe main element missing"))
+                  elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
+                      mismatches.append((page["url"], "native recipe editorial body changed"))
+                  if page.get("canonical") and page["canonical"] not in rendered:
+                      mismatches.append((page["url"], "canonical URL missing from native recipe page"))
+                  if 'type="application/ld+json"' not in rendered or '"@type":"Recipe"' not in rendered:
+                      mismatches.append((page["url"], "normalized Recipe JSON-LD missing"))
+              elif hashlib.sha256(output.read_bytes()).hexdigest() != page["source_sha256"]:
                   mismatches.append((page["url"], "HTML differs from prepared source"))
           if mismatches:
               raise SystemExit(f"Hugo production route parity failed: {mismatches[:20]}")
