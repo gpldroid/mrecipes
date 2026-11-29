@@ -5229,7 +5229,7 @@
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "e8736fc40114a9463bb9c168fa8fe87b9db1516e",
+      "expectedGitBlobSha": "0d69d310535ea3299ae061de23789bce440f179e",
       "reason": "Add computed-style visual checks for the Hugo design system on desktop and mobile while preserving existing locale, SEO, recipe, navigation and consent regression tests."
     }
   }
