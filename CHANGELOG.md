@@ -163,3 +163,5 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 ### Verified
 - The browser suite now checks locale/direction, production canonical, hreflang policy, image alt/source presence, and Recipe JSON-LD parity on representative routes.
+
+- Preserved each localized duplicate recipe page's source `lang`/direction while keeping it `noindex,follow` and canonically consolidated to English; non-indexable does not mean its locale metadata should be falsified.
