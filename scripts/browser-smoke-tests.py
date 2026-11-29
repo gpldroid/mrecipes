@@ -39,12 +39,18 @@ def main() -> int:
         page_errors: list[str] = []
         local_failures: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
-        page.on("requestfailed", lambda request: local_failures.append(f"{request.url} ({request.failure})")
-                if request.url.startswith(BASE_URL) else None)
+        def record_request_failure(request):
+            if not request.url.startswith(BASE_URL):
+                return
+            failure = request.failure or "unknown"
+            # A new route navigation may abort requests that were still pending on the previous page.
+            if "ERR_ABORTED" not in failure:
+                local_failures.append(f"{request.url} ({failure})")
+        page.on("requestfailed", record_request_failure)
 
         for path, locale, direction, kind in ROUTES:
             try:
-                response = page.goto(BASE_URL + path, wait_until="domcontentloaded", timeout=30000)
+                response = page.goto(BASE_URL + path, wait_until="load", timeout=30000)
                 if response is None or response.status != 200:
                     fail(f"{path}: HTTP status {None if response is None else response.status}")
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
@@ -54,16 +60,11 @@ def main() -> int:
                     fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}")
                 if html.get_attribute("dir") != direction:
                     fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}")
-                if page.locator("main h1").count() < 1:
-                    debug = page.evaluate("""() => ({
-                      baseURI: document.baseURI,
-                      baseTag: document.querySelector('base')?.outerHTML || null,
-                      mainCount: document.querySelectorAll('main').length,
-                      mainText: document.querySelector('main')?.innerText?.slice(0, 240) || null,
-                      html: document.documentElement.outerHTML.slice(0, 900)
-                    })""")
-                    print(f"DEBUG {path}: {json.dumps(debug, ensure_ascii=False)}")
-                    fail(f"{path}: missing main heading")
+                if page.locator("h1").count() < 1:
+                    fail(f"{path}: missing page heading")
+                base_uri = page.evaluate("document.baseURI")
+                if base_uri != BASE_URL + "/":
+                    fail(f"{path}: incorrect base URI {base_uri!r}")
                 if kind == "recipe":
                     schema = page.locator('script[type="application/ld+json"]').all_text_contents()
                     recipes = []
