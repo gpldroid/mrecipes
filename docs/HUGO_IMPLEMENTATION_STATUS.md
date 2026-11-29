@@ -109,3 +109,11 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - Confirmed the repository still has no `astro.config.*`, `.astro` source, or `package.json`; no Astro implementation or switcher should be claimed.
 - The earlier statement that an external HTTP check could not be completed remains in force. CI deployment success does not by itself prove that every custom-domain URL responds correctly.
 - The README, Hugo README, architecture guide, migration plan, changelog, and maintenance roadmap are being aligned to the deployed Hugo state and remaining work.
+
+
+## Native preview navigation fix — 2026-11-29
+
+- Identified that the native Hugo recipe index reused the shared card partial, whose links intentionally target original public recipe URLs. This caused preview-index clicks to leave the native Hugo implementation.
+- Added an optional `preview_url` to the shared recipe-card partial. Native preview list and section templates now pass the locale/slug-specific Hugo preview URL; ordinary public cards continue using their existing URL.
+- Added `scripts/validate-hugo-preview-links.py` to verify that both card links resolve to the corresponding generated native preview page for every recipe.
+- Wired the validation into both `.github/workflows/pages.yml` and `.github/workflows/hugo-preview.yml`. The production workflow continues to build and deploy the Hugo artifact to GitHub Pages; pull requests run the same build checks without deploying.
