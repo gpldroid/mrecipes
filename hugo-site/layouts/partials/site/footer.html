@@ -1,0 +1,43 @@
+{{- $lang := .Params.language | default "en" -}}
+{{- $prefix := cond (eq $lang "en") "" (printf "/%s" $lang) -}}
+{{- $home := cond (eq $lang "en") "/" (printf "%s/" $prefix) -}}
+{{- $recipes := cond (eq $lang "en") "/recipes.html" (printf "%s/recipes.html" $prefix) -}}
+{{- $pages := printf "%s/pages/" $prefix -}}
+{{- $copy := dict
+  "en" (dict "desc" "Reliable recipes, everyday inspiration, and delicious ideas for your table." "explore" "Explore" "info" "Information" "all" "All recipes" "home" "Home" "about" "About us" "contact" "Contact" "privacy" "Privacy policy" "terms" "Terms of use" "disclaimer" "Disclaimer" "cookie" "Cookie preferences" "rights" "All rights reserved." "managed" "Content crafted and managed by" "siteFooter" "Site footer" "categories" "Explore recipe categories" "breakfast" "Breakfast" "lunch" "Lunch" "dinner" "Dinner" "snacks" "Snacks" "soups" "Soups" "salads" "Salads" "pasta" "Pasta" "desserts" "Desserts" "vegetarian" "Vegetarian" "plantBased" "Plant-based" "chicken" "Chicken" "baking" "Baking")
+  "ar" (dict "desc" "وصفات موثوقة، وإلهام يومي، وأفكار لذيذة لمائدتك." "explore" "استكشف" "info" "معلومات" "all" "جميع الوصفات" "home" "الرئيسية" "about" "من نحن" "contact" "اتصل بنا" "privacy" "سياسة الخصوصية" "terms" "شروط الاستخدام" "disclaimer" "إخلاء المسؤولية" "cookie" "تفضيلات ملفات تعريف الارتباط" "rights" "جميع الحقوق محفوظة." "managed" "تم إعداد وإدارة المحتوى بواسطة" "siteFooter" "تذييل الموقع" "categories" "استكشف تصنيفات الوصفات" "breakfast" "الفطور" "lunch" "الغداء" "dinner" "العشاء" "snacks" "وجبات خفيفة" "soups" "الشوربات" "salads" "السلطات" "pasta" "المعكرونة" "desserts" "الحلويات" "vegetarian" "نباتي" "plantBased" "نباتي بالكامل" "chicken" "الدجاج" "baking" "المخبوزات")
+  "fr" (dict "desc" "Des recettes fiables, de l’inspiration au quotidien et de délicieuses idées pour votre table." "explore" "Explorer" "info" "Informations" "all" "Toutes les recettes" "home" "Accueil" "about" "À propos" "contact" "Contact" "privacy" "Confidentialité" "terms" "Conditions d’utilisation" "disclaimer" "Avertissement" "cookie" "Préférences cookies" "rights" "Tous droits réservés." "managed" "Contenu créé et géré par" "siteFooter" "Pied de page" "categories" "Explorer les catégories de recettes" "breakfast" "Petit-déjeuner" "lunch" "Déjeuner" "dinner" "Dîner" "snacks" "En-cas" "soups" "Soupes" "salads" "Salades" "pasta" "Pâtes" "desserts" "Desserts" "vegetarian" "Végétarien" "plantBased" "Végétal" "chicken" "Poulet" "baking" "Pâtisserie")
+  "es" (dict "desc" "Recetas fiables, inspiración diaria e ideas deliciosas para tu mesa." "explore" "Explorar" "info" "Información" "all" "Todas las recetas" "home" "Inicio" "about" "Nosotros" "contact" "Contacto" "privacy" "Privacidad" "terms" "Condiciones de uso" "disclaimer" "Aviso legal" "cookie" "Preferencias de cookies" "rights" "Todos los derechos reservados." "managed" "Contenido creado y gestionado por" "siteFooter" "Pie de página" "categories" "Explora las categorías de recetas" "breakfast" "Desayuno" "lunch" "Almuerzo" "dinner" "Cena" "snacks" "Aperitivos" "soups" "Sopas" "salads" "Ensaladas" "pasta" "Pasta" "desserts" "Postres" "vegetarian" "Vegetariano" "plantBased" "Basado en plantas" "chicken" "Pollo" "baking" "Repostería")
+  "ru" (dict "desc" "Надёжные рецепты, ежедневное вдохновение и вкусные идеи для вашего стола." "explore" "Обзор" "info" "Информация" "all" "Все рецепты" "home" "Главная" "about" "О нас" "contact" "Контакты" "privacy" "Конфиденциальность" "terms" "Условия использования" "disclaimer" "Отказ от ответственности" "cookie" "Настройки файлов cookie" "rights" "Все права защищены." "managed" "Контент подготовлен и поддерживается" "siteFooter" "Подвал сайта" "categories" "Категории рецептов" "breakfast" "Завтрак" "lunch" "Обед" "dinner" "Ужин" "snacks" "Закуски" "soups" "Супы" "salads" "Салаты" "pasta" "Паста" "desserts" "Десерты" "vegetarian" "Вегетарианское" "plantBased" "Растительное питание" "chicken" "Курица" "baking" "Выпечка")
+-}}
+{{- $t := index $copy $lang | default (index $copy "en") -}}
+{{- $categories := slice (dict "label" $t.breakfast "term" "breakfast") (dict "label" $t.lunch "term" "lunch") (dict "label" $t.dinner "term" "dinner") (dict "label" $t.snacks "term" "snack") (dict "label" $t.soups "term" "soup") (dict "label" $t.salads "term" "salad") (dict "label" $t.pasta "term" "pasta") (dict "label" $t.desserts "term" "dessert") (dict "label" $t.vegetarian "term" "vegetarian") (dict "label" $t.plantBased "term" "plant-based") (dict "label" $t.chicken "term" "chicken") (dict "label" $t.baking "term" "baking") -}}
+<div data-site-footer>
+  <section class="footer-category-section" aria-labelledby="footer-category-title">
+    <div class="footer-category-inner">
+      <h2 id="footer-category-title">{{ $t.categories }}</h2>
+      <nav class="footer-category-links" aria-label="{{ $t.categories }}">
+        {{- range $item := $categories }}
+          <a href="{{ printf "%s?search=%s" $recipes (urlquery $item.term) }}">{{ $item.label }}</a>
+        {{- end }}
+      </nav>
+    </div>
+  </section>
+  <footer class="site-footer" aria-label="{{ $t.siteFooter }}">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="{{ $home }}" aria-label="MRecipes"><span class="brand-mark" aria-hidden="true">M</span><span>MRecipes<span class="brand-dot">.</span></span></a>
+        <p>{{ $t.desc }}</p>
+      </div>
+      <div class="footer-links">
+        <h2>{{ $t.explore }}</h2>
+        <ul><li><a href="{{ $home }}">{{ $t.home }}</a></li><li><a href="{{ $recipes }}">{{ $t.all }}</a></li><li><a href="{{ $pages }}about.html">{{ $t.about }}</a></li><li><a href="{{ $pages }}contact.html">{{ $t.contact }}</a></li></ul>
+      </div>
+      <div class="footer-links">
+        <h2>{{ $t.info }}</h2>
+        <ul><li><a href="{{ $pages }}privacy-policy.html">{{ $t.privacy }}</a></li><li><a href="{{ $pages }}terms.html">{{ $t.terms }}</a></li><li><a href="{{ $pages }}disclaimer.html">{{ $t.disclaimer }}</a></li><li><button class="cookie-preferences-link" type="button" data-open-cookie-preferences>{{ $t.cookie }}</button></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-current-year>{{ now.Year }}</span> MRecipes. {{ $t.rights }}</span><span>{{ $t.managed }} <strong>Imad Limrani</strong>.</span></div>
+  </footer>
+</div>
