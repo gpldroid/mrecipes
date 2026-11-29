@@ -11,6 +11,7 @@ import ast
 import hashlib
 import json
 import re
+import shutil
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
@@ -18,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 CONTENT = ROOT / "generated-content"
+DATA = ROOT / "generated-data" / "recipes"
 REPORT = ROOT / ".migration-report.json"
 VERIFICATION = {"googledd5a51d8de510678.html"}
 LOCALES = {"en", "ar", "fr", "es", "ru"}
@@ -296,6 +298,61 @@ def is_recipe_route(rel):
     return any(rel.startswith(f"{language}/article/") for language in LOCALES - {"en"})
 
 
+def normalize_recipe_record(recipe, locale, slug, route, canonical, source, fallback_fields, normalized_keys):
+    """Create the stable Hugo data contract without inventing absent values."""
+    record = {
+        key: recipe[key]
+        for key in RECIPE_FIELDS
+        if key in recipe and recipe[key] not in (None, "", [])
+    }
+    ingredients = record.get("recipeIngredient", [])
+    if isinstance(ingredients, str):
+        ingredients = [ingredients]
+    record["recipeIngredient"] = [item for item in ingredients if isinstance(item, str) and item.strip()]
+
+    steps = record.get("recipeInstructions", [])
+    if isinstance(steps, (str, dict)):
+        steps = [steps]
+    normalized_steps = []
+    for index, step in enumerate(steps):
+        if isinstance(step, str):
+            text = step.strip()
+            if text:
+                normalized_steps.append({"@type": "HowToStep", "position": index + 1, "text": text})
+        elif isinstance(step, dict):
+            text = step.get("text") or step.get("name")
+            if isinstance(text, str) and text.strip():
+                normalized_steps.append({
+                    **step,
+                    "@type": step.get("@type", "HowToStep"),
+                    "position": step.get("position", index + 1),
+                    "text": text.strip(),
+                })
+    record["recipeInstructions"] = normalized_steps
+
+    image = record.get("image")
+    if isinstance(image, str):
+        record["image"] = [image]
+    elif isinstance(image, dict):
+        record["image"] = [image]
+    elif isinstance(image, list):
+        record["image"] = image
+
+    record.setdefault("inLanguage", locale)
+    record.update({
+        "slug": slug,
+        "locale": locale,
+        "url": route,
+        "canonical": canonical,
+        "provenance": {
+            "primary": source,
+            "fallbackFields": fallback_fields,
+            "normalizedJsonLdKeys": normalized_keys,
+        },
+    })
+    return record
+
+
 def yaml_quote(value):
     return json.dumps(value, ensure_ascii=False)
 
@@ -303,6 +360,9 @@ def yaml_quote(value):
 if not STATIC.is_dir():
     raise SystemExit("Missing preserved Hugo static snapshot.")
 CONTENT.mkdir(parents=True, exist_ok=True)
+if DATA.exists():
+    shutil.rmtree(DATA)
+DATA.mkdir(parents=True, exist_ok=True)
 REPORT.parent.mkdir(parents=True, exist_ok=True)
 arabic_data = load_arabic_recipe_data()
 pages, skipped, recipe_pages, recipe_warnings = [], [], [], []
@@ -317,7 +377,8 @@ for source in sorted(STATIC.rglob("*.html")):
     parser = Metadata()
     parser.feed(raw)
     title = " ".join("".join(parser.title_parts).split())
-    locale = parser.lang or (rel.split("/", 1)[0] if "/" in rel else "en")
+    path_locale = rel.split("/", 1)[0] if "/" in rel else "en"
+    locale = path_locale if path_locale in LOCALES - {"en"} else parser.lang
     if locale not in LOCALES:
         locale = "en"
 
@@ -354,6 +415,7 @@ for source in sorted(STATIC.rglob("*.html")):
                 else "html-content"
             )
 
+    recipe_key = None
     if is_recipe:
         record = {
             "source": rel,
@@ -364,7 +426,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "normalized_jsonld_keys": normalized_jsonld_keys,
         }
         if recipe is None:
-            record["issue"] = "No usable Recipe data found in source HTML or Arabic recipe data"
+            record["issue"] = "No usable Recipe data found in source HTML or available renderer data"
             record["missing_required_fields"] = ["name", "recipeIngredient", "recipeInstructions"]
             recipe_warnings.append(record)
         else:
@@ -380,6 +442,17 @@ for source in sorted(STATIC.rglob("*.html")):
             if missing:
                 record["issue"] = "Required Recipe fields missing"
                 recipe_warnings.append(record)
+            else:
+                slug = Path(rel).stem
+                recipe_key = f"{locale}/{slug}"
+                normalized = normalize_recipe_record(
+                    recipe, locale, slug, route, parser.canonical,
+                    recipe_source, fallback_fields, normalized_jsonld_keys
+                )
+                data_file = DATA / locale / f"{slug}.json"
+                data_file.parent.mkdir(parents=True, exist_ok=True)
+                data_file.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                record["data_file"] = data_file.relative_to(ROOT).as_posix()
         recipe_pages.append(record)
 
     target = CONTENT / (rel + ".md")
@@ -393,7 +466,7 @@ for source in sorted(STATIC.rglob("*.html")):
         f"canonical: {yaml_quote(parser.canonical)}\n"
         f"og_image: {yaml_quote(parser.og_image)}\n"
         f"recipe_source: {yaml_quote(recipe_source or '')}\n"
-        f"recipe: {json.dumps(recipe, ensure_ascii=False) if recipe is not None else 'null'}\n"
+        f"recipe_key: {yaml_quote(recipe_key or '')}\n"
         'layout: "raw-document"\n'
         'outputs: ["HTML"]\n'
         "build:\n"
@@ -408,7 +481,8 @@ for source in sorted(STATIC.rglob("*.html")):
         "language": locale,
         "title": title,
         "source_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
-        "has_recipe_data": recipe is not None,
+        "has_recipe_data": recipe is not None and not any(not page for page in [recipe.get("name"), recipe.get("recipeIngredient"), recipe.get("recipeInstructions")]),
+        "recipe_key": recipe_key,
     })
     # Remove only in the temporary CI checkout; the committed snapshot is untouched.
     source.unlink()
@@ -417,8 +491,8 @@ if len(pages) < 270:
     raise SystemExit(f"Expected at least 270 HTML pages; found {len(pages)}")
 recipe_count = sum(1 for page in pages if page["has_recipe_data"])
 recipe_route_count = sum(1 for page in pages if is_recipe_route(page["source"]))
-schema_count = sum(1 for item in recipe_pages if item["recipe_source"] in {"schema-jsonld", "schema-jsonld+ar-recipes.js"})
-fallback_count = sum(1 for item in recipe_pages if item["recipe_source"] in {"ar-recipes.js", "schema-jsonld+ar-recipes.js"})
+schema_count = sum(1 for item in recipe_pages if "schema-jsonld" in (item["recipe_source"] or ""))
+fallback_count = sum(1 for item in recipe_pages if "ar-recipes.js" in (item["recipe_source"] or ""))
 if len(recipe_pages) != recipe_route_count:
     raise SystemExit(f"Recipe audit inventory mismatch: {len(recipe_pages)} records for {recipe_route_count} routes")
 
@@ -431,6 +505,7 @@ report = {
     "schema_recipe_count": schema_count,
     "arabic_js_fallback_count": fallback_count,
     "arabic_js_source_records": len(arabic_data),
+    "data_file_count": sum(1 for _ in DATA.rglob("*.json")),
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
     "recipe_warnings": recipe_warnings,
