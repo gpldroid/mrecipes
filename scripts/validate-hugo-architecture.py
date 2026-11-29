@@ -80,10 +80,5 @@ def main() -> int:
     return 0
 
 if __name__ == "__main__":
-    if "--self-test" in sys.argv:
-        # Validate only committed source templates; migration report is generated in CI.
-        report = ROOT / "hugo-site" / ".migration-report.json"
-        if report.exists():
-            report.unlink()
-        raise SystemExit(main())
+    raise SystemExit(main())
     raise SystemExit(main())
