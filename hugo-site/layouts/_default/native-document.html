@@ -1,9 +1,1 @@
-{{- $body := .RawContent -}}
-{{- $header := printf "<!-- HUGO-SHELL-HEADER-START -->%s<!-- HUGO-SHELL-HEADER-END -->" (partial "site/header.html" .) -}}
-{{- $footer := printf "<!-- HUGO-SHELL-FOOTER-START -->%s<!-- HUGO-SHELL-FOOTER-END -->" (partial "site/footer.html" .) -}}
-{{- $body = replaceRE "<div data-site-header>\\s*</div>" $header $body -}}
-{{- $body = replaceRE "<div data-site-footer>\\s*</div>" $footer $body -}}
-{{ .Params.html_open_html | safeHTML }}
-{{ .Params.head_open_html | safeHTML }}{{ .Params.head_html | safeHTML }}{{ partial "site/design-assets.html" . }}</head>
-{{ .Params.body_open_html | safeHTML }}{{ $body | safeHTML }}</body>
-</html>
+{{ partial "site/render-document.html" (dict "page" . "layout" (.Params.page_type | default "document")) }}
