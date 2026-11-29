@@ -71,6 +71,11 @@ def link(html,rel,href):
  tag=f'<link rel="{rel}" href="{escape(href,quote=True)}">'; pat=re.compile(r'<link\s+[^>]*rel=["\']'+re.escape(rel)+r'["\'][^>]*>',re.I)
  return pat.sub(tag,html,count=1) if pat.search(html) else re.sub(r'</head>',tag+'\n</head>',html,count=1,flags=re.I)
 def hreflang(html,kind,slug,existing):
+ # Static English-only pages (such as video search/recipes) may already have
+ # a deliberate en/x-default pair. Preserve it rather than stripping it and
+ # generating an empty set for the unsupported "other" page kind.
+ if kind == 'other':
+  return html
  html=re.sub(r'\s*<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\'][^"\']+["\'][^>]*>','',html,flags=re.I)
  tags=[]
  for k,(home,art,pagesp,_) in LOCALES.items():
