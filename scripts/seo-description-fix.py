@@ -12,7 +12,7 @@ class P(HTMLParser):
  def handle_data(self,d):
   if self.on:self.buf.append(d)
 for page in sorted(ROOT.rglob('*.html')):
- if '.git' in page.parts or page.name=='404.html': continue
+ if any(part in {'.git', 'hugo-site', 'node_modules'} for part in page.parts) or page.name in {'404.html', 'googledd5a51d8de510678.html'}: continue
  raw=page.read_text(encoding='utf-8'); p=P(); p.feed(raw)
  m=re.search(r'<meta\s+[^>]*name=["\']description["\'][^>]*>',raw,re.I)
  current=''

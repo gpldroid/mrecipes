@@ -31,7 +31,7 @@ class P(HTMLParser):
  def handle_data(self,d):
   if self.it: self.buf.append(d)
 
-def pages(): return sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts and p.name!='404.html')
+def pages(): return sorted(p for p in ROOT.rglob('*.html') if not any(part in {'.git', 'hugo-site', 'node_modules'} for part in p.parts) and p.name not in {'404.html', 'googledd5a51d8de510678.html'})
 def untranslated_duplicate(path):
  return any(path.startswith(f'/{k}/article/') for k in ('fr','es','ru'))
 def pathof(p):

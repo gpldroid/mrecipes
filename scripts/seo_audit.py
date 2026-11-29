@@ -13,7 +13,7 @@ from urllib.parse import urlparse, unquote
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://mrecipes.online"
 SITEMAP = ROOT / "sitemap.xml"
-IGNORED_DIRS = {".git", "node_modules", ".github"}
+IGNORED_DIRS = {".git", "node_modules", ".github", "hugo-site"}
 errors: list[str] = []
 warnings: list[str] = []
 stats = Counter()
@@ -99,7 +99,7 @@ def main():
     pages = {}
     for file in html_files():
         # 404 pages should not be indexed and are intentionally outside normal SEO requirements.
-        if file.name == "404.html":
+        if file.name in {"404.html", "googledd5a51d8de510678.html"}:
             continue
         parser = PageParser()
         try:

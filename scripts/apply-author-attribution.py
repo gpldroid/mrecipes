@@ -46,7 +46,7 @@ def locale_for(path: Path, html: str) -> str:
 
 
 def transform(path: Path) -> bool:
-    if path.name == "404.html" or ".git" in path.parts:
+    if path.name in {"404.html", "googledd5a51d8de510678.html"} or any(part in {".git", "hugo-site", "node_modules"} for part in path.parts):
         return False
     html = path.read_text(encoding="utf-8")
     if AUTHOR_RE.search(html):
@@ -74,7 +74,7 @@ def transform(path: Path) -> bool:
 
 
 def main() -> int:
-    pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+    pages = sorted(p for p in ROOT.rglob("*.html") if not any(part in {".git", "hugo-site", "node_modules"} for part in p.parts) and p.name != "googledd5a51d8de510678.html")
     changed = sum(transform(page) for page in pages)
     print(f"Added Imad Limrani attribution beneath the summary/first content paragraph on {changed} HTML pages.")
     missing = []
