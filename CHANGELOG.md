@@ -115,3 +115,19 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - PR #51 merged as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`.
 - Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build passed on the PR head.
 - Post-merge production deployment and external browser/domain QA remain pending verification.
+
+
+## [2026-11-29] — Hugo browser regression and completion-gate alignment
+
+### Added
+- Added Playwright browser smoke tests for the Hugo production artifact, covering representative public routes across all five locales, Recipe JSON-LD, responsive navigation, and cookie preference interactions.
+- Integrated the browser checks into the GitHub Pages build before artifact upload, so a browser regression blocks deployment.
+
+### Changed
+- Replaced the stale maintenance roadmap with current, evidence-based Hugo status and explicit remaining acceptance gates.
+- Clarified that Hugo owns all managed document shells while original editorial body fragments remain preserved as source HTML content.
+- Updated Hugo implementation metadata to describe the native-layout production architecture.
+
+### Pending
+- Playwright checks must pass on the PR and merged main build.
+- Live custom-domain HTTP verification, manual visual QA, full multilingual editorial review, and incremental native content decomposition remain open.
