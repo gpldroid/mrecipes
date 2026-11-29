@@ -73,3 +73,17 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added a baseline validator that checks Git blob SHA-1 values against the working tree. It is intended to detect accidental edits or deletions before native route migration.
 - No existing recipe, video, page, asset, verification, SEO, analytics, or advertising file was modified or deleted in this phase.
 - Hugo configuration and production workflow are intentionally unchanged until the baseline and migration contracts are reviewed and validated.
+
+
+## 2026-11-29 — Phase 3 content inventory and taxonomy audit
+
+### Added
+- Rebuilt `migration/content-manifest.json` from the approved Phase 2 route map, limited to the 282 canonical public HTML source files.
+- Added `scripts/validate-content-manifest.py` to verify exact path coverage, route metadata, and Git blob hashes against the immutable route baseline.
+- Added `scripts/build-hugo-taxonomy-inventory.py` to extract only explicitly supplied recipe categories and cuisines from the 241 normalized records, with locale/recipe provenance.
+- Wired both checks into the production Pages and isolated Hugo preview workflows.
+
+### Clarified
+- The 575 HTML entries in the repository-wide baseline are not 575 distinct public pages: they include 282 root public HTML files, their 282 committed Hugo static mirror copies, and 11 Hugo layout HTML files.
+- The public inventory is 282 HTML files; 281 are Hugo-managed pages because the Google Search Console verification HTML remains a byte-exact static file.
+- No public routes, recipes, source content, SEO files, ad integrations, analytics code, or verification assets were changed.

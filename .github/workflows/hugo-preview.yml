@@ -6,6 +6,9 @@ on:
       - "hugo-site/**"
       - ".github/workflows/hugo-preview.yml"
       - "migration/content-manifest.json"
+      - "migration/phase-2-route-map.json"
+      - "scripts/validate-content-manifest.py"
+      - "scripts/build-hugo-taxonomy-inventory.py"
   push:
     branches:
       - migration/hugo-parallel
@@ -27,8 +30,12 @@ jobs:
         with:
           hugo-version: "0.152.2"
           extended: false
+      - name: Validate canonical public content manifest
+        run: python3 scripts/validate-content-manifest.py
       - name: Extract structured recipe data and migrate pages
         run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Build source-faithful recipe taxonomy inventory
+        run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
       - name: Validate native Hugo preview card destinations

@@ -84,3 +84,13 @@ The validator recomputes Git blob SHA-1 for each baseline file. It fails on any 
 ## Scope boundary
 
 Phase 2 adds architecture and migration controls only. It does not modify the Hugo production config, HTML content, recipes, videos, styles, JavaScript, sitemap generation, robots behavior, AdSense, Analytics, Search Console, CNAME, or GitHub Pages deployment workflow.
+
+
+## Public-route count clarification — Phase 3 audit
+
+The repository-wide baseline count of 575 HTML files is a tracked-file count, not 575 unique public pages. It consists of:
+- 282 root-level public HTML source files;
+- 282 committed mirror copies under `hugo-site/static/`;
+- 11 HTML files used by Hugo layouts.
+
+The canonical public inventory therefore contains **282 HTML files**, not 575. The Hugo migration converts **281** of them into generated content; `googledd5a51d8de510678.html` remains a byte-exact static verification file. The canonical public inventory and its hash checks are recorded in `migration/content-manifest.json` and `scripts/validate-content-manifest.py`.

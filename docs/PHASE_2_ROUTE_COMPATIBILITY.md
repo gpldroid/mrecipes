@@ -50,3 +50,8 @@ Any future permalink change requires:
 6. recording the change in the migration changelog.
 
 No permalink changes are included in Phase 2.
+
+
+## Distinguishing repository files from public routes
+
+The 575 records in the Phase 2 route map cover all tracked HTML paths. They include duplicated root/static snapshot copies and Hugo layout HTML. The 282 public source routes are separately listed in `migration/content-manifest.json`; their source files remain at the root public-site paths. Hugo manages 281 pages and preserves the Google verification HTML as static content.

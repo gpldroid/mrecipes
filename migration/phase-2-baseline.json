@@ -5153,8 +5153,28 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "3fd83e77b59fb7ac4de53c395e2cedc9268e0fd4",
-      "reason": "Append-only Phase 2 entry documenting the new architecture baseline; all historical changelog content is retained."
+      "expectedGitBlobSha": "b055d2e0465130b628681b6104a4fa01336dfb87",
+      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+    },
+    ".github/workflows/hugo-preview.yml": {
+      "expectedGitBlobSha": "b06d266b908cf1bc2506ceaad64e9e506e1b3252",
+      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+    },
+    ".github/workflows/pages.yml": {
+      "expectedGitBlobSha": "291fda2740ae09148f907a3a8ff82963466c0fa1",
+      "reason": "Phase 3: validate source hashes immediately after checkout only; subsequent build-time transformations intentionally modify working-tree HTML."
+    },
+    "docs/HUGO_IMPLEMENTATION_STATUS.md": {
+      "expectedGitBlobSha": "7e7b508ae153e49ade665fb8718c45c122c500f6",
+      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+    },
+    "docs/MAINTENANCE_ROADMAP.md": {
+      "expectedGitBlobSha": "0a0014996b96521676da10024e5b6fc455117b52",
+      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+    },
+    "migration/content-manifest.json": {
+      "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
+      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     }
   }
 }

@@ -125,3 +125,13 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - The native Hugo review surface remains generated and validated in CI, but it is no longer published to the custom domain. The Pages workflow removes `public/__hugo-native/` after native-preview validation and asserts that the directory is absent before artifact upload.
 - Removed the header shortcut that linked visitors to the review-only path. The language selector and its existing desktop/mobile placement remain intact.
 - Original public URLs, `CNAME`, and the Hugo production build/deploy sequence remain unchanged.
+
+
+## Phase 3 — canonical public content inventory and taxonomy source audit
+
+- Corrected the meaning of the earlier repository-wide count: 575 tracked HTML paths comprise 282 root public HTML files, 282 tracked copies in `hugo-site/static/`, and 11 Hugo layout HTML files. The 575 count is a repository file count, not a unique public route count.
+- Established the canonical public manifest at `migration/content-manifest.json`: 282 public HTML files across five locales. Of these, 281 are Hugo-managed; the Search Console verification HTML remains static.
+- The public content inventory includes 241 recipe detail routes, 5 homepage routes, 25 information/legal pages, 6 recipe indexes, 2 video pages, one not-found page, one recipe template, and the verification HTML.
+- Added a manifest validator that checks every route against the approved Phase 2 route map and current Git blob SHA. It rejects missing/extra routes and any changed source blob.
+- Added a taxonomy inventory builder that reads normalized recipe JSON and records only explicit category/cuisine values with recipe/locale provenance. It does not infer tags or cuisines.
+- Wired both scripts into the production Pages build and isolated Hugo preview validation. Taxonomy URL generation remains disabled pending review of source terms and SEO route design.
