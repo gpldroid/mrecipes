@@ -14,7 +14,7 @@ This is the active work queue after the Hugo production integration. It supersed
 - Hugo generates the production artifact.
 - 281/281 original HTML routes pass byte-for-byte parity validation.
 - 241/241 recipe routes have normalized data records with required name, ingredients, and instructions; zero recipe-data warnings.
-- Native Hugo recipe preview contains 241 detail previews plus a locale-grouped index.
+- Native Hugo recipe review output contains 241 detail previews plus a locale-grouped index; CI validates it, but production excludes the review-only path.
 - Five locales are represented: en, ar, fr, es, ru.
 - Public content remains on the compatibility layout; native templates have not yet replaced production article bodies.
 - Astro source is absent; owner approved skipping discovery. No switcher exists or should be simulated.
@@ -29,9 +29,9 @@ This is the active work queue after the Hugo production integration. It supersed
 
 **Acceptance:** sampled pages/assets return expected status/content; no unexpected redirect, 404, mixed-content, or wrong-domain canonical.
 
-## Priority 2 — visual QA of native Hugo recipe previews
+## Priority 2 — visual QA of native Hugo recipe templates (CI-only output)
 
-- [ ] Review the preview index and at least one detail page in each locale.
+- [ ] Review the CI-only preview index and at least one detail page in each locale.
 - [ ] Compare with the equivalent original public page at mobile and desktop breakpoints.
 - [ ] Verify Arabic RTL, ingredient/instruction ordering, image crop/alt text, typography, cards, navigation/footer, and responsive overflow.
 - [ ] Inspect missing optional fields and ensure they remain omitted rather than fabricated.
@@ -90,3 +90,11 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - Do not change CNAME, DNS, or GitHub Pages settings as part of routine template work.
 - Deploy only through the reviewed Pages workflow.
 - If production regresses, revert the responsible deployment integration commit and redeploy the last known-good main revision; verify the domain and key routes afterward.
+
+
+## Production route isolation — 2026-11-29
+
+- [x] Keep Hugo as the GitHub Pages production builder; latest main deployment for `a5453b4` completed successfully.
+- [x] Validate native review pages during the build, then remove `public/__hugo-native/` before artifact upload.
+- [x] Remove the visitor-facing Hugo preview link from the shared header while preserving the language selector.
+- [ ] After PR merge, verify the deployed custom domain returns 404 for `/__hugo-native/` and normal 200 responses for the homepage and representative recipe routes.
