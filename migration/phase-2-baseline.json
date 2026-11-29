@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "59da85463dce495e3ca0cec12edf61e0a3352b72",
-      "reason": "Record verified 281/281 live route crawl and the new pending live SEO metadata audit."
+      "expectedGitBlobSha": "943ed04090e01963e39324d3ed685b8d55b04611",
+      "reason": "Record failed live SEO audit and the diagnostic steps to separate artifact parity from stale CDN output."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "e751860b145c1d9c3fa4b9d0a08d8b48eb2bbdaa",
-      "reason": "Run the live SEO metadata audit after the full 281-route Hugo-managed HTTP crawl on successful production deployments."
+      "expectedGitBlobSha": "830ccb022b2c007ce064a4e77bfc52e57e072b1d",
+      "reason": "Run final Hugo head metadata parity validation before deployment and use a deployment-specific cache buster for live SEO checks."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "286bc34380c3394a9eaaffc8cd0b8c6880f1cd02",
-      "reason": "Record 281/281 live route verification and pending full live SEO metadata audit while retaining single-Hugo architecture."
+      "expectedGitBlobSha": "b3eb1e44f27437f78e17d1cf369be825bdaaccaf",
+      "reason": "Record live SEO mismatch evidence and the follow-up artifact/cache diagnosis while preserving single-Hugo architecture."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "c6c7351932e5937d902472bd4c9b1c47564406ec",
-      "reason": "Record complete 281-route live crawl and define live canonical/hreflang metadata validation as the next QA gate."
+      "expectedGitBlobSha": "91e8f39c51f7f33fa49a8c089d18519432b1ab4e",
+      "reason": "Keep SEO acceptance open and require final Hugo head parity plus cache-busted live validation."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5205,8 +5205,12 @@
       "reason": "Intentional SEO fix: preserve authored hreflang on static pages and source locale metadata on noindex localized recipe routes while retaining English canonical consolidation."
     },
     "scripts/check-live-sitemap.py": {
-      "expectedGitBlobSha": "f676d463a4dbc5116fa591379b867d20733f8d55",
-      "reason": "Add read-only live HTML metadata validation for title, description, robots, canonical targets, and hreflang references across all Hugo-managed routes."
+      "expectedGitBlobSha": "cbcbc4b921a73727f7ffa6d9dd243e8dbbae8188",
+      "reason": "Use a deployment-specific cache-busting query and no-store headers so live SEO checks do not validate stale CDN responses."
+    },
+    "scripts/validate-hugo-head-metadata.py": {
+      "expectedGitBlobSha": "",
+      "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     }
   }
 }
