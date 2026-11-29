@@ -154,3 +154,13 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - The PR checks passed: Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build. The PR Pages event correctly skipped deployment; the post-merge production deployment is tracked separately.
 - Original editorial body fragments remain HTML source content in generated Hugo pages. This is an intentional fidelity-preserving content representation, not a conversion of every paragraph/list into Markdown.
 - Remaining release gates: verify the post-merge Pages deployment, perform browser-based visual and interaction QA, verify the custom domain and representative locale/assets externally, and continue structured native partials for page-specific content where they can be introduced without loss of source detail.
+
+
+## Post-rollout audit — 2026-11-29
+
+- PR #51 merged the native Hugo production rollout. Its post-merge Pages workflow [46273664549](https://github.com/gpldroid/mrecipes/actions/runs/46273664549) completed successfully; both build and deploy jobs passed.
+- All 281 Hugo-managed public routes now render through `native-document` or `native-recipe` layouts. All 241 recipe pages generate Recipe JSON-LD from normalized multilingual Hugo data. Original body/main fragments, head metadata, canonical/hreflang, locale direction, page scripts, assets, and public URLs are retained and validated by the native-layout checks.
+- The Google Search Console verification HTML remains a separate unchanged static file. The CI-only `/__hugo-native/` review output is validated and removed before public artifact upload.
+- PR #52 validation run [46274026563](https://github.com/gpldroid/mrecipes/actions/runs/46274026563) passed all build checks and uploaded the Hugo artifact; its deploy job was skipped as expected for a pull request. This is not evidence of a new production deployment after PR #52 merge.
+- Reviewed taxonomy artifact `15312308960` from workflow [46267013327](https://github.com/gpldroid/mrecipes/actions/runs/46267013327). It contains 48 category labels and 25 cuisine labels from 241 records. Data quality issues are documented in `docs/TAXONOMY_REVIEW.md`; public taxonomy output remains disabled.
+- Remaining release gates: confirm production deployment for the latest merged main revision; perform real browser visual/interaction QA; externally verify the custom domain and representative localized routes/assets; continue native reusable partial extraction only where parity is proven.
