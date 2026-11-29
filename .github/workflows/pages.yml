@@ -221,6 +221,8 @@ jobs:
           PY
       - name: Validate live sitemap crawler
         run: python3 scripts/check-live-sitemap.py --self-test
+      - name: Validate unified Hugo design system validator
+        run: python3 scripts/validate-hugo-design.py --self-test
       - name: Validate Hugo head metadata validator
         run: python3 scripts/validate-hugo-head-metadata.py --self-test
       - name: Install Hugo
@@ -323,6 +325,8 @@ jobs:
         run: python3 scripts/apply-github-pages-project-path.py --self-test
       - name: Apply dual-host GitHub Pages project-path compatibility
         run: python3 scripts/apply-github-pages-project-path.py --site-dir public
+      - name: Validate unified Hugo design system on all managed routes
+        run: python3 scripts/validate-hugo-design.py --site-dir public
       - name: Validate Hugo final head metadata parity
         run: python3 scripts/validate-hugo-head-metadata.py --source-dir . --site-dir public
       - name: Validate transformed browser JavaScript
