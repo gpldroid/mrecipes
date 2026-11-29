@@ -1,5 +1,21 @@
 # Changelog
 
+## [2026-11-29] — Full Hugo-managed route crawl passed
+
+### Verified
+- PR #61 merged as `c04da31aea54bbe2d40c15ec732c468370a71647`.
+- Production Pages run [46281522824](https://github.com/gpldroid/mrecipes/actions/runs/46281522824) completed successfully: Hugo build, Pages deployment, and post-deploy verification all passed.
+- The deployed sitemap returned HTTP 200 for 135/135 URLs.
+- The canonical content manifest returned HTTP 200 HTML for all 281/281 Hugo-managed public routes. The Google verification HTML remains excluded and unchanged.
+
+### Added
+- Extend the same live route audit to validate each page's title, description length, robots policy, canonical destination, and hreflang targets/uniqueness.
+- Apply the existing SEO policy: FR/ES/RU recipe duplicates must be noindex,follow and canonicalize to their English recipe route; other managed pages must allow index,follow (except the special 404 document).
+- The live SEO metadata audit remains pending until its own post-deploy run passes.
+
+### Architecture
+- Hugo remains the sole production generator; this change strengthens QA in the same Hugo workflow.
+
 ## [2026-11-29] — Verify all Hugo-managed routes in production
 
 ### Verified
