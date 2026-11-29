@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "b055d2e0465130b628681b6104a4fa01336dfb87",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "55406404611c219ed495df888945fb70bd1ef621",
+      "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "b06d266b908cf1bc2506ceaad64e9e506e1b3252",
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "291fda2740ae09148f907a3a8ff82963466c0fa1",
-      "reason": "Phase 3: validate source hashes immediately after checkout only; subsequent build-time transformations intentionally modify working-tree HTML."
+      "expectedGitBlobSha": "47eb7faa176a77c1150e669c8af95383e8f1d27c",
+      "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "7e7b508ae153e49ade665fb8718c45c122c500f6",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "f4a0b14ef7c8e58c42fc6cd254e03ad1330f9979",
+      "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "0a0014996b96521676da10024e5b6fc455117b52",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "0b380a4a9ab4b332cfb51a174b5603559e190766",
+      "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
