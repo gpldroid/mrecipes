@@ -289,6 +289,13 @@ jobs:
         run: python3 scripts/apply-github-pages-project-path.py --self-test
       - name: Apply dual-host GitHub Pages project-path compatibility
         run: python3 scripts/apply-github-pages-project-path.py --site-dir public
+      - name: Validate transformed browser JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find public/assets/js -type f -name '*.js' -print0)
       - name: Exclude native Hugo review pages from the public Pages artifact
         shell: bash
         run: |
