@@ -5201,8 +5201,8 @@
       "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
     },
     "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "acbbc143c6e3e93511ca7b6203d1e6eaa1d1c154",
-      "reason": "Intentional SEO fix: preserve authored en/x-default hreflang alternates on static English-only pages while retaining noindex/canonical consolidation for untranslated localized recipe duplicates."
+      "expectedGitBlobSha": "8a020cfc788701fd95edff23515a310ea2e692a6",
+      "reason": "Intentional SEO fix: preserve authored hreflang on static pages and source locale metadata on noindex localized recipe routes while retaining English canonical consolidation."
     }
   }
 }
