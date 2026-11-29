@@ -582,6 +582,7 @@ report = {
     "format": 3,
     "mode": "Schema.org Recipe data supplemented from the existing Arabic renderer data; original HTML bodies byte-preserved",
     "page_count": len(pages),
+    "native_layout_page_count": sum(1 for page in pages if page.get("native_layout")),
     "recipe_route_count": recipe_route_count,
     "recipe_count": recipe_count,
     "schema_recipe_count": schema_count,
