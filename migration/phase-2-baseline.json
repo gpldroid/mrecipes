@@ -5153,20 +5153,20 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "348ce9a2b34788e76be09b0bc9338a0ca306f585",
-      "reason": "Record the new desktop/mobile Playwright visual regression assertions."
+      "expectedGitBlobSha": "ea3c52fd393bfffe61decbeb5fc084ca94a4f7fd",
+      "reason": "Record dedicated Hugo layouts for home, recipe index, recipe detail, video, and static pages."
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
-      "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
+      "expectedGitBlobSha": "187f460269fdf6cf6ece5af5620de5572505ad86",
+      "reason": "Extend the Hugo preview route-parity gate to every dedicated native layout and normalize only marked Hugo header/footer replacements."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "3e9eadfb22b6f9add0791299ea1447b05dce7765",
-      "reason": "Render the Hugo-native shared header/footer partials and normalize explicitly marked shell boundaries during exact source-body hash comparison."
+      "expectedGitBlobSha": "5c13972d5a4e3e1d4bed530472b56122b0cac968",
+      "reason": "Validate all dedicated native Hugo page layouts using the same source-body parity rules while preserving the marked shared-shell boundaries."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "40afe2d49a977527e1aa35b63af9a87dfc761f08",
-      "reason": "Record visual regression coverage for desktop/mobile design and the remaining production/manual review gates."
+      "expectedGitBlobSha": "c92e25ab17f6f725aa3c5dce09cba297188490ff",
+      "reason": "Record the dedicated Hugo page-family layouts, shared renderer, and validation acceptance requirements."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
@@ -5177,8 +5177,8 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "171e9e4495d164491bae71fe8a1c64afa5402048",
-      "reason": "Intentional complete Hugo native document rollout: extract source head/body/scripts into Hugo-managed page content and report native-layout coverage."
+      "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
+      "reason": "Assign dedicated Hugo page-family layouts and persist page_type metadata while retaining exact source body/main evidence."
     },
     "README.md": {
       "expectedGitBlobSha": "c82d173f07505231601ce6ce52dd3a29e0b03705",
@@ -5213,8 +5213,8 @@
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     },
     "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "2f07c3bc8f96b688c416a411d5a1b9adce576a39",
-      "reason": "Render the Hugo-native localized header and footer partials on the homepage while preserving original main content and shared design assets."
+      "expectedGitBlobSha": "2415cab7fcd24675ee2b3e9acbe4e7ac9aace48b",
+      "reason": "Mark the source-faithful root homepage with its dedicated Hugo home page type while rendering the Hugo shared shell."
     },
     "scripts/validate-hugo-design.py": {
       "expectedGitBlobSha": "de0fe6f126ad3f2c23f7c06e304637f942c2b6b0",
@@ -5229,8 +5229,8 @@
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "e189e03760bbac38b202b620311804dc50c6b4",
-      "reason": "Add computed-style visual checks for the Hugo design system on desktop and mobile while preserving existing locale, SEO, recipe, navigation and consent regression tests."
+      "expectedGitBlobSha": "681c344eeeae780d76780202455c2e5d4a3332f2",
+      "reason": "Verify server-rendered page-type markers in browser regression across homepage, recipe, index, static, and video routes."
     }
   }
 }

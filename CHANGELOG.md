@@ -1,3 +1,15 @@
+## [2026-11-29] — Add dedicated Hugo layouts for each page family
+
+### Added
+- Classified managed routes into dedicated Hugo layouts for homepages, recipe detail pages, recipe indexes, video pages, and informational/static pages, with a generic document fallback.
+- Added a shared Hugo document renderer so each layout uses the same localized header/footer, design system, document metadata, and recipe structured-data path.
+- Added a page-type marker to the rendered body and type-specific design hooks.
+- Extended source-parity and design validation to cover every dedicated layout and its page-type marker.
+
+### Preservation
+- Existing editorial HTML bodies and main-content hashes remain source-faithful.
+- Existing public URLs, metadata, canonical/hreflang, Recipe JSON-LD, and consent behavior remain protected by the existing gates.
+
 ## [2026-11-29] — Add desktop and mobile visual regression gates
 
 ### Added

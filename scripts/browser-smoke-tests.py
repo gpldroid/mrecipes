@@ -78,6 +78,10 @@ def main() -> int:
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
                     if footer_color != "rgb(24, 59, 46)":
                         fail(f"{path}: unified footer surface is not active: {footer_color}")
+                expected_page_type = {"home": "home", "recipe": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
+                actual_page_type = page.locator("body").get_attribute("data-page-type")
+                if actual_page_type != expected_page_type:
+                    fail(f"{path}: expected Hugo page type {expected_page_type!r}, found {actual_page_type!r}")
                 html = page.locator("html")
                 is_untranslated_duplicate = path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
                 if html.get_attribute("lang") != locale:

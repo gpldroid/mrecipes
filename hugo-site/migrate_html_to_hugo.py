@@ -478,11 +478,23 @@ for source in sorted(STATIC.rglob("*.html")):
                 flags=re.I | re.S,
             )
         content_body = body_match.group(1)
-        layout = "native-recipe" if native_recipe else "native-document"
+        if native_recipe:
+            layout, page_type = "native-recipe", "recipe"
+        elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
+            layout, page_type = "native-home", "home"
+        elif re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
+            layout, page_type = "native-recipe-index", "recipe-index"
+        elif route in ("/video-recipes.html", "/video-search.html"):
+            layout, page_type = "native-video", "video"
+        elif re.match(r"^/(?:pages/|(?:ar|fr|es|ru)/pages/)", route):
+            layout, page_type = "native-static", "static"
+        else:
+            layout, page_type = "native-document", "document"
         direction_match = re.search(r"""<html\b[^>]*\bdir=["']([^"']+)""", html_open.group(0), re.I)
         direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
+            f"page_type: {yaml_quote(page_type)}\n"
             f"html_open_html: {yaml_quote(html_open.group(0))}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
@@ -491,6 +503,7 @@ for source in sorted(STATIC.rglob("*.html")):
         main_match = re.search(r"<main\b[^>]*>.*?</main\s*>", content_body, re.I | re.S)
         page_evidence = {
             "native_layout": layout,
+            "page_type": page_type,
             "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match else "",
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
             "canonical": parser.canonical,

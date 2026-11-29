@@ -1,3 +1,19 @@
+## Dedicated Hugo page layouts — 2026-11-29
+
+- The migration inventory now assigns a semantic page type and dedicated Hugo layout to each managed route:
+  - `native-home` for locale homepages
+  - `native-recipe` for recipe details
+  - `native-recipe-index` for recipe listing/index pages
+  - `native-video` for video routes
+  - `native-static` for informational/static pages
+  - `native-document` as the general fallback
+- Added one shared document renderer partial. The dedicated layouts delegate document head, localized Hugo header/footer, design assets, body, and optional Recipe JSON-LD to this shared renderer.
+- The root homepage retains its source-faithful editorial body while being explicitly marked as a Hugo home page and using the same Hugo header/footer partials.
+- Each rendered body now carries a `data-page-type` attribute for type-specific presentation and QA.
+- The route-parity validator now treats every `native-*` layout as a Hugo-rendered page and continues to compare original main/body hashes after restoring only the marked shared-shell placeholders.
+- The design validator checks that every one of the 281 managed routes has the expected page-type marker and one shared header/footer/design stylesheet.
+- Production browser acceptance remains pending until the updated 281-route build, 16-route Playwright regression, and post-deploy live checks pass.
+
 ## Visual regression acceptance — 2026-11-29
 
 - Extended the Playwright browser regression to verify the shared Hugo stylesheet is loaded exactly once on all 16 representative routes.
