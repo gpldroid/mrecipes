@@ -154,3 +154,13 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - The PR checks passed: Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build. The PR Pages event correctly skipped deployment; the post-merge production deployment is tracked separately.
 - Original editorial body fragments remain HTML source content in generated Hugo pages. This is an intentional fidelity-preserving content representation, not a conversion of every paragraph/list into Markdown.
 - Remaining release gates: verify the post-merge Pages deployment, perform browser-based visual and interaction QA, verify the custom domain and representative locale/assets externally, and continue structured native partials for page-specific content where they can be introduced without loss of source detail.
+
+## Post-merge production deployment and taxonomy audit — 2026-11-29
+
+- PR #52 merged into `main` as `ac50ee51c04af7ff1687890a10cba63b32f7be39`.
+- Production Pages run [46274123175](https://github.com/gpldroid/mrecipes/actions/runs/46274123175) completed successfully after the native-layout rollout: all 31 build steps and all 3 deploy steps succeeded.
+- The production log confirms 281/281 managed routes rendered through native Hugo layouts with exact source body/main hashes; 241/241 normalized recipes; 241 native review pages; 241 cards; zero recipe warnings. The review-only `/__hugo-native/` directory was excluded from the public artifact.
+- SEO preflight [46273791495](https://github.com/gpldroid/mrecipes/actions/runs/46273791495) succeeded on the production merge commit.
+- The actual taxonomy artifact from run 46274123175 was inspected. It contains 48 category labels (229 memberships) and 25 cuisine labels (137 memberships) across 241 recipes. The findings and decision are recorded in `docs/TAXONOMY_AUDIT.md`.
+- Taxonomy URL output remains disabled because source labels are mixed-language, inconsistently classified, and include many singleton terms. No public taxonomy route was introduced.
+- Direct live-domain HTTP and browser QA remain unverified: the available inspection environment cannot resolve/access the custom domain. This is an inspection limitation, not evidence of a deployment failure.
