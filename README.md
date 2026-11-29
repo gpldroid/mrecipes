@@ -1,6 +1,6 @@
 # MRecipes
 
-A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**. The production artifact is built with Hugo; the original page HTML is retained through a byte-preserving compatibility layout. Native Hugo recipe templates are validated in CI but excluded from the public GitHub Pages artifact.
+A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**. Hugo builds and deploys all 281 Hugo-managed public routes using native document layouts. The original page-body markup is preserved as source content; all 241 recipe routes use normalized multilingual recipe data for generated Recipe JSON-LD.
 
  > **Architecture status (reviewed 2026-11-29):** the original content baseline is static HTML/CSS/JavaScript and no Astro source was found in the reviewed repository/branches. The Hugo implementation now manages the page inventory and builds the production artifact. Original HTML bodies remain unchanged during the compatibility phase. Per owner approval, Astro discovery is skipped; do not describe the old static baseline as Astro or claim an Astro/Hugo switcher exists.
 
@@ -9,7 +9,7 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 - Hosting: GitHub Pages, deployed by `.github/workflows/pages.yml`.
 - Domain: `mrecipes.online`, configured by the root `CNAME` file.
 - Alternate project URL: `https://gpldroid.github.io/mrecipes/` is supported by a deploy-artifact compatibility pass. A runtime base-path bootstrap selects `/mrecipes/` on the GitHub Pages host and `/` on `mrecipes.online`; source canonical URLs, CNAME, sitemap, and original content files remain unchanged.
-- Rendering/build: Hugo manages routes and emits the preserved HTML documents through `hugo-site/layouts/_default/raw-document.html`; CSS and browser JavaScript remain shared static assets. There is no Node-based production build.
+- Rendering/build: Hugo renders all 281 managed routes through `hugo-site/layouts/_default/native-document.html` or `native-recipe.html`; source body markup is retained while Hugo owns the document shell and normalized recipe structured data. CSS and browser JavaScript remain shared static assets. There is no Node-based production build.
 - Languages: English (default), Arabic (RTL), French, Spanish, and Russian.
 - English recipes: `recipes/<slug>.html`; localized recipes: `<locale>/article/<slug>.html`.
 - English homepage/index: `index.html`, `recipes.html`; localized home/index pages live under each locale directory.
@@ -110,8 +110,8 @@ The owner approved skipping further Astro source discovery and continuing with H
 
 Current state:
 - Hugo is the production build engine on GitHub Pages.
-- The existing public HTML content and routes are preserved by a byte-preserving compatibility layout.
-- Native Hugo recipe templates are built and validated in an isolated CI review output; `/__hugo-native/` is deliberately excluded from the public artifact and is not a visitor-facing route.
+- All 281 managed public routes are rendered in production through native Hugo document layouts; the source body markup is preserved and validated against per-page hashes.
+- All 241 recipe routes use normalized Hugo data for Recipe JSON-LD. The separate `/__hugo-native/` review surface remains excluded from the public artifact.
 - No Astro/Hugo visitor switcher exists. Do not add one until a real, independently buildable Astro source is supplied and a same-domain routing/SEO design is approved.
 
 The historical dual-engine objective is documented in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`. Current executable work and acceptance gates are tracked in `docs/MAINTENANCE_ROADMAP.md` and `docs/HUGO_IMPLEMENTATION_STATUS.md`.
