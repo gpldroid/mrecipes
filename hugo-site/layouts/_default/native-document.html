@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="{{ .Params.language }}" dir="{{ .Params.direction | default "ltr" }}">
+<head>{{ .Params.head_html | safeHTML }}</head>
+<body>
+<div data-site-header></div>
+{{ .RawContent | safeHTML }}
+<div data-site-footer></div>
+{{ .Params.scripts_html | safeHTML }}
+</body>
+</html>
