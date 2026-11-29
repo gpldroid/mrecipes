@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026-11-29] — Native Hugo preview shortcut
+
+### Added
+- Added a separate localized Hugo action directly below the existing language selector on every page, on desktop and mobile, without changing the language button markup, styling, dropdown, or behavior.
+- Recipe pages open the matching native Hugo preview while preserving locale and slug. Other pages open the native Hugo preview index because native page-by-page previews currently exist only for recipes.
+- The action opens the existing noindex review surface; original public routes and production rendering remain unchanged.
+
+
 ## [2026-11-29] — Post-deployment documentation and maintenance audit
 
 ### Changed
