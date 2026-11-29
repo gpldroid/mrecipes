@@ -168,7 +168,7 @@ def process_html(path: Path, root: Path) -> str:
     content = PATHNAME_RE.sub("window.MRECIPES_PATHNAME || location.pathname", content)
 
     if 'data-mrecipes-base' not in content:
-        match = re.search(r"<head\\b[^>]*>", content, re.IGNORECASE)
+        match = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
         if not match:
             raise ValueError(f"{relative}: missing <head> element")
         content = content[:match.end()] + "\\n" + BASE_BOOTSTRAP + content[match.end():]
