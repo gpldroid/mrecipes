@@ -22,17 +22,21 @@ This document is the current authoritative work queue. Older migration notes and
 
 ## Confirmed successful checks
 
+- PR #53 merged as `8304eb08639ed7b7798d7b689dcdee2dcb479a26` after required checks passed.
+- Pages workflow run [46276230604](https://github.com/gpldroid/mrecipes/actions/runs/46276230604) passed all build steps, including Hugo production-artifact validation, responsive image generation, Playwright browser regression, and artifact upload. The deploy job was skipped because the run was a pull-request event; a post-merge `main` deployment still needs separate confirmation.
+- Hugo preview [46276230610](https://github.com/gpldroid/mrecipes/actions/runs/46276230610), SEO preflight [46276230642](https://github.com/gpldroid/mrecipes/actions/runs/46276230642), and immutable baseline [46276230662](https://github.com/gpldroid/mrecipes/actions/runs/46276230662) all passed.
+
 - PR #51 checks passed: immutable baseline, SEO preflight, isolated Hugo preview, and production artifact build.
 - The post-merge production run for PR #51, [46273791481](https://github.com/gpldroid/mrecipes/actions/runs/46273791481), completed successfully with Hugo build and GitHub Pages deployment.
 - PR #52 checks passed on head `a0eff8f2d6f4fe68f6aca6dd1b662b2a3a8e14e6`: baseline, SEO preflight, isolated Hugo preview, and Pages build.
-- The production workflow triggered by PR #52 merge is [46274123175](https://github.com/gpldroid/mrecipes/actions/runs/46274123175); its final deployment result must be checked before release status is updated.
+- The production workflow triggered by PR #52 merge is [46274123175](https://github.com/gpldroid/mrecipes/actions/runs/46274123175); build and deploy both succeeded. PR #53 is merged, but its post-merge `main` Pages deployment remains to be confirmed.
 - Taxonomy inventory artifact from the successful main build is available in [run 46273791481](https://github.com/gpldroid/mrecipes/actions/runs/46273791481). Its source inventory reports 48 category labels and 25 cuisine labels across normalized recipe records. These are raw source terms, not approved public URL groups.
 
 ## Remaining acceptance gates
 
 ### 1. Production deployment and live HTTP verification
 
-- [ ] Confirm the latest main Pages build and deploy jobs both succeed after PR #52.
+- [ ] Confirm the post-merge `main` Pages build and deploy jobs succeed after PR #53 (`46276230604` was a PR validation run; deployment was correctly skipped).
 - [ ] Verify `https://mrecipes.online/`, all locale homepages, a recipe page per locale, an information page, and video pages return the expected HTTP status and content.
 - [ ] Verify `/robots.txt`, `/sitemap.xml`, CSS, JavaScript, and representative images.
 - [ ] Confirm canonical and hreflang values resolve to the intended custom domain and that the GitHub Pages project URL also behaves correctly.
@@ -41,12 +45,12 @@ This document is the current authoritative work queue. Older migration notes and
 
 ### 2. Browser and interaction regression
 
-- [ ] Run the Playwright browser regression against the Hugo-built artifact for all five locales, recipe pages, indexes, information pages, and video pages.
-- [ ] Verify responsive navigation, language selector, search, cookie consent and preferences, recipe filters/pagination, print/share, and video behavior.
+- [x] Run the Playwright browser regression against the Hugo-built artifact for 16 representative routes across all five locales, recipe pages, indexes, information pages, and video pages.
+- [x] Verify responsive navigation and cookie consent/preferences in the browser regression. Language selector, search, recipe filters/pagination, print/share, and full video interactions still need broader manual/automated coverage.
 - [ ] Verify consent gating for analytics and advertising, and static fallback behavior when optional Supabase or YouTube configuration is unavailable.
 - [ ] Check keyboard navigation, visible focus, accessible names, and critical browser-console errors.
 
-The Playwright test and Pages-workflow integration are being added in the current QA branch. They are not considered merged until their pull request checks pass and the request is merged.
+The Playwright test and Pages-workflow integration were merged in PR #53. The successful PR build validates the browser gate; post-merge deployment is a separate release gate.
 
 ### 3. Visual parity
 
@@ -79,7 +83,7 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 
 ### 7. Automation and release hygiene
 
-- [ ] Confirm the responsive-image workflow's rebase-before-push fix succeeds on a fresh run.
+- [x] Responsive WebP/JPEG generation completed successfully in Pages run 46276230604. The separate scheduled rebase-before-push workflow still needs its own fresh-run verification.
 - [ ] Keep the canonical content manifest and immutable baseline checks green.
 - [ ] Record every merged SHA, production workflow run, artifact, and rollback point in the changelog/status document.
 
