@@ -1,3 +1,11 @@
+## Visual regression acceptance — 2026-11-29
+
+- Extended the Playwright browser regression to verify the shared Hugo stylesheet is loaded exactly once on all 16 representative routes.
+- Added computed-style checks for the active culinary design tokens, real local homepage hero photograph, three-column desktop recipe grid, and dark-green footer.
+- Added mobile viewport assertions for the visible bottom navigation and one-column recipe-card grid at 390px.
+- Existing checks still cover the five locales, RTL direction, metadata/canonical/hreflang, Recipe JSON-LD parity, responsive navigation interactions, and cookie-consent preferences.
+- These assertions are build-artifact checks; production visual acceptance still requires the post-merge custom-domain deployment smoke and manual image/content review.
+
 ## Hugo-native shared site shell — 2026-11-29
 
 - Added reusable localized Hugo partials for the shared header and footer: `site/header.html` and `site/footer.html`.
