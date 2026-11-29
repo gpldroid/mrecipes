@@ -3,7 +3,6 @@
   {{- $localeRecipes := index .Site.Data.recipes (index $parts 0) -}}
   {{- if $localeRecipes -}}
     {{- $recipe := index $localeRecipes (index $parts 1) -}}
-    {{- if $recipe -}}{{- return $recipe -}}{{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- return dict -}}
+    {{- if $recipe -}}{{- $recipe | jsonify -}}{{- else -}}{}{{- end -}}
+  {{- else -}}{}{{- end -}}
+{{- else -}}{}{{- end -}}

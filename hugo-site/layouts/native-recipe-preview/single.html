@@ -1,4 +1,5 @@
-{{- $recipe := partial "recipes/lookup.html" . -}}
+{{- $recipeJSON := partial "recipes/lookup.html" . -}}
+{{- $recipe := transform.Unmarshal $recipeJSON -}}
 {{- if not (and $recipe.name $recipe.recipeIngredient $recipe.recipeInstructions) -}}
   {{- errorf "Native recipe preview missing normalized data: %s" .RelPermalink -}}
 {{- end -}}
