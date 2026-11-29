@@ -5161,7 +5161,7 @@
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "55751bcdb407856733fd6a0eb39349cb2751e2b2",
+      "expectedGitBlobSha": "17b151016f463978b9ae6a7e69b7a3be01d38755",
       "reason": "Intentional release-safety improvement: isolate PR workflow concurrency from main deployment and add post-deploy live HTTP/sitemap smoke checks for the custom domain."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
