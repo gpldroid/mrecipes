@@ -111,3 +111,12 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [x] Added a reproducible taxonomy inventory from normalized recipe records. Categories and cuisines are included only when explicitly present in source data; no inferred values are added.
 - [ ] Review the generated category/cuisine inventory and decide whether taxonomy URLs should be introduced. Hugo taxonomy output remains disabled until route/canonical/SEO design is approved.
 - [ ] Continue native template visual and browser parity review before replacing any public HTML route.
+
+
+## Taxonomy inventory review — 2026-11-29
+
+- [x] Confirmed the post-merge production deployment completed successfully on `main` (run [46264673055](https://github.com/gpldroid/mrecipes/actions/runs/46264673055)).
+- [x] Confirmed the build generated the inventory from 241 normalized recipe records: 48 explicit category terms and 25 explicit cuisine terms.
+- [x] Kept Hugo `taxonomy` and `term` kinds disabled; current public routes, canonical URLs, and sitemap policy remain unchanged.
+- [ ] Export the generated inventory as a review-only CI artifact, inspect term spelling/locale consistency and per-term coverage, then document a canonical URL decision before enabling any taxonomy pages.
+- [ ] Complete external HTTP/browser checks for the custom domain and representative routes; automated deploy success alone is not proof of public HTTP availability.
