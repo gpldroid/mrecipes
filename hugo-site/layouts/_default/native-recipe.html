@@ -3,13 +3,7 @@
 {{- if not (and $recipe.name (gt (len $recipe.recipeIngredient) 0) (gt (len $recipe.recipeInstructions) 0)) -}}
   {{- errorf "Native Hugo recipe page has incomplete data: %s" .RelPermalink -}}
 {{- end -}}
-<!doctype html>
-<html lang="{{ .Params.language }}" dir="{{ .Params.direction | default "ltr" }}">
-<head>{{ .Params.head_html | safeHTML }}{{ partial "recipes/structured-data.html" $recipe }}</head>
-<body>
-<div data-site-header></div>
-{{ .RawContent | safeHTML }}
-<div data-site-footer></div>
-{{ .Params.scripts_html | safeHTML }}
-</body>
+{{ .Params.html_open_html | safeHTML }}
+{{ .Params.head_open_html | safeHTML }}{{ .Params.head_html | safeHTML }}{{ partial "recipes/structured-data.html" $recipe }}</head>
+{{ .Params.body_open_html | safeHTML }}{{ .RawContent | safeHTML }}</body>
 </html>
