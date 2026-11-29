@@ -27,6 +27,9 @@ BASE_BOOTSTRAP = r"""<script data-mrecipes-base>
     : location.pathname;
 
   function resolveProjectUrl(value) {
+    if (typeof value === 'string' && (value.startsWith('#') || value.startsWith('?'))) {
+      value = (window.MRECIPES_PATHNAME || location.pathname) + value;
+    }
     if (!prefix) return value;
     var url;
     if (value instanceof URL) {
@@ -168,10 +171,12 @@ def process_html(path: Path, root: Path) -> str:
     content = PATHNAME_RE.sub("(window.MRECIPES_PATHNAME || location.pathname)", content)
 
     if 'data-mrecipes-base' not in content:
-        match = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
-        if not match:
+        head = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
+        if not head:
             raise ValueError(f"{relative}: missing <head> element")
-        content = content[:match.end()] + "\n" + BASE_BOOTSTRAP + content[match.end():]
+        charset = re.search(r"<meta\b[^>]*charset\s*=", content[head.end():], re.IGNORECASE)
+        insertion = head.end() + charset.end() if charset else head.end()
+        content = content[:insertion] + "\n" + BASE_BOOTSTRAP + content[insertion:]
     return content
 
 
