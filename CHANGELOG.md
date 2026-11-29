@@ -115,3 +115,18 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - PR #51 merged as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`.
 - Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build passed on the PR head.
 - Post-merge production deployment and external browser/domain QA remain pending verification.
+
+
+## [2026-11-29] — Phase 5 taxonomy review and native Hugo rollout audit
+
+### Added
+- Added `docs/TAXONOMY_REVIEW.md` with the reviewed source taxonomy inventory, locale and field-quality findings, and explicit release gates.
+- Recorded the production deployment evidence for PR #51 and the successful PR validation for PR #52.
+
+### Verified
+- PR #51 post-merge Pages run 46273664549 completed successfully with both build and deploy jobs passing.
+- PR #52 Pages validation run 46274026563 completed successfully; deployment was correctly skipped because it was a pull-request event.
+- The source taxonomy inventory contains 48 category labels across 229 recipe records and 25 cuisine labels across 137 records.
+
+### Decision
+- Keep Hugo taxonomy and term output disabled. Raw labels are multilingual, inconsistent in granularity, and include non-cuisine values in the cuisine field. No taxonomy routes are introduced until a reviewed locale-aware mapping and SEO route policy are approved.
