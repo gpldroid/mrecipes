@@ -251,12 +251,15 @@ def self_test() -> None:
         (root / "assets/js/app.js").write_text(
             "const p = location.pathname; fetch('/i18n/locales/en.json');", encoding="utf-8"
         )
+        (root / "googledd5a51d8de510678.html").write_text(
+            "google-site-verification: googledd5a51d8de510678.html", encoding="utf-8"
+        )
         html_count, css_count, js_count = transform(root)
         home = (root / "index.html").read_text(encoding="utf-8")
         recipe = (root / "recipes/demo.html").read_text(encoding="utf-8")
         css = (root / "assets/css/main.css").read_text(encoding="utf-8")
         js = (root / "assets/js/app.js").read_text(encoding="utf-8")
-        assert html_count == 2 and css_count == 1 and js_count == 1
+        assert html_count == 3 and css_count == 1 and js_count == 1
         assert 'data-mrecipes-base' in home and 'href="assets/css/main.css"' in home
         assert 'href="recipes/demo.html"' in home
         assert 'href="recipes/demo.html#ingredients"' in recipe
