@@ -165,7 +165,7 @@ def process_html(path: Path, root: Path) -> str:
 
     content = ATTR_RE.sub(replace_attribute, content)
     content = CSS_URL_RE.sub(lambda m: "url(" + m.group("q") + "assets/", content)
-    content = PATHNAME_RE.sub("window.MRECIPES_PATHNAME || location.pathname", content)
+    content = PATHNAME_RE.sub("(window.MRECIPES_PATHNAME || location.pathname)", content)
 
     if 'data-mrecipes-base' not in content:
         match = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
@@ -184,7 +184,7 @@ def process_css(path: Path) -> str:
 
 def process_js(path: Path) -> str:
     content = path.read_text(encoding="utf-8")
-    return PATHNAME_RE.sub("window.MRECIPES_PATHNAME || location.pathname", content)
+    return PATHNAME_RE.sub("(window.MRECIPES_PATHNAME || location.pathname)", content)
 
 
 def transform(site_dir: Path) -> tuple[int, int, int]:
@@ -254,7 +254,7 @@ def self_test() -> None:
         assert 'href="recipes/demo.html"' in home
         assert 'href="recipes/demo.html#ingredients"' in recipe
         assert 'url("../images/plate.webp")' in css
-        assert 'window.MRECIPES_PATHNAME || location.pathname' in js
+        assert '(window.MRECIPES_PATHNAME || location.pathname)' in js
         assert 'fetch(\'/i18n/locales/en.json\')' in js  # runtime fetch resolver handles it
 
 
