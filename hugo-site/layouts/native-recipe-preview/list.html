@@ -16,8 +16,7 @@
   <section class="container native-preview-group" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
     <h2>{{ $locale | upper }} recipes</h2>
     <div class="recipe-grid">
-      {{- range sort (keys $records) }}
-        {{- $recipe := index $records . -}}
+      {{- range $slug, $recipe := $records }}
         {{- partial "recipes/card.html" $recipe -}}
       {{- end }}
     </div>
