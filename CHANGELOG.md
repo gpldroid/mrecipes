@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-29] — Modularize reusable Hugo recipe preview sections
+
+### Changed
+- Split the CI-only native recipe detail preview into reusable ingredient, instruction, nutrition, and source-attribution partials.
+- Kept the existing recipe data resolver, image helper, card partial, and Recipe JSON-LD partial as shared components.
+
+### Preserved
+- This refactor is limited to the noindex Hugo review surface. It does not replace or rewrite any of the 241 public editorial recipe bodies; those retain their source HTML and route-level hash checks.
+- Public layout, SEO metadata, structured data, URLs, and production behavior remain unchanged.
+
+
 ## [2026-11-29] — Keep native Hugo review pages off production
 
 ### Fixed
