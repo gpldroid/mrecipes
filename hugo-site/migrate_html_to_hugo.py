@@ -462,35 +462,37 @@ for source in sorted(STATIC.rglob("*.html")):
     content_body = raw
     native_fields = ""
     page_evidence = {}
-    head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
-    main_match = re.search(r"<main\b[^>]*>.*?</main\s*>", raw, re.I | re.S)
-    body_close = re.search(r"</body\s*>", raw, re.I)
-    if head_match and main_match and body_close and body_close.start() >= main_match.end():
+    html_open = re.search(r"<html\\b[^>]*>", raw, re.I)
+    head_match = re.search(r"<head\\b[^>]*>(.*?)</head\\s*>", raw, re.I | re.S)
+    head_open = re.search(r"<head\\b[^>]*>", raw, re.I)
+    body_match = re.search(r"<body\\b[^>]*>(.*?)</body\\s*>", raw, re.I | re.S)
+    body_open = re.search(r"<body\\b[^>]*>", raw, re.I)
+    if html_open and head_match and head_open and body_match and body_open:
         head_html = head_match.group(1)
         if native_recipe:
             # Recipe JSON-LD is emitted from the normalized Hugo data model below.
             head_html = re.sub(
-                r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?</script\s*>""",
+                r"""<script\\b[^>]*type=["']application/ld\\+json["'][^>]*>.*?</script\\s*>""",
                 "",
                 head_html,
                 flags=re.I | re.S,
             )
-        scripts_html = "".join(
-            re.findall(r"<script\b[^>]*>.*?</script\s*>",
-                       raw[main_match.end():body_close.start()], re.I | re.S)
-        )
-        content_body = main_match.group(0)
+        content_body = body_match.group(1)
         layout = "native-recipe" if native_recipe else "native-document"
-        direction_match = re.search(r"""<html\b[^>]*\bdir=["']([^"']+)""", raw, re.I)
+        direction_match = re.search(r"""<html\\b[^>]*\\bdir=["']([^"']+)""", html_open.group(0), re.I)
         direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
         native_fields = (
-            f"direction: {yaml_quote(direction)}\n"
-            f"head_html: {yaml_quote(head_html)}\n"
-            f"scripts_html: {yaml_quote(scripts_html)}\n"
+            f"direction: {yaml_quote(direction)}\\n"
+            f"html_open_html: {yaml_quote(html_open.group(0))}\\n"
+            f"head_open_html: {yaml_quote(head_open.group(0))}\\n"
+            f"head_html: {yaml_quote(head_html)}\\n"
+            f"body_open_html: {yaml_quote(body_open.group(0))}\\n"
         )
+        main_match = re.search(r"<main\\b[^>]*>.*?</main\\s*>", content_body, re.I | re.S)
         page_evidence = {
             "native_layout": layout,
-            "main_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match else "",
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
             "canonical": parser.canonical,
         }
     front_matter = (
