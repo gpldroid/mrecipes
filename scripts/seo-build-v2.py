@@ -114,8 +114,8 @@ allp=pages(); existing={pathof(p) for p in allp if not untranslated_duplicate(pa
 for page in allp:
  raw=page.read_text(encoding='utf-8'); path=pathof(page)
  if untranslated_duplicate(path):
-  # FR/ES/RU recipe URLs currently contain English source content, not translations.
-  # Keep them usable for visitors but consolidate search indexing on the real EN page.
+  # FR/ES/RU recipe URLs are not yet approved as complete translations.
+  # Keep their source locale metadata, but consolidate search indexing on the EN page.
   slug=path.rsplit('/',1)[-1]
   canonical=DOMAIN+'/recipes/'+slug
   source_path=ROOT/'recipes'/slug
@@ -124,7 +124,6 @@ for page in allp:
   description=trim(source_parser.desc or 'Read the original English recipe with ingredients and step-by-step instructions on MRecipes.')
   raw=re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>','',raw,flags=re.I)
   raw=meta(raw,'robots','noindex,follow')
-  raw=re.sub(r'<html\b[^>]*>', '<html lang="en" dir="ltr">', raw, count=1, flags=re.I)
   raw=meta(raw,'description',description)
   raw=link(raw,'canonical',canonical)
   raw=re.sub(r'\s*<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\'][^"\']+["\'][^>]*>','',raw,flags=re.I)
