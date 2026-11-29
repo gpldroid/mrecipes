@@ -1,33 +1,46 @@
-# MRecipes — parallel Hugo implementation
+# MRecipes — Hugo production implementation
 
-This is an isolated Hugo implementation built from the existing MRecipes website baseline. The original site remains preserved under `static/` in Git and is not deployed from this project.
+Hugo is the production build engine for MRecipes. It manages the page inventory and generates the GitHub Pages artifact while preserving the existing public HTML output through a compatibility layout.
 
-## Current implementation
+## Current architecture
 
-- Hugo manages the page inventory through generated content files in `generated-content/`.
-- `migrate_html_to_hugo.py` extracts title, description, language and exact public URL into Hugo front matter from the preserved HTML snapshot.
-- A dedicated `raw-document` layout emits each complete HTML document unchanged. This deliberately preserves head metadata, JSON-LD, hreflang, existing scripts, navigation hooks, attribution and page markup while Hugo takes ownership of the page routes.
-- The Google Search Console verification file remains a byte-exact static file.
-- CSS, JavaScript, images, fonts, sitemap, robots and i18n resources remain static assets.
-- The migration runs in the CI checkout; it does not delete or rewrite the committed source snapshot.
+- Hugo project configuration: `hugo.toml`.
+- Generated Hugo content inventory: `generated-content/`.
+- Normalized multilingual recipe data: `generated-data/recipes/<locale>/<slug>.json`.
+- Preserved source snapshot: `static/` (tracked in Git; refreshed in the CI working copy from the prepared public website before production build).
+- Compatibility renderer: `layouts/_default/raw-document.html`.
+- Native recipe templates: `layouts/partials/recipes/` and `layouts/native-recipe-preview/`.
+- Native template review surface: `/__hugo-native/` in the generated artifact; all preview pages must remain `noindex,nofollow`.
+- Public assets and existing browser runtime remain in the static website source.
 
-This is the first content-managed Hugo stage. It is intentionally a compatibility bridge, not yet the final semantic Markdown recipe model or reusable visual theme. Those can be introduced after route and HTML parity are verified.
+The compatibility layout is intentionally retained until native templates pass visual, accessibility, content, metadata, structured-data, and browser-behavior parity checks. Do not replace production routes merely because the Hugo build succeeds.
 
-## Build
+## Production build
 
-Install Hugo standard edition and run:
+The canonical production workflow is `../.github/workflows/pages.yml`. It prepares the existing website, runs SEO/content/image checks, synchronizes the prepared public files into this Hugo project, generates page/recipe data, builds Hugo, verifies route parity, and deploys the result to GitHub Pages.
+
+The workflow currently pins Hugo `0.152.2` (standard edition). For a local reproduction, install that exact version and run from the repository root:
 
 ```sh
+python3 scripts/sync-site-to-hugo.py
 python3 hugo-site/migrate_html_to_hugo.py
-hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+hugo --source hugo-site --destination ../public --cleanDestinationDir
 ```
 
-The generated preview is written to `hugo-preview/` at repository root. It is not deployed to production.
+The standalone preview workflow `.github/workflows/hugo-preview.yml` validates the isolated preview and uploads a short-lived artifact; it does not deploy to the production domain.
 
-## Validation
+## Validation and release safety
 
-The `Hugo parallel preview validation` workflow verifies the five locale roots, important recipe routes, static assets, and byte-for-byte equality between each original HTML document and its Hugo-rendered output.
+- The production build expects 281 source HTML pages and validates byte-for-byte SHA-256 parity for each generated public page.
+- The recipe migration expects 241 recipe routes and 241 normalized records, with no missing required name/ingredient/instruction data.
+- Native preview inventory expects 241 detail pages plus the locale-grouped index.
+- The Google verification file, `CNAME`, `robots.txt`, sitemap, canonical URLs, hreflang, JSON-LD, and existing JavaScript/CSS behavior must remain valid.
+- A successful CI build is not a substitute for checking live HTTP responses and visually testing the deployed site.
 
-## Source baseline
+## Astro decision
 
-The source snapshot under `static/` is retained in Git. See `../migration/content-manifest.json` and `../docs/HUGO_IMPLEMENTATION_STATUS.md`. Production `main`, CNAME, Pages settings and the live domain remain untouched.
+The owner approved skipping Astro discovery. No genuine Astro source exists in the reviewed MRecipes repository, and the original static HTML site is not Astro. Do not create a misleading engine switcher or import the unrelated FastSEO Astro project. Reopen this scope only if an authentic, independently buildable MRecipes Astro source is supplied.
+
+## Next work
+
+Follow `../docs/MAINTENANCE_ROADMAP.md` for the ordered visual QA, browser regression, SEO/live-domain verification, native-template rollout, and automation fixes. Record each completed gate in `../docs/HUGO_IMPLEMENTATION_STATUS.md`.

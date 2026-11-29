@@ -1,6 +1,6 @@
 # Astro + Hugo — parallel implementations and shared appearance switch
 
-**Status:** HUGO COMPATIBILITY BUILD DEPLOYED — NATIVE TEMPLATE QA CONTINUES  
+**Status:** HUGO PRODUCTION BUILD DEPLOYED — NATIVE TEMPLATE QA CONTINUES  
 **Reviewed:** 2026-11-28  
 **Production branch:** `main` — preserve unchanged during implementation  
 **Working branch:** `migration/hugo-parallel`  
@@ -176,3 +176,10 @@ The Hugo compatibility build is now deployed through GitHub Pages. The backup br
 - Native recipe templates are available on a noindex review surface; they have not replaced the original public page bodies.
 - Hugo compatibility build is deployed to GitHub Pages; production run 46206585230 succeeded and public routes/content remain unchanged.
 - Astro discovery and the visible engine switcher are deferred by explicit owner decision; do not represent either as completed.
+
+
+## 11. Current-state clarification — 2026-11-29
+
+Hugo is now the production build engine: PR #40 was merged as `7492cda761f11e72156e2691c0628bf4e27621de`, and Pages run 46206585230 completed successfully. This does not mean the native Hugo recipe theme has replaced the existing page markup: production still uses the byte-preserving compatibility layout, while native recipe templates remain a noindex review surface.
+
+The owner-approved scope is Hugo completion. Astro source discovery remains skipped; there is no Astro app in this repository, and no Astro/Hugo switcher is implemented. The historical dual-engine objective above is retained as project history, not as a current acceptance requirement. The active QA and maintenance gates are listed in `docs/MAINTENANCE_ROADMAP.md`.

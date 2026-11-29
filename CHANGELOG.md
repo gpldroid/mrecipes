@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026-11-29] — Post-deployment documentation and maintenance audit
+
+### Changed
+- Aligned README and Hugo documentation with the actual deployed Hugo production architecture and owner-approved Astro scope decision.
+- Updated architecture and implementation records with the latest production deployment evidence and remaining QA gates.
+- Added a maintenance roadmap for visual, functional, SEO, live-domain, and native-template validation.
+- Hardened the auxiliary responsive-image workflow to rebase before pushing generated variants, reducing non-fast-forward failures when other workflows update `main` concurrently.
+
+### Notes
+- The responsive-image run 46206585195 generated derivatives successfully but failed at its Git push because `main` had advanced. The main Pages deployment run 46206585230 succeeded independently.
+
+
 All notable project changes are recorded here. Dates use ISO 8601.
 
 ## [2026-11-29] — Hugo production deployment

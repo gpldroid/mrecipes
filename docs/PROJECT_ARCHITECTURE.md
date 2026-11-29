@@ -1,7 +1,7 @@
 # MRecipes — project architecture and maintenance guide
 
 **Last verified:** 2026-11-29  
-**Baseline:** `main` at `f01183938f7df7eaf6e32641dadf9a10c01a511f`
+**Baseline:** `main` audited 2026-11-29 00:43 UTC (pre-doc update `a5560563e7f580e0f564f2bcbca99c4e135bc678`)
 
 ## 1. Current system at a glance
 
@@ -62,7 +62,7 @@ The Pages build creates a generated YouTube browser config from a GitHub secret.
 
 The production workflow is `.github/workflows/pages.yml`. It runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. It prepares the original public files, then syncs them into the Hugo source snapshot, generates Hugo content and normalized recipe data, builds the `public/` artifact, validates every compatibility route against its source SHA-256, and deploys that artifact on non-PR events. It retains write permissions because some preparation steps persist imported photo references and sitemap changes.
 
-The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The Pages environment deploy is separate from validation: only a successful deploy job and live URL checks confirm publication.
+The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The Pages environment deploy is separate from validation: only a successful deploy job and live URL checks confirm publication. The latest audited production deployment is run [46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230).
 
 ## 6. Change safety rules
 
@@ -97,3 +97,13 @@ PR #40 was merged as `7492cda761f11e72156e2691c0628bf4e27621de`. GitHub Actions 
 3. Replace original compatibility HTML with native Hugo templates only after content, accessibility, metadata, structured-data, and behavior parity passes.
 4. Keep canonical/hreflang/sitemap and rollback checks in every production release.
 5. Add an engine switcher only if a real Astro implementation becomes available.
+
+
+## 8. Latest maintenance audit — 2026-11-29
+
+- PR #40 is merged; production build/deploy run 46206585230 succeeded.
+- Hugo production route/data validation is green: 281/281 original HTML routes and 241/241 recipe records.
+- The separate responsive-image workflow generated image variants but failed while pushing its commit due to a non-fast-forward race. The workflow is being hardened to rebase onto the latest `main` before pushing.
+- The current Pages workflow independently generates responsive images during its production build, so this auxiliary workflow failure did not block the successful Pages deployment.
+- No Astro project files are present. Astro/Hugo switching remains deferred by owner decision.
+- See `docs/MAINTENANCE_ROADMAP.md` for the next ordered QA gates and `docs/HUGO_IMPLEMENTATION_STATUS.md` for the implementation record.

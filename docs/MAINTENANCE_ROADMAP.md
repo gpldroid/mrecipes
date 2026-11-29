@@ -1,0 +1,92 @@
+# MRecipes — maintenance and completion roadmap
+
+**Last audited:** 2026-11-29 00:43 UTC  
+**Production engine:** Hugo  
+**Production domain:** https://mrecipes.online/  
+**Production branch:** `main`
+
+This is the active work queue after the Hugo production integration. It supersedes the historical dual-engine task ordering in `ASTRO_HUGO_MIGRATION_PLAN.md` where the two differ. Do not claim a task is complete solely because a build job passed.
+
+## Confirmed baseline
+
+- PR #40 merged as `7492cda761f11e72156e2691c0628bf4e27621de`.
+- Production Pages run [46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230) succeeded.
+- Hugo generates the production artifact.
+- 281/281 original HTML routes pass byte-for-byte parity validation.
+- 241/241 recipe routes have normalized data records with required name, ingredients, and instructions; zero recipe-data warnings.
+- Native Hugo recipe preview contains 241 detail previews plus a locale-grouped index.
+- Five locales are represented: en, ar, fr, es, ru.
+- Public content remains on the compatibility layout; native templates have not yet replaced production article bodies.
+- Astro source is absent; owner approved skipping discovery. No switcher exists or should be simulated.
+
+## Priority 1 — verify the deployed site externally
+
+- [ ] Open `https://mrecipes.online/` and confirm HTTP 200 and correct homepage rendering.
+- [ ] Check representative routes: English home/recipe, Arabic home/recipe (RTL), French, Spanish, Russian, and information/legal pages.
+- [ ] Check `/robots.txt`, `/sitemap.xml`, `/CNAME` is not exposed as a public page, and representative CSS/JS/image assets.
+- [ ] Confirm canonical and hreflang URLs point to the intended public domain.
+- [ ] Confirm the GitHub Pages environment URL and custom domain resolve to the same current deployment.
+
+**Acceptance:** sampled pages/assets return expected status/content; no unexpected redirect, 404, mixed-content, or wrong-domain canonical.
+
+## Priority 2 — visual QA of native Hugo recipe previews
+
+- [ ] Review the preview index and at least one detail page in each locale.
+- [ ] Compare with the equivalent original public page at mobile and desktop breakpoints.
+- [ ] Verify Arabic RTL, ingredient/instruction ordering, image crop/alt text, typography, cards, navigation/footer, and responsive overflow.
+- [ ] Inspect missing optional fields and ensure they remain omitted rather than fabricated.
+- [ ] Check the preview is noindex/nofollow and links back to the original route.
+
+**Acceptance:** no content truncation, layout breakage, wrong locale, broken images, or misleading structured data.
+
+## Priority 3 — browser behavior regression
+
+- [ ] Header/footer mounting and mobile navigation.
+- [ ] Search, recipe directory, filters/pagination, and internal links.
+- [ ] Recipe enhancements, print/share controls, and video pages.
+- [ ] Consent banner, preference editing, and consent-gated analytics/ads.
+- [ ] Supabase optional integration and static fallback when unavailable/unconfigured.
+- [ ] YouTube API integration with and without generated key configuration.
+- [ ] Keyboard navigation, focus visibility, and basic screen-reader labels.
+
+**Acceptance:** core static recipe reading works without backend services; no browser console errors in critical flows.
+
+## Priority 4 — SEO and content integrity
+
+- [ ] Re-run sitemap/canonical/hreflang checks on the actual built artifact.
+- [ ] Spot-check Recipe JSON-LD against visible ingredients and instructions in all locales.
+- [ ] Check noindex rules for preview/template/duplicate localized pages.
+- [ ] Review localized-content completeness separately from route existence.
+- [ ] Confirm image attribution/licensing records survive image workflows.
+- [ ] Confirm no generated secrets or private API credentials enter the repository/artifact.
+
+**Acceptance:** no duplicate/conflicting canonicals, invalid structured data, broken locale links, or exposed credentials.
+
+## Priority 5 — native Hugo rollout, incremental only
+
+- [ ] Choose a small representative set of recipes across locales.
+- [ ] Implement native templates without changing their public route.
+- [ ] Compare page content, metadata, JSON-LD, accessibility, and browser behavior.
+- [ ] Run route parity and regression checks for each batch.
+- [ ] Expand only after the pilot is accepted; keep a revertable compatibility path.
+
+**Acceptance:** each migrated route passes the same checks as the compatibility page before rollout.
+
+## Priority 6 — automation and documentation
+
+- [x] Record the responsive-image workflow failure: derivative generation succeeded; final Git push failed because main advanced concurrently.
+- [x] Harden that workflow to fetch/rebase onto latest main before pushing.
+- [ ] Confirm the next responsive-image workflow run completes successfully.
+- [ ] Keep README, CHANGELOG, architecture, migration status, and this roadmap synchronized.
+- [ ] Record every release SHA, workflow run, and rollback point.
+
+## Deferred: Astro and engine switcher
+
+Astro source discovery was explicitly skipped by owner direction. Do not create `astro.config.*`, `package.json`, placeholder Astro pages, or a fake switcher to satisfy the old plan. Reopen this only if the owner supplies a genuine MRecipes Astro project that can be independently built. Any future same-domain engine switch requires a hosting/routing and canonical/hreflang design first.
+
+## Release and rollback rules
+
+- Work on a feature branch and review diffs before merge.
+- Do not change CNAME, DNS, or GitHub Pages settings as part of routine template work.
+- Deploy only through the reviewed Pages workflow.
+- If production regresses, revert the responsible deployment integration commit and redeploy the last known-good main revision; verify the domain and key routes afterward.

@@ -1,6 +1,7 @@
 # Hugo implementation status
 
-**Working branch:** `migration/hugo-parallel`
+**Production branch:** `main`  
+**Implementation branch:** merged via PR #40
 
 ## Owner decision
 
@@ -70,7 +71,7 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 
 - PR #40 was merged into `main` as `7492cda761f11e72156e2691c0628bf4e27621de` on 2026-11-29.
 - [GitHub Pages production run 46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230) completed successfully. The build used Hugo, passed the full production route/data/preview checks, uploaded the Hugo artifact, and the deploy job reported success. GitHub Pages reported the environment URL `https://gpldroid.github.io/mrecipes/`; the repository retains `CNAME` for `mrecipes.online`.
-- The workflow persisted its generated sitemap to `main`; current main at the time of this record was `e6885664cce44334a31b6ed73cf001ffa75cea23`.
+- The workflow persisted its generated sitemap to `main`. The repository main head was subsequently advanced by deployment-generated commits; the audit on 2026-11-29 identified `a5560563e7f580e0f564f2bcbca99c4e135bc678` as the pre-documentation-update head.
 
 ## Latest successful validation
 
@@ -98,3 +99,13 @@ The Hugo content inventory and multilingual recipe data layer are complete for t
 ## Production and rollback
 
 The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTML route checks before deployment. GitHub Pages reported a successful deployment in run 46206585230 and supplied `https://gpldroid.github.io/mrecipes/` as the environment URL. A direct external HTTP check of the custom domain could not be completed from this environment, so confirm `https://mrecipes.online/` in a normal browser. Rollback is a revert of the deployment integration commit or a redeploy of the previous `main` revision; do not manually change DNS or Pages settings.
+
+
+## Maintenance audit update — 2026-11-29 00:43 UTC
+
+- Re-audited the current `main` tree at `a5560563e7f580e0f564f2bcbca99c4e135bc678`, the production Pages workflow, the Hugo preview workflow, the Astro discovery/plan documents, and recent Actions runs.
+- Confirmed PR #40 is merged and production run [46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230) completed successfully on merge commit `7492cda761f11e72156e2691c0628bf4e27621de`.
+- Confirmed the responsive-image workflow [46206585195](https://github.com/gpldroid/mrecipes/actions/runs/46206585195) generated derivatives successfully but failed at its final Git push. This is an automation race/non-fast-forward issue, not an image-generation failure. A workflow hardening change is included with this documentation update.
+- Confirmed the repository still has no `astro.config.*`, `.astro` source, or `package.json`; no Astro implementation or switcher should be claimed.
+- The earlier statement that an external HTTP check could not be completed remains in force. CI deployment success does not by itself prove that every custom-domain URL responds correctly.
+- The README, Hugo README, architecture guide, migration plan, changelog, and maintenance roadmap are being aligned to the deployed Hugo state and remaining work.

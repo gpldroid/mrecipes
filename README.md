@@ -101,18 +101,14 @@ Run `supabase/schema.sql` in the Supabase SQL editor only when using the optiona
 
 Static recipe content must remain usable if Supabase is unavailable or unconfigured. Public comments are submitted as pending for moderation; do not add public update/delete permissions without a deliberate security review.
 
-## Astro + Hugo dual-version policy
+## Astro status and future scope
 
-The requested architecture is **two complete, parallel implementations**, not a migration that replaces one engine with the other:
+The owner approved skipping further Astro source discovery and continuing with Hugo. The reviewed MRecipes repository and branch inventory contained no genuine Astro source: there is no `astro.config.*`, `.astro` source tree, or Node package manifest in the project. The original website baseline is static HTML/CSS/JavaScript; it must not be relabeled as Astro.
 
-- Preserve the original Astro project as an independent, buildable implementation. Do not delete, rewrite, or move its source.
-- Create a separate Hugo implementation and copy the complete site content into it: all recipes, pages, translations, images, metadata, structured data, attribution, and required behavior.
-- Keep both implementations independently buildable and testable. Shared content/data may be introduced only through a deliberate, lossless design; do not make one engine dependent on the other's generated output.
-- Add a common visitor-facing appearance/engine switch only after both versions are complete. It must map the current locale and page/recipe to its equivalent in the other engine, with safe fallbacks when no equivalent exists.
-- Make both versions accessible under the same public domain through a reviewed routing/deployment design. Do not overwrite the current root site or change Pages/CNAME during prototype work.
-- Define canonical, hreflang, sitemap, and indexing rules before exposing both versions publicly, so alternate implementations do not create duplicate-indexing or conflicting URL behavior.
+Current state:
+- Hugo is the production build engine on GitHub Pages.
+- The existing public HTML content and routes are preserved by a byte-preserving compatibility layout.
+- Native Hugo recipe templates are available on a separate noindex review surface; they have not yet replaced the public recipe bodies.
+- No Astro/Hugo visitor switcher exists. Do not add one until a real, independently buildable Astro source is supplied and a same-domain routing/SEO design is approved.
 
-The repository's inspected `main` baseline is static HTML/CSS/JavaScript, and no Astro source was found in that tree or the reviewed branch inventory. Therefore, locating and preserving the actual Astro source is a prerequisite. If the source is stored elsewhere, bring it into the project as a separate implementation; do not silently relabel the static baseline as Astro.
-
-Detailed scope, sequencing, and acceptance gates: `docs/PROJECT_ARCHITECTURE.md` and `docs/ASTRO_HUGO_MIGRATION_PLAN.md`. The MRecipes content inventory is in `migration/content-manifest.json`; Astro source discovery findings are in `docs/ASTRO_SOURCE_DISCOVERY.md`.
-
+The historical dual-engine objective is documented in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`. Current executable work and acceptance gates are tracked in `docs/MAINTENANCE_ROADMAP.md` and `docs/HUGO_IMPLEMENTATION_STATUS.md`.

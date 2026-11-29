@@ -39,5 +39,9 @@ jobs:
             echo 'No new responsive image variants.'
           else
             git commit -m 'Generate responsive WebP and AVIF recipe images'
-            git push
+            # Pages and other asset workflows may update main while derivatives are generated.
+            # Rebase the generated commit onto the newest main before pushing.
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
