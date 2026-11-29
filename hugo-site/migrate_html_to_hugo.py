@@ -482,7 +482,7 @@ for source in sorted(STATIC.rglob("*.html")):
             layout, page_type = "native-recipe", "recipe"
         elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
             layout, page_type = "native-home", "home"
-        elif re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\\.html", route):
+        elif re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
             layout, page_type = "native-recipe-index", "recipe-index"
         elif route in ("/video-recipes.html", "/video-search.html"):
             layout, page_type = "native-video", "video"
@@ -494,6 +494,7 @@ for source in sorted(STATIC.rglob("*.html")):
         direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
+            f"page_type: {yaml_quote(page_type)}\n"
             f"html_open_html: {yaml_quote(html_open.group(0))}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
