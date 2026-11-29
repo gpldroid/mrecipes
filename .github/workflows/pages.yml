@@ -269,6 +269,32 @@ jobs:
           assert not report["recipe_warnings"], report["recipe_warnings"]
           mismatches = []
           import re
+          def restore_shared_shell_placeholders(fragment):
+              tokens = list(re.finditer(r"</?div\\b[^>]*>", fragment, re.I))
+              active = None
+              depth = 0
+              start = 0
+              blocks = []
+              for token in tokens:
+                  tag = token.group(0)
+                  if active is None:
+                      if re.match(r"<div\\b", tag, re.I) and re.search(r"\\bdata-site-header\\b", tag, re.I):
+                          active, depth, start = "header", 1, token.start()
+                      elif re.match(r"<div\\b", tag, re.I) and re.search(r"\\bdata-site-footer\\b", tag, re.I):
+                          active, depth, start = "footer", 1, token.start()
+                      continue
+                  if re.match(r"<div\\b", tag, re.I):
+                      depth += 1
+                  elif re.match(r"</div", tag, re.I):
+                      depth -= 1
+                      if depth == 0:
+                          blocks.append((start, token.end(), f"<div data-site-{active}></div>"))
+                          active = None
+              if active is not None:
+                  raise SystemExit(f"Unclosed Hugo shared {active} shell in source-parity check")
+              for start, end, replacement in reversed(blocks):
+                  fragment = fragment[:start] + replacement + fragment[end:]
+              return fragment
           for page in report["pages"]:
               output = Path("public") / page["url"].lstrip("/")
               if page["url"].endswith("/"):
@@ -285,7 +311,7 @@ jobs:
                           mismatches.append((page["url"], "native page main element missing"))
                       elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
                           mismatches.append((page["url"], "native page main content changed"))
-                  elif not body or hashlib.sha256(body.group(1).encode("utf-8")).hexdigest() != page["body_sha256"]:
+                  elif not body or hashlib.sha256(restore_shared_shell_placeholders(body.group(1)).encode("utf-8")).hexdigest() != page["body_sha256"]:
                       mismatches.append((page["url"], "native page body content changed"))
                   if page.get("canonical") and page["canonical"] not in rendered:
                       mismatches.append((page["url"], "canonical URL missing from native recipe page"))
