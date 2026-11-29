@@ -29,18 +29,6 @@ document.documentElement.dir = l.dir;
 
 const articleMatch = path.match(/^\/recipes\/([^/]+)\.html$/) || path.match(/^\/(?:ar|es|fr|ru)\/article\/([^/]+)\.html$/);
 const slug = articleMatch?.[1];
-const nativePreviewHref = slug
-  ? (localeKey === 'en'
-      ? `/__hugo-native/en/${slug}/`
-      : `/__hugo-native/${localeKey}/${slug}/`)
-  : '/__hugo-native/';
-const nativePreviewLabels = {
-  en: 'Switch to Hugo preview',
-  ar: 'تحويل الشكل الحالي إلى Hugo',
-  es: 'Cambiar a la vista Hugo',
-  fr: 'Passer à l’aperçu Hugo',
-  ru: 'Переключить на Hugo'
-};
 const pageMatch = path.match(/^\/pages\/([^/]+)\.html$/) || path.match(/^\/(?:ar|es|fr|ru)\/pages\/([^/]+)\.html$/);
 const pageSlug = pageMatch?.[1];
 
@@ -188,12 +176,6 @@ html[dir="rtl"] .recipes-menu-all span{transform:scaleX(-1)}
 @media(max-width:380px){.recipes-mega-menu{grid-template-columns:1fr 1fr;gap:.35rem;padding:.55rem}.recipes-menu-group a{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.recipes-chevron{transition:none}}
 .language-menu{position:relative;flex:0 0 auto}.primary-nav>.language-menu{display:flex;align-items:center}.language-trigger{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-width:42px;height:42px;padding:0 .7rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.82rem;font-weight:700}.language-trigger:hover{border-color:var(--green);color:var(--green)}.language-trigger .fa-globe{font-size:1rem}.mobile-floating-tools{display:none}.language-chevron{font-size:1rem;line-height:1;transition:transform .2s ease}.language-menu.is-open .language-chevron{transform:rotate(180deg)}.language-options{position:absolute;z-index:250;top:calc(100% + .6rem);right:0;display:grid;width:136px;padding:.45rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 16px 38px rgba(48,37,69,.16);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}.language-menu.is-open .language-options{opacity:1;visibility:visible;transform:translateY(0)}.language-option{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:.55rem;min-height:44px;padding:.55rem .65rem;border-radius:11px;color:var(--ink);text-decoration:none}.language-option:hover,.language-option[aria-current="true"]{background:color-mix(in srgb,var(--lime) 60%,var(--surface));color:var(--green)}.language-code{font-weight:800}.language-flag{font-size:1.1rem;line-height:1.2;justify-self:start}.language-check{font-weight:800;color:var(--green)}
-/* Independent Hugo action anchored below the untouched language selector. */
-.language-menu>.hugo-preview-link{position:absolute;z-index:240;top:calc(100% + .5rem);inset-inline-start:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:.4rem;width:9.5rem;min-height:2.35rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:12px;background:var(--green);color:#fff;text-decoration:none;font-size:.68rem;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 5px 18px rgba(41,37,54,.16);transition:background .18s ease}
-.language-menu>.hugo-preview-link:hover{background:var(--green-dark);color:#fff}
-.language-menu>.hugo-preview-link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.language-menu>.hugo-preview-link .hugo-preview-icon{font-size:1rem}
-@media(max-width:760px){.language-menu>.hugo-preview-link{width:2.65rem;min-height:2.65rem;height:2.65rem;padding:0;border-radius:50%;font-size:0}.language-menu>.hugo-preview-link .hugo-preview-icon{font-size:1.1rem}}
 .mobile-floating-tools{position:fixed;z-index:950;inset-inline-start:.8rem;bottom:calc(5.5rem + env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;gap:.55rem}
  .mobile-floating-tools .language-trigger{display:grid;place-items:center;width:2.65rem;height:2.65rem;min-width:2.65rem;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--green-dark);box-shadow:0 5px 18px rgba(41,37,54,.16);font-size:1.2rem}
 .mobile-floating-tools .language-menu{position:relative;display:block}
@@ -269,14 +251,6 @@ const floatingTools = document.createElement('div');
 floatingTools.className = 'mobile-floating-tools';
 floatingTools.setAttribute('aria-label', localeKey === 'ar' ? 'أدوات العرض واللغة' : 'Display and language tools');
 document.body.appendChild(floatingTools);
-const nativePreviewLink = document.createElement('a');
-nativePreviewLink.className = 'hugo-preview-link';
-nativePreviewLink.href = nativePreviewHref;
-nativePreviewLink.setAttribute('aria-label', nativePreviewLabels[localeKey]);
-nativePreviewLink.title = nativePreviewLabels[localeKey];
-nativePreviewLink.innerHTML = '<i class="fa-solid fa-code-branch hugo-preview-icon" aria-hidden="true"></i><span>' + nativePreviewLabels[localeKey] + '</span>';
-languageMenu.append(nativePreviewLink);
-
 const mobileToolsQuery = window.matchMedia('(max-width: 760px)');
 const placeHeaderTools = () => {
   if (mobileToolsQuery.matches) {

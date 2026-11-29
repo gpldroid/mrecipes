@@ -117,3 +117,11 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - Added an optional `preview_url` to the shared recipe-card partial. Native preview list and section templates now pass the locale/slug-specific Hugo preview URL; ordinary public cards continue using their existing URL.
 - Added `scripts/validate-hugo-preview-links.py` to verify that both card links resolve to the corresponding generated native preview page for every recipe.
 - Wired the validation into both `.github/workflows/pages.yml` and `.github/workflows/hugo-preview.yml`. The production workflow continues to build and deploy the Hugo artifact to GitHub Pages; pull requests run the same build checks without deploying.
+
+
+## Production artifact hardening — 2026-11-29
+
+- Confirmed the latest deployment for commit `a5453b4fe0451d2d347c0f329a8f17edaf0b8bf9` completed successfully on GitHub Pages (build and deploy jobs both succeeded).
+- The native Hugo review surface remains generated and validated in CI, but it is no longer published to the custom domain. The Pages workflow removes `public/__hugo-native/` after native-preview validation and asserts that the directory is absent before artifact upload.
+- Removed the header shortcut that linked visitors to the review-only path. The language selector and its existing desktop/mobile placement remain intact.
+- Original public URLs, `CNAME`, and the Hugo production build/deploy sequence remain unchanged.

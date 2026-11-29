@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-11-29] — Keep native Hugo review pages off production
+
+### Fixed
+- Keep Hugo as the GitHub Pages production build engine and retain the custom-domain `CNAME` and original public routes.
+- Validate native Hugo recipe review pages during CI, then remove `/__hugo-native/` from the production artifact before upload.
+- Remove the visitor-facing Hugo preview shortcut from the shared header while preserving the existing language selector and responsive navigation.
+- Add a deployment-artifact guard that fails if the native review path remains in the published output.
+
+
 ## [2026-11-29] — Fix native Hugo preview navigation
 
 ### Fixed

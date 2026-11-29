@@ -1,6 +1,6 @@
 # MRecipes
 
-A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**. The production artifact is built with Hugo; the original page HTML is retained through a byte-preserving compatibility layout while native Hugo recipe templates are validated separately.
+A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**. The production artifact is built with Hugo; the original page HTML is retained through a byte-preserving compatibility layout. Native Hugo recipe templates are validated in CI but excluded from the public GitHub Pages artifact.
 
  > **Architecture status (reviewed 2026-11-29):** the original content baseline is static HTML/CSS/JavaScript and no Astro source was found in the reviewed repository/branches. The Hugo implementation now manages the page inventory and builds the production artifact. Original HTML bodies remain unchanged during the compatibility phase. Per owner approval, Astro discovery is skipped; do not describe the old static baseline as Astro or claim an Astro/Hugo switcher exists.
 
@@ -72,7 +72,7 @@ node --check assets/js/components/footer.js
 node --check assets/js/main.js
 ```
 
-The Pages workflow also checks local links/assets, required files, metadata, canonical URLs, sitemap targets, selected inline JavaScript, and responsive image generation. A successful static check does **not** prove that production URLs return HTTP 200, that Google indexed them, or that every translation is editorially complete.
+The Pages workflow also checks local links/assets, required files, metadata, canonical URLs, sitemap targets, selected inline JavaScript, and responsive image generation. It validates native Hugo review pages before removing that review-only directory from the production artifact. A successful static check does **not** prove that production URLs return HTTP 200, that Google indexed them, or that every translation is editorially complete.
 
 ## GitHub Pages deployment
 
@@ -108,7 +108,7 @@ The owner approved skipping further Astro source discovery and continuing with H
 Current state:
 - Hugo is the production build engine on GitHub Pages.
 - The existing public HTML content and routes are preserved by a byte-preserving compatibility layout.
-- Native Hugo recipe templates are available on a separate noindex review surface; they have not yet replaced the public recipe bodies.
+- Native Hugo recipe templates are built and validated in an isolated CI review output; `/__hugo-native/` is deliberately excluded from the public artifact and is not a visitor-facing route.
 - No Astro/Hugo visitor switcher exists. Do not add one until a real, independently buildable Astro source is supplied and a same-domain routing/SEO design is approved.
 
 The historical dual-engine objective is documented in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`. Current executable work and acceptance gates are tracked in `docs/MAINTENANCE_ROADMAP.md` and `docs/HUGO_IMPLEMENTATION_STATUS.md`.

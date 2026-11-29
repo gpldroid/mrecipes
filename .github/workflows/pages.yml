@@ -285,6 +285,14 @@ jobs:
               raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
           print("Hugo production artifact verified: 281/281 byte-identical HTML routes; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
           PY
+      - name: Exclude native Hugo review pages from the public Pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          # CI validates the native templates first; they are not public website routes.
+          rm -rf public/__hugo-native
+          test ! -e public/__hugo-native
+          echo "Verified: /__hugo-native/ is excluded from the GitHub Pages artifact."
       - name: Persist generated sitemap on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
