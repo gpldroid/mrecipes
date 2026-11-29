@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "063cc6a6e23f4c56522b65cdacf556d1ee2bc6ad",
-      "reason": "Record PR #56/#58 merges, successful main Hugo deployment, and live-domain smoke results."
+      "expectedGitBlobSha": "96e024f63ee7c8ecdeff15067553099caf94eea7",
+      "reason": "Record the full live sitemap crawler, its validation scope, and the single-Hugo architecture constraint."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "1efe225f6ecca40f97de6e2a5f22bf3ec3ec8213",
-      "reason": "Intentional live-domain smoke hardening: split route requests, send browser-like request headers, and print diagnostics for non-200 responses."
+      "expectedGitBlobSha": "f5ea26d36939b30c696dfd0a5618b2aab81c7991",
+      "reason": "Add a self-tested, bounded full live sitemap crawl after successful Hugo production deployment while retaining the representative diagnostic smoke."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "e969020fcab7c17feff47a36a6503e40bb364954",
-      "reason": "Record successful production deployment, sampled live routes/assets, and remaining acceptance work."
+      "expectedGitBlobSha": "420b9e4d7cd5d88187329e78c6e2b320947b68ed",
+      "reason": "Record the sitemap crawler implementation and reiterate Hugo as the single production generator."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "856c2d2e3627aa0bbe639d00ec4efc3060f6a041",
-      "reason": "Record successful production deployment and sampled live HTTP/sitemap acceptance while retaining full-crawl and manual QA gates."
+      "expectedGitBlobSha": "4f1ad63cf618cf0105d31fd6854859b565c03d85",
+      "reason": "Document the full live sitemap crawl as the next QA improvement without implying all managed routes are indexable."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
