@@ -31,6 +31,8 @@ jobs:
         run: python3 hugo-site/migrate_html_to_hugo.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+      - name: Validate native Hugo preview card destinations
+        run: python3 scripts/validate-hugo-preview-links.py --site-dir hugo-preview
       - name: Verify routes, recipe data recovery, and byte preservation
         shell: bash
         run: |
