@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "ea3c52fd393bfffe61decbeb5fc084ca94a4f7fd",
-      "reason": "Record dedicated Hugo layouts for home, recipe index, recipe detail, video, and static pages."
+      "expectedGitBlobSha": "149e0ac1003cea519517ac50391b68979cf2b6a1",
+      "reason": "Record the unified Hugo homepage renderer and mandatory architecture gate."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "187f460269fdf6cf6ece5af5620de5572505ad86",
@@ -5165,8 +5165,8 @@
       "reason": "Run a mandatory architecture validator after Hugo route generation to prove all 281 routes use the shared Hugo renderer and dedicated page-family layouts."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "c92e25ab17f6f725aa3c5dce09cba297188490ff",
-      "reason": "Record the dedicated Hugo page-family layouts, shared renderer, and validation acceptance requirements."
+      "expectedGitBlobSha": "784938566b7f49a3ca04a8e09e3a093787c30661",
+      "reason": "Record the shared homepage renderer and mandatory 281-route Hugo architecture validation."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
