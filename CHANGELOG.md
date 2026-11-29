@@ -140,5 +140,5 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - SEO preflight 46273791495 passed on the production merge commit.
 
 ### Added
-- Added `docs/TAXONOMY_AUDIT.md` with the source-faithful review of 48 category labels and 25 cuisine labels.
+- Added `docs/TAXONOMY_REVIEW.md` with the source-faithful review of 48 category labels and 25 cuisine labels.
 - Kept public taxonomy URLs disabled because the source values are not yet a consistent multilingual taxonomy.
