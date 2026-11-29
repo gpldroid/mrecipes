@@ -5161,8 +5161,8 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "28fdeb55e481ca850ac199c31c01237164b7705f",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "8ac006295a165996b30914ffecb6427e742f19f7",
+      "reason": "Intentional Phase 3 CI ordering fix: validate canonical public content immediately after checkout, before build-time HTML/image/SEO rewrites."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "7e7b508ae153e49ade665fb8718c45c122c500f6",
