@@ -5153,16 +5153,16 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "f93b6e306673a212c35f0bde0cdfa227f2936f1d",
-      "reason": "Append-only release record for merged PR #53 browser regression, successful PR validation, and remaining post-merge live-domain gates."
+      "expectedGitBlobSha": "675331674a90a5c74ee8de766d6f25d8b3f25c13",
+      "reason": "Record merged PR #53 QA, Pages concurrency isolation, and post-deploy live-domain smoke validation."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a6146caf8bb0809dacb31163321e710a33bacaeb",
-      "reason": "Intentional Hugo QA improvement: run Playwright browser regression against the built public artifact before Pages upload."
+      "expectedGitBlobSha": "17b151016f463978b9ae6a7e69b7a3be01d38755",
+      "reason": "Intentional release-safety improvement: isolate PR and main Pages concurrency and verify custom-domain routes/assets/sitemap after production deploy."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "f29cafc7b6fef8401584d4e2509e0c4272ce4d2a",
