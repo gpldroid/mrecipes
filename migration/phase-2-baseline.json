@@ -5153,7 +5153,7 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "3a6d5fef972dff3d8528f4f0fc381d4380e95e74",
+      "expectedGitBlobSha": "3f70dd016cc1485c57309252caa5dfda4c22c842",
       "reason": "Intentional QA documentation: record successful Hugo deployment and the detailed source-faithful taxonomy review."
     },
     ".github/workflows/hugo-preview.yml": {
@@ -5165,11 +5165,11 @@
       "reason": "Intentional Hugo QA improvement: run Playwright browser regression against the built public artifact before Pages upload."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "a277878b02315cedb5311577d2e909de7d44206c",
+      "expectedGitBlobSha": "ff72c2d3c6b6585f7d6ae2596e4df348bdb475c3",
       "reason": "Intentional QA documentation: record taxonomy inventory findings and Playwright regression work in the authoritative Hugo status."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "869201a95a22b6d6b677b9d13b5d23e57a41a3d0",
+      "expectedGitBlobSha": "304c3395e26b3fada5d05b3725cdc4eea3e9d737",
       "reason": "Intentional QA documentation: record reviewed taxonomy inventory, vocabulary normalization backlog, and remaining browser/live-domain acceptance gates."
     },
     "migration/content-manifest.json": {
