@@ -5161,8 +5161,8 @@
       "reason": "Extend the Hugo preview route-parity gate to every dedicated native layout and normalize only marked Hugo header/footer replacements."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "5c13972d5a4e3e1d4bed530472b56122b0cac968",
-      "reason": "Validate all dedicated native Hugo page layouts using the same source-body parity rules while preserving the marked shared-shell boundaries."
+      "expectedGitBlobSha": "15c185743cbcd5a8d7cbad10b6fea6e07f36db19",
+      "reason": "Run a mandatory architecture validator after Hugo route generation to prove all 281 routes use the shared Hugo renderer and dedicated page-family layouts."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "c92e25ab17f6f725aa3c5dce09cba297188490ff",
@@ -5213,8 +5213,8 @@
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     },
     "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "2415cab7fcd24675ee2b3e9acbe4e7ac9aace48b",
-      "reason": "Mark the source-faithful root homepage with its dedicated Hugo home page type while rendering the Hugo shared shell."
+      "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
+      "reason": "Route the homepage through the same shared Hugo document renderer as all other page families."
     },
     "scripts/validate-hugo-design.py": {
       "expectedGitBlobSha": "de0fe6f126ad3f2c23f7c06e304637f942c2b6b0",
@@ -5231,6 +5231,10 @@
     "scripts/browser-smoke-tests.py": {
       "expectedGitBlobSha": "681c344eeeae780d76780202455c2e5d4a3332f2",
       "reason": "Verify server-rendered page-type markers in browser regression across homepage, recipe, index, static, and video routes."
+    },
+    "scripts/validate-hugo-architecture.py": {
+      "expectedGitBlobSha": "0f3f2d06eec5d145f983f7ce962fed3c849dde96",
+      "reason": "Enforce the single Hugo production architecture: shared document renderer, localized shell, design assets, Recipe JSON-LD and six dedicated page-family layouts."
     }
   }
 }
