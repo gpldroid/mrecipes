@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026-11-29] — Fix native Hugo preview navigation
+
+### Fixed
+- Corrected native Hugo recipe index cards so both the image and title link to the matching generated Hugo recipe preview instead of returning visitors to the original HTML route.
+- Added automated validation to both the GitHub Pages production build and the isolated Hugo preview workflow. It checks all 241 card destinations against generated native recipe pages.
+- Kept the original public recipe cards and routes unchanged.
+
+
 ## [2026-11-29] — Native Hugo preview shortcut
 
 ### Added
