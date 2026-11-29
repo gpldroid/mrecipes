@@ -5157,11 +5157,11 @@
       "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "9e422f2551e7dba571fcb26de524165e9fed929e",
+      "expectedGitBlobSha": "5ae33953a01e0cae2d3b682473773ba697fdc0f7",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "5c1760111b6431fcb1b3e05a78be8ddf18ca4d3f",
+      "expectedGitBlobSha": "4961f1dd211b742c7229835b754561d4b50151c9",
       "reason": "Intentional complete Hugo native document rollout: production validates native shells and exact original main-body content for every managed public route."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
@@ -5177,7 +5177,7 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "383d21ee8ba45a524e1b4e7c0f58549d3f507796",
+      "expectedGitBlobSha": "19c0fe092ffc357b9803644e31951523dd05a339",
       "reason": "Intentional complete Hugo native document rollout: extract source head/body/scripts into Hugo-managed page content and report native-layout coverage."
     }
   }
