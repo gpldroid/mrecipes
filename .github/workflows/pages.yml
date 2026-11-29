@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate canonical public content manifest against untouched checkout
+        run: python3 scripts/validate-content-manifest.py
       - name: Generate browser YouTube API configuration
         shell: bash
         env:
