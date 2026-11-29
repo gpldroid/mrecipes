@@ -1,4 +1,8 @@
 {{- $html := .RawContent -}}
+{{- $header := partial "site/header.html" . -}}
+{{- $footer := partial "site/footer.html" . -}}
+{{- $html = replaceRE "<div data-site-header>\\s*</div>" $header $html -}}
+{{- $html = replaceRE "<div data-site-footer>\\s*</div>" $footer $html -}}
 {{- $assets := partial "site/design-assets.html" . -}}
 {{- $html = replace $html "</head>" (printf "%s</head>" $assets) -}}
 {{- $html | safeHTML -}}
