@@ -153,3 +153,13 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Added
 - Added `docs/TAXONOMY_REVIEW.md` with the source-faithful review of 48 category labels and 25 cuisine labels.
 - Kept public taxonomy URLs disabled because the source values are not yet a consistent multilingual taxonomy.
+
+
+## [2026-11-29] — SEO hreflang regression guard
+
+### Fixed
+- Preserve the authored `en` and `x-default` hreflang links on English-only static pages such as video recipes and video search. The SEO build previously removed them when a page did not belong to a localized route family.
+- Make browser regression expectations explicit for FR/ES/RU recipe pages that the current content policy marks `noindex,follow` and canonically consolidates to the English source until full translations are approved.
+
+### Verified
+- The browser suite now checks locale/direction, production canonical, hreflang policy, image alt/source presence, and Recipe JSON-LD parity on representative routes.
