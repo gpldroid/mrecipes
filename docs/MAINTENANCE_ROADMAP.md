@@ -13,6 +13,8 @@ This document is the current authoritative work queue. Older migration notes and
 - PR #50 merged the taxonomy inventory artifact; it is retained as a 14-day CI artifact and is not published to visitors.
 - PR #51 merged as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`: all 281 Hugo-managed public HTML routes now render through `native-document` or `native-recipe` layouts.
 - PR #52 merged as `ac50ee51c04af7ff1687890a10cba63b32f7be39`: implementation documentation and CI success messaging were synchronized with the native-layout rollout.
+- PR #56 merged as `534636ef2de8ee870fe4ddfece92297498e0f2fd`; PR #58 merged as `a679a64a1eabf9910a3fee66df2d18a222625695` to document release gates and harden live-domain diagnostics.
+- Main Pages deployment [run 46279026089](https://github.com/gpldroid/mrecipes/actions/runs/46279026089) completed successfully: Hugo build, Pages deployment, and post-deploy live-domain smoke all passed.
 - The Google Search Console verification HTML remains a static file outside the 281 Hugo-managed routes.
 - The build validates 241 normalized recipe records and generated Recipe JSON-LD, with no recipe-data warnings on the recorded successful runs.
 - Five locale editions are represented: English, Arabic, French, Spanish, and Russian. Arabic pages preserve RTL direction.
@@ -36,12 +38,13 @@ This document is the current authoritative work queue. Older migration notes and
 
 ### 1. Production deployment and live HTTP verification
 
-- [ ] Confirm the post-merge `main` Pages build and deploy jobs succeed after PR #53 (`46276230604` was a PR validation run; deployment was correctly skipped).
-- [ ] Verify `https://mrecipes.online/`, all locale homepages, a recipe page per locale, an information page, and video pages return the expected HTTP status and content.
-- [ ] Verify `/robots.txt`, `/sitemap.xml`, CSS, JavaScript, and representative images.
-- [ ] Confirm canonical and hreflang values resolve to the intended custom domain and that the GitHub Pages project URL also behaves correctly.
+- [x] Confirm the post-merge `main` Pages build and deploy jobs succeed: run [46279026089](https://github.com/gpldroid/mrecipes/actions/runs/46279026089) passed both jobs.
+- [x] Verify representative live routes: five locale homepages, recipe indexes, video pages, and one French recipe returned HTTP 200 in the post-deploy smoke.
+- [x] Verify `/robots.txt`, `/sitemap.xml`, main CSS, and header JavaScript return HTTP 200; sitemap XML parsed with 135 URLs and all five locale homepages present.
+- [ ] Verify a representative recipe page in each locale, information/legal pages, representative images, and canonical/hreflang behavior on the live domain.
+- [ ] Run a broader live crawl of all 281 Hugo-managed routes and verify the GitHub Pages project URL behavior independently.
 
-**Known limitation:** direct retrieval of the custom domain was unavailable in the current web inspection environment. That is not evidence that the website is down; an independent browser/HTTP check remains required.
+**Known limitation:** the post-deploy smoke confirms the sampled production routes and assets, not every URL or all visual behavior. The earlier 403 was not reproduced after adding browser-like request headers; do not classify it as a site outage.
 
 ### 2. Browser and interaction regression
 
@@ -50,7 +53,7 @@ This document is the current authoritative work queue. Older migration notes and
 - [ ] Verify consent gating for analytics and advertising, and static fallback behavior when optional Supabase or YouTube configuration is unavailable.
 - [ ] Check keyboard navigation, visible focus, accessible names, and critical browser-console errors.
 
-The Playwright test and Pages-workflow integration were merged in PR #53. The successful PR build validates the browser gate; post-merge deployment is a separate release gate.
+The Playwright test and Pages-workflow integration were merged in PR #53. PR validation and the post-merge production deployment both passed; the live smoke is representative and does not replace manual visual or accessibility review.
 
 ### 3. Visual parity
 
