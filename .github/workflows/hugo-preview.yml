@@ -59,7 +59,8 @@ jobs:
           import hashlib, json
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
-          assert report["page_count"] >= 270, report["page_count"]
+          assert report["page_count"] == 281, report["page_count"]
+          assert report["native_layout_page_count"] == report["page_count"], (report["native_layout_page_count"], report["page_count"])
           assert report["recipe_route_count"] == 241, report["recipe_route_count"]
           assert len(report["recipes"]) == report["recipe_route_count"], (len(report["recipes"]), report["recipe_route_count"])
           assert report["recipe_count"] == 241, report["recipe_count"]
@@ -102,6 +103,7 @@ jobs:
           index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
           assert index_html.count('<article class="recipe-card">') == 241, "Native recipe card inventory mismatch"
           mismatches = []
+          import re
           for page in report["pages"]:
               output = Path("hugo-preview") / page["url"].lstrip("/")
               if page["url"].endswith("/"):
@@ -109,8 +111,22 @@ jobs:
               if not output.is_file():
                   mismatches.append((page["url"], "missing"))
                   continue
-              actual = hashlib.sha256(output.read_bytes()).hexdigest()
-              if actual != page["source_sha256"]:
+              rendered = output.read_text(encoding="utf-8")
+              if page.get("native_layout") in ("native-recipe", "native-document"):
+                  main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
+                  body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
+                  if page.get("main_sha256"):
+                      if not main:
+                          mismatches.append((page["url"], "native page main element missing"))
+                      elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
+                          mismatches.append((page["url"], "native page main content changed"))
+                  elif not body or hashlib.sha256(body.group(1).encode("utf-8")).hexdigest() != page["body_sha256"]:
+                      mismatches.append((page["url"], "native page body content changed"))
+                  if page.get("canonical") and page["canonical"] not in rendered:
+                      mismatches.append((page["url"], "canonical URL missing"))
+                  if page.get("native_layout") == "native-recipe" and ('type="application/ld+json"' not in rendered or '"@type":"Recipe"' not in rendered):
+                      mismatches.append((page["url"], "normalized Recipe JSON-LD missing"))
+              elif hashlib.sha256(output.read_bytes()).hexdigest() != page["source_sha256"]:
                   mismatches.append((page["url"], "content hash differs"))
           if mismatches:
               raise SystemExit(f"HTML parity failures: {mismatches[:20]}")

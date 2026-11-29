@@ -457,6 +457,44 @@ for source in sorted(STATIC.rglob("*.html")):
 
     target = CONTENT / (rel + ".md")
     target.parent.mkdir(parents=True, exist_ok=True)
+    native_recipe = bool(recipe_key)
+    layout = "raw-document"
+    content_body = raw
+    native_fields = ""
+    page_evidence = {}
+    html_open = re.search(r"<html\b[^>]*>", raw, re.I)
+    head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
+    head_open = re.search(r"<head\b[^>]*>", raw, re.I)
+    body_match = re.search(r"<body\b[^>]*>(.*?)</body\s*>", raw, re.I | re.S)
+    body_open = re.search(r"<body\b[^>]*>", raw, re.I)
+    if html_open and head_match and head_open and body_match and body_open:
+        head_html = head_match.group(1)
+        if native_recipe:
+            # Recipe JSON-LD is emitted from the normalized Hugo data model below.
+            head_html = re.sub(
+                r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?</script\s*>""",
+                "",
+                head_html,
+                flags=re.I | re.S,
+            )
+        content_body = body_match.group(1)
+        layout = "native-recipe" if native_recipe else "native-document"
+        direction_match = re.search(r"""<html\b[^>]*\bdir=["']([^"']+)""", html_open.group(0), re.I)
+        direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
+        native_fields = (
+            f"direction: {yaml_quote(direction)}\n"
+            f"html_open_html: {yaml_quote(html_open.group(0))}\n"
+            f"head_open_html: {yaml_quote(head_open.group(0))}\n"
+            f"head_html: {yaml_quote(head_html)}\n"
+            f"body_open_html: {yaml_quote(body_open.group(0))}\n"
+        )
+        main_match = re.search(r"<main\b[^>]*>.*?</main\s*>", content_body, re.I | re.S)
+        page_evidence = {
+            "native_layout": layout,
+            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match else "",
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+            "canonical": parser.canonical,
+        }
     front_matter = (
         "---\n"
         f"title: {yaml_quote(title)}\n"
@@ -467,13 +505,14 @@ for source in sorted(STATIC.rglob("*.html")):
         f"og_image: {yaml_quote(parser.og_image)}\n"
         f"recipe_source: {yaml_quote(recipe_source or '')}\n"
         f"recipe_key: {yaml_quote(recipe_key or '')}\n"
-        'layout: "raw-document"\n'
+        f"{native_fields}"
+        f"layout: {yaml_quote(layout)}\n"
         'outputs: ["HTML"]\n'
         "build:\n"
         '  render: "always"\n'
         "---\n"
     )
-    target.write_text(front_matter + raw, encoding="utf-8", newline="")
+    target.write_text(front_matter + content_body, encoding="utf-8", newline="")
     pages.append({
         "source": rel,
         "content": target.relative_to(ROOT).as_posix(),
@@ -483,6 +522,7 @@ for source in sorted(STATIC.rglob("*.html")):
         "source_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
         "has_recipe_data": recipe is not None and not any(not page for page in [recipe.get("name"), recipe.get("recipeIngredient"), recipe.get("recipeInstructions")]),
         "recipe_key": recipe_key,
+        **page_evidence,
     })
     # Remove only in the temporary CI checkout; the committed snapshot is untouched.
     source.unlink()
@@ -544,6 +584,7 @@ report = {
     "format": 3,
     "mode": "Schema.org Recipe data supplemented from the existing Arabic renderer data; original HTML bodies byte-preserved",
     "page_count": len(pages),
+    "native_layout_page_count": sum(1 for page in pages if page.get("native_layout")),
     "recipe_route_count": recipe_route_count,
     "recipe_count": recipe_count,
     "schema_recipe_count": schema_count,
