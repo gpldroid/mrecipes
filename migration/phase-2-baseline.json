@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "96e024f63ee7c8ecdeff15067553099caf94eea7",
-      "reason": "Record the full live sitemap crawler, its validation scope, and the single-Hugo architecture constraint."
+      "expectedGitBlobSha": "526c856fb7c8ddc3f46589922a30dc23587788a6",
+      "reason": "Record successful 135/135 live sitemap crawl and the pending expansion to all 281 Hugo-managed routes."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "f5ea26d36939b30c696dfd0a5618b2aab81c7991",
-      "reason": "Add a self-tested, bounded full live sitemap crawl after successful Hugo production deployment while retaining the representative diagnostic smoke."
+      "expectedGitBlobSha": "3329a1324836842a0e42449d5781ae02c728897f",
+      "reason": "Extend the existing post-deploy live sitemap crawl to all 281 Hugo-managed public routes from the canonical content manifest."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "420b9e4d7cd5d88187329e78c6e2b320947b68ed",
-      "reason": "Record the sitemap crawler implementation and reiterate Hugo as the single production generator."
+      "expectedGitBlobSha": "19f4295ef012a9b898f64d0f0eb09619f03aaccf",
+      "reason": "Record production sitemap crawl success and pending 281-route live verification while reaffirming single-Hugo architecture."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "4f1ad63cf618cf0105d31fd6854859b565c03d85",
-      "reason": "Document the full live sitemap crawl as the next QA improvement without implying all managed routes are indexable."
+      "expectedGitBlobSha": "c383d37ee9c608f881590360691d273dbbe0c581",
+      "reason": "Document full live route-manifest crawl as the next acceptance gate, distinguishing it from sitemap coverage."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
