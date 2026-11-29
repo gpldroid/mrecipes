@@ -5195,6 +5195,10 @@
     "docs/PROJECT_ARCHITECTURE.md": {
       "expectedGitBlobSha": "7c85e3f72bc06d4159b31ed1370ddb38489135f9",
       "reason": "Intentional architecture documentation update: replace obsolete compatibility-renderer descriptions with the verified native Hugo production architecture."
+    },
+    "hugo-site/layouts/partials/recipes/detail.html": {
+      "expectedGitBlobSha": "fb6138ef88cbc6efb5805c31fbac4c8567a6fd61",
+      "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
     }
   }
 }
