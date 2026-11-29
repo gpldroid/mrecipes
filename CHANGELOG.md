@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-11-29] — Native Hugo preview shortcut
+
+### Added
+- Added a localized floating shortcut beneath the language selector on mobile recipe pages, opening the matching native Hugo preview while preserving the current locale and recipe slug.
+- Kept the shortcut limited to recipe routes because the native Hugo review surface currently contains recipe previews only; original public routes and production rendering remain unchanged.
+
+
 ## [2026-11-29] — Post-deployment documentation and maintenance audit
 
 ### Changed
