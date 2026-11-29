@@ -5199,6 +5199,10 @@
     "hugo-site/layouts/partials/recipes/detail.html": {
       "expectedGitBlobSha": "fb6138ef88cbc6efb5805c31fbac4c8567a6fd61",
       "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
+    },
+    "scripts/seo-build-v2.py": {
+      "expectedGitBlobSha": "acbbc143c6e3e93511ca7b6203d1e6eaa1d1c154",
+      "reason": "Intentional SEO fix: preserve authored en/x-default hreflang alternates on static English-only pages while retaining noindex/canonical consolidation for untranslated localized recipe duplicates."
     }
   }
 }
