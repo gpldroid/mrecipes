@@ -219,6 +219,8 @@ jobs:
           if errors: print('\n'.join('ERROR: '+e for e in errors)); sys.exit(1)
           print(f'Validation passed: {len(html_files)} HTML files, metadata, robots, canonical, JSON-LD, consent-gated advertising, local links and sitemap.')
           PY
+      - name: Validate live sitemap crawler
+        run: python3 scripts/check-live-sitemap.py --self-test
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -404,6 +406,8 @@ jobs:
     needs: deploy
     timeout-minutes: 10
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Check public routes and critical assets
         shell: bash
         run: |
@@ -472,3 +476,4 @@ jobs:
           assert not missing, f"Missing locale homepages from sitemap: {missing}"
           print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
           PY
+          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8

@@ -2,6 +2,14 @@
 
 ## Current authoritative status — 2026-11-29 (post production deployment)
 
+## Current authoritative status — 2026-11-29 (full sitemap crawl added)
+
+- PR #59 merged as `001b460278706b3b9e437c0c0c8401cba793ca2f`; its documentation records the successful Hugo production deployment and representative live smoke.
+- The next QA improvement is implemented on branch `qa/full-live-sitemap-crawl`: a standard-library crawler validates every URL in the deployed sitemap with bounded concurrency, retries, same-host HTTPS enforcement, HTTP 200, and HTML content type.
+- The crawler has a self-test wired into the Hugo build and will run after production deploy; PR validation does not call the live domain.
+- The sitemap crawl scope is the currently published sitemap (135 URLs at the last verified deployment), not all 281 Hugo-managed routes. Noindex/unlisted routes require a separate route-manifest check and must not be mislabeled as sitemap failures.
+- Hugo 0.152.2 remains the sole production generator and the site retains one unified architecture. No alternate framework or parallel production implementation is being introduced.
+
 - PR #53 merged as `8304eb08639ed7b7798d7b689dcdee2dcb479a26`.
 - PR #56 merged as `534636ef2de8ee870fe4ddfece92297498e0f2fd`; PR #58 merged as `a679a64a1eabf9910a3fee66df2d18a222625695`.
 - Main production Pages run [46279026089](https://github.com/gpldroid/mrecipes/actions/runs/46279026089) completed successfully: Hugo build, GitHub Pages deployment, and post-deploy live-domain smoke all succeeded.
