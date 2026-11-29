@@ -87,3 +87,9 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - The 575 HTML entries in the repository-wide baseline are not 575 distinct public pages: they include 282 root public HTML files, their 282 committed Hugo static mirror copies, and 11 Hugo layout HTML files.
 - The public inventory is 282 HTML files; 281 are Hugo-managed pages because the Google Search Console verification HTML remains a byte-exact static file.
 - No public routes, recipes, source content, SEO files, ad integrations, analytics code, or verification assets were changed.
+
+
+## [Unreleased] — Taxonomy review artifact
+
+- Added a short-lived GitHub Actions artifact containing the generated, source-faithful category/cuisine inventory so it can be reviewed before any taxonomy URL policy is approved.
+- The artifact is separate from the public Pages payload; no taxonomy routes, canonicals, sitemap entries, or visitor-facing content are enabled.
