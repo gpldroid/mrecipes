@@ -5161,7 +5161,7 @@
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "b863ec98aa9ffdd9dcca86e621920ba868f035e0",
+      "expectedGitBlobSha": "494c0a003934986bdbffd8fa339a037d1e0e7827",
       "reason": "Intentional complete Hugo native document rollout: production validates native shells and exact original main-body content for every managed public route."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
