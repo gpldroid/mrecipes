@@ -84,4 +84,6 @@ jobs:
               f"Arabic JS supplements: {report['arabic_js_fallback_count']}; "
               f"source warnings: {len(report['recipe_warnings'])}."
           )
+          for warning in report["recipe_warnings"]:
+              print("RECIPE_DATA_WARNING " + json.dumps(warning, ensure_ascii=False))
           PY
