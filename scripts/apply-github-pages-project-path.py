@@ -176,7 +176,7 @@ def process_html(path: Path, root: Path) -> str:
             if relative == "googledd5a51d8de510678.html":
                 return content
             raise ValueError(f"{relative}: missing <head> element")
-        charset = re.search(r"<meta\\b(?=[^>]*\\bcharset\\s*=)[^>]*>", content[head.end():], re.IGNORECASE)
+        charset = re.search(r"<meta\b(?=[^>]*\bcharset\s*=)[^>]*>", content[head.end():], re.IGNORECASE)
         insertion = head.end() + charset.end() if charset else head.end()
         content = content[:insertion] + "\n" + BASE_BOOTSTRAP + content[insertion:]
     return content
