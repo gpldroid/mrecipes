@@ -145,3 +145,12 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - The Hugo taxonomy inventory is generated from explicit `recipeCategory` and `recipeCuisine` fields only. Taxonomy URL output remains disabled; no category/cuisine route was introduced.
 - Direct live HTTP verification of the custom domain and representative pages/assets remains outstanding because the available web inspection path could not access the domain.
 - Next, preserve the generated taxonomy JSON as a short-lived CI artifact so the category/cuisine terms and their locale/recipe provenance can be reviewed before any SEO route decision.
+
+## Native Hugo production document rollout — 2026-11-29
+
+- PR #51 merged into `main` as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`.
+- All 281 Hugo-managed public routes now render through `native-document` or `native-recipe` layouts; the Google Search Console verification HTML remains unchanged static content.
+- All 241 recipe pages generate Recipe JSON-LD from normalized multilingual Hugo data records. Original canonical, hreflang, head metadata, locale direction, body markup, and page scripts are retained.
+- The PR checks passed: Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build. The PR Pages event correctly skipped deployment; the post-merge production deployment is tracked separately.
+- Original editorial body fragments remain HTML source content in generated Hugo pages. This is an intentional fidelity-preserving content representation, not a conversion of every paragraph/list into Markdown.
+- Remaining release gates: verify the post-merge Pages deployment, perform browser-based visual and interaction QA, verify the custom domain and representative locale/assets externally, and continue structured native partials for page-specific content where they can be introduced without loss of source detail.
