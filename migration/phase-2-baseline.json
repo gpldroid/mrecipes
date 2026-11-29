@@ -5161,8 +5161,8 @@
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "9c4fedaade91356279a330ef7e070f9a8f24525e",
-      "reason": "Render the Hugo-native shared header/footer partials while normalizing only those two shell placeholders during exact source-body hash comparison."
+      "expectedGitBlobSha": "3e9eadfb22b6f9add0791299ea1447b05dce7765",
+      "reason": "Render the Hugo-native shared header/footer partials and normalize explicitly marked shell boundaries during exact source-body hash comparison."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "f4eecf0623af4f9c8c4902bfebc5cc1eef74705b",
@@ -5213,7 +5213,7 @@
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     },
     "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "7725dc370e2cee90f7e4e20c48009f9bbed1ae9f",
+      "expectedGitBlobSha": "2f07c3bc8f96b688c416a411d5a1b9adce576a39",
       "reason": "Render the Hugo-native localized header and footer partials on the homepage while preserving original main content and shared design assets."
     },
     "scripts/validate-hugo-design.py": {
