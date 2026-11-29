@@ -238,3 +238,7 @@ html[dir=rtl] .brand{letter-spacing:0}
 .newsletter .button-light{background:#f4e7cc;color:#234a37;border:0;box-shadow:0 8px 20px rgba(0,0,0,.12)}
 .newsletter .button-light:hover{background:#fff;color:#173b2d}
 @media(max-width:760px){.newsletter{align-items:flex-start;flex-direction:column}.newsletter .button{width:100%}}
+
+@media(max-width:430px){
+  .home-primary .recipe-grid{grid-template-columns:1fr !important}
+}
