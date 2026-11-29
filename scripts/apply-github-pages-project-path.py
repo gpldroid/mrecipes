@@ -173,6 +173,8 @@ def process_html(path: Path, root: Path) -> str:
     if 'data-mrecipes-base' not in content:
         head = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
         if not head:
+            if relative == "googledd5a51d8de510678.html":
+                return content
             raise ValueError(f"{relative}: missing <head> element")
         charset = re.search(r"<meta\b[^>]*charset\s*=", content[head.end():], re.IGNORECASE)
         insertion = head.end() + charset.end() if charset else head.end()
