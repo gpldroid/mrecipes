@@ -117,7 +117,7 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default="migration/content-manifest.json")
-    parser.add_argument("--source-dir", default="hugo-site/static")
+    parser.add_argument("--source-dir", default=".")
     parser.add_argument("--site-dir", default="public")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
