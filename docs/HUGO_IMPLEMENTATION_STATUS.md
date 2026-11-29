@@ -33,38 +33,40 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 - Filled only missing Arabic JSON-LD fields from the renderer data.
 - Normalized translated JSON-LD property names and recovered missing ingredient/instruction lists from visible page sections in their own locale.
 - Excluded recipe listing and template pages from the recipe inventory.
-- Final extraction: **241/241 recipe routes**, with names, ingredients, and instructions; **zero recipe-data warnings**.
+- Final extraction: **241/241 recipe routes**, each with a name, ingredients, and instructions; **zero recipe-data warnings**.
 
 ### Stage 5 — normalized multilingual Hugo data model
 
-- Added a generated JSON record for each recipe at `generated-data/recipes/<locale>/<slug>.json`.
-- Added a stable `recipe_key` to each Hugo-managed recipe page.
-- Configured Hugo to load the generated data directory and added a shared data resolver partial.
+- Generates one JSON data record per recipe at `generated-data/recipes/<locale>/<slug>.json`.
+- Adds a stable `recipe_key` to each Hugo content page.
+- Configures Hugo to load the generated data directory and adds a shared data resolver partial.
 - The raw-document layout resolves and validates each record before emitting the original HTML.
 - Every record stores locale, slug, original route, canonical URL, normalized Schema.org fields, and extraction provenance.
-- Ingredients are normalized to string arrays; instructions to ordered `HowToStep` objects.
+- Ingredients are normalized as string arrays; instructions as ordered `HowToStep` objects.
 - Missing preparation/cooking times remain absent rather than fabricated.
-- Generated records are reproducibly built from the preserved source snapshot in CI; the source HTML snapshot is not modified.
+- Generated JSON data is reproducibly derived from the preserved source snapshot during CI; the source HTML snapshot is not rewritten.
+
+### Stage 6 — isolate production SEO scans from Hugo source files
+
+- Updated the production SEO build, description-fix, author-attribution, and static audit scripts to exclude the parallel `hugo-site/` source tree.
+- Excluded the Google verification HTML from sitemap generation and SEO metadata scans while keeping the verification file itself intact.
+- This prevents Hugo layout files and the preserved source snapshot from being mistaken for public site pages or being rewritten by production SEO transforms.
 
 ## Latest successful validation
 
-- [Run 46204959866](https://github.com/gpldroid/mrecipes/actions/runs/46204959866) passed all Hugo stages:
-  - 281 pages migrated and rendered.
-  - 241 normalized recipe JSON records generated and validated.
-  - All 241 recipe pages resolved their data through the Hugo partial.
-  - Zero recipe-data warnings.
-  - All 281 HTML outputs passed byte-for-byte SHA-256 comparison with their original source.
+- [Hugo validation – PR run 46205120587](https://github.com/gpldroid/mrecipes/actions/runs/46205120587): build, route checks, normalized data validation, and all 281 byte-for-byte SHA-256 comparisons passed.
+- [SEO preflight – PR run 46205120633](https://github.com/gpldroid/mrecipes/actions/runs/46205120633): locale inventory and static SEO audit passed after excluding the parallel Hugo source tree and Google verification file.
+- The Hugo test generated and validated **241/241** recipe JSON records and reported **zero recipe-data warnings**.
 
 ## Current scope boundary
 
-The Hugo content inventory and multilingual recipe data layer are complete for the existing snapshot. Page bodies still use preserved original HTML; native reusable recipe layouts have not replaced the compatibility layout. No production routing or engine switch has been made.
+The Hugo content inventory and multilingual recipe data layer are complete for the current source snapshot. Page bodies still use preserved original HTML; native reusable recipe layouts have not replaced the compatibility layout. No production routing or engine switch has been made.
 
 ## Remaining work
 
-1. Build reusable recipe templates from the normalized data, one component at a time, behind route and HTML regression checks.
+1. Build reusable native Hugo recipe templates from the normalized model, one component at a time, behind route and HTML regression checks.
 2. Audit the five locale experiences, JavaScript behavior, Supabase integration, search, consent, and internal links.
-3. Prepare a non-production preview and discuss same-domain routing only after parity and functional audits.
-4. Resolve the separate SEO preflight issue affecting the Google verification HTML before treating the entire PR check suite as green.
+3. Review the separate full Pages build workflow before any deployment or production switch.
 
 ## Production safety
 
