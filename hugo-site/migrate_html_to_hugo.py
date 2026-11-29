@@ -496,6 +496,50 @@ fallback_count = sum(1 for item in recipe_pages if "ar-recipes.js" in (item["rec
 if len(recipe_pages) != recipe_route_count:
     raise SystemExit(f"Recipe audit inventory mismatch: {len(recipe_pages)} records for {recipe_route_count} routes")
 
+preview_root = CONTENT / "__native_preview"
+preview_root.mkdir(parents=True, exist_ok=True)
+index_front_matter = (
+    "---\n"
+    'title: "Native Hugo recipe preview"\n'
+    'type: "native-recipe-preview"\n'
+    'layout: "list"\n'
+    'url: "/__hugo-native/"\n'
+    'outputs: ["HTML"]\n'
+    "build:\n"
+    '  render: "always"\n'
+    "---\n"
+)
+(preview_root / "_index.md").write_text(index_front_matter, encoding="utf-8")
+native_preview_entries = []
+for item in recipe_pages:
+    if item.get("missing_required_fields") or not item.get("data_file"):
+        continue
+    locale = item["language"]
+    slug = Path(item["source"]).stem
+    preview_route = f"/__hugo-native/{locale}/{slug}/"
+    target = preview_root / locale / f"{slug}.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    page_front_matter = (
+        "---\n"
+        f"title: {yaml_quote(item.get('name', slug))}\n"
+        f"description: {yaml_quote('Non-production native Hugo rendering preview')}\n"
+        f"language: {yaml_quote(locale)}\n"
+        f"url: {yaml_quote(preview_route)}\n"
+        f"original_url: {yaml_quote(item['url'])}\n"
+        f"recipe_key: {yaml_quote(locale + '/' + slug)}\n"
+        'type: "native-recipe-preview"\n'
+        'layout: "single"\n'
+        'outputs: ["HTML"]\n'
+        "build:\n"
+        '  render: "always"\n'
+        "---\n"
+    )
+    target.write_text(page_front_matter, encoding="utf-8")
+    native_preview_entries.append({
+        "locale": locale, "slug": slug, "url": preview_route,
+        "original_url": item["url"], "data_file": item["data_file"],
+    })
+
 report = {
     "format": 3,
     "mode": "Schema.org Recipe data supplemented from the existing Arabic renderer data; original HTML bodies byte-preserved",
@@ -505,7 +549,7 @@ report = {
     "schema_recipe_count": schema_count,
     "arabic_js_fallback_count": fallback_count,
     "arabic_js_source_records": len(arabic_data),
-    "data_file_count": sum(1 for _ in DATA.rglob("*.json")),
+    "data_file_count": sum(1 for _ in DATA.rglob("*.json")),\n    "native_preview_count": len(native_preview_entries),\n    "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
     "recipe_warnings": recipe_warnings,

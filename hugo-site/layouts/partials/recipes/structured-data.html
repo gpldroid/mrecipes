@@ -1,0 +1,8 @@
+{{- $recipe := . -}}
+{{- $schema := dict "@context" "https://schema.org" "@type" "Recipe" -}}
+{{- range (slice "name" "description" "image" "author" "datePublished" "dateModified" "prepTime" "cookTime" "totalTime" "recipeYield" "recipeCategory" "recipeCuisine" "keywords" "recipeIngredient" "recipeInstructions" "nutrition" "aggregateRating" "video" "inLanguage") -}}
+  {{- if isset $recipe . -}}
+    {{- $schema = merge $schema (dict . (index $recipe .)) -}}
+  {{- end -}}
+{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

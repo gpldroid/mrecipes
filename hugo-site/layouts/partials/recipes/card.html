@@ -1,0 +1,12 @@
+{{- $recipe := . -}}
+{{- $image := partial "recipes/image-url.html" $recipe -}}
+<article class="recipe-card">
+  <a class="recipe-image" href="{{ $recipe.url }}" aria-label="{{ $recipe.name }}">
+    {{- with $image }}<img src="{{ . }}" alt="{{ $recipe.name }}" loading="lazy" decoding="async">{{ else }}<span aria-hidden="true">🍽️</span>{{ end -}}
+  </a>
+  <div class="recipe-content">
+    {{- with $recipe.recipeCategory }}<p class="recipe-meta">{{ . }}</p>{{ end -}}
+    <h3><a href="{{ $recipe.url }}">{{ $recipe.name }}</a></h3>
+    {{- with $recipe.description }}<p>{{ . }}</p>{{ end -}}
+  </div>
+</article>
