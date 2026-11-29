@@ -122,7 +122,8 @@ if (!document.querySelector('link[data-font-awesome-tab-icons]')) {
 }
 
 const querySearch = new URLSearchParams(location.search).get('search')?.trim();
-root.innerHTML = `
+if (!root.querySelector('.site-header')) {
+  root.innerHTML = `
 <a class="skip-link" href="#main-content">${t.skip}</a>
 <header class="site-header">
   <div class="header-inner">
@@ -142,6 +143,8 @@ root.innerHTML = `
   </div>
 </header>
 <nav class="mobile-tab-bar" aria-label="${t.nav}">${nav.map(({ href, label }) => { const mobileHref = label === t.recipes ? (localeKey === 'en' ? '/recipes' : l.recipes) : href; const mobileLabel = label === videoRecipesLabel ? (localeKey === "ar" ? "فيديو" : "Videos") : label; const icon = label === t.home ? "fa-house" : label === t.recipes ? "fa-utensils" : label === videoRecipesLabel ? "fa-circle-play" : label === t.about ? "fa-circle-info" : "fa-envelope"; return `<a href="${mobileHref}"${active(href) ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i><small>${mobileLabel}</small></a>`; }).join('')}</nav>`;
+}
+
 const searchInput = root.querySelector('#header-search-input');
 if (searchInput && querySearch) searchInput.value = querySearch;
 
