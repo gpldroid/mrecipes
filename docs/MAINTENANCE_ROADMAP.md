@@ -73,7 +73,7 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 ### 6. Taxonomy policy
 
 - [x] Reviewed the retained inventory from 241 normalized recipe records: 48 category labels (229 memberships) and 25 cuisine labels (137 memberships); 21 category labels and 9 cuisine labels are single-recipe terms.
-- [x] Recorded the source audit in `docs/TAXONOMY_AUDIT.md`, including mixed-language labels and generic descriptors incorrectly occupying the cuisine field.
+- [x] Recorded the source audit in `docs/TAXONOMY_REVIEW.md`, including mixed-language labels and generic descriptors incorrectly occupying the cuisine field.
 - [x] Decision: do not enable public taxonomy URLs. Keep Hugo taxonomy and term output disabled.
 - [ ] Normalize multilingual vocabulary, separate cuisines from meal/dish/editorial labels, define stable taxonomy IDs and locale display names, then reassess useful indexable coverage.
 
