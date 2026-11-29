@@ -1,5 +1,25 @@
 # MRecipes — Hugo implementation status
 
+## Visual redesign implementation — 2026-11-29
+
+- Added a single Hugo design-asset partial at `hugo-site/layouts/partials/site/design-assets.html`.
+- The homepage, native document layout, and native recipe layout now include the shared `/assets/css/hugo-redesign.css` stylesheet.
+- The design layer covers the five-locale site consistently: homepage hero and feed, recipe cards, latest rail, sidebar, reading surfaces, recipe details, video/category cards, footer, mobile navigation, RTL, dark theme states, keyboard focus, and reduced motion.
+- The stylesheet is stored in the root asset source and is synchronized into Hugo's static output by the existing production workflow.
+- CI now checks that the design stylesheet is present exactly once on all 281 managed routes and that the responsive, RTL, dark-mode, and accessibility rules are present.
+- This visual pass preserves original body/main hashes and all SEO head metadata. It does not convert all legacy body fragments into Markdown or replace existing consent/search/video application behavior.
+- Production visual acceptance is still pending until the new CI build succeeds and browser QA is performed against the deployed site at desktop/mobile sizes across EN/AR/FR/ES/RU.
+
+## Architecture boundary and remaining work
+
+- Hugo remains the sole production generator. No Astro or second generator is introduced.
+- The new visual system is a shared Hugo-managed design layer, not a claim that every editorial body fragment has already been converted to native Hugo content.
+- Remaining structural work: move the repeated page-shell/header/footer markup into reusable Hugo partials while preserving existing localized interactions; replace remaining client-generated shared chrome only after parity tests; then perform visual and interaction review on the production artifact.
+- Remaining editorial work: validate image-to-recipe matching, translated copy completeness, and content structure without rewriting source-faithful recipe instructions or losing existing page sections.
+- Taxonomies remain disabled until a multilingual URL, canonical, hreflang, and sitemap plan is established.
+
+# MRecipes — Hugo implementation status
+
 ## Current authoritative status — 2026-11-29 (post production deployment)
 
 ## Current authoritative status — 2026-11-29 (live SEO mismatch under diagnosis)
