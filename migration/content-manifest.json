@@ -1,3985 +1,2573 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generatedFrom": {
     "repository": "gpldroid/mrecipes",
-    "branch": "migration/hugo-parallel",
-    "commit": "60406590ae9825703f4fcbdf05df9739dd0bf367",
-    "treeSha": "60406590ae9825703f4fcbdf05df9739dd0bf367"
+    "source": "migration/phase-2-route-map.json",
+    "baselineCommit": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0"
   },
-  "note": "Inventory of tracked files at this commit. It is a migration input manifest, not proof that every page has been semantically validated or that the missing Astro source has been found.",
+  "note": "Canonical public-site inventory derived from the approved route map. The repository-wide 575 HTML entries also include 282 committed Hugo static mirror copies and 11 Hugo layout HTML files. This manifest lists the 282 root public HTML source files only. The Google Search Console verification file remains static; the other 281 HTML pages are Hugo-managed.",
   "summary": {
-    "trackedFiles": 397,
-    "htmlFiles": 282,
-    "localeHtmlFiles": {
+    "publicHtmlFiles": 282,
+    "hugoManagedHtmlPages": 281,
+    "verificationHtmlFiles": 1,
+    "locales": {
       "en": 62,
       "ar": 55,
-      "fr": 55,
       "es": 55,
+      "fr": 55,
       "ru": 55
     },
-    "assetFiles": 70
+    "contentTypes": {
+      "not-found": 1,
+      "recipe-detail": 241,
+      "homepage": 5,
+      "information-or-legal-page": 25,
+      "recipe-index": 6,
+      "other-html": 1,
+      "template": 1,
+      "video-page": 2
+    },
+    "recipeDetailRoutes": 241,
+    "videoPages": 2
   },
   "pages": [
     {
       "path": "404.html",
+      "publicPath": "/404.html",
       "locale": "en",
-      "type": "404",
+      "type": "not-found",
       "sizeBytes": 891,
-      "blobSha": "880aae39d9960050190aa86cabed1059b7210824"
+      "blobSha": "880aae39d9960050190aa86cabed1059b7210824",
+      "targetHugoPermalink": "/404.html"
     },
     {
       "path": "ar/article/apple-cinnamon-crumble-bars.html",
+      "publicPath": "/ar/article/apple-cinnamon-crumble-bars.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 13026,
-      "blobSha": "20ce3c5c5da3541282ee2947eac0d237de1714a6"
+      "blobSha": "20ce3c5c5da3541282ee2947eac0d237de1714a6",
+      "targetHugoPermalink": "/ar/article/apple-cinnamon-crumble-bars.html"
     },
     {
       "path": "ar/article/avocado-toast.html",
+      "publicPath": "/ar/article/avocado-toast.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 11249,
-      "blobSha": "816d30e237bb8a20be702aec1ba7b69b507c70cb"
+      "blobSha": "816d30e237bb8a20be702aec1ba7b69b507c70cb",
+      "targetHugoPermalink": "/ar/article/avocado-toast.html"
     },
     {
       "path": "ar/article/beef-vegetable-stir-fry.html",
+      "publicPath": "/ar/article/beef-vegetable-stir-fry.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 11211,
-      "blobSha": "2547bfee1ad80c0b27124178d79b113b8541654a"
+      "blobSha": "2547bfee1ad80c0b27124178d79b113b8541654a",
+      "targetHugoPermalink": "/ar/article/beef-vegetable-stir-fry.html"
     },
     {
       "path": "ar/article/blueberry-muffins.html",
+      "publicPath": "/ar/article/blueberry-muffins.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1385,
-      "blobSha": "36e5953a37d36f805fc1ca8b193bbe14e2fa8fe3"
+      "blobSha": "36e5953a37d36f805fc1ca8b193bbe14e2fa8fe3",
+      "targetHugoPermalink": "/ar/article/blueberry-muffins.html"
     },
     {
       "path": "ar/article/cauliflower-cheese-bake.html",
+      "publicPath": "/ar/article/cauliflower-cheese-bake.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1271,
-      "blobSha": "a695ee46429531fc6c862a3a2bfab0207c4ef588"
+      "blobSha": "a695ee46429531fc6c862a3a2bfab0207c4ef588",
+      "targetHugoPermalink": "/ar/article/cauliflower-cheese-bake.html"
     },
     {
       "path": "ar/article/chicken-broccoli-mash.html",
+      "publicPath": "/ar/article/chicken-broccoli-mash.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1422,
-      "blobSha": "67f2bbe19158ae8b899bc773e50b7729e484c8f1"
+      "blobSha": "67f2bbe19158ae8b899bc773e50b7729e484c8f1",
+      "targetHugoPermalink": "/ar/article/chicken-broccoli-mash.html"
     },
     {
       "path": "ar/article/chicken-curry-rice.html",
+      "publicPath": "/ar/article/chicken-curry-rice.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 10730,
-      "blobSha": "d39983224c48309395071a81753e54b3febbcda5"
+      "blobSha": "d39983224c48309395071a81753e54b3febbcda5",
+      "targetHugoPermalink": "/ar/article/chicken-curry-rice.html"
     },
     {
       "path": "ar/article/chicken-fried-rice.html",
+      "publicPath": "/ar/article/chicken-fried-rice.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1404,
-      "blobSha": "b3553ea527b30c3a04e15d289ae2ba2423a8a488"
+      "blobSha": "b3553ea527b30c3a04e15d289ae2ba2423a8a488",
+      "targetHugoPermalink": "/ar/article/chicken-fried-rice.html"
     },
     {
       "path": "ar/article/chicken-tomato-stew.html",
+      "publicPath": "/ar/article/chicken-tomato-stew.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1362,
-      "blobSha": "f27f41ece44004018e47b937cda9ac8caeab3732"
+      "blobSha": "f27f41ece44004018e47b937cda9ac8caeab3732",
+      "targetHugoPermalink": "/ar/article/chicken-tomato-stew.html"
     },
     {
       "path": "ar/article/chocolate-chip-cookies.html",
+      "publicPath": "/ar/article/chocolate-chip-cookies.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 5596,
-      "blobSha": "c6630541523a9b4a815fb1a875a579fb112311a2"
+      "blobSha": "c6630541523a9b4a815fb1a875a579fb112311a2",
+      "targetHugoPermalink": "/ar/article/chocolate-chip-cookies.html"
     },
     {
       "path": "ar/article/classic-pancakes.html",
+      "publicPath": "/ar/article/classic-pancakes.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 5290,
-      "blobSha": "ad9982102ff389d3592a58b20e91a394aaa1a266"
+      "blobSha": "ad9982102ff389d3592a58b20e91a394aaa1a266",
+      "targetHugoPermalink": "/ar/article/classic-pancakes.html"
     },
     {
       "path": "ar/article/coconut-lime-rice-bowl.html",
+      "publicPath": "/ar/article/coconut-lime-rice-bowl.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6694,
-      "blobSha": "9286186793df5730c78a576c766afb5678eb941f"
+      "blobSha": "9286186793df5730c78a576c766afb5678eb941f",
+      "targetHugoPermalink": "/ar/article/coconut-lime-rice-bowl.html"
     },
     {
       "path": "ar/article/creamy-garlic-chicken.html",
+      "publicPath": "/ar/article/creamy-garlic-chicken.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 5959,
-      "blobSha": "1da092a8f2509051fa0cca929d95a6422dcdf6d1"
+      "blobSha": "1da092a8f2509051fa0cca929d95a6422dcdf6d1",
+      "targetHugoPermalink": "/ar/article/creamy-garlic-chicken.html"
     },
     {
       "path": "ar/article/creamy-garlic-parmesan-chicken.html",
+      "publicPath": "/ar/article/creamy-garlic-parmesan-chicken.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 7436,
-      "blobSha": "0fda83734db9349d96b6dd4b083bc6b45b23ae1d"
+      "blobSha": "0fda83734db9349d96b6dd4b083bc6b45b23ae1d",
+      "targetHugoPermalink": "/ar/article/creamy-garlic-parmesan-chicken.html"
     },
     {
       "path": "ar/article/creamy-pasta.html",
+      "publicPath": "/ar/article/creamy-pasta.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1230,
-      "blobSha": "1d9556c2759fff0e35e22fa7bdf6d62b56fb5ecb"
+      "blobSha": "1d9556c2759fff0e35e22fa7bdf6d62b56fb5ecb",
+      "targetHugoPermalink": "/ar/article/creamy-pasta.html"
     },
     {
       "path": "ar/article/creamy-tomato-tortellini-soup.html",
+      "publicPath": "/ar/article/creamy-tomato-tortellini-soup.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1335,
-      "blobSha": "d9c49b8856c8bff30195632dba5962ac9f66801c"
+      "blobSha": "d9c49b8856c8bff30195632dba5962ac9f66801c",
+      "targetHugoPermalink": "/ar/article/creamy-tomato-tortellini-soup.html"
     },
     {
       "path": "ar/article/crispy-baked-chicken-thighs.html",
+      "publicPath": "/ar/article/crispy-baked-chicken-thighs.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1299,
-      "blobSha": "ab9510c5f5005fe3ee472eacb6c08e1dd5c932ba"
+      "blobSha": "ab9510c5f5005fe3ee472eacb6c08e1dd5c932ba",
+      "targetHugoPermalink": "/ar/article/crispy-baked-chicken-thighs.html"
     },
     {
       "path": "ar/article/crispy-oven-potato-wedges.html",
+      "publicPath": "/ar/article/crispy-oven-potato-wedges.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1293,
-      "blobSha": "e7a6d4de6647aeefcb9d8f7ad76a58720664d642"
+      "blobSha": "e7a6d4de6647aeefcb9d8f7ad76a58720664d642",
+      "targetHugoPermalink": "/ar/article/crispy-oven-potato-wedges.html"
     },
     {
       "path": "ar/article/easy-chickpea-curry.html",
+      "publicPath": "/ar/article/easy-chickpea-curry.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1448,
-      "blobSha": "10a966a168fd5e6f2d3c3d1875c51f1a9c049cfe"
+      "blobSha": "10a966a168fd5e6f2d3c3d1875c51f1a9c049cfe",
+      "targetHugoPermalink": "/ar/article/easy-chickpea-curry.html"
     },
     {
       "path": "ar/article/easy-fudgy-brownies.html",
+      "publicPath": "/ar/article/easy-fudgy-brownies.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1214,
-      "blobSha": "051ce2196b8e2a20b952b0fc57eaba549e27b731"
+      "blobSha": "051ce2196b8e2a20b952b0fc57eaba549e27b731",
+      "targetHugoPermalink": "/ar/article/easy-fudgy-brownies.html"
     },
     {
       "path": "ar/article/easy-shakshuka.html",
+      "publicPath": "/ar/article/easy-shakshuka.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1371,
-      "blobSha": "1bc3242ab4c3cb68e9a3a82a1982a523353a8cff"
+      "blobSha": "1bc3242ab4c3cb68e9a3a82a1982a523353a8cff",
+      "targetHugoPermalink": "/ar/article/easy-shakshuka.html"
     },
     {
       "path": "ar/article/fresh-greek-salad.html",
+      "publicPath": "/ar/article/fresh-greek-salad.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 7285,
-      "blobSha": "c787ea46749c21ed2fa2d88577ca010c0550f499"
+      "blobSha": "c787ea46749c21ed2fa2d88577ca010c0550f499",
+      "targetHugoPermalink": "/ar/article/fresh-greek-salad.html"
     },
     {
       "path": "ar/article/garlic-butter-pasta.html",
+      "publicPath": "/ar/article/garlic-butter-pasta.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 12866,
-      "blobSha": "9a18d7a0123bc2e0c5b0985879ea1ced851bc647"
+      "blobSha": "9a18d7a0123bc2e0c5b0985879ea1ced851bc647",
+      "targetHugoPermalink": "/ar/article/garlic-butter-pasta.html"
     },
     {
       "path": "ar/article/ground-beef-tacos.html",
+      "publicPath": "/ar/article/ground-beef-tacos.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1347,
-      "blobSha": "fe60a4309a0c7778121387723f527d85d88ada75"
+      "blobSha": "fe60a4309a0c7778121387723f527d85d88ada75",
+      "targetHugoPermalink": "/ar/article/ground-beef-tacos.html"
     },
     {
       "path": "ar/article/homemade-margherita-pizza.html",
+      "publicPath": "/ar/article/homemade-margherita-pizza.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 7012,
-      "blobSha": "f591b1503b7a0364b21f189156f814e36492f6c5"
+      "blobSha": "f591b1503b7a0364b21f189156f814e36492f6c5",
+      "targetHugoPermalink": "/ar/article/homemade-margherita-pizza.html"
     },
     {
       "path": "ar/article/honey-mustard-roasted-carrots.html",
+      "publicPath": "/ar/article/honey-mustard-roasted-carrots.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6247,
-      "blobSha": "9354233f6b2e0bc12842b753e0fb98034db8b3bb"
+      "blobSha": "9354233f6b2e0bc12842b753e0fb98034db8b3bb",
+      "targetHugoPermalink": "/ar/article/honey-mustard-roasted-carrots.html"
     },
     {
       "path": "ar/article/juicy-baked-chicken-breast.html",
+      "publicPath": "/ar/article/juicy-baked-chicken-breast.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1284,
-      "blobSha": "cbe00f13002a10d8fc236781ca96d1b988e02cba"
+      "blobSha": "cbe00f13002a10d8fc236781ca96d1b988e02cba",
+      "targetHugoPermalink": "/ar/article/juicy-baked-chicken-breast.html"
     },
     {
       "path": "ar/article/lemon-garlic-shrimp-pasta.html",
+      "publicPath": "/ar/article/lemon-garlic-shrimp-pasta.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1323,
-      "blobSha": "b03ad1445455ed26bc10f3d4ea4b5024739a118e"
+      "blobSha": "b03ad1445455ed26bc10f3d4ea4b5024739a118e",
+      "targetHugoPermalink": "/ar/article/lemon-garlic-shrimp-pasta.html"
     },
     {
       "path": "ar/article/lemon-herb-lentil-salad.html",
+      "publicPath": "/ar/article/lemon-herb-lentil-salad.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1297,
-      "blobSha": "ec75ec6bd4c8f1053bc17ae7fa24cc57d2c8b925"
+      "blobSha": "ec75ec6bd4c8f1053bc17ae7fa24cc57d2c8b925",
+      "targetHugoPermalink": "/ar/article/lemon-herb-lentil-salad.html"
     },
     {
       "path": "ar/article/lemon-ricotta-gnocchi.html",
+      "publicPath": "/ar/article/lemon-ricotta-gnocchi.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6828,
-      "blobSha": "d66b9cded96679f150a6c0d4f6197fd852b58f0f"
+      "blobSha": "d66b9cded96679f150a6c0d4f6197fd852b58f0f",
+      "targetHugoPermalink": "/ar/article/lemon-ricotta-gnocchi.html"
     },
     {
       "path": "ar/article/marry-me-chicken.html",
+      "publicPath": "/ar/article/marry-me-chicken.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1385,
-      "blobSha": "e0c654aff751a789783d4cf59a3f8fd18da8519b"
+      "blobSha": "e0c654aff751a789783d4cf59a3f8fd18da8519b",
+      "targetHugoPermalink": "/ar/article/marry-me-chicken.html"
     },
     {
       "path": "ar/article/mediterranean-pasta.html",
+      "publicPath": "/ar/article/mediterranean-pasta.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 8068,
-      "blobSha": "d3fefab2e84a54d5352c93f497e3ce3fd1a08c30"
+      "blobSha": "d3fefab2e84a54d5352c93f497e3ce3fd1a08c30",
+      "targetHugoPermalink": "/ar/article/mediterranean-pasta.html"
     },
     {
       "path": "ar/article/miso-glazed-salmon.html",
+      "publicPath": "/ar/article/miso-glazed-salmon.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6862,
-      "blobSha": "69ab9f031717b06e02e04fde42d20c1125727d8e"
+      "blobSha": "69ab9f031717b06e02e04fde42d20c1125727d8e",
+      "targetHugoPermalink": "/ar/article/miso-glazed-salmon.html"
     },
     {
       "path": "ar/article/moist-banana-bread.html",
+      "publicPath": "/ar/article/moist-banana-bread.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1400,
-      "blobSha": "3008c56d48ebbd267defe0b566b2286ff88f3039"
+      "blobSha": "3008c56d48ebbd267defe0b566b2286ff88f3039",
+      "targetHugoPermalink": "/ar/article/moist-banana-bread.html"
     },
     {
       "path": "ar/article/mushroom-barley-soup.html",
+      "publicPath": "/ar/article/mushroom-barley-soup.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6569,
-      "blobSha": "4f78a7116810415ddbd537a17a680c94ebf37918"
+      "blobSha": "4f78a7116810415ddbd537a17a680c94ebf37918",
+      "targetHugoPermalink": "/ar/article/mushroom-barley-soup.html"
     },
     {
       "path": "ar/article/no-bake-chocolate-oat-bars.html",
+      "publicPath": "/ar/article/no-bake-chocolate-oat-bars.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1328,
-      "blobSha": "b262b1b259b72df68fc8eaffb116eb00b5b72e4d"
+      "blobSha": "b262b1b259b72df68fc8eaffb116eb00b5b72e4d",
+      "targetHugoPermalink": "/ar/article/no-bake-chocolate-oat-bars.html"
     },
     {
       "path": "ar/article/one-pot-chicken-orzo.html",
+      "publicPath": "/ar/article/one-pot-chicken-orzo.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1274,
-      "blobSha": "e2ab460dc4606c0913aba1aae0bdaac1589226da"
+      "blobSha": "e2ab460dc4606c0913aba1aae0bdaac1589226da",
+      "targetHugoPermalink": "/ar/article/one-pot-chicken-orzo.html"
     },
     {
       "path": "ar/article/overnight-oats.html",
+      "publicPath": "/ar/article/overnight-oats.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 10709,
-      "blobSha": "bb5f17c03bc456264bf9ba033dabf0f816116f3b"
+      "blobSha": "bb5f17c03bc456264bf9ba033dabf0f816116f3b",
+      "targetHugoPermalink": "/ar/article/overnight-oats.html"
     },
     {
       "path": "ar/article/pear-walnut-oatmeal.html",
+      "publicPath": "/ar/article/pear-walnut-oatmeal.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6250,
-      "blobSha": "ca5cf183947014562822cc5f309205e1251fb590"
+      "blobSha": "ca5cf183947014562822cc5f309205e1251fb590",
+      "targetHugoPermalink": "/ar/article/pear-walnut-oatmeal.html"
     },
     {
       "path": "ar/article/roasted-chickpea-bowl.html",
+      "publicPath": "/ar/article/roasted-chickpea-bowl.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1279,
-      "blobSha": "6a3dbfae8f87af8b327390afff521f0071bc9fd0"
+      "blobSha": "6a3dbfae8f87af8b327390afff521f0071bc9fd0",
+      "targetHugoPermalink": "/ar/article/roasted-chickpea-bowl.html"
     },
     {
       "path": "ar/article/roasted-red-pepper-hummus.html",
+      "publicPath": "/ar/article/roasted-red-pepper-hummus.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6654,
-      "blobSha": "328e893dcdd9dfda76a18b2d6780672818ea8ed9"
+      "blobSha": "328e893dcdd9dfda76a18b2d6780672818ea8ed9",
+      "targetHugoPermalink": "/ar/article/roasted-red-pepper-hummus.html"
     },
     {
       "path": "ar/article/roasted-vegetable-salad.html",
+      "publicPath": "/ar/article/roasted-vegetable-salad.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1263,
-      "blobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37"
+      "blobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37",
+      "targetHugoPermalink": "/ar/article/roasted-vegetable-salad.html"
     },
     {
       "path": "ar/article/scrambled-eggs-on-toast.html",
+      "publicPath": "/ar/article/scrambled-eggs-on-toast.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1287,
-      "blobSha": "abc86b43205cfb0ab98ed8246555162befb3dcfe"
+      "blobSha": "abc86b43205cfb0ab98ed8246555162befb3dcfe",
+      "targetHugoPermalink": "/ar/article/scrambled-eggs-on-toast.html"
     },
     {
       "path": "ar/article/sesame-tofu-lettuce-wraps.html",
+      "publicPath": "/ar/article/sesame-tofu-lettuce-wraps.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6578,
-      "blobSha": "265afef6ce148334405b68e954d58f84e38fa199"
+      "blobSha": "265afef6ce148334405b68e954d58f84e38fa199",
+      "targetHugoPermalink": "/ar/article/sesame-tofu-lettuce-wraps.html"
     },
     {
       "path": "ar/article/spaghetti-pasta.html",
+      "publicPath": "/ar/article/spaghetti-pasta.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1217,
-      "blobSha": "6eb4ada0ab9518b5d97201b74ecbd40b6aca05de"
+      "blobSha": "6eb4ada0ab9518b5d97201b74ecbd40b6aca05de",
+      "targetHugoPermalink": "/ar/article/spaghetti-pasta.html"
     },
     {
       "path": "ar/article/stuffed-bell-peppers.html",
+      "publicPath": "/ar/article/stuffed-bell-peppers.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1400,
-      "blobSha": "a675ca4c94fc1ecdce7240035c50aa4dc3bb358f"
+      "blobSha": "a675ca4c94fc1ecdce7240035c50aa4dc3bb358f",
+      "targetHugoPermalink": "/ar/article/stuffed-bell-peppers.html"
     },
     {
       "path": "ar/article/tomato-pasta-soup.html",
+      "publicPath": "/ar/article/tomato-pasta-soup.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 1265,
-      "blobSha": "00be55450c37371633e21d485e03727e42039550"
+      "blobSha": "00be55450c37371633e21d485e03727e42039550",
+      "targetHugoPermalink": "/ar/article/tomato-pasta-soup.html"
     },
     {
       "path": "ar/article/turkey-spinach-meatballs.html",
+      "publicPath": "/ar/article/turkey-spinach-meatballs.html",
       "locale": "ar",
       "type": "recipe-detail",
       "sizeBytes": 6564,
-      "blobSha": "81f8765786ab52006abfa8aff7cbe7c6aa80085e"
+      "blobSha": "81f8765786ab52006abfa8aff7cbe7c6aa80085e",
+      "targetHugoPermalink": "/ar/article/turkey-spinach-meatballs.html"
     },
     {
       "path": "ar/index.html",
+      "publicPath": "/ar/",
       "locale": "ar",
       "type": "homepage",
       "sizeBytes": 3622,
-      "blobSha": "cadbfc2f2fc2906e7211e45150cf48e1cc392a5c"
+      "blobSha": "cadbfc2f2fc2906e7211e45150cf48e1cc392a5c",
+      "targetHugoPermalink": "/ar/"
     },
     {
       "path": "ar/pages/about.html",
+      "publicPath": "/ar/pages/about.html",
       "locale": "ar",
       "type": "information-or-legal-page",
       "sizeBytes": 2402,
-      "blobSha": "d1e72efb4c71647986db9d647ad48a91f34a10bb"
+      "blobSha": "d1e72efb4c71647986db9d647ad48a91f34a10bb",
+      "targetHugoPermalink": "/ar/pages/about.html"
     },
     {
       "path": "ar/pages/contact.html",
+      "publicPath": "/ar/pages/contact.html",
       "locale": "ar",
       "type": "information-or-legal-page",
       "sizeBytes": 1774,
-      "blobSha": "a85fb17e3ee78ebc3b917f21fc3bf9afbe85c37e"
+      "blobSha": "a85fb17e3ee78ebc3b917f21fc3bf9afbe85c37e",
+      "targetHugoPermalink": "/ar/pages/contact.html"
     },
     {
       "path": "ar/pages/disclaimer.html",
+      "publicPath": "/ar/pages/disclaimer.html",
       "locale": "ar",
       "type": "information-or-legal-page",
       "sizeBytes": 2090,
-      "blobSha": "b1ea4729817abc126429921fd201af3edd376903"
+      "blobSha": "b1ea4729817abc126429921fd201af3edd376903",
+      "targetHugoPermalink": "/ar/pages/disclaimer.html"
     },
     {
       "path": "ar/pages/privacy-policy.html",
+      "publicPath": "/ar/pages/privacy-policy.html",
       "locale": "ar",
       "type": "information-or-legal-page",
       "sizeBytes": 2975,
-      "blobSha": "34fc434c46b88a3333dafe328c97f2ce86215fa0"
+      "blobSha": "34fc434c46b88a3333dafe328c97f2ce86215fa0",
+      "targetHugoPermalink": "/ar/pages/privacy-policy.html"
     },
     {
       "path": "ar/pages/terms.html",
+      "publicPath": "/ar/pages/terms.html",
       "locale": "ar",
       "type": "information-or-legal-page",
       "sizeBytes": 1965,
-      "blobSha": "dd294d3464c7736e160d3c740bafeef265d735c9"
+      "blobSha": "dd294d3464c7736e160d3c740bafeef265d735c9",
+      "targetHugoPermalink": "/ar/pages/terms.html"
     },
     {
       "path": "ar/recipes.html",
+      "publicPath": "/ar/recipes.html",
       "locale": "ar",
       "type": "recipe-index",
       "sizeBytes": 4219,
-      "blobSha": "5f1775868e5ada0bb85989b13dae433b2b5a9316"
+      "blobSha": "5f1775868e5ada0bb85989b13dae433b2b5a9316",
+      "targetHugoPermalink": "/ar/recipes.html"
     },
     {
       "path": "es/article/apple-cinnamon-crumble-bars.html",
+      "publicPath": "/es/article/apple-cinnamon-crumble-bars.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 10294,
-      "blobSha": "30853fbd4373fabefb7e4eef0046c3d3acac0397"
+      "blobSha": "30853fbd4373fabefb7e4eef0046c3d3acac0397",
+      "targetHugoPermalink": "/es/article/apple-cinnamon-crumble-bars.html"
     },
     {
       "path": "es/article/avocado-toast.html",
+      "publicPath": "/es/article/avocado-toast.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8661,
-      "blobSha": "c3c2a03586ece7e25766d1652b0f2b6679bd10bb"
+      "blobSha": "c3c2a03586ece7e25766d1652b0f2b6679bd10bb",
+      "targetHugoPermalink": "/es/article/avocado-toast.html"
     },
     {
       "path": "es/article/beef-vegetable-stir-fry.html",
+      "publicPath": "/es/article/beef-vegetable-stir-fry.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8844,
-      "blobSha": "8b5f5febc1ac9aa16488b820d2c928c8bf05fd35"
+      "blobSha": "8b5f5febc1ac9aa16488b820d2c928c8bf05fd35",
+      "targetHugoPermalink": "/es/article/beef-vegetable-stir-fry.html"
     },
     {
       "path": "es/article/blueberry-muffins.html",
+      "publicPath": "/es/article/blueberry-muffins.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8",
+      "targetHugoPermalink": "/es/article/blueberry-muffins.html"
     },
     {
       "path": "es/article/cauliflower-cheese-bake.html",
+      "publicPath": "/es/article/cauliflower-cheese-bake.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298",
+      "targetHugoPermalink": "/es/article/cauliflower-cheese-bake.html"
     },
     {
       "path": "es/article/chicken-broccoli-mash.html",
+      "publicPath": "/es/article/chicken-broccoli-mash.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e",
+      "targetHugoPermalink": "/es/article/chicken-broccoli-mash.html"
     },
     {
       "path": "es/article/chicken-curry-rice.html",
+      "publicPath": "/es/article/chicken-curry-rice.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8868,
-      "blobSha": "c9051da5a198ad11be52ed9dc93c8f2b9f00e9e6"
+      "blobSha": "c9051da5a198ad11be52ed9dc93c8f2b9f00e9e6",
+      "targetHugoPermalink": "/es/article/chicken-curry-rice.html"
     },
     {
       "path": "es/article/chicken-fried-rice.html",
+      "publicPath": "/es/article/chicken-fried-rice.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16557,
-      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c",
+      "targetHugoPermalink": "/es/article/chicken-fried-rice.html"
     },
     {
       "path": "es/article/chicken-tomato-stew.html",
+      "publicPath": "/es/article/chicken-tomato-stew.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381",
+      "targetHugoPermalink": "/es/article/chicken-tomato-stew.html"
     },
     {
       "path": "es/article/chocolate-chip-cookies.html",
+      "publicPath": "/es/article/chocolate-chip-cookies.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 4721,
-      "blobSha": "2ab77826b889b068300b5211b9ae2ee35bbe45e2"
+      "blobSha": "2ab77826b889b068300b5211b9ae2ee35bbe45e2",
+      "targetHugoPermalink": "/es/article/chocolate-chip-cookies.html"
     },
     {
       "path": "es/article/classic-pancakes.html",
+      "publicPath": "/es/article/classic-pancakes.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 4480,
-      "blobSha": "a80711b32b1ea7554f511712c1488b8c70075e76"
+      "blobSha": "a80711b32b1ea7554f511712c1488b8c70075e76",
+      "targetHugoPermalink": "/es/article/classic-pancakes.html"
     },
     {
       "path": "es/article/coconut-lime-rice-bowl.html",
+      "publicPath": "/es/article/coconut-lime-rice-bowl.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 5920,
-      "blobSha": "1ece1866dbc017e7c33924c17eccbc7fdcbf5e8f"
+      "blobSha": "1ece1866dbc017e7c33924c17eccbc7fdcbf5e8f",
+      "targetHugoPermalink": "/es/article/coconut-lime-rice-bowl.html"
     },
     {
       "path": "es/article/creamy-garlic-chicken.html",
+      "publicPath": "/es/article/creamy-garlic-chicken.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 4816,
-      "blobSha": "33bc5f527614991c5054a6348f037d4ace3129b0"
+      "blobSha": "33bc5f527614991c5054a6348f037d4ace3129b0",
+      "targetHugoPermalink": "/es/article/creamy-garlic-chicken.html"
     },
     {
       "path": "es/article/creamy-garlic-parmesan-chicken.html",
+      "publicPath": "/es/article/creamy-garlic-parmesan-chicken.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 5087,
-      "blobSha": "f8dc679f3353692186bc5f84d22260af8ae2f223"
+      "blobSha": "f8dc679f3353692186bc5f84d22260af8ae2f223",
+      "targetHugoPermalink": "/es/article/creamy-garlic-parmesan-chicken.html"
     },
     {
       "path": "es/article/creamy-pasta.html",
+      "publicPath": "/es/article/creamy-pasta.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6",
+      "targetHugoPermalink": "/es/article/creamy-pasta.html"
     },
     {
       "path": "es/article/creamy-tomato-tortellini-soup.html",
+      "publicPath": "/es/article/creamy-tomato-tortellini-soup.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16339,
-      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac",
+      "targetHugoPermalink": "/es/article/creamy-tomato-tortellini-soup.html"
     },
     {
       "path": "es/article/crispy-baked-chicken-thighs.html",
+      "publicPath": "/es/article/crispy-baked-chicken-thighs.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16378,
-      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8",
+      "targetHugoPermalink": "/es/article/crispy-baked-chicken-thighs.html"
     },
     {
       "path": "es/article/crispy-oven-potato-wedges.html",
+      "publicPath": "/es/article/crispy-oven-potato-wedges.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8263,
-      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1",
+      "targetHugoPermalink": "/es/article/crispy-oven-potato-wedges.html"
     },
     {
       "path": "es/article/easy-chickpea-curry.html",
+      "publicPath": "/es/article/easy-chickpea-curry.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8903,
-      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc",
+      "targetHugoPermalink": "/es/article/easy-chickpea-curry.html"
     },
     {
       "path": "es/article/easy-fudgy-brownies.html",
+      "publicPath": "/es/article/easy-fudgy-brownies.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8744,
-      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc",
+      "targetHugoPermalink": "/es/article/easy-fudgy-brownies.html"
     },
     {
       "path": "es/article/easy-shakshuka.html",
+      "publicPath": "/es/article/easy-shakshuka.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16079,
-      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035",
+      "targetHugoPermalink": "/es/article/easy-shakshuka.html"
     },
     {
       "path": "es/article/fresh-greek-salad.html",
+      "publicPath": "/es/article/fresh-greek-salad.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6245,
-      "blobSha": "de2a78cc5ac23df84dd9658f77b3ba60c15cd6e8"
+      "blobSha": "de2a78cc5ac23df84dd9658f77b3ba60c15cd6e8",
+      "targetHugoPermalink": "/es/article/fresh-greek-salad.html"
     },
     {
       "path": "es/article/garlic-butter-pasta.html",
+      "publicPath": "/es/article/garlic-butter-pasta.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 10222,
-      "blobSha": "c43997ec3d008529c9fb952782132a1e6e85bf56"
+      "blobSha": "c43997ec3d008529c9fb952782132a1e6e85bf56",
+      "targetHugoPermalink": "/es/article/garlic-butter-pasta.html"
     },
     {
       "path": "es/article/ground-beef-tacos.html",
+      "publicPath": "/es/article/ground-beef-tacos.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16279,
-      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a",
+      "targetHugoPermalink": "/es/article/ground-beef-tacos.html"
     },
     {
       "path": "es/article/homemade-margherita-pizza.html",
+      "publicPath": "/es/article/homemade-margherita-pizza.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6328,
-      "blobSha": "51766b07540d7ebddd2fdcb0b1d9e426c894e8b9"
+      "blobSha": "51766b07540d7ebddd2fdcb0b1d9e426c894e8b9",
+      "targetHugoPermalink": "/es/article/homemade-margherita-pizza.html"
     },
     {
       "path": "es/article/honey-mustard-roasted-carrots.html",
+      "publicPath": "/es/article/honey-mustard-roasted-carrots.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 5779,
-      "blobSha": "53a4c43a47f4d299b4916e516358c826776453da"
+      "blobSha": "53a4c43a47f4d299b4916e516358c826776453da",
+      "targetHugoPermalink": "/es/article/honey-mustard-roasted-carrots.html"
     },
     {
       "path": "es/article/juicy-baked-chicken-breast.html",
+      "publicPath": "/es/article/juicy-baked-chicken-breast.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8524,
-      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57",
+      "targetHugoPermalink": "/es/article/juicy-baked-chicken-breast.html"
     },
     {
       "path": "es/article/lemon-garlic-shrimp-pasta.html",
+      "publicPath": "/es/article/lemon-garlic-shrimp-pasta.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16457,
-      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e",
+      "targetHugoPermalink": "/es/article/lemon-garlic-shrimp-pasta.html"
     },
     {
       "path": "es/article/lemon-herb-lentil-salad.html",
+      "publicPath": "/es/article/lemon-herb-lentil-salad.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8705,
-      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2",
+      "targetHugoPermalink": "/es/article/lemon-herb-lentil-salad.html"
     },
     {
       "path": "es/article/lemon-ricotta-gnocchi.html",
+      "publicPath": "/es/article/lemon-ricotta-gnocchi.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6215,
-      "blobSha": "b2bc45bcb7365d8911bc278f05eaa95128e3de27"
+      "blobSha": "b2bc45bcb7365d8911bc278f05eaa95128e3de27",
+      "targetHugoPermalink": "/es/article/lemon-ricotta-gnocchi.html"
     },
     {
       "path": "es/article/marry-me-chicken.html",
+      "publicPath": "/es/article/marry-me-chicken.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 17057,
-      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233",
+      "targetHugoPermalink": "/es/article/marry-me-chicken.html"
     },
     {
       "path": "es/article/mediterranean-pasta.html",
+      "publicPath": "/es/article/mediterranean-pasta.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6509,
-      "blobSha": "cffe996916108893d3142906f5860028ceacbef3"
+      "blobSha": "cffe996916108893d3142906f5860028ceacbef3",
+      "targetHugoPermalink": "/es/article/mediterranean-pasta.html"
     },
     {
       "path": "es/article/miso-glazed-salmon.html",
+      "publicPath": "/es/article/miso-glazed-salmon.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6186,
-      "blobSha": "08b12a8ec71dd30cef2d4c8088c323a69b32b123"
+      "blobSha": "08b12a8ec71dd30cef2d4c8088c323a69b32b123",
+      "targetHugoPermalink": "/es/article/miso-glazed-salmon.html"
     },
     {
       "path": "es/article/moist-banana-bread.html",
+      "publicPath": "/es/article/moist-banana-bread.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 16361,
-      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f",
+      "targetHugoPermalink": "/es/article/moist-banana-bread.html"
     },
     {
       "path": "es/article/mushroom-barley-soup.html",
+      "publicPath": "/es/article/mushroom-barley-soup.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6171,
-      "blobSha": "46406420dd49e2b9cba773bd0de56ce2d48b51a5"
+      "blobSha": "46406420dd49e2b9cba773bd0de56ce2d48b51a5",
+      "targetHugoPermalink": "/es/article/mushroom-barley-soup.html"
     },
     {
       "path": "es/article/no-bake-chocolate-oat-bars.html",
+      "publicPath": "/es/article/no-bake-chocolate-oat-bars.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8097,
-      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d",
+      "targetHugoPermalink": "/es/article/no-bake-chocolate-oat-bars.html"
     },
     {
       "path": "es/article/one-pot-chicken-orzo.html",
+      "publicPath": "/es/article/one-pot-chicken-orzo.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 17248,
-      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f",
+      "targetHugoPermalink": "/es/article/one-pot-chicken-orzo.html"
     },
     {
       "path": "es/article/overnight-oats.html",
+      "publicPath": "/es/article/overnight-oats.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8937,
-      "blobSha": "ff26786f56aae215e7a579a1ef1155932f1eef9c"
+      "blobSha": "ff26786f56aae215e7a579a1ef1155932f1eef9c",
+      "targetHugoPermalink": "/es/article/overnight-oats.html"
     },
     {
       "path": "es/article/pear-walnut-oatmeal.html",
+      "publicPath": "/es/article/pear-walnut-oatmeal.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 5488,
-      "blobSha": "2cdf6f9f7c68272237c409f2ac18147093925e92"
+      "blobSha": "2cdf6f9f7c68272237c409f2ac18147093925e92",
+      "targetHugoPermalink": "/es/article/pear-walnut-oatmeal.html"
     },
     {
       "path": "es/article/roasted-chickpea-bowl.html",
+      "publicPath": "/es/article/roasted-chickpea-bowl.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8650,
-      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25",
+      "targetHugoPermalink": "/es/article/roasted-chickpea-bowl.html"
     },
     {
       "path": "es/article/roasted-red-pepper-hummus.html",
+      "publicPath": "/es/article/roasted-red-pepper-hummus.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6018,
-      "blobSha": "5593da2707184c5d9cfa481372c85dd24f123ef0"
+      "blobSha": "5593da2707184c5d9cfa481372c85dd24f123ef0",
+      "targetHugoPermalink": "/es/article/roasted-red-pepper-hummus.html"
     },
     {
       "path": "es/article/roasted-vegetable-salad.html",
+      "publicPath": "/es/article/roasted-vegetable-salad.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "targetHugoPermalink": "/es/article/roasted-vegetable-salad.html"
     },
     {
       "path": "es/article/scrambled-eggs-on-toast.html",
+      "publicPath": "/es/article/scrambled-eggs-on-toast.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 8415,
-      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6",
+      "targetHugoPermalink": "/es/article/scrambled-eggs-on-toast.html"
     },
     {
       "path": "es/article/sesame-tofu-lettuce-wraps.html",
+      "publicPath": "/es/article/sesame-tofu-lettuce-wraps.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 6082,
-      "blobSha": "7ecc215d6b5f5b4d15d988dc4359bd62fc9ec315"
+      "blobSha": "7ecc215d6b5f5b4d15d988dc4359bd62fc9ec315",
+      "targetHugoPermalink": "/es/article/sesame-tofu-lettuce-wraps.html"
     },
     {
       "path": "es/article/spaghetti-pasta.html",
+      "publicPath": "/es/article/spaghetti-pasta.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7349,
-      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2",
+      "targetHugoPermalink": "/es/article/spaghetti-pasta.html"
     },
     {
       "path": "es/article/stuffed-bell-peppers.html",
+      "publicPath": "/es/article/stuffed-bell-peppers.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7370,
-      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21",
+      "targetHugoPermalink": "/es/article/stuffed-bell-peppers.html"
     },
     {
       "path": "es/article/tomato-pasta-soup.html",
+      "publicPath": "/es/article/tomato-pasta-soup.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 7103,
-      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3",
+      "targetHugoPermalink": "/es/article/tomato-pasta-soup.html"
     },
     {
       "path": "es/article/turkey-spinach-meatballs.html",
+      "publicPath": "/es/article/turkey-spinach-meatballs.html",
       "locale": "es",
       "type": "recipe-detail",
       "sizeBytes": 5884,
-      "blobSha": "1eec4d82f2e15dbeca0c6357c2c903ec95e8f85a"
+      "blobSha": "1eec4d82f2e15dbeca0c6357c2c903ec95e8f85a",
+      "targetHugoPermalink": "/es/article/turkey-spinach-meatballs.html"
     },
     {
       "path": "es/index.html",
+      "publicPath": "/es/",
       "locale": "es",
       "type": "homepage",
       "sizeBytes": 3272,
-      "blobSha": "f5fc62072c5e3b761d6b5db601193d9cf04d3225"
+      "blobSha": "f5fc62072c5e3b761d6b5db601193d9cf04d3225",
+      "targetHugoPermalink": "/es/"
     },
     {
       "path": "es/pages/about.html",
+      "publicPath": "/es/pages/about.html",
       "locale": "es",
       "type": "information-or-legal-page",
       "sizeBytes": 2484,
-      "blobSha": "b163c529f7cea24ae24e94da98168404038a0e2a"
+      "blobSha": "b163c529f7cea24ae24e94da98168404038a0e2a",
+      "targetHugoPermalink": "/es/pages/about.html"
     },
     {
       "path": "es/pages/contact.html",
+      "publicPath": "/es/pages/contact.html",
       "locale": "es",
       "type": "information-or-legal-page",
       "sizeBytes": 2979,
-      "blobSha": "6d5ba8ad9c3e8f872cdbf8a5275567ec11a7ebd7"
+      "blobSha": "6d5ba8ad9c3e8f872cdbf8a5275567ec11a7ebd7",
+      "targetHugoPermalink": "/es/pages/contact.html"
     },
     {
       "path": "es/pages/disclaimer.html",
+      "publicPath": "/es/pages/disclaimer.html",
       "locale": "es",
       "type": "information-or-legal-page",
       "sizeBytes": 2246,
-      "blobSha": "97a1db25b5c00606434c5f8d4e367cf9dbdc646f"
+      "blobSha": "97a1db25b5c00606434c5f8d4e367cf9dbdc646f",
+      "targetHugoPermalink": "/es/pages/disclaimer.html"
     },
     {
       "path": "es/pages/privacy-policy.html",
+      "publicPath": "/es/pages/privacy-policy.html",
       "locale": "es",
       "type": "information-or-legal-page",
       "sizeBytes": 3319,
-      "blobSha": "22c83437fa77a0ab9bb267ed9616380fe1583e47"
+      "blobSha": "22c83437fa77a0ab9bb267ed9616380fe1583e47",
+      "targetHugoPermalink": "/es/pages/privacy-policy.html"
     },
     {
       "path": "es/pages/terms.html",
+      "publicPath": "/es/pages/terms.html",
       "locale": "es",
       "type": "information-or-legal-page",
       "sizeBytes": 2514,
-      "blobSha": "26d7277ed6930e90d27e859fb79cf62c0ca6ac57"
+      "blobSha": "26d7277ed6930e90d27e859fb79cf62c0ca6ac57",
+      "targetHugoPermalink": "/es/pages/terms.html"
     },
     {
       "path": "es/recipes.html",
+      "publicPath": "/es/recipes.html",
       "locale": "es",
       "type": "recipe-index",
       "sizeBytes": 3654,
-      "blobSha": "26f225adab26a207a811f1b7929e9369552d4e4b"
+      "blobSha": "26f225adab26a207a811f1b7929e9369552d4e4b",
+      "targetHugoPermalink": "/es/recipes.html"
     },
     {
       "path": "fr/article/apple-cinnamon-crumble-bars.html",
+      "publicPath": "/fr/article/apple-cinnamon-crumble-bars.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 10768,
-      "blobSha": "243fcd8b8e88ced180b18baa03316d35e268a0a5"
+      "blobSha": "243fcd8b8e88ced180b18baa03316d35e268a0a5",
+      "targetHugoPermalink": "/fr/article/apple-cinnamon-crumble-bars.html"
     },
     {
       "path": "fr/article/avocado-toast.html",
+      "publicPath": "/fr/article/avocado-toast.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 9164,
-      "blobSha": "ab44d75889c83fcb395f174e2e777a59ac7ae166"
+      "blobSha": "ab44d75889c83fcb395f174e2e777a59ac7ae166",
+      "targetHugoPermalink": "/fr/article/avocado-toast.html"
     },
     {
       "path": "fr/article/beef-vegetable-stir-fry.html",
+      "publicPath": "/fr/article/beef-vegetable-stir-fry.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 9290,
-      "blobSha": "edc1bb02b1ce8fd128d26cb0bcd1878932521151"
+      "blobSha": "edc1bb02b1ce8fd128d26cb0bcd1878932521151",
+      "targetHugoPermalink": "/fr/article/beef-vegetable-stir-fry.html"
     },
     {
       "path": "fr/article/blueberry-muffins.html",
+      "publicPath": "/fr/article/blueberry-muffins.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8",
+      "targetHugoPermalink": "/fr/article/blueberry-muffins.html"
     },
     {
       "path": "fr/article/cauliflower-cheese-bake.html",
+      "publicPath": "/fr/article/cauliflower-cheese-bake.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298",
+      "targetHugoPermalink": "/fr/article/cauliflower-cheese-bake.html"
     },
     {
       "path": "fr/article/chicken-broccoli-mash.html",
+      "publicPath": "/fr/article/chicken-broccoli-mash.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e",
+      "targetHugoPermalink": "/fr/article/chicken-broccoli-mash.html"
     },
     {
       "path": "fr/article/chicken-curry-rice.html",
+      "publicPath": "/fr/article/chicken-curry-rice.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 9163,
-      "blobSha": "d9513827bd1b0a209e75e619d100310b3f7b38a6"
+      "blobSha": "d9513827bd1b0a209e75e619d100310b3f7b38a6",
+      "targetHugoPermalink": "/fr/article/chicken-curry-rice.html"
     },
     {
       "path": "fr/article/chicken-fried-rice.html",
+      "publicPath": "/fr/article/chicken-fried-rice.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16557,
-      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c",
+      "targetHugoPermalink": "/fr/article/chicken-fried-rice.html"
     },
     {
       "path": "fr/article/chicken-tomato-stew.html",
+      "publicPath": "/fr/article/chicken-tomato-stew.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381",
+      "targetHugoPermalink": "/fr/article/chicken-tomato-stew.html"
     },
     {
       "path": "fr/article/chocolate-chip-cookies.html",
+      "publicPath": "/fr/article/chocolate-chip-cookies.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 4873,
-      "blobSha": "cfc946add2a035260314f1a82f017e5e407ad32d"
+      "blobSha": "cfc946add2a035260314f1a82f017e5e407ad32d",
+      "targetHugoPermalink": "/fr/article/chocolate-chip-cookies.html"
     },
     {
       "path": "fr/article/classic-pancakes.html",
+      "publicPath": "/fr/article/classic-pancakes.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 4607,
-      "blobSha": "4a8e6385f6cd9acef5ea4b2275eea5e579bfb654"
+      "blobSha": "4a8e6385f6cd9acef5ea4b2275eea5e579bfb654",
+      "targetHugoPermalink": "/fr/article/classic-pancakes.html"
     },
     {
       "path": "fr/article/coconut-lime-rice-bowl.html",
+      "publicPath": "/fr/article/coconut-lime-rice-bowl.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6278,
-      "blobSha": "2b038e148b94e7efef3144e877ad0c51a1ad3198"
+      "blobSha": "2b038e148b94e7efef3144e877ad0c51a1ad3198",
+      "targetHugoPermalink": "/fr/article/coconut-lime-rice-bowl.html"
     },
     {
       "path": "fr/article/creamy-garlic-chicken.html",
+      "publicPath": "/fr/article/creamy-garlic-chicken.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 5099,
-      "blobSha": "9ef69c7f5a6b4a17d15f7444cf6c05c3a35c792d"
+      "blobSha": "9ef69c7f5a6b4a17d15f7444cf6c05c3a35c792d",
+      "targetHugoPermalink": "/fr/article/creamy-garlic-chicken.html"
     },
     {
       "path": "fr/article/creamy-garlic-parmesan-chicken.html",
+      "publicPath": "/fr/article/creamy-garlic-parmesan-chicken.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6279,
-      "blobSha": "f4fc9f5f6e10b863b9f4d9c0a1c326eb1a84e57a"
+      "blobSha": "f4fc9f5f6e10b863b9f4d9c0a1c326eb1a84e57a",
+      "targetHugoPermalink": "/fr/article/creamy-garlic-parmesan-chicken.html"
     },
     {
       "path": "fr/article/creamy-pasta.html",
+      "publicPath": "/fr/article/creamy-pasta.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6",
+      "targetHugoPermalink": "/fr/article/creamy-pasta.html"
     },
     {
       "path": "fr/article/creamy-tomato-tortellini-soup.html",
+      "publicPath": "/fr/article/creamy-tomato-tortellini-soup.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16339,
-      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac",
+      "targetHugoPermalink": "/fr/article/creamy-tomato-tortellini-soup.html"
     },
     {
       "path": "fr/article/crispy-baked-chicken-thighs.html",
+      "publicPath": "/fr/article/crispy-baked-chicken-thighs.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16378,
-      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8",
+      "targetHugoPermalink": "/fr/article/crispy-baked-chicken-thighs.html"
     },
     {
       "path": "fr/article/crispy-oven-potato-wedges.html",
+      "publicPath": "/fr/article/crispy-oven-potato-wedges.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8263,
-      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1",
+      "targetHugoPermalink": "/fr/article/crispy-oven-potato-wedges.html"
     },
     {
       "path": "fr/article/easy-chickpea-curry.html",
+      "publicPath": "/fr/article/easy-chickpea-curry.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8903,
-      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc",
+      "targetHugoPermalink": "/fr/article/easy-chickpea-curry.html"
     },
     {
       "path": "fr/article/easy-fudgy-brownies.html",
+      "publicPath": "/fr/article/easy-fudgy-brownies.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8744,
-      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc",
+      "targetHugoPermalink": "/fr/article/easy-fudgy-brownies.html"
     },
     {
       "path": "fr/article/easy-shakshuka.html",
+      "publicPath": "/fr/article/easy-shakshuka.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16079,
-      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035",
+      "targetHugoPermalink": "/fr/article/easy-shakshuka.html"
     },
     {
       "path": "fr/article/fresh-greek-salad.html",
+      "publicPath": "/fr/article/fresh-greek-salad.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6402,
-      "blobSha": "11b9ec63ccf0ee561588e24cecca4c2181cd2a35"
+      "blobSha": "11b9ec63ccf0ee561588e24cecca4c2181cd2a35",
+      "targetHugoPermalink": "/fr/article/fresh-greek-salad.html"
     },
     {
       "path": "fr/article/garlic-butter-pasta.html",
+      "publicPath": "/fr/article/garlic-butter-pasta.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 10744,
-      "blobSha": "818fd8282ec93a68507b9d6e36dd6be04c4552f2"
+      "blobSha": "818fd8282ec93a68507b9d6e36dd6be04c4552f2",
+      "targetHugoPermalink": "/fr/article/garlic-butter-pasta.html"
     },
     {
       "path": "fr/article/ground-beef-tacos.html",
+      "publicPath": "/fr/article/ground-beef-tacos.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16279,
-      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a",
+      "targetHugoPermalink": "/fr/article/ground-beef-tacos.html"
     },
     {
       "path": "fr/article/homemade-margherita-pizza.html",
+      "publicPath": "/fr/article/homemade-margherita-pizza.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6539,
-      "blobSha": "2c1d23c1b58b9061f01f59d17a1d4aebe9930219"
+      "blobSha": "2c1d23c1b58b9061f01f59d17a1d4aebe9930219",
+      "targetHugoPermalink": "/fr/article/homemade-margherita-pizza.html"
     },
     {
       "path": "fr/article/honey-mustard-roasted-carrots.html",
+      "publicPath": "/fr/article/honey-mustard-roasted-carrots.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6190,
-      "blobSha": "08d36759e417e08a5d4c9d67c978d8fcbc5f2cce"
+      "blobSha": "08d36759e417e08a5d4c9d67c978d8fcbc5f2cce",
+      "targetHugoPermalink": "/fr/article/honey-mustard-roasted-carrots.html"
     },
     {
       "path": "fr/article/juicy-baked-chicken-breast.html",
+      "publicPath": "/fr/article/juicy-baked-chicken-breast.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8524,
-      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57",
+      "targetHugoPermalink": "/fr/article/juicy-baked-chicken-breast.html"
     },
     {
       "path": "fr/article/lemon-garlic-shrimp-pasta.html",
+      "publicPath": "/fr/article/lemon-garlic-shrimp-pasta.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16457,
-      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e",
+      "targetHugoPermalink": "/fr/article/lemon-garlic-shrimp-pasta.html"
     },
     {
       "path": "fr/article/lemon-herb-lentil-salad.html",
+      "publicPath": "/fr/article/lemon-herb-lentil-salad.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8705,
-      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2",
+      "targetHugoPermalink": "/fr/article/lemon-herb-lentil-salad.html"
     },
     {
       "path": "fr/article/lemon-ricotta-gnocchi.html",
+      "publicPath": "/fr/article/lemon-ricotta-gnocchi.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6405,
-      "blobSha": "7c828e20c05249580bb09e2c8db59e9bde04c891"
+      "blobSha": "7c828e20c05249580bb09e2c8db59e9bde04c891",
+      "targetHugoPermalink": "/fr/article/lemon-ricotta-gnocchi.html"
     },
     {
       "path": "fr/article/marry-me-chicken.html",
+      "publicPath": "/fr/article/marry-me-chicken.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 17057,
-      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233",
+      "targetHugoPermalink": "/fr/article/marry-me-chicken.html"
     },
     {
       "path": "fr/article/mediterranean-pasta.html",
+      "publicPath": "/fr/article/mediterranean-pasta.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6730,
-      "blobSha": "17914b3ac759b57c6d7439bcc5a6232a3c4f8cd8"
+      "blobSha": "17914b3ac759b57c6d7439bcc5a6232a3c4f8cd8",
+      "targetHugoPermalink": "/fr/article/mediterranean-pasta.html"
     },
     {
       "path": "fr/article/miso-glazed-salmon.html",
+      "publicPath": "/fr/article/miso-glazed-salmon.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6430,
-      "blobSha": "35477ee53cce16f57035d712a23340fa68596744"
+      "blobSha": "35477ee53cce16f57035d712a23340fa68596744",
+      "targetHugoPermalink": "/fr/article/miso-glazed-salmon.html"
     },
     {
       "path": "fr/article/moist-banana-bread.html",
+      "publicPath": "/fr/article/moist-banana-bread.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 16361,
-      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f",
+      "targetHugoPermalink": "/fr/article/moist-banana-bread.html"
     },
     {
       "path": "fr/article/mushroom-barley-soup.html",
+      "publicPath": "/fr/article/mushroom-barley-soup.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6222,
-      "blobSha": "3d17c601b8b7a72f8d59d64fb0d5f3d7035faf7e"
+      "blobSha": "3d17c601b8b7a72f8d59d64fb0d5f3d7035faf7e",
+      "targetHugoPermalink": "/fr/article/mushroom-barley-soup.html"
     },
     {
       "path": "fr/article/no-bake-chocolate-oat-bars.html",
+      "publicPath": "/fr/article/no-bake-chocolate-oat-bars.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8097,
-      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d",
+      "targetHugoPermalink": "/fr/article/no-bake-chocolate-oat-bars.html"
     },
     {
       "path": "fr/article/one-pot-chicken-orzo.html",
+      "publicPath": "/fr/article/one-pot-chicken-orzo.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 17248,
-      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f",
+      "targetHugoPermalink": "/fr/article/one-pot-chicken-orzo.html"
     },
     {
       "path": "fr/article/overnight-oats.html",
+      "publicPath": "/fr/article/overnight-oats.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 9488,
-      "blobSha": "44bd749ccc50851bb00d48b8aee5f106750433db"
+      "blobSha": "44bd749ccc50851bb00d48b8aee5f106750433db",
+      "targetHugoPermalink": "/fr/article/overnight-oats.html"
     },
     {
       "path": "fr/article/pear-walnut-oatmeal.html",
+      "publicPath": "/fr/article/pear-walnut-oatmeal.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 5895,
-      "blobSha": "2f8c89ee182317defdfcb8a5ff228207e6c8b531"
+      "blobSha": "2f8c89ee182317defdfcb8a5ff228207e6c8b531",
+      "targetHugoPermalink": "/fr/article/pear-walnut-oatmeal.html"
     },
     {
       "path": "fr/article/roasted-chickpea-bowl.html",
+      "publicPath": "/fr/article/roasted-chickpea-bowl.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8650,
-      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25",
+      "targetHugoPermalink": "/fr/article/roasted-chickpea-bowl.html"
     },
     {
       "path": "fr/article/roasted-red-pepper-hummus.html",
+      "publicPath": "/fr/article/roasted-red-pepper-hummus.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6060,
-      "blobSha": "f1297afc9d181502250e5d797ea1041e9d5b1f18"
+      "blobSha": "f1297afc9d181502250e5d797ea1041e9d5b1f18",
+      "targetHugoPermalink": "/fr/article/roasted-red-pepper-hummus.html"
     },
     {
       "path": "fr/article/roasted-vegetable-salad.html",
+      "publicPath": "/fr/article/roasted-vegetable-salad.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "targetHugoPermalink": "/fr/article/roasted-vegetable-salad.html"
     },
     {
       "path": "fr/article/scrambled-eggs-on-toast.html",
+      "publicPath": "/fr/article/scrambled-eggs-on-toast.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 8415,
-      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6",
+      "targetHugoPermalink": "/fr/article/scrambled-eggs-on-toast.html"
     },
     {
       "path": "fr/article/sesame-tofu-lettuce-wraps.html",
+      "publicPath": "/fr/article/sesame-tofu-lettuce-wraps.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6205,
-      "blobSha": "428ab4d06774f78f29c3a9455aad42648922e413"
+      "blobSha": "428ab4d06774f78f29c3a9455aad42648922e413",
+      "targetHugoPermalink": "/fr/article/sesame-tofu-lettuce-wraps.html"
     },
     {
       "path": "fr/article/spaghetti-pasta.html",
+      "publicPath": "/fr/article/spaghetti-pasta.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7349,
-      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2",
+      "targetHugoPermalink": "/fr/article/spaghetti-pasta.html"
     },
     {
       "path": "fr/article/stuffed-bell-peppers.html",
+      "publicPath": "/fr/article/stuffed-bell-peppers.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7370,
-      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21",
+      "targetHugoPermalink": "/fr/article/stuffed-bell-peppers.html"
     },
     {
       "path": "fr/article/tomato-pasta-soup.html",
+      "publicPath": "/fr/article/tomato-pasta-soup.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 7103,
-      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3",
+      "targetHugoPermalink": "/fr/article/tomato-pasta-soup.html"
     },
     {
       "path": "fr/article/turkey-spinach-meatballs.html",
+      "publicPath": "/fr/article/turkey-spinach-meatballs.html",
       "locale": "fr",
       "type": "recipe-detail",
       "sizeBytes": 6024,
-      "blobSha": "11e79626242b917552e8816a9851a086ca37ecef"
+      "blobSha": "11e79626242b917552e8816a9851a086ca37ecef",
+      "targetHugoPermalink": "/fr/article/turkey-spinach-meatballs.html"
     },
     {
       "path": "fr/index.html",
+      "publicPath": "/fr/",
       "locale": "fr",
       "type": "homepage",
       "sizeBytes": 3466,
-      "blobSha": "8567d73c547c9c29b1c4925173bed9e4eadc50a8"
+      "blobSha": "8567d73c547c9c29b1c4925173bed9e4eadc50a8",
+      "targetHugoPermalink": "/fr/"
     },
     {
       "path": "fr/pages/about.html",
+      "publicPath": "/fr/pages/about.html",
       "locale": "fr",
       "type": "information-or-legal-page",
       "sizeBytes": 2581,
-      "blobSha": "e01dceb79718b140f978b604e8a9f21621bf1975"
+      "blobSha": "e01dceb79718b140f978b604e8a9f21621bf1975",
+      "targetHugoPermalink": "/fr/pages/about.html"
     },
     {
       "path": "fr/pages/contact.html",
+      "publicPath": "/fr/pages/contact.html",
       "locale": "fr",
       "type": "information-or-legal-page",
       "sizeBytes": 3006,
-      "blobSha": "0ebd65aeb6dfaa01bf5814919ab6d6b799d10b41"
+      "blobSha": "0ebd65aeb6dfaa01bf5814919ab6d6b799d10b41",
+      "targetHugoPermalink": "/fr/pages/contact.html"
     },
     {
       "path": "fr/pages/disclaimer.html",
+      "publicPath": "/fr/pages/disclaimer.html",
       "locale": "fr",
       "type": "information-or-legal-page",
       "sizeBytes": 2296,
-      "blobSha": "53e57d1cf965abed6a7f35115cb20741b503961d"
+      "blobSha": "53e57d1cf965abed6a7f35115cb20741b503961d",
+      "targetHugoPermalink": "/fr/pages/disclaimer.html"
     },
     {
       "path": "fr/pages/privacy-policy.html",
+      "publicPath": "/fr/pages/privacy-policy.html",
       "locale": "fr",
       "type": "information-or-legal-page",
       "sizeBytes": 3450,
-      "blobSha": "7ecf670d0bd661e1b4c616f18f21d143e9416690"
+      "blobSha": "7ecf670d0bd661e1b4c616f18f21d143e9416690",
+      "targetHugoPermalink": "/fr/pages/privacy-policy.html"
     },
     {
       "path": "fr/pages/terms.html",
+      "publicPath": "/fr/pages/terms.html",
       "locale": "fr",
       "type": "information-or-legal-page",
       "sizeBytes": 2591,
-      "blobSha": "1930436adef82d564e3bbe513e5608262a8539ee"
+      "blobSha": "1930436adef82d564e3bbe513e5608262a8539ee",
+      "targetHugoPermalink": "/fr/pages/terms.html"
     },
     {
       "path": "fr/recipes.html",
+      "publicPath": "/fr/recipes.html",
       "locale": "fr",
       "type": "recipe-index",
       "sizeBytes": 3786,
-      "blobSha": "3880147f7e89d3da0f43a33c519af32c6493f3f4"
+      "blobSha": "3880147f7e89d3da0f43a33c519af32c6493f3f4",
+      "targetHugoPermalink": "/fr/recipes.html"
     },
     {
       "path": "googledd5a51d8de510678.html",
+      "publicPath": "/googledd5a51d8de510678.html",
       "locale": "en",
       "type": "other-html",
       "sizeBytes": 53,
-      "blobSha": "27aa7b260fc66f172edbb377fd17d33db3f76942"
+      "blobSha": "27aa7b260fc66f172edbb377fd17d33db3f76942",
+      "targetHugoPermalink": "/googledd5a51d8de510678.html"
     },
     {
       "path": "index.html",
+      "publicPath": "/",
       "locale": "en",
       "type": "homepage",
       "sizeBytes": 33703,
-      "blobSha": "ad9e7e98cfcd425a0ffcb66e68773049c2217feb"
+      "blobSha": "ad9e7e98cfcd425a0ffcb66e68773049c2217feb",
+      "targetHugoPermalink": "/"
     },
     {
       "path": "pages/about.html",
+      "publicPath": "/pages/about.html",
       "locale": "en",
       "type": "information-or-legal-page",
       "sizeBytes": 1776,
-      "blobSha": "148dadd348b9834997626330c3e60a279e339b50"
+      "blobSha": "148dadd348b9834997626330c3e60a279e339b50",
+      "targetHugoPermalink": "/pages/about.html"
     },
     {
       "path": "pages/contact.html",
+      "publicPath": "/pages/contact.html",
       "locale": "en",
       "type": "information-or-legal-page",
       "sizeBytes": 3156,
-      "blobSha": "696f193d59672b3e4e82f1287cfc940dd1d80273"
+      "blobSha": "696f193d59672b3e4e82f1287cfc940dd1d80273",
+      "targetHugoPermalink": "/pages/contact.html"
     },
     {
       "path": "pages/disclaimer.html",
+      "publicPath": "/pages/disclaimer.html",
       "locale": "en",
       "type": "information-or-legal-page",
       "sizeBytes": 1859,
-      "blobSha": "8b252ece4f6be4666ed569b5e79ab8efc4120f1e"
+      "blobSha": "8b252ece4f6be4666ed569b5e79ab8efc4120f1e",
+      "targetHugoPermalink": "/pages/disclaimer.html"
     },
     {
       "path": "pages/privacy-policy.html",
+      "publicPath": "/pages/privacy-policy.html",
       "locale": "en",
       "type": "information-or-legal-page",
       "sizeBytes": 2942,
-      "blobSha": "de5830035e8504b59b0013c2c48b46db64bae050"
+      "blobSha": "de5830035e8504b59b0013c2c48b46db64bae050",
+      "targetHugoPermalink": "/pages/privacy-policy.html"
     },
     {
       "path": "pages/terms.html",
+      "publicPath": "/pages/terms.html",
       "locale": "en",
       "type": "information-or-legal-page",
       "sizeBytes": 2114,
-      "blobSha": "04b2613fba95c094da3c6910045ed5599e243bf7"
+      "blobSha": "04b2613fba95c094da3c6910045ed5599e243bf7",
+      "targetHugoPermalink": "/pages/terms.html"
     },
     {
       "path": "recipes.html",
+      "publicPath": "/recipes.html",
       "locale": "en",
       "type": "recipe-index",
       "sizeBytes": 35519,
-      "blobSha": "3fe9b07f93b0ec129a309a1ee752dbedc90232a5"
+      "blobSha": "3fe9b07f93b0ec129a309a1ee752dbedc90232a5",
+      "targetHugoPermalink": "/recipes.html"
     },
     {
       "path": "recipes/apple-cinnamon-crumble-bars.html",
+      "publicPath": "/recipes/apple-cinnamon-crumble-bars.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 9128,
-      "blobSha": "4c61ee90abc0d5255d158e3c21ab2372ab1f5d58"
+      "blobSha": "4c61ee90abc0d5255d158e3c21ab2372ab1f5d58",
+      "targetHugoPermalink": "/recipes/apple-cinnamon-crumble-bars.html"
     },
     {
       "path": "recipes/avocado-toast.html",
+      "publicPath": "/recipes/avocado-toast.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 6963,
-      "blobSha": "41d1f013724d0db8ed1ef97db5e9e75c59498d4e"
+      "blobSha": "41d1f013724d0db8ed1ef97db5e9e75c59498d4e",
+      "targetHugoPermalink": "/recipes/avocado-toast.html"
     },
     {
       "path": "recipes/beef-vegetable-stir-fry.html",
+      "publicPath": "/recipes/beef-vegetable-stir-fry.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7790,
-      "blobSha": "4a2b0b255f17c98e02d3fa72e9a062d5b7f0be95"
+      "blobSha": "4a2b0b255f17c98e02d3fa72e9a062d5b7f0be95",
+      "targetHugoPermalink": "/recipes/beef-vegetable-stir-fry.html"
     },
     {
       "path": "recipes/blueberry-muffins.html",
+      "publicPath": "/recipes/blueberry-muffins.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16555,
-      "blobSha": "2c7342095b6a1bf38663320943301760a9e70b7c"
+      "blobSha": "2c7342095b6a1bf38663320943301760a9e70b7c",
+      "targetHugoPermalink": "/recipes/blueberry-muffins.html"
     },
     {
       "path": "recipes/cauliflower-cheese-bake.html",
+      "publicPath": "/recipes/cauliflower-cheese-bake.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7540,
-      "blobSha": "0e8e0d70030ae86aa0c313165bc0b1d6956a030a"
+      "blobSha": "0e8e0d70030ae86aa0c313165bc0b1d6956a030a",
+      "targetHugoPermalink": "/recipes/cauliflower-cheese-bake.html"
     },
     {
       "path": "recipes/chicken-broccoli-mash.html",
+      "publicPath": "/recipes/chicken-broccoli-mash.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7723,
-      "blobSha": "e472a912908ca518a007946f62be0809509bcbe7"
+      "blobSha": "e472a912908ca518a007946f62be0809509bcbe7",
+      "targetHugoPermalink": "/recipes/chicken-broccoli-mash.html"
     },
     {
       "path": "recipes/chicken-curry-rice.html",
+      "publicPath": "/recipes/chicken-curry-rice.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7959,
-      "blobSha": "bf2cdf46698610f4b3a18cbf185b2996131bded0"
+      "blobSha": "bf2cdf46698610f4b3a18cbf185b2996131bded0",
+      "targetHugoPermalink": "/recipes/chicken-curry-rice.html"
     },
     {
       "path": "recipes/chicken-fried-rice.html",
+      "publicPath": "/recipes/chicken-fried-rice.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16938,
-      "blobSha": "414c6f001b43332ebd8bc0c2e3186382caf1475f"
+      "blobSha": "414c6f001b43332ebd8bc0c2e3186382caf1475f",
+      "targetHugoPermalink": "/recipes/chicken-fried-rice.html"
     },
     {
       "path": "recipes/chicken-tomato-stew.html",
+      "publicPath": "/recipes/chicken-tomato-stew.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7533,
-      "blobSha": "279dfdf9a56612d7d34955ca6de3583861267d3c"
+      "blobSha": "279dfdf9a56612d7d34955ca6de3583861267d3c",
+      "targetHugoPermalink": "/recipes/chicken-tomato-stew.html"
     },
     {
       "path": "recipes/chocolate-chip-cookies.html",
+      "publicPath": "/recipes/chocolate-chip-cookies.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 5292,
-      "blobSha": "2f3d8fddc9815243454400b8b942ff75fe1d7390"
+      "blobSha": "2f3d8fddc9815243454400b8b942ff75fe1d7390",
+      "targetHugoPermalink": "/recipes/chocolate-chip-cookies.html"
     },
     {
       "path": "recipes/classic-pancakes.html",
+      "publicPath": "/recipes/classic-pancakes.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 4900,
-      "blobSha": "d1bb97b641f24487d824f85a34b5e1a293645241"
+      "blobSha": "d1bb97b641f24487d824f85a34b5e1a293645241",
+      "targetHugoPermalink": "/recipes/classic-pancakes.html"
     },
     {
       "path": "recipes/coconut-lime-rice-bowl.html",
+      "publicPath": "/recipes/coconut-lime-rice-bowl.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8989,
-      "blobSha": "4f072c09264f6d25204a71575a42a3f79b61bdc3"
+      "blobSha": "4f072c09264f6d25204a71575a42a3f79b61bdc3",
+      "targetHugoPermalink": "/recipes/coconut-lime-rice-bowl.html"
     },
     {
       "path": "recipes/creamy-garlic-chicken.html",
+      "publicPath": "/recipes/creamy-garlic-chicken.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 5599,
-      "blobSha": "c61b1cacf969cb8ad686622cd8ceebbdd8df9763"
+      "blobSha": "c61b1cacf969cb8ad686622cd8ceebbdd8df9763",
+      "targetHugoPermalink": "/recipes/creamy-garlic-chicken.html"
     },
     {
       "path": "recipes/creamy-garlic-parmesan-chicken.html",
+      "publicPath": "/recipes/creamy-garlic-parmesan-chicken.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 6673,
-      "blobSha": "aed4d53da9110004f9537d64c5454aa48fe080a3"
+      "blobSha": "aed4d53da9110004f9537d64c5454aa48fe080a3",
+      "targetHugoPermalink": "/recipes/creamy-garlic-parmesan-chicken.html"
     },
     {
       "path": "recipes/creamy-pasta.html",
+      "publicPath": "/recipes/creamy-pasta.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7313,
-      "blobSha": "53c23feae6a0fc796f8ce2711595c13aebac4f08"
+      "blobSha": "53c23feae6a0fc796f8ce2711595c13aebac4f08",
+      "targetHugoPermalink": "/recipes/creamy-pasta.html"
     },
     {
       "path": "recipes/creamy-tomato-tortellini-soup.html",
+      "publicPath": "/recipes/creamy-tomato-tortellini-soup.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16688,
-      "blobSha": "71d4b5dca97c39fd3ccf1a574843b520849395b3"
+      "blobSha": "71d4b5dca97c39fd3ccf1a574843b520849395b3",
+      "targetHugoPermalink": "/recipes/creamy-tomato-tortellini-soup.html"
     },
     {
       "path": "recipes/crispy-baked-chicken-thighs.html",
+      "publicPath": "/recipes/crispy-baked-chicken-thighs.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16721,
-      "blobSha": "15bf9f8562747391b5f9769d79d2625973d80e29"
+      "blobSha": "15bf9f8562747391b5f9769d79d2625973d80e29",
+      "targetHugoPermalink": "/recipes/crispy-baked-chicken-thighs.html"
     },
     {
       "path": "recipes/crispy-oven-potato-wedges.html",
+      "publicPath": "/recipes/crispy-oven-potato-wedges.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8600,
-      "blobSha": "6f6d2b7a4ae64a7e89a852fee1800f497bd0d9cf"
+      "blobSha": "6f6d2b7a4ae64a7e89a852fee1800f497bd0d9cf",
+      "targetHugoPermalink": "/recipes/crispy-oven-potato-wedges.html"
     },
     {
       "path": "recipes/easy-chickpea-curry.html",
+      "publicPath": "/recipes/easy-chickpea-curry.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 9287,
-      "blobSha": "53e202c3ba93283309b1cc36ba3e682dbe5c09ba"
+      "blobSha": "53e202c3ba93283309b1cc36ba3e682dbe5c09ba",
+      "targetHugoPermalink": "/recipes/easy-chickpea-curry.html"
     },
     {
       "path": "recipes/easy-fudgy-brownies.html",
+      "publicPath": "/recipes/easy-fudgy-brownies.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 9063,
-      "blobSha": "a64848dc08723fb2b268f3eb08df37e69500d709"
+      "blobSha": "a64848dc08723fb2b268f3eb08df37e69500d709",
+      "targetHugoPermalink": "/recipes/easy-fudgy-brownies.html"
     },
     {
       "path": "recipes/easy-shakshuka.html",
+      "publicPath": "/recipes/easy-shakshuka.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16448,
-      "blobSha": "ed8edd17d162cb92f6c400446e6a22126564384b"
+      "blobSha": "ed8edd17d162cb92f6c400446e6a22126564384b",
+      "targetHugoPermalink": "/recipes/easy-shakshuka.html"
     },
     {
       "path": "recipes/fresh-greek-salad.html",
+      "publicPath": "/recipes/fresh-greek-salad.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 5810,
-      "blobSha": "eca6ba8516535758f1cff65d0139f07cf9e68e0d"
+      "blobSha": "eca6ba8516535758f1cff65d0139f07cf9e68e0d",
+      "targetHugoPermalink": "/recipes/fresh-greek-salad.html"
     },
     {
       "path": "recipes/garlic-butter-pasta.html",
+      "publicPath": "/recipes/garlic-butter-pasta.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8944,
-      "blobSha": "96280465765a900740bdf0dfc61b879b2b20f8b6"
+      "blobSha": "96280465765a900740bdf0dfc61b879b2b20f8b6",
+      "targetHugoPermalink": "/recipes/garlic-butter-pasta.html"
     },
     {
       "path": "recipes/ground-beef-tacos.html",
+      "publicPath": "/recipes/ground-beef-tacos.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16657,
-      "blobSha": "f4d2958cf4f2d1ea5e3d6f81a5bca9b3e5d82928"
+      "blobSha": "f4d2958cf4f2d1ea5e3d6f81a5bca9b3e5d82928",
+      "targetHugoPermalink": "/recipes/ground-beef-tacos.html"
     },
     {
       "path": "recipes/homemade-margherita-pizza.html",
+      "publicPath": "/recipes/homemade-margherita-pizza.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 5993,
-      "blobSha": "0e3f5f88792cbedba4ebf62f609c919ae7ce50d5"
+      "blobSha": "0e3f5f88792cbedba4ebf62f609c919ae7ce50d5",
+      "targetHugoPermalink": "/recipes/homemade-margherita-pizza.html"
     },
     {
       "path": "recipes/honey-mustard-roasted-carrots.html",
+      "publicPath": "/recipes/honey-mustard-roasted-carrots.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8862,
-      "blobSha": "7d9c2f57dd2997fa2350634dbc8fdecce81e4749"
+      "blobSha": "7d9c2f57dd2997fa2350634dbc8fdecce81e4749",
+      "targetHugoPermalink": "/recipes/honey-mustard-roasted-carrots.html"
     },
     {
       "path": "recipes/index.html",
+      "publicPath": "/recipes/",
       "locale": "en",
-      "type": "recipe-detail",
+      "type": "recipe-index",
       "sizeBytes": 33161,
-      "blobSha": "b260085ef8c63df70e2d97345cb954ef647a97f7"
+      "blobSha": "b260085ef8c63df70e2d97345cb954ef647a97f7",
+      "targetHugoPermalink": "/recipes/"
     },
     {
       "path": "recipes/juicy-baked-chicken-breast.html",
+      "publicPath": "/recipes/juicy-baked-chicken-breast.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8864,
-      "blobSha": "345459dca717cf6fa5ae2d798048107c4cbf0962"
+      "blobSha": "345459dca717cf6fa5ae2d798048107c4cbf0962",
+      "targetHugoPermalink": "/recipes/juicy-baked-chicken-breast.html"
     },
     {
       "path": "recipes/lemon-garlic-shrimp-pasta.html",
+      "publicPath": "/recipes/lemon-garlic-shrimp-pasta.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16794,
-      "blobSha": "97054b56c2de9c173d75553dfc5943fa8429b44f"
+      "blobSha": "97054b56c2de9c173d75553dfc5943fa8429b44f",
+      "targetHugoPermalink": "/recipes/lemon-garlic-shrimp-pasta.html"
     },
     {
       "path": "recipes/lemon-herb-lentil-salad.html",
+      "publicPath": "/recipes/lemon-herb-lentil-salad.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 9036,
-      "blobSha": "1567398f0e6cf4a7448c159ceb64a7a096da68f8"
+      "blobSha": "1567398f0e6cf4a7448c159ceb64a7a096da68f8",
+      "targetHugoPermalink": "/recipes/lemon-herb-lentil-salad.html"
     },
     {
       "path": "recipes/lemon-ricotta-gnocchi.html",
+      "publicPath": "/recipes/lemon-ricotta-gnocchi.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 9117,
-      "blobSha": "1716126b34491cb5d8ac9991ae9257fa70fc4642"
+      "blobSha": "1716126b34491cb5d8ac9991ae9257fa70fc4642",
+      "targetHugoPermalink": "/recipes/lemon-ricotta-gnocchi.html"
     },
     {
       "path": "recipes/marry-me-chicken.html",
+      "publicPath": "/recipes/marry-me-chicken.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 17432,
-      "blobSha": "d3bc4f7e93b4fc4f48fd6cffde6d1226f0762fd8"
+      "blobSha": "d3bc4f7e93b4fc4f48fd6cffde6d1226f0762fd8",
+      "targetHugoPermalink": "/recipes/marry-me-chicken.html"
     },
     {
       "path": "recipes/marry-me-chickpeas.html",
+      "publicPath": "/recipes/marry-me-chickpeas.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 17849,
-      "blobSha": "6dc5532db8b0cc5072566b89dfb9ee539ff5d749"
+      "blobSha": "6dc5532db8b0cc5072566b89dfb9ee539ff5d749",
+      "targetHugoPermalink": "/recipes/marry-me-chickpeas.html"
     },
     {
       "path": "recipes/mediterranean-pasta.html",
+      "publicPath": "/recipes/mediterranean-pasta.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 5056,
-      "blobSha": "03bb08925179f038a5ebe78fa9006d9d37a60f12"
+      "blobSha": "03bb08925179f038a5ebe78fa9006d9d37a60f12",
+      "targetHugoPermalink": "/recipes/mediterranean-pasta.html"
     },
     {
       "path": "recipes/miso-glazed-salmon.html",
+      "publicPath": "/recipes/miso-glazed-salmon.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8868,
-      "blobSha": "34b470488f24d4959d4e6a543c2f81c7554a729c"
+      "blobSha": "34b470488f24d4959d4e6a543c2f81c7554a729c",
+      "targetHugoPermalink": "/recipes/miso-glazed-salmon.html"
     },
     {
       "path": "recipes/moist-banana-bread.html",
+      "publicPath": "/recipes/moist-banana-bread.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 16739,
-      "blobSha": "857993be22d641a7d39dbd94b527896a97dbcf3d"
+      "blobSha": "857993be22d641a7d39dbd94b527896a97dbcf3d",
+      "targetHugoPermalink": "/recipes/moist-banana-bread.html"
     },
     {
       "path": "recipes/mushroom-barley-soup.html",
+      "publicPath": "/recipes/mushroom-barley-soup.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8960,
-      "blobSha": "3595da266adf4bc68666aa2156879f9b083c21e6"
+      "blobSha": "3595da266adf4bc68666aa2156879f9b083c21e6",
+      "targetHugoPermalink": "/recipes/mushroom-barley-soup.html"
     },
     {
       "path": "recipes/no-bake-chocolate-oat-bars.html",
+      "publicPath": "/recipes/no-bake-chocolate-oat-bars.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8437,
-      "blobSha": "508e60f715c374d5d8ef4bc6490366d8d7cb392a"
+      "blobSha": "508e60f715c374d5d8ef4bc6490366d8d7cb392a",
+      "targetHugoPermalink": "/recipes/no-bake-chocolate-oat-bars.html"
     },
     {
       "path": "recipes/one-pot-chicken-orzo.html",
+      "publicPath": "/recipes/one-pot-chicken-orzo.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 17570,
-      "blobSha": "c45cb1bbcef9a7cc9dffea85ea7f5c9f49bbbd04"
+      "blobSha": "c45cb1bbcef9a7cc9dffea85ea7f5c9f49bbbd04",
+      "targetHugoPermalink": "/recipes/one-pot-chicken-orzo.html"
     },
     {
       "path": "recipes/overnight-oats.html",
+      "publicPath": "/recipes/overnight-oats.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8098,
-      "blobSha": "658299e3f213326078c606ad8c8a984142b2913a"
+      "blobSha": "658299e3f213326078c606ad8c8a984142b2913a",
+      "targetHugoPermalink": "/recipes/overnight-oats.html"
     },
     {
       "path": "recipes/pear-walnut-oatmeal.html",
+      "publicPath": "/recipes/pear-walnut-oatmeal.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8559,
-      "blobSha": "cdf6ebb571773742b15f4dd4725adf9a0afa7346"
+      "blobSha": "cdf6ebb571773742b15f4dd4725adf9a0afa7346",
+      "targetHugoPermalink": "/recipes/pear-walnut-oatmeal.html"
     },
     {
       "path": "recipes/recipe-template.html",
+      "publicPath": "/recipes/recipe-template.html",
       "locale": "en",
-      "type": "recipe-detail",
+      "type": "template",
       "sizeBytes": 1665,
-      "blobSha": "12ae059c0367a846dc93a919b3619c60324f5ed3"
+      "blobSha": "12ae059c0367a846dc93a919b3619c60324f5ed3",
+      "targetHugoPermalink": "/recipes/recipe-template.html"
     },
     {
       "path": "recipes/roasted-chickpea-bowl.html",
+      "publicPath": "/recipes/roasted-chickpea-bowl.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8975,
-      "blobSha": "fb9e888217db3d68760b7822dd194fce9a58f2a1"
+      "blobSha": "fb9e888217db3d68760b7822dd194fce9a58f2a1",
+      "targetHugoPermalink": "/recipes/roasted-chickpea-bowl.html"
     },
     {
       "path": "recipes/roasted-red-pepper-hummus.html",
+      "publicPath": "/recipes/roasted-red-pepper-hummus.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8722,
-      "blobSha": "24700b976dc2797487eadf2b2b1567fcbe5afd00"
+      "blobSha": "24700b976dc2797487eadf2b2b1567fcbe5afd00",
+      "targetHugoPermalink": "/recipes/roasted-red-pepper-hummus.html"
     },
     {
       "path": "recipes/roasted-vegetable-salad.html",
+      "publicPath": "/recipes/roasted-vegetable-salad.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7708,
-      "blobSha": "91359528582a431e731693344274aaaae30a6c20"
+      "blobSha": "91359528582a431e731693344274aaaae30a6c20",
+      "targetHugoPermalink": "/recipes/roasted-vegetable-salad.html"
     },
     {
       "path": "recipes/scrambled-eggs-on-toast.html",
+      "publicPath": "/recipes/scrambled-eggs-on-toast.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8746,
-      "blobSha": "09ce720c72e86831de7a991e8f1664cdaf494d9a"
+      "blobSha": "09ce720c72e86831de7a991e8f1664cdaf494d9a",
+      "targetHugoPermalink": "/recipes/scrambled-eggs-on-toast.html"
     },
     {
       "path": "recipes/sesame-tofu-lettuce-wraps.html",
+      "publicPath": "/recipes/sesame-tofu-lettuce-wraps.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 9106,
-      "blobSha": "d779d856acf40223bc4551f2069e9541fb295893"
+      "blobSha": "d779d856acf40223bc4551f2069e9541fb295893",
+      "targetHugoPermalink": "/recipes/sesame-tofu-lettuce-wraps.html"
     },
     {
       "path": "recipes/spaghetti-pasta.html",
+      "publicPath": "/recipes/spaghetti-pasta.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7656,
-      "blobSha": "9fe52a11db720eeff46bae3d2ee404c3859af3b8"
+      "blobSha": "9fe52a11db720eeff46bae3d2ee404c3859af3b8",
+      "targetHugoPermalink": "/recipes/spaghetti-pasta.html"
     },
     {
       "path": "recipes/stuffed-bell-peppers.html",
+      "publicPath": "/recipes/stuffed-bell-peppers.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7754,
-      "blobSha": "53d8eb34ecbd19cbe8a994efeb9623349b7a8c74"
+      "blobSha": "53d8eb34ecbd19cbe8a994efeb9623349b7a8c74",
+      "targetHugoPermalink": "/recipes/stuffed-bell-peppers.html"
     },
     {
       "path": "recipes/tomato-pasta-soup.html",
+      "publicPath": "/recipes/tomato-pasta-soup.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 7416,
-      "blobSha": "b5ea61825890a0f361b9dfd9da286b170ddb4145"
+      "blobSha": "b5ea61825890a0f361b9dfd9da286b170ddb4145",
+      "targetHugoPermalink": "/recipes/tomato-pasta-soup.html"
     },
     {
       "path": "recipes/turkey-spinach-meatballs.html",
+      "publicPath": "/recipes/turkey-spinach-meatballs.html",
       "locale": "en",
       "type": "recipe-detail",
       "sizeBytes": 8904,
-      "blobSha": "dea4e1fe64c8641f058f6f8c6f5a748faac56aaf"
+      "blobSha": "dea4e1fe64c8641f058f6f8c6f5a748faac56aaf",
+      "targetHugoPermalink": "/recipes/turkey-spinach-meatballs.html"
     },
     {
       "path": "ru/article/apple-cinnamon-crumble-bars.html",
+      "publicPath": "/ru/article/apple-cinnamon-crumble-bars.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 14500,
-      "blobSha": "d0feecd86703a14f31c4b18566a10e43f006fb19"
+      "blobSha": "d0feecd86703a14f31c4b18566a10e43f006fb19",
+      "targetHugoPermalink": "/ru/article/apple-cinnamon-crumble-bars.html"
     },
     {
       "path": "ru/article/avocado-toast.html",
+      "publicPath": "/ru/article/avocado-toast.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 12194,
-      "blobSha": "204b76f7927102bc2c533f715903622a63b6018b"
+      "blobSha": "204b76f7927102bc2c533f715903622a63b6018b",
+      "targetHugoPermalink": "/ru/article/avocado-toast.html"
     },
     {
       "path": "ru/article/beef-vegetable-stir-fry.html",
+      "publicPath": "/ru/article/beef-vegetable-stir-fry.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 12707,
-      "blobSha": "361201b32da8f12350e68610556165c5563d3c5d"
+      "blobSha": "361201b32da8f12350e68610556165c5563d3c5d",
+      "targetHugoPermalink": "/ru/article/beef-vegetable-stir-fry.html"
     },
     {
       "path": "ru/article/blueberry-muffins.html",
+      "publicPath": "/ru/article/blueberry-muffins.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
+      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8",
+      "targetHugoPermalink": "/ru/article/blueberry-muffins.html"
     },
     {
       "path": "ru/article/cauliflower-cheese-bake.html",
+      "publicPath": "/ru/article/cauliflower-cheese-bake.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
+      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298",
+      "targetHugoPermalink": "/ru/article/cauliflower-cheese-bake.html"
     },
     {
       "path": "ru/article/chicken-broccoli-mash.html",
+      "publicPath": "/ru/article/chicken-broccoli-mash.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
+      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e",
+      "targetHugoPermalink": "/ru/article/chicken-broccoli-mash.html"
     },
     {
       "path": "ru/article/chicken-curry-rice.html",
+      "publicPath": "/ru/article/chicken-curry-rice.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 12438,
-      "blobSha": "0e26395fad8bfa5b78b194404b9f5ea08eab59b4"
+      "blobSha": "0e26395fad8bfa5b78b194404b9f5ea08eab59b4",
+      "targetHugoPermalink": "/ru/article/chicken-curry-rice.html"
     },
     {
       "path": "ru/article/chicken-fried-rice.html",
+      "publicPath": "/ru/article/chicken-fried-rice.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16557,
-      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
+      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c",
+      "targetHugoPermalink": "/ru/article/chicken-fried-rice.html"
     },
     {
       "path": "ru/article/chicken-tomato-stew.html",
+      "publicPath": "/ru/article/chicken-tomato-stew.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
+      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381",
+      "targetHugoPermalink": "/ru/article/chicken-tomato-stew.html"
     },
     {
       "path": "ru/article/chocolate-chip-cookies.html",
+      "publicPath": "/ru/article/chocolate-chip-cookies.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 6408,
-      "blobSha": "eeed3435798127eb7cce376f5d9be6b509e0956d"
+      "blobSha": "eeed3435798127eb7cce376f5d9be6b509e0956d",
+      "targetHugoPermalink": "/ru/article/chocolate-chip-cookies.html"
     },
     {
       "path": "ru/article/classic-pancakes.html",
+      "publicPath": "/ru/article/classic-pancakes.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 6059,
-      "blobSha": "112ac894145ec3fb48f8460cdbce17d1a11bdaf3"
+      "blobSha": "112ac894145ec3fb48f8460cdbce17d1a11bdaf3",
+      "targetHugoPermalink": "/ru/article/classic-pancakes.html"
     },
     {
       "path": "ru/article/coconut-lime-rice-bowl.html",
+      "publicPath": "/ru/article/coconut-lime-rice-bowl.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7348,
-      "blobSha": "7d4ec67cbb03cd230ae2078b191d0263a10b35aa"
+      "blobSha": "7d4ec67cbb03cd230ae2078b191d0263a10b35aa",
+      "targetHugoPermalink": "/ru/article/coconut-lime-rice-bowl.html"
     },
     {
       "path": "ru/article/creamy-garlic-chicken.html",
+      "publicPath": "/ru/article/creamy-garlic-chicken.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 6911,
-      "blobSha": "01b969cf6859daa97bf81197d7088eaad2cd706a"
+      "blobSha": "01b969cf6859daa97bf81197d7088eaad2cd706a",
+      "targetHugoPermalink": "/ru/article/creamy-garlic-chicken.html"
     },
     {
       "path": "ru/article/creamy-garlic-parmesan-chicken.html",
+      "publicPath": "/ru/article/creamy-garlic-parmesan-chicken.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7201,
-      "blobSha": "1f11716651c2ded569dd89c4e6523ba40acd2073"
+      "blobSha": "1f11716651c2ded569dd89c4e6523ba40acd2073",
+      "targetHugoPermalink": "/ru/article/creamy-garlic-parmesan-chicken.html"
     },
     {
       "path": "ru/article/creamy-pasta.html",
+      "publicPath": "/ru/article/creamy-pasta.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
+      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6",
+      "targetHugoPermalink": "/ru/article/creamy-pasta.html"
     },
     {
       "path": "ru/article/creamy-tomato-tortellini-soup.html",
+      "publicPath": "/ru/article/creamy-tomato-tortellini-soup.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16339,
-      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
+      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac",
+      "targetHugoPermalink": "/ru/article/creamy-tomato-tortellini-soup.html"
     },
     {
       "path": "ru/article/crispy-baked-chicken-thighs.html",
+      "publicPath": "/ru/article/crispy-baked-chicken-thighs.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16378,
-      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
+      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8",
+      "targetHugoPermalink": "/ru/article/crispy-baked-chicken-thighs.html"
     },
     {
       "path": "ru/article/crispy-oven-potato-wedges.html",
+      "publicPath": "/ru/article/crispy-oven-potato-wedges.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8263,
-      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
+      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1",
+      "targetHugoPermalink": "/ru/article/crispy-oven-potato-wedges.html"
     },
     {
       "path": "ru/article/easy-chickpea-curry.html",
+      "publicPath": "/ru/article/easy-chickpea-curry.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8903,
-      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
+      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc",
+      "targetHugoPermalink": "/ru/article/easy-chickpea-curry.html"
     },
     {
       "path": "ru/article/easy-fudgy-brownies.html",
+      "publicPath": "/ru/article/easy-fudgy-brownies.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8744,
-      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
+      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc",
+      "targetHugoPermalink": "/ru/article/easy-fudgy-brownies.html"
     },
     {
       "path": "ru/article/easy-shakshuka.html",
+      "publicPath": "/ru/article/easy-shakshuka.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16079,
-      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
+      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035",
+      "targetHugoPermalink": "/ru/article/easy-shakshuka.html"
     },
     {
       "path": "ru/article/fresh-greek-salad.html",
+      "publicPath": "/ru/article/fresh-greek-salad.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7926,
-      "blobSha": "5042ad5f8f86fb4ea91e976554be87ec083fc72b"
+      "blobSha": "5042ad5f8f86fb4ea91e976554be87ec083fc72b",
+      "targetHugoPermalink": "/ru/article/fresh-greek-salad.html"
     },
     {
       "path": "ru/article/garlic-butter-pasta.html",
+      "publicPath": "/ru/article/garlic-butter-pasta.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 14825,
-      "blobSha": "847e84dbb6f14b105fed2cd3864bd08368c0100d"
+      "blobSha": "847e84dbb6f14b105fed2cd3864bd08368c0100d",
+      "targetHugoPermalink": "/ru/article/garlic-butter-pasta.html"
     },
     {
       "path": "ru/article/ground-beef-tacos.html",
+      "publicPath": "/ru/article/ground-beef-tacos.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16279,
-      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
+      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a",
+      "targetHugoPermalink": "/ru/article/ground-beef-tacos.html"
     },
     {
       "path": "ru/article/homemade-margherita-pizza.html",
+      "publicPath": "/ru/article/homemade-margherita-pizza.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8092,
-      "blobSha": "632a4ff11029b8ee7dc9e17488602fc001a2cb86"
+      "blobSha": "632a4ff11029b8ee7dc9e17488602fc001a2cb86",
+      "targetHugoPermalink": "/ru/article/homemade-margherita-pizza.html"
     },
     {
       "path": "ru/article/honey-mustard-roasted-carrots.html",
+      "publicPath": "/ru/article/honey-mustard-roasted-carrots.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7251,
-      "blobSha": "339087c66aa8c34a90fffcca3d16ad8d13b7e7b0"
+      "blobSha": "339087c66aa8c34a90fffcca3d16ad8d13b7e7b0",
+      "targetHugoPermalink": "/ru/article/honey-mustard-roasted-carrots.html"
     },
     {
       "path": "ru/article/juicy-baked-chicken-breast.html",
+      "publicPath": "/ru/article/juicy-baked-chicken-breast.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8524,
-      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57"
+      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57",
+      "targetHugoPermalink": "/ru/article/juicy-baked-chicken-breast.html"
     },
     {
       "path": "ru/article/lemon-garlic-shrimp-pasta.html",
+      "publicPath": "/ru/article/lemon-garlic-shrimp-pasta.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16457,
-      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
+      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e",
+      "targetHugoPermalink": "/ru/article/lemon-garlic-shrimp-pasta.html"
     },
     {
       "path": "ru/article/lemon-herb-lentil-salad.html",
+      "publicPath": "/ru/article/lemon-herb-lentil-salad.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8705,
-      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
+      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2",
+      "targetHugoPermalink": "/ru/article/lemon-herb-lentil-salad.html"
     },
     {
       "path": "ru/article/lemon-ricotta-gnocchi.html",
+      "publicPath": "/ru/article/lemon-ricotta-gnocchi.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7682,
-      "blobSha": "df41a157337828dffb6e8e1056a6f1e0c1d599a3"
+      "blobSha": "df41a157337828dffb6e8e1056a6f1e0c1d599a3",
+      "targetHugoPermalink": "/ru/article/lemon-ricotta-gnocchi.html"
     },
     {
       "path": "ru/article/marry-me-chicken.html",
+      "publicPath": "/ru/article/marry-me-chicken.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 17057,
-      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
+      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233",
+      "targetHugoPermalink": "/ru/article/marry-me-chicken.html"
     },
     {
       "path": "ru/article/mediterranean-pasta.html",
+      "publicPath": "/ru/article/mediterranean-pasta.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8682,
-      "blobSha": "7e5c24af26ff2da4904b4c921ca1ab524e446979"
+      "blobSha": "7e5c24af26ff2da4904b4c921ca1ab524e446979",
+      "targetHugoPermalink": "/ru/article/mediterranean-pasta.html"
     },
     {
       "path": "ru/article/miso-glazed-salmon.html",
+      "publicPath": "/ru/article/miso-glazed-salmon.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7719,
-      "blobSha": "e1066b12926ded3cd8841f3cad04ae820016f9ea"
+      "blobSha": "e1066b12926ded3cd8841f3cad04ae820016f9ea",
+      "targetHugoPermalink": "/ru/article/miso-glazed-salmon.html"
     },
     {
       "path": "ru/article/moist-banana-bread.html",
+      "publicPath": "/ru/article/moist-banana-bread.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 16361,
-      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
+      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f",
+      "targetHugoPermalink": "/ru/article/moist-banana-bread.html"
     },
     {
       "path": "ru/article/mushroom-barley-soup.html",
+      "publicPath": "/ru/article/mushroom-barley-soup.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7284,
-      "blobSha": "8297065778eaa31162f4215245deb1130913febe"
+      "blobSha": "8297065778eaa31162f4215245deb1130913febe",
+      "targetHugoPermalink": "/ru/article/mushroom-barley-soup.html"
     },
     {
       "path": "ru/article/no-bake-chocolate-oat-bars.html",
+      "publicPath": "/ru/article/no-bake-chocolate-oat-bars.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8097,
-      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
+      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d",
+      "targetHugoPermalink": "/ru/article/no-bake-chocolate-oat-bars.html"
     },
     {
       "path": "ru/article/one-pot-chicken-orzo.html",
+      "publicPath": "/ru/article/one-pot-chicken-orzo.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 17248,
-      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
+      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f",
+      "targetHugoPermalink": "/ru/article/one-pot-chicken-orzo.html"
     },
     {
       "path": "ru/article/overnight-oats.html",
+      "publicPath": "/ru/article/overnight-oats.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 12185,
-      "blobSha": "7d942e5304959669da1deee7d1b8554537dc884e"
+      "blobSha": "7d942e5304959669da1deee7d1b8554537dc884e",
+      "targetHugoPermalink": "/ru/article/overnight-oats.html"
     },
     {
       "path": "ru/article/pear-walnut-oatmeal.html",
+      "publicPath": "/ru/article/pear-walnut-oatmeal.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7024,
-      "blobSha": "04ce2852f6911e7da7dec8b0ea51414cdecef289"
+      "blobSha": "04ce2852f6911e7da7dec8b0ea51414cdecef289",
+      "targetHugoPermalink": "/ru/article/pear-walnut-oatmeal.html"
     },
     {
       "path": "ru/article/roasted-chickpea-bowl.html",
+      "publicPath": "/ru/article/roasted-chickpea-bowl.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8650,
-      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
+      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25",
+      "targetHugoPermalink": "/ru/article/roasted-chickpea-bowl.html"
     },
     {
       "path": "ru/article/roasted-red-pepper-hummus.html",
+      "publicPath": "/ru/article/roasted-red-pepper-hummus.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7269,
-      "blobSha": "9a15f455747f5abad910000497b8c2a72481d0ff"
+      "blobSha": "9a15f455747f5abad910000497b8c2a72481d0ff",
+      "targetHugoPermalink": "/ru/article/roasted-red-pepper-hummus.html"
     },
     {
       "path": "ru/article/roasted-vegetable-salad.html",
+      "publicPath": "/ru/article/roasted-vegetable-salad.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
+      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "targetHugoPermalink": "/ru/article/roasted-vegetable-salad.html"
     },
     {
       "path": "ru/article/scrambled-eggs-on-toast.html",
+      "publicPath": "/ru/article/scrambled-eggs-on-toast.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 8415,
-      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
+      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6",
+      "targetHugoPermalink": "/ru/article/scrambled-eggs-on-toast.html"
     },
     {
       "path": "ru/article/sesame-tofu-lettuce-wraps.html",
+      "publicPath": "/ru/article/sesame-tofu-lettuce-wraps.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7294,
-      "blobSha": "ea08d6abb096d58fdca214ad71fe7cd07bfd6593"
+      "blobSha": "ea08d6abb096d58fdca214ad71fe7cd07bfd6593",
+      "targetHugoPermalink": "/ru/article/sesame-tofu-lettuce-wraps.html"
     },
     {
       "path": "ru/article/spaghetti-pasta.html",
+      "publicPath": "/ru/article/spaghetti-pasta.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7349,
-      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
+      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2",
+      "targetHugoPermalink": "/ru/article/spaghetti-pasta.html"
     },
     {
       "path": "ru/article/stuffed-bell-peppers.html",
+      "publicPath": "/ru/article/stuffed-bell-peppers.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7370,
-      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
+      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21",
+      "targetHugoPermalink": "/ru/article/stuffed-bell-peppers.html"
     },
     {
       "path": "ru/article/tomato-pasta-soup.html",
+      "publicPath": "/ru/article/tomato-pasta-soup.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7103,
-      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3"
+      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3",
+      "targetHugoPermalink": "/ru/article/tomato-pasta-soup.html"
     },
     {
       "path": "ru/article/turkey-spinach-meatballs.html",
+      "publicPath": "/ru/article/turkey-spinach-meatballs.html",
       "locale": "ru",
       "type": "recipe-detail",
       "sizeBytes": 7376,
-      "blobSha": "c1f2cbcaf109b105d3bfe3c242d4c3361649fdfa"
+      "blobSha": "c1f2cbcaf109b105d3bfe3c242d4c3361649fdfa",
+      "targetHugoPermalink": "/ru/article/turkey-spinach-meatballs.html"
     },
     {
       "path": "ru/index.html",
+      "publicPath": "/ru/",
       "locale": "ru",
       "type": "homepage",
       "sizeBytes": 3860,
-      "blobSha": "72677c6282d9379ff6f838ddbc1b3318e380a8d9"
+      "blobSha": "72677c6282d9379ff6f838ddbc1b3318e380a8d9",
+      "targetHugoPermalink": "/ru/"
     },
     {
       "path": "ru/pages/about.html",
+      "publicPath": "/ru/pages/about.html",
       "locale": "ru",
       "type": "information-or-legal-page",
       "sizeBytes": 3240,
-      "blobSha": "108e7eafc0d9760af451bc570bdafbdbcd576322"
+      "blobSha": "108e7eafc0d9760af451bc570bdafbdbcd576322",
+      "targetHugoPermalink": "/ru/pages/about.html"
     },
     {
       "path": "ru/pages/contact.html",
+      "publicPath": "/ru/pages/contact.html",
       "locale": "ru",
       "type": "information-or-legal-page",
       "sizeBytes": 3558,
-      "blobSha": "afd7c978cc33e1fd540481db4a669baa8c63e970"
+      "blobSha": "afd7c978cc33e1fd540481db4a669baa8c63e970",
+      "targetHugoPermalink": "/ru/pages/contact.html"
     },
     {
       "path": "ru/pages/disclaimer.html",
+      "publicPath": "/ru/pages/disclaimer.html",
       "locale": "ru",
       "type": "information-or-legal-page",
       "sizeBytes": 3394,
-      "blobSha": "c8c2803a2b472f689babf08afd035591ae6fcf13"
+      "blobSha": "c8c2803a2b472f689babf08afd035591ae6fcf13",
+      "targetHugoPermalink": "/ru/pages/disclaimer.html"
     },
     {
       "path": "ru/pages/privacy-policy.html",
+      "publicPath": "/ru/pages/privacy-policy.html",
       "locale": "ru",
       "type": "information-or-legal-page",
       "sizeBytes": 4884,
-      "blobSha": "9453e93df7009f0e29d35b643024b6933a31a734"
+      "blobSha": "9453e93df7009f0e29d35b643024b6933a31a734",
+      "targetHugoPermalink": "/ru/pages/privacy-policy.html"
     },
     {
       "path": "ru/pages/terms.html",
+      "publicPath": "/ru/pages/terms.html",
       "locale": "ru",
       "type": "information-or-legal-page",
       "sizeBytes": 3705,
-      "blobSha": "2490e7c01c06bd81e727844d0a81637967c6a2a9"
+      "blobSha": "2490e7c01c06bd81e727844d0a81637967c6a2a9",
+      "targetHugoPermalink": "/ru/pages/terms.html"
     },
     {
       "path": "ru/recipes.html",
+      "publicPath": "/ru/recipes.html",
       "locale": "ru",
       "type": "recipe-index",
       "sizeBytes": 4429,
-      "blobSha": "a2b40ee8e431396ddabb14e468ad0f5ef6b78fcd"
+      "blobSha": "a2b40ee8e431396ddabb14e468ad0f5ef6b78fcd",
+      "targetHugoPermalink": "/ru/recipes.html"
     },
     {
       "path": "video-recipes.html",
+      "publicPath": "/video-recipes.html",
       "locale": "en",
-      "type": "video-feature",
+      "type": "video-page",
       "sizeBytes": 51454,
-      "blobSha": "979314ade6dac035713a8d26695254408f56ce26"
+      "blobSha": "979314ade6dac035713a8d26695254408f56ce26",
+      "targetHugoPermalink": "/video-recipes.html"
     },
     {
       "path": "video-search.html",
+      "publicPath": "/video-search.html",
       "locale": "en",
-      "type": "video-feature",
+      "type": "video-page",
       "sizeBytes": 9907,
-      "blobSha": "a96f81a65bd71eb6c590c0729f141c04bf650453"
-    }
-  ],
-  "files": [
-    {
-      "path": ".github/workflows/gemini-recipe-image.yml",
-      "sizeBytes": 2007,
-      "blobSha": "b96f2ce1bcce10b0659e53b291949b5dc91dda53"
-    },
-    {
-      "path": ".github/workflows/generate-responsive-images.yml",
-      "sizeBytes": 1320,
-      "blobSha": "75661dc907838172fa520bae0a5b570e13f5e306"
-    },
-    {
-      "path": ".github/workflows/pages.yml",
-      "sizeBytes": 12927,
-      "blobSha": "391e2e41fbaf0c441ebea19ee7721a4713301733"
-    },
-    {
-      "path": ".github/workflows/seo-audit.yml",
-      "sizeBytes": 841,
-      "blobSha": "417da6764ae5b11fed6d3a80f40f880b94de2f30"
-    },
-    {
-      "path": ".gitignore",
-      "sizeBytes": 28,
-      "blobSha": "9ac52be7ff191584b6260c153c695efe692f279d"
-    },
-    {
-      "path": "404.html",
-      "sizeBytes": 891,
-      "blobSha": "880aae39d9960050190aa86cabed1059b7210824"
-    },
-    {
-      "path": "CNAME",
-      "sizeBytes": 16,
-      "blobSha": "ed52f56e731d0a01e37ac3d105194900ce82db84"
-    },
-    {
-      "path": "README.md",
-      "sizeBytes": 8441,
-      "blobSha": "f9830f0fb4bc9fe658c74fa68d48cf3ab4086854"
-    },
-    {
-      "path": "SEO_AUDIT.md",
-      "sizeBytes": 7155,
-      "blobSha": "87df80b89846e129a9642192b56ce6ea3f06a773"
-    },
-    {
-      "path": "ads.txt",
-      "sizeBytes": 59,
-      "blobSha": "ea99b72b4149c177b68ce9850bdba40f960b348e"
-    },
-    {
-      "path": "ar/article/apple-cinnamon-crumble-bars.html",
-      "sizeBytes": 13026,
-      "blobSha": "20ce3c5c5da3541282ee2947eac0d237de1714a6"
-    },
-    {
-      "path": "ar/article/avocado-toast.html",
-      "sizeBytes": 11249,
-      "blobSha": "816d30e237bb8a20be702aec1ba7b69b507c70cb"
-    },
-    {
-      "path": "ar/article/beef-vegetable-stir-fry.html",
-      "sizeBytes": 11211,
-      "blobSha": "2547bfee1ad80c0b27124178d79b113b8541654a"
-    },
-    {
-      "path": "ar/article/blueberry-muffins.html",
-      "sizeBytes": 1385,
-      "blobSha": "36e5953a37d36f805fc1ca8b193bbe14e2fa8fe3"
-    },
-    {
-      "path": "ar/article/cauliflower-cheese-bake.html",
-      "sizeBytes": 1271,
-      "blobSha": "a695ee46429531fc6c862a3a2bfab0207c4ef588"
-    },
-    {
-      "path": "ar/article/chicken-broccoli-mash.html",
-      "sizeBytes": 1422,
-      "blobSha": "67f2bbe19158ae8b899bc773e50b7729e484c8f1"
-    },
-    {
-      "path": "ar/article/chicken-curry-rice.html",
-      "sizeBytes": 10730,
-      "blobSha": "d39983224c48309395071a81753e54b3febbcda5"
-    },
-    {
-      "path": "ar/article/chicken-fried-rice.html",
-      "sizeBytes": 1404,
-      "blobSha": "b3553ea527b30c3a04e15d289ae2ba2423a8a488"
-    },
-    {
-      "path": "ar/article/chicken-tomato-stew.html",
-      "sizeBytes": 1362,
-      "blobSha": "f27f41ece44004018e47b937cda9ac8caeab3732"
-    },
-    {
-      "path": "ar/article/chocolate-chip-cookies.html",
-      "sizeBytes": 5596,
-      "blobSha": "c6630541523a9b4a815fb1a875a579fb112311a2"
-    },
-    {
-      "path": "ar/article/classic-pancakes.html",
-      "sizeBytes": 5290,
-      "blobSha": "ad9982102ff389d3592a58b20e91a394aaa1a266"
-    },
-    {
-      "path": "ar/article/coconut-lime-rice-bowl.html",
-      "sizeBytes": 6694,
-      "blobSha": "9286186793df5730c78a576c766afb5678eb941f"
-    },
-    {
-      "path": "ar/article/creamy-garlic-chicken.html",
-      "sizeBytes": 5959,
-      "blobSha": "1da092a8f2509051fa0cca929d95a6422dcdf6d1"
-    },
-    {
-      "path": "ar/article/creamy-garlic-parmesan-chicken.html",
-      "sizeBytes": 7436,
-      "blobSha": "0fda83734db9349d96b6dd4b083bc6b45b23ae1d"
-    },
-    {
-      "path": "ar/article/creamy-pasta.html",
-      "sizeBytes": 1230,
-      "blobSha": "1d9556c2759fff0e35e22fa7bdf6d62b56fb5ecb"
-    },
-    {
-      "path": "ar/article/creamy-tomato-tortellini-soup.html",
-      "sizeBytes": 1335,
-      "blobSha": "d9c49b8856c8bff30195632dba5962ac9f66801c"
-    },
-    {
-      "path": "ar/article/crispy-baked-chicken-thighs.html",
-      "sizeBytes": 1299,
-      "blobSha": "ab9510c5f5005fe3ee472eacb6c08e1dd5c932ba"
-    },
-    {
-      "path": "ar/article/crispy-oven-potato-wedges.html",
-      "sizeBytes": 1293,
-      "blobSha": "e7a6d4de6647aeefcb9d8f7ad76a58720664d642"
-    },
-    {
-      "path": "ar/article/easy-chickpea-curry.html",
-      "sizeBytes": 1448,
-      "blobSha": "10a966a168fd5e6f2d3c3d1875c51f1a9c049cfe"
-    },
-    {
-      "path": "ar/article/easy-fudgy-brownies.html",
-      "sizeBytes": 1214,
-      "blobSha": "051ce2196b8e2a20b952b0fc57eaba549e27b731"
-    },
-    {
-      "path": "ar/article/easy-shakshuka.html",
-      "sizeBytes": 1371,
-      "blobSha": "1bc3242ab4c3cb68e9a3a82a1982a523353a8cff"
-    },
-    {
-      "path": "ar/article/fresh-greek-salad.html",
-      "sizeBytes": 7285,
-      "blobSha": "c787ea46749c21ed2fa2d88577ca010c0550f499"
-    },
-    {
-      "path": "ar/article/garlic-butter-pasta.html",
-      "sizeBytes": 12866,
-      "blobSha": "9a18d7a0123bc2e0c5b0985879ea1ced851bc647"
-    },
-    {
-      "path": "ar/article/ground-beef-tacos.html",
-      "sizeBytes": 1347,
-      "blobSha": "fe60a4309a0c7778121387723f527d85d88ada75"
-    },
-    {
-      "path": "ar/article/homemade-margherita-pizza.html",
-      "sizeBytes": 7012,
-      "blobSha": "f591b1503b7a0364b21f189156f814e36492f6c5"
-    },
-    {
-      "path": "ar/article/honey-mustard-roasted-carrots.html",
-      "sizeBytes": 6247,
-      "blobSha": "9354233f6b2e0bc12842b753e0fb98034db8b3bb"
-    },
-    {
-      "path": "ar/article/juicy-baked-chicken-breast.html",
-      "sizeBytes": 1284,
-      "blobSha": "cbe00f13002a10d8fc236781ca96d1b988e02cba"
-    },
-    {
-      "path": "ar/article/lemon-garlic-shrimp-pasta.html",
-      "sizeBytes": 1323,
-      "blobSha": "b03ad1445455ed26bc10f3d4ea4b5024739a118e"
-    },
-    {
-      "path": "ar/article/lemon-herb-lentil-salad.html",
-      "sizeBytes": 1297,
-      "blobSha": "ec75ec6bd4c8f1053bc17ae7fa24cc57d2c8b925"
-    },
-    {
-      "path": "ar/article/lemon-ricotta-gnocchi.html",
-      "sizeBytes": 6828,
-      "blobSha": "d66b9cded96679f150a6c0d4f6197fd852b58f0f"
-    },
-    {
-      "path": "ar/article/marry-me-chicken.html",
-      "sizeBytes": 1385,
-      "blobSha": "e0c654aff751a789783d4cf59a3f8fd18da8519b"
-    },
-    {
-      "path": "ar/article/mediterranean-pasta.html",
-      "sizeBytes": 8068,
-      "blobSha": "d3fefab2e84a54d5352c93f497e3ce3fd1a08c30"
-    },
-    {
-      "path": "ar/article/miso-glazed-salmon.html",
-      "sizeBytes": 6862,
-      "blobSha": "69ab9f031717b06e02e04fde42d20c1125727d8e"
-    },
-    {
-      "path": "ar/article/moist-banana-bread.html",
-      "sizeBytes": 1400,
-      "blobSha": "3008c56d48ebbd267defe0b566b2286ff88f3039"
-    },
-    {
-      "path": "ar/article/mushroom-barley-soup.html",
-      "sizeBytes": 6569,
-      "blobSha": "4f78a7116810415ddbd537a17a680c94ebf37918"
-    },
-    {
-      "path": "ar/article/no-bake-chocolate-oat-bars.html",
-      "sizeBytes": 1328,
-      "blobSha": "b262b1b259b72df68fc8eaffb116eb00b5b72e4d"
-    },
-    {
-      "path": "ar/article/one-pot-chicken-orzo.html",
-      "sizeBytes": 1274,
-      "blobSha": "e2ab460dc4606c0913aba1aae0bdaac1589226da"
-    },
-    {
-      "path": "ar/article/overnight-oats.html",
-      "sizeBytes": 10709,
-      "blobSha": "bb5f17c03bc456264bf9ba033dabf0f816116f3b"
-    },
-    {
-      "path": "ar/article/pear-walnut-oatmeal.html",
-      "sizeBytes": 6250,
-      "blobSha": "ca5cf183947014562822cc5f309205e1251fb590"
-    },
-    {
-      "path": "ar/article/roasted-chickpea-bowl.html",
-      "sizeBytes": 1279,
-      "blobSha": "6a3dbfae8f87af8b327390afff521f0071bc9fd0"
-    },
-    {
-      "path": "ar/article/roasted-red-pepper-hummus.html",
-      "sizeBytes": 6654,
-      "blobSha": "328e893dcdd9dfda76a18b2d6780672818ea8ed9"
-    },
-    {
-      "path": "ar/article/roasted-vegetable-salad.html",
-      "sizeBytes": 1263,
-      "blobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37"
-    },
-    {
-      "path": "ar/article/scrambled-eggs-on-toast.html",
-      "sizeBytes": 1287,
-      "blobSha": "abc86b43205cfb0ab98ed8246555162befb3dcfe"
-    },
-    {
-      "path": "ar/article/sesame-tofu-lettuce-wraps.html",
-      "sizeBytes": 6578,
-      "blobSha": "265afef6ce148334405b68e954d58f84e38fa199"
-    },
-    {
-      "path": "ar/article/spaghetti-pasta.html",
-      "sizeBytes": 1217,
-      "blobSha": "6eb4ada0ab9518b5d97201b74ecbd40b6aca05de"
-    },
-    {
-      "path": "ar/article/stuffed-bell-peppers.html",
-      "sizeBytes": 1400,
-      "blobSha": "a675ca4c94fc1ecdce7240035c50aa4dc3bb358f"
-    },
-    {
-      "path": "ar/article/tomato-pasta-soup.html",
-      "sizeBytes": 1265,
-      "blobSha": "00be55450c37371633e21d485e03727e42039550"
-    },
-    {
-      "path": "ar/article/turkey-spinach-meatballs.html",
-      "sizeBytes": 6564,
-      "blobSha": "81f8765786ab52006abfa8aff7cbe7c6aa80085e"
-    },
-    {
-      "path": "ar/index.html",
-      "sizeBytes": 3622,
-      "blobSha": "cadbfc2f2fc2906e7211e45150cf48e1cc392a5c"
-    },
-    {
-      "path": "ar/pages/about.html",
-      "sizeBytes": 2402,
-      "blobSha": "d1e72efb4c71647986db9d647ad48a91f34a10bb"
-    },
-    {
-      "path": "ar/pages/contact.html",
-      "sizeBytes": 1774,
-      "blobSha": "a85fb17e3ee78ebc3b917f21fc3bf9afbe85c37e"
-    },
-    {
-      "path": "ar/pages/disclaimer.html",
-      "sizeBytes": 2090,
-      "blobSha": "b1ea4729817abc126429921fd201af3edd376903"
-    },
-    {
-      "path": "ar/pages/privacy-policy.html",
-      "sizeBytes": 2975,
-      "blobSha": "34fc434c46b88a3333dafe328c97f2ce86215fa0"
-    },
-    {
-      "path": "ar/pages/terms.html",
-      "sizeBytes": 1965,
-      "blobSha": "dd294d3464c7736e160d3c740bafeef265d735c9"
-    },
-    {
-      "path": "ar/recipes.html",
-      "sizeBytes": 4219,
-      "blobSha": "5f1775868e5ada0bb85989b13dae433b2b5a9316"
-    },
-    {
-      "path": "assets/css/article-images.css",
-      "sizeBytes": 2564,
-      "blobSha": "828647b0edb76ef014ff215ab3747f2b2f0cf701"
-    },
-    {
-      "path": "assets/css/clip-recipe-videos.css",
-      "sizeBytes": 1945,
-      "blobSha": "242a34229cbba15a392a7f5f56b3f0c71c086467"
-    },
-    {
-      "path": "assets/css/main.css",
-      "sizeBytes": 93811,
-      "blobSha": "94d1f4fc323252ed74f65419c43186a5bdb884ee"
-    },
-    {
-      "path": "assets/css/mobile-nav.css",
-      "sizeBytes": 408,
-      "blobSha": "1dc12670372200c443ee71122d6456fa72c3e3b7"
-    },
-    {
-      "path": "assets/css/seo-enhancements.css",
-      "sizeBytes": 974,
-      "blobSha": "16cabcfa62d05e2f58fcf77f6e9cc4c406184c4d"
-    },
-    {
-      "path": "assets/css/style.css",
-      "sizeBytes": 9625,
-      "blobSha": "6d055af83c529d706891651ff6e7536a411e45ef"
-    },
-    {
-      "path": "assets/images/README.md",
-      "sizeBytes": 680,
-      "blobSha": "b430bb507607903e926a478408ae5137c47c13c1"
-    },
-    {
-      "path": "assets/images/mrecipes-favicon.svg",
-      "sizeBytes": 735,
-      "blobSha": "c02dd1458e8398099ed10a43b43663475106171c"
-    },
-    {
-      "path": "assets/images/mrecipes-logo.svg",
-      "sizeBytes": 1139,
-      "blobSha": "cdeb5adf1a9bd59d0400c8ca914c7037e1078bdb"
-    },
-    {
-      "path": "assets/images/recipehub/ATTRIBUTION.md",
-      "sizeBytes": 3238,
-      "blobSha": "e4357ba3fda6031d8cfd090e6ca25690ee36d1a4"
-    },
-    {
-      "path": "assets/images/recipehub/avocado-toast.webp",
-      "sizeBytes": 28832,
-      "blobSha": "55f147daaea8226a2154f5d84ef76e46e8fb5376"
-    },
-    {
-      "path": "assets/images/recipehub/beef-vegetable-stir-fry.webp",
-      "sizeBytes": 34062,
-      "blobSha": "b3bc871843f53d2f68e5f19b99c97e592e605b30"
-    },
-    {
-      "path": "assets/images/recipehub/cauliflower-bake.webp",
-      "sizeBytes": 45162,
-      "blobSha": "78904fe530d1767f2e8f0d8bc5f5371a52bb12cb"
-    },
-    {
-      "path": "assets/images/recipehub/chicken-curry-rice.jpg",
-      "sizeBytes": 139657,
-      "blobSha": "41f1e0501af8bf3805dd5c6c33f08590a8db208f"
-    },
-    {
-      "path": "assets/images/recipehub/chicken-dinner-plate.webp",
-      "sizeBytes": 13444,
-      "blobSha": "745a14d37696e7180421469195ba7d47be88f486"
-    },
-    {
-      "path": "assets/images/recipehub/chicken-tomato-stew.webp",
-      "sizeBytes": 79660,
-      "blobSha": "913400b885394a6cd1c157a1cf7317c41ed7c8f8"
-    },
-    {
-      "path": "assets/images/recipehub/creamy-pasta.webp",
-      "sizeBytes": 23334,
-      "blobSha": "38c34312a417ec38150426424b4ca6afd2b82991"
-    },
-    {
-      "path": "assets/images/recipehub/pasta-spaghetti.webp",
-      "sizeBytes": 37538,
-      "blobSha": "3d4a7f992dd8bd00020eed871ad572daafc4bb83"
-    },
-    {
-      "path": "assets/images/recipehub/roasted-vegetable-salad.webp",
-      "sizeBytes": 56756,
-      "blobSha": "569d751e4ebade8dfc93d4ad24d872e36ac48cc8"
-    },
-    {
-      "path": "assets/images/recipehub/stuffed-peppers.webp",
-      "sizeBytes": 75488,
-      "blobSha": "939e743c001b4eef15648cfa647939b2972754fe"
-    },
-    {
-      "path": "assets/images/recipehub/tomato-pasta-soup.webp",
-      "sizeBytes": 38322,
-      "blobSha": "e18ecd34911914308d87a82c4fd6e1edf4b7add9"
-    },
-    {
-      "path": "assets/images/recipes/PHOTO-SOURCES.md",
-      "sizeBytes": 1466,
-      "blobSha": "00e63fe774e36fc060e3307d745d3d30ed39f068"
-    },
-    {
-      "path": "assets/images/recipes/README.md",
-      "sizeBytes": 234,
-      "blobSha": "375ed24af1e89d7e96c3cf488590d8c8e3ea8876"
-    },
-    {
-      "path": "assets/images/recipes/avocado-toast.webp",
-      "sizeBytes": 129110,
-      "blobSha": "420e907a5b993d10fdad028f13f832f27c0dfe7b"
-    },
-    {
-      "path": "assets/images/recipes/beef-vegetable-stir-fry.webp",
-      "sizeBytes": 71824,
-      "blobSha": "7b9ab9d1f2aa40b9d3754e113e3b615fbfa3db88"
-    },
-    {
-      "path": "assets/images/recipes/blueberry-muffins.webp",
-      "sizeBytes": 89752,
-      "blobSha": "5605c244683ebc6d55cc110855015a451e177f55"
-    },
-    {
-      "path": "assets/images/recipes/cauliflower-cheese-bake.webp",
-      "sizeBytes": 95742,
-      "blobSha": "90a54a6e799049550540069404713bff09e0764e"
-    },
-    {
-      "path": "assets/images/recipes/chicken-broccoli-mash.webp",
-      "sizeBytes": 130012,
-      "blobSha": "e030e100d2bedd34c457df02396400df3f114ced"
-    },
-    {
-      "path": "assets/images/recipes/chicken-curry-rice.webp",
-      "sizeBytes": 43682,
-      "blobSha": "c4647dcbe605f29dcc08503bfa5bb267aa113ac4"
-    },
-    {
-      "path": "assets/images/recipes/chicken-fried-rice.webp",
-      "sizeBytes": 99604,
-      "blobSha": "dd109fafef0a7ab58265e0e1477f6a4814905120"
-    },
-    {
-      "path": "assets/images/recipes/chicken-tomato-stew.webp",
-      "sizeBytes": 123726,
-      "blobSha": "e2b3d65a2c0506f1d57d3410769652360d8c023b"
-    },
-    {
-      "path": "assets/images/recipes/chocolate-chip-cookies.webp",
-      "sizeBytes": 69734,
-      "blobSha": "eb11563abe45327b99304cfb9fb62b32f7fd4df9"
-    },
-    {
-      "path": "assets/images/recipes/classic-pancakes.webp",
-      "sizeBytes": 125230,
-      "blobSha": "3f63f3554ecddf97dd0ce8a79e0362473d705bc6"
-    },
-    {
-      "path": "assets/images/recipes/creamy-garlic-chicken.webp",
-      "sizeBytes": 45668,
-      "blobSha": "10ab93db80a13d0ee366435f7bb4be16c7be99c7"
-    },
-    {
-      "path": "assets/images/recipes/creamy-garlic-parmesan-chicken.webp",
-      "sizeBytes": 81718,
-      "blobSha": "4ab11860b0914743b5161cee2b2db069f62f4d4e"
-    },
-    {
-      "path": "assets/images/recipes/creamy-pasta.webp",
-      "sizeBytes": 65704,
-      "blobSha": "6921d9f52016994611391497368d5469562f36c2"
-    },
-    {
-      "path": "assets/images/recipes/creamy-tomato-tortellini-soup.webp",
-      "sizeBytes": 60970,
-      "blobSha": "3ffc0d3b83de8b3a931e65b14508a1dde91f5b29"
-    },
-    {
-      "path": "assets/images/recipes/crispy-baked-chicken-thighs.webp",
-      "sizeBytes": 101118,
-      "blobSha": "064c379a10e241854ec3a7c79e971949b0e84fdf"
-    },
-    {
-      "path": "assets/images/recipes/crispy-oven-potato-wedges.webp",
-      "sizeBytes": 51786,
-      "blobSha": "62bec8ab73fc206827ed932eba540cd9cd08a02a"
-    },
-    {
-      "path": "assets/images/recipes/easy-chickpea-curry.webp",
-      "sizeBytes": 74258,
-      "blobSha": "1350ecba03e79b232086557d42e18c1f763e848b"
-    },
-    {
-      "path": "assets/images/recipes/easy-fudgy-brownies.webp",
-      "sizeBytes": 119266,
-      "blobSha": "252267ea32b56772bce8b98d3ee039d2d7cbe200"
-    },
-    {
-      "path": "assets/images/recipes/easy-shakshuka.webp",
-      "sizeBytes": 92492,
-      "blobSha": "34237e960cd7fad2c178492b9b179bc3801d8cec"
-    },
-    {
-      "path": "assets/images/recipes/fresh-greek-salad.webp",
-      "sizeBytes": 119080,
-      "blobSha": "c32679d9efa4826e661727e2d900a803dfb9933a"
-    },
-    {
-      "path": "assets/images/recipes/garlic-butter-pasta.webp",
-      "sizeBytes": 127792,
-      "blobSha": "ee6445f37d701b1ab58e525e641a9726924dcea3"
-    },
-    {
-      "path": "assets/images/recipes/ground-beef-tacos.webp",
-      "sizeBytes": 126550,
-      "blobSha": "103d80a3b3dcc1f89ddab9ab78e2838369131c7e"
-    },
-    {
-      "path": "assets/images/recipes/homemade-margherita-pizza.webp",
-      "sizeBytes": 109438,
-      "blobSha": "22a1d54f5a3a7a58236401cf3fb04d870d438918"
-    },
-    {
-      "path": "assets/images/recipes/juicy-baked-chicken-breast.webp",
-      "sizeBytes": 130012,
-      "blobSha": "e030e100d2bedd34c457df02396400df3f114ced"
-    },
-    {
-      "path": "assets/images/recipes/lemon-garlic-shrimp-pasta.webp",
-      "sizeBytes": 106470,
-      "blobSha": "5b5ba74c6548c11ae84cd5c798698ba0efb3066b"
-    },
-    {
-      "path": "assets/images/recipes/lemon-herb-lentil-salad.webp",
-      "sizeBytes": 28030,
-      "blobSha": "9f652bd8e8520342a2908bf293a77e44c45525f6"
-    },
-    {
-      "path": "assets/images/recipes/marry-me-chicken.webp",
-      "sizeBytes": 98686,
-      "blobSha": "51745c033257477b03eaf327447a32a144a77abe"
-    },
-    {
-      "path": "assets/images/recipes/marry-me-chickpeas.svg",
-      "sizeBytes": 2993,
-      "blobSha": "8f9443c0cfdd4539ece172f9bade11486dc9386d"
-    },
-    {
-      "path": "assets/images/recipes/mediterranean-pasta.webp",
-      "sizeBytes": 127068,
-      "blobSha": "126c9015ea8b3af318fcf13fb54643b0e7bcb858"
-    },
-    {
-      "path": "assets/images/recipes/moist-banana-bread.webp",
-      "sizeBytes": 50964,
-      "blobSha": "807f38405640c94bca31905320e1746012a985b5"
-    },
-    {
-      "path": "assets/images/recipes/no-bake-chocolate-oat-bars.webp",
-      "sizeBytes": 95922,
-      "blobSha": "96fb601fc0e4483ec7a7bf7cc8871f57ccf038e7"
-    },
-    {
-      "path": "assets/images/recipes/one-pot-chicken-orzo.webp",
-      "sizeBytes": 4340300,
-      "blobSha": "eb15f718111f6c1c2b2c03c67001a5286943d40f"
-    },
-    {
-      "path": "assets/images/recipes/overnight-oats.webp",
-      "sizeBytes": 2957148,
-      "blobSha": "7e2d568b13984c553202f48a3a1150ce06b545b6"
-    },
-    {
-      "path": "assets/images/recipes/roasted-chickpea-bowl.webp",
-      "sizeBytes": 99792,
-      "blobSha": "0b0bf7720e8ebcdef60dc1216c02f3208f927cf5"
-    },
-    {
-      "path": "assets/images/recipes/roasted-vegetable-salad.webp",
-      "sizeBytes": 77834,
-      "blobSha": "b0f96337d5911a57c602fa9d5cc34932cf5f3eb2"
-    },
-    {
-      "path": "assets/images/recipes/scrambled-eggs-on-toast.webp",
-      "sizeBytes": 83768,
-      "blobSha": "2d409edffb40bb8b85f0189cfa249480fc7c55c1"
-    },
-    {
-      "path": "assets/images/recipes/spaghetti-pasta.webp",
-      "sizeBytes": 51402,
-      "blobSha": "79f653dd7850444e5a769ca6615e2f875d4ee82a"
-    },
-    {
-      "path": "assets/images/recipes/stuffed-bell-peppers.webp",
-      "sizeBytes": 120638,
-      "blobSha": "c82836e295b7d85ffb794740be6e941a637c429b"
-    },
-    {
-      "path": "assets/images/recipes/tomato-pasta-soup.webp",
-      "sizeBytes": 75624,
-      "blobSha": "d02b41a4c4d98cd16b3c78c2b02b25bacc148f1e"
-    },
-    {
-      "path": "assets/js/adsense.js",
-      "sizeBytes": 352,
-      "blobSha": "0a473bef320cfd6a84773ce2020952b9e3231336"
-    },
-    {
-      "path": "assets/js/ar-recipes.js",
-      "sizeBytes": 39844,
-      "blobSha": "adca975a775399d8139c4a9caf8ab6c240ebdb45"
-    },
-    {
-      "path": "assets/js/article-images.js",
-      "sizeBytes": 13699,
-      "blobSha": "b419c7055c4bd085fa102723c95c879b92040416"
-    },
-    {
-      "path": "assets/js/clip-recipe-videos.js",
-      "sizeBytes": 10702,
-      "blobSha": "77305e35ad523d6908e4deeabd06d7f7d3a91691"
-    },
-    {
-      "path": "assets/js/components/footer.js",
-      "sizeBytes": 15913,
-      "blobSha": "d9c921c96771d8cffd5bbd6216431e809564cde1"
-    },
-    {
-      "path": "assets/js/components/header.js",
-      "sizeBytes": 29165,
-      "blobSha": "a80c528f15d147bf638ef0df38c8369e9f5f9db2"
-    },
-    {
-      "path": "assets/js/footer.js",
-      "sizeBytes": 473,
-      "blobSha": "9d903aba6c7abdb35420d97521b57222a41eeb47"
-    },
-    {
-      "path": "assets/js/header.js",
-      "sizeBytes": 731,
-      "blobSha": "a7d8d4461f20acdfbec590fe17593d16a4abc56a"
-    },
-    {
-      "path": "assets/js/home-slider.js",
-      "sizeBytes": 3776,
-      "blobSha": "9e221fa222ff4811bc6fbfd4d06e8791cbcc1956"
-    },
-    {
-      "path": "assets/js/localized-home.js",
-      "sizeBytes": 10224,
-      "blobSha": "1daf6c40648b89dfc1b44a3dc10abaa2bde483b8"
-    },
-    {
-      "path": "assets/js/main.js",
-      "sizeBytes": 29042,
-      "blobSha": "be7e1ad80d612411937551e5b0ffb3084895e2af"
-    },
-    {
-      "path": "assets/js/recipe-enhancements.js",
-      "sizeBytes": 12142,
-      "blobSha": "83411f57a8e792518f4b09953836ddf98f7b41f1"
-    },
-    {
-      "path": "docs/ASTRO_HUGO_MIGRATION_PLAN.md",
-      "sizeBytes": 10306,
-      "blobSha": "b4353ed4a7e3f9afe07745088f4983276b5c1d0d"
-    },
-    {
-      "path": "docs/PROJECT_ARCHITECTURE.md",
-      "sizeBytes": 7002,
-      "blobSha": "fb5ee0f30a9cf198fd709b476279094351dd6616"
-    },
-    {
-      "path": "docs/SEO_ROADMAP.md",
-      "sizeBytes": 6418,
-      "blobSha": "3bfe6d745e04c420515d60670ca9fbdef9d6f3bb"
-    },
-    {
-      "path": "docs/i18n-full-content-audit.md",
-      "sizeBytes": 21948,
-      "blobSha": "a745f31b38742f6451e3193fc3d8e895ede99b65"
-    },
-    {
-      "path": "docs/off-page-seo-outreach.md",
-      "sizeBytes": 4173,
-      "blobSha": "f5d614d341f99634cbe286d1007f2790793e929b"
-    },
-    {
-      "path": "docs/recipe-featured-image-manifest.md",
-      "sizeBytes": 35102,
-      "blobSha": "2d93d1958ff3c8e11af946a51ea9c0ec7ac0a072"
-    },
-    {
-      "path": "es/article/apple-cinnamon-crumble-bars.html",
-      "sizeBytes": 10294,
-      "blobSha": "30853fbd4373fabefb7e4eef0046c3d3acac0397"
-    },
-    {
-      "path": "es/article/avocado-toast.html",
-      "sizeBytes": 8661,
-      "blobSha": "c3c2a03586ece7e25766d1652b0f2b6679bd10bb"
-    },
-    {
-      "path": "es/article/beef-vegetable-stir-fry.html",
-      "sizeBytes": 8844,
-      "blobSha": "8b5f5febc1ac9aa16488b820d2c928c8bf05fd35"
-    },
-    {
-      "path": "es/article/blueberry-muffins.html",
-      "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
-    },
-    {
-      "path": "es/article/cauliflower-cheese-bake.html",
-      "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
-    },
-    {
-      "path": "es/article/chicken-broccoli-mash.html",
-      "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
-    },
-    {
-      "path": "es/article/chicken-curry-rice.html",
-      "sizeBytes": 8868,
-      "blobSha": "c9051da5a198ad11be52ed9dc93c8f2b9f00e9e6"
-    },
-    {
-      "path": "es/article/chicken-fried-rice.html",
-      "sizeBytes": 16557,
-      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
-    },
-    {
-      "path": "es/article/chicken-tomato-stew.html",
-      "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
-    },
-    {
-      "path": "es/article/chocolate-chip-cookies.html",
-      "sizeBytes": 4721,
-      "blobSha": "2ab77826b889b068300b5211b9ae2ee35bbe45e2"
-    },
-    {
-      "path": "es/article/classic-pancakes.html",
-      "sizeBytes": 4480,
-      "blobSha": "a80711b32b1ea7554f511712c1488b8c70075e76"
-    },
-    {
-      "path": "es/article/coconut-lime-rice-bowl.html",
-      "sizeBytes": 5920,
-      "blobSha": "1ece1866dbc017e7c33924c17eccbc7fdcbf5e8f"
-    },
-    {
-      "path": "es/article/creamy-garlic-chicken.html",
-      "sizeBytes": 4816,
-      "blobSha": "33bc5f527614991c5054a6348f037d4ace3129b0"
-    },
-    {
-      "path": "es/article/creamy-garlic-parmesan-chicken.html",
-      "sizeBytes": 5087,
-      "blobSha": "f8dc679f3353692186bc5f84d22260af8ae2f223"
-    },
-    {
-      "path": "es/article/creamy-pasta.html",
-      "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
-    },
-    {
-      "path": "es/article/creamy-tomato-tortellini-soup.html",
-      "sizeBytes": 16339,
-      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
-    },
-    {
-      "path": "es/article/crispy-baked-chicken-thighs.html",
-      "sizeBytes": 16378,
-      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
-    },
-    {
-      "path": "es/article/crispy-oven-potato-wedges.html",
-      "sizeBytes": 8263,
-      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
-    },
-    {
-      "path": "es/article/easy-chickpea-curry.html",
-      "sizeBytes": 8903,
-      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
-    },
-    {
-      "path": "es/article/easy-fudgy-brownies.html",
-      "sizeBytes": 8744,
-      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
-    },
-    {
-      "path": "es/article/easy-shakshuka.html",
-      "sizeBytes": 16079,
-      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
-    },
-    {
-      "path": "es/article/fresh-greek-salad.html",
-      "sizeBytes": 6245,
-      "blobSha": "de2a78cc5ac23df84dd9658f77b3ba60c15cd6e8"
-    },
-    {
-      "path": "es/article/garlic-butter-pasta.html",
-      "sizeBytes": 10222,
-      "blobSha": "c43997ec3d008529c9fb952782132a1e6e85bf56"
-    },
-    {
-      "path": "es/article/ground-beef-tacos.html",
-      "sizeBytes": 16279,
-      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
-    },
-    {
-      "path": "es/article/homemade-margherita-pizza.html",
-      "sizeBytes": 6328,
-      "blobSha": "51766b07540d7ebddd2fdcb0b1d9e426c894e8b9"
-    },
-    {
-      "path": "es/article/honey-mustard-roasted-carrots.html",
-      "sizeBytes": 5779,
-      "blobSha": "53a4c43a47f4d299b4916e516358c826776453da"
-    },
-    {
-      "path": "es/article/juicy-baked-chicken-breast.html",
-      "sizeBytes": 8524,
-      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57"
-    },
-    {
-      "path": "es/article/lemon-garlic-shrimp-pasta.html",
-      "sizeBytes": 16457,
-      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
-    },
-    {
-      "path": "es/article/lemon-herb-lentil-salad.html",
-      "sizeBytes": 8705,
-      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
-    },
-    {
-      "path": "es/article/lemon-ricotta-gnocchi.html",
-      "sizeBytes": 6215,
-      "blobSha": "b2bc45bcb7365d8911bc278f05eaa95128e3de27"
-    },
-    {
-      "path": "es/article/marry-me-chicken.html",
-      "sizeBytes": 17057,
-      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
-    },
-    {
-      "path": "es/article/mediterranean-pasta.html",
-      "sizeBytes": 6509,
-      "blobSha": "cffe996916108893d3142906f5860028ceacbef3"
-    },
-    {
-      "path": "es/article/miso-glazed-salmon.html",
-      "sizeBytes": 6186,
-      "blobSha": "08b12a8ec71dd30cef2d4c8088c323a69b32b123"
-    },
-    {
-      "path": "es/article/moist-banana-bread.html",
-      "sizeBytes": 16361,
-      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
-    },
-    {
-      "path": "es/article/mushroom-barley-soup.html",
-      "sizeBytes": 6171,
-      "blobSha": "46406420dd49e2b9cba773bd0de56ce2d48b51a5"
-    },
-    {
-      "path": "es/article/no-bake-chocolate-oat-bars.html",
-      "sizeBytes": 8097,
-      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
-    },
-    {
-      "path": "es/article/one-pot-chicken-orzo.html",
-      "sizeBytes": 17248,
-      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
-    },
-    {
-      "path": "es/article/overnight-oats.html",
-      "sizeBytes": 8937,
-      "blobSha": "ff26786f56aae215e7a579a1ef1155932f1eef9c"
-    },
-    {
-      "path": "es/article/pear-walnut-oatmeal.html",
-      "sizeBytes": 5488,
-      "blobSha": "2cdf6f9f7c68272237c409f2ac18147093925e92"
-    },
-    {
-      "path": "es/article/roasted-chickpea-bowl.html",
-      "sizeBytes": 8650,
-      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
-    },
-    {
-      "path": "es/article/roasted-red-pepper-hummus.html",
-      "sizeBytes": 6018,
-      "blobSha": "5593da2707184c5d9cfa481372c85dd24f123ef0"
-    },
-    {
-      "path": "es/article/roasted-vegetable-salad.html",
-      "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
-    },
-    {
-      "path": "es/article/scrambled-eggs-on-toast.html",
-      "sizeBytes": 8415,
-      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
-    },
-    {
-      "path": "es/article/sesame-tofu-lettuce-wraps.html",
-      "sizeBytes": 6082,
-      "blobSha": "7ecc215d6b5f5b4d15d988dc4359bd62fc9ec315"
-    },
-    {
-      "path": "es/article/spaghetti-pasta.html",
-      "sizeBytes": 7349,
-      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
-    },
-    {
-      "path": "es/article/stuffed-bell-peppers.html",
-      "sizeBytes": 7370,
-      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
-    },
-    {
-      "path": "es/article/tomato-pasta-soup.html",
-      "sizeBytes": 7103,
-      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3"
-    },
-    {
-      "path": "es/article/turkey-spinach-meatballs.html",
-      "sizeBytes": 5884,
-      "blobSha": "1eec4d82f2e15dbeca0c6357c2c903ec95e8f85a"
-    },
-    {
-      "path": "es/index.html",
-      "sizeBytes": 3272,
-      "blobSha": "f5fc62072c5e3b761d6b5db601193d9cf04d3225"
-    },
-    {
-      "path": "es/pages/about.html",
-      "sizeBytes": 2484,
-      "blobSha": "b163c529f7cea24ae24e94da98168404038a0e2a"
-    },
-    {
-      "path": "es/pages/contact.html",
-      "sizeBytes": 2979,
-      "blobSha": "6d5ba8ad9c3e8f872cdbf8a5275567ec11a7ebd7"
-    },
-    {
-      "path": "es/pages/disclaimer.html",
-      "sizeBytes": 2246,
-      "blobSha": "97a1db25b5c00606434c5f8d4e367cf9dbdc646f"
-    },
-    {
-      "path": "es/pages/privacy-policy.html",
-      "sizeBytes": 3319,
-      "blobSha": "22c83437fa77a0ab9bb267ed9616380fe1583e47"
-    },
-    {
-      "path": "es/pages/terms.html",
-      "sizeBytes": 2514,
-      "blobSha": "26d7277ed6930e90d27e859fb79cf62c0ca6ac57"
-    },
-    {
-      "path": "es/recipes.html",
-      "sizeBytes": 3654,
-      "blobSha": "26f225adab26a207a811f1b7929e9369552d4e4b"
-    },
-    {
-      "path": "fr/article/apple-cinnamon-crumble-bars.html",
-      "sizeBytes": 10768,
-      "blobSha": "243fcd8b8e88ced180b18baa03316d35e268a0a5"
-    },
-    {
-      "path": "fr/article/avocado-toast.html",
-      "sizeBytes": 9164,
-      "blobSha": "ab44d75889c83fcb395f174e2e777a59ac7ae166"
-    },
-    {
-      "path": "fr/article/beef-vegetable-stir-fry.html",
-      "sizeBytes": 9290,
-      "blobSha": "edc1bb02b1ce8fd128d26cb0bcd1878932521151"
-    },
-    {
-      "path": "fr/article/blueberry-muffins.html",
-      "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
-    },
-    {
-      "path": "fr/article/cauliflower-cheese-bake.html",
-      "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
-    },
-    {
-      "path": "fr/article/chicken-broccoli-mash.html",
-      "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
-    },
-    {
-      "path": "fr/article/chicken-curry-rice.html",
-      "sizeBytes": 9163,
-      "blobSha": "d9513827bd1b0a209e75e619d100310b3f7b38a6"
-    },
-    {
-      "path": "fr/article/chicken-fried-rice.html",
-      "sizeBytes": 16557,
-      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
-    },
-    {
-      "path": "fr/article/chicken-tomato-stew.html",
-      "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
-    },
-    {
-      "path": "fr/article/chocolate-chip-cookies.html",
-      "sizeBytes": 4873,
-      "blobSha": "cfc946add2a035260314f1a82f017e5e407ad32d"
-    },
-    {
-      "path": "fr/article/classic-pancakes.html",
-      "sizeBytes": 4607,
-      "blobSha": "4a8e6385f6cd9acef5ea4b2275eea5e579bfb654"
-    },
-    {
-      "path": "fr/article/coconut-lime-rice-bowl.html",
-      "sizeBytes": 6278,
-      "blobSha": "2b038e148b94e7efef3144e877ad0c51a1ad3198"
-    },
-    {
-      "path": "fr/article/creamy-garlic-chicken.html",
-      "sizeBytes": 5099,
-      "blobSha": "9ef69c7f5a6b4a17d15f7444cf6c05c3a35c792d"
-    },
-    {
-      "path": "fr/article/creamy-garlic-parmesan-chicken.html",
-      "sizeBytes": 6279,
-      "blobSha": "f4fc9f5f6e10b863b9f4d9c0a1c326eb1a84e57a"
-    },
-    {
-      "path": "fr/article/creamy-pasta.html",
-      "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
-    },
-    {
-      "path": "fr/article/creamy-tomato-tortellini-soup.html",
-      "sizeBytes": 16339,
-      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
-    },
-    {
-      "path": "fr/article/crispy-baked-chicken-thighs.html",
-      "sizeBytes": 16378,
-      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
-    },
-    {
-      "path": "fr/article/crispy-oven-potato-wedges.html",
-      "sizeBytes": 8263,
-      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
-    },
-    {
-      "path": "fr/article/easy-chickpea-curry.html",
-      "sizeBytes": 8903,
-      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
-    },
-    {
-      "path": "fr/article/easy-fudgy-brownies.html",
-      "sizeBytes": 8744,
-      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
-    },
-    {
-      "path": "fr/article/easy-shakshuka.html",
-      "sizeBytes": 16079,
-      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
-    },
-    {
-      "path": "fr/article/fresh-greek-salad.html",
-      "sizeBytes": 6402,
-      "blobSha": "11b9ec63ccf0ee561588e24cecca4c2181cd2a35"
-    },
-    {
-      "path": "fr/article/garlic-butter-pasta.html",
-      "sizeBytes": 10744,
-      "blobSha": "818fd8282ec93a68507b9d6e36dd6be04c4552f2"
-    },
-    {
-      "path": "fr/article/ground-beef-tacos.html",
-      "sizeBytes": 16279,
-      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
-    },
-    {
-      "path": "fr/article/homemade-margherita-pizza.html",
-      "sizeBytes": 6539,
-      "blobSha": "2c1d23c1b58b9061f01f59d17a1d4aebe9930219"
-    },
-    {
-      "path": "fr/article/honey-mustard-roasted-carrots.html",
-      "sizeBytes": 6190,
-      "blobSha": "08d36759e417e08a5d4c9d67c978d8fcbc5f2cce"
-    },
-    {
-      "path": "fr/article/juicy-baked-chicken-breast.html",
-      "sizeBytes": 8524,
-      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57"
-    },
-    {
-      "path": "fr/article/lemon-garlic-shrimp-pasta.html",
-      "sizeBytes": 16457,
-      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
-    },
-    {
-      "path": "fr/article/lemon-herb-lentil-salad.html",
-      "sizeBytes": 8705,
-      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
-    },
-    {
-      "path": "fr/article/lemon-ricotta-gnocchi.html",
-      "sizeBytes": 6405,
-      "blobSha": "7c828e20c05249580bb09e2c8db59e9bde04c891"
-    },
-    {
-      "path": "fr/article/marry-me-chicken.html",
-      "sizeBytes": 17057,
-      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
-    },
-    {
-      "path": "fr/article/mediterranean-pasta.html",
-      "sizeBytes": 6730,
-      "blobSha": "17914b3ac759b57c6d7439bcc5a6232a3c4f8cd8"
-    },
-    {
-      "path": "fr/article/miso-glazed-salmon.html",
-      "sizeBytes": 6430,
-      "blobSha": "35477ee53cce16f57035d712a23340fa68596744"
-    },
-    {
-      "path": "fr/article/moist-banana-bread.html",
-      "sizeBytes": 16361,
-      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
-    },
-    {
-      "path": "fr/article/mushroom-barley-soup.html",
-      "sizeBytes": 6222,
-      "blobSha": "3d17c601b8b7a72f8d59d64fb0d5f3d7035faf7e"
-    },
-    {
-      "path": "fr/article/no-bake-chocolate-oat-bars.html",
-      "sizeBytes": 8097,
-      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
-    },
-    {
-      "path": "fr/article/one-pot-chicken-orzo.html",
-      "sizeBytes": 17248,
-      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
-    },
-    {
-      "path": "fr/article/overnight-oats.html",
-      "sizeBytes": 9488,
-      "blobSha": "44bd749ccc50851bb00d48b8aee5f106750433db"
-    },
-    {
-      "path": "fr/article/pear-walnut-oatmeal.html",
-      "sizeBytes": 5895,
-      "blobSha": "2f8c89ee182317defdfcb8a5ff228207e6c8b531"
-    },
-    {
-      "path": "fr/article/roasted-chickpea-bowl.html",
-      "sizeBytes": 8650,
-      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
-    },
-    {
-      "path": "fr/article/roasted-red-pepper-hummus.html",
-      "sizeBytes": 6060,
-      "blobSha": "f1297afc9d181502250e5d797ea1041e9d5b1f18"
-    },
-    {
-      "path": "fr/article/roasted-vegetable-salad.html",
-      "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
-    },
-    {
-      "path": "fr/article/scrambled-eggs-on-toast.html",
-      "sizeBytes": 8415,
-      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
-    },
-    {
-      "path": "fr/article/sesame-tofu-lettuce-wraps.html",
-      "sizeBytes": 6205,
-      "blobSha": "428ab4d06774f78f29c3a9455aad42648922e413"
-    },
-    {
-      "path": "fr/article/spaghetti-pasta.html",
-      "sizeBytes": 7349,
-      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
-    },
-    {
-      "path": "fr/article/stuffed-bell-peppers.html",
-      "sizeBytes": 7370,
-      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
-    },
-    {
-      "path": "fr/article/tomato-pasta-soup.html",
-      "sizeBytes": 7103,
-      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3"
-    },
-    {
-      "path": "fr/article/turkey-spinach-meatballs.html",
-      "sizeBytes": 6024,
-      "blobSha": "11e79626242b917552e8816a9851a086ca37ecef"
-    },
-    {
-      "path": "fr/index.html",
-      "sizeBytes": 3466,
-      "blobSha": "8567d73c547c9c29b1c4925173bed9e4eadc50a8"
-    },
-    {
-      "path": "fr/pages/about.html",
-      "sizeBytes": 2581,
-      "blobSha": "e01dceb79718b140f978b604e8a9f21621bf1975"
-    },
-    {
-      "path": "fr/pages/contact.html",
-      "sizeBytes": 3006,
-      "blobSha": "0ebd65aeb6dfaa01bf5814919ab6d6b799d10b41"
-    },
-    {
-      "path": "fr/pages/disclaimer.html",
-      "sizeBytes": 2296,
-      "blobSha": "53e57d1cf965abed6a7f35115cb20741b503961d"
-    },
-    {
-      "path": "fr/pages/privacy-policy.html",
-      "sizeBytes": 3450,
-      "blobSha": "7ecf670d0bd661e1b4c616f18f21d143e9416690"
-    },
-    {
-      "path": "fr/pages/terms.html",
-      "sizeBytes": 2591,
-      "blobSha": "1930436adef82d564e3bbe513e5608262a8539ee"
-    },
-    {
-      "path": "fr/recipes.html",
-      "sizeBytes": 3786,
-      "blobSha": "3880147f7e89d3da0f43a33c519af32c6493f3f4"
-    },
-    {
-      "path": "googledd5a51d8de510678.html",
-      "sizeBytes": 53,
-      "blobSha": "27aa7b260fc66f172edbb377fd17d33db3f76942"
-    },
-    {
-      "path": "i18n/config.json",
-      "sizeBytes": 1294,
-      "blobSha": "a167fedf20788ce91243ed5d8972021664d4fee5"
-    },
-    {
-      "path": "i18n/locales/ar.json",
-      "sizeBytes": 4590,
-      "blobSha": "9b480c83cca5a4373b4997fbb8b169687f373c86"
-    },
-    {
-      "path": "i18n/locales/en.json",
-      "sizeBytes": 3436,
-      "blobSha": "c2c4970e662eba7d18d00c7b70e4d6cde0426ad7"
-    },
-    {
-      "path": "i18n/locales/es.json",
-      "sizeBytes": 3725,
-      "blobSha": "38493e548e2bb687d0d66a1b2460c66531399dc0"
-    },
-    {
-      "path": "i18n/locales/fr.json",
-      "sizeBytes": 3892,
-      "blobSha": "d36e19d4002cf871aff1232fa5e69a7efa92e884"
-    },
-    {
-      "path": "i18n/locales/ru.json",
-      "sizeBytes": 5140,
-      "blobSha": "5ce8cd34461611a0839cd79bc061bc883cac5c4a"
-    },
-    {
-      "path": "index.html",
-      "sizeBytes": 33703,
-      "blobSha": "ad9e7e98cfcd425a0ffcb66e68773049c2217feb"
-    },
-    {
-      "path": "pages/about.html",
-      "sizeBytes": 1776,
-      "blobSha": "148dadd348b9834997626330c3e60a279e339b50"
-    },
-    {
-      "path": "pages/contact.html",
-      "sizeBytes": 3156,
-      "blobSha": "696f193d59672b3e4e82f1287cfc940dd1d80273"
-    },
-    {
-      "path": "pages/disclaimer.html",
-      "sizeBytes": 1859,
-      "blobSha": "8b252ece4f6be4666ed569b5e79ab8efc4120f1e"
-    },
-    {
-      "path": "pages/privacy-policy.html",
-      "sizeBytes": 2942,
-      "blobSha": "de5830035e8504b59b0013c2c48b46db64bae050"
-    },
-    {
-      "path": "pages/terms.html",
-      "sizeBytes": 2114,
-      "blobSha": "04b2613fba95c094da3c6910045ed5599e243bf7"
-    },
-    {
-      "path": "recipes.html",
-      "sizeBytes": 35519,
-      "blobSha": "3fe9b07f93b0ec129a309a1ee752dbedc90232a5"
-    },
-    {
-      "path": "recipes/apple-cinnamon-crumble-bars.html",
-      "sizeBytes": 9128,
-      "blobSha": "4c61ee90abc0d5255d158e3c21ab2372ab1f5d58"
-    },
-    {
-      "path": "recipes/avocado-toast.html",
-      "sizeBytes": 6963,
-      "blobSha": "41d1f013724d0db8ed1ef97db5e9e75c59498d4e"
-    },
-    {
-      "path": "recipes/beef-vegetable-stir-fry.html",
-      "sizeBytes": 7790,
-      "blobSha": "4a2b0b255f17c98e02d3fa72e9a062d5b7f0be95"
-    },
-    {
-      "path": "recipes/blueberry-muffins.html",
-      "sizeBytes": 16555,
-      "blobSha": "2c7342095b6a1bf38663320943301760a9e70b7c"
-    },
-    {
-      "path": "recipes/cauliflower-cheese-bake.html",
-      "sizeBytes": 7540,
-      "blobSha": "0e8e0d70030ae86aa0c313165bc0b1d6956a030a"
-    },
-    {
-      "path": "recipes/chicken-broccoli-mash.html",
-      "sizeBytes": 7723,
-      "blobSha": "e472a912908ca518a007946f62be0809509bcbe7"
-    },
-    {
-      "path": "recipes/chicken-curry-rice.html",
-      "sizeBytes": 7959,
-      "blobSha": "bf2cdf46698610f4b3a18cbf185b2996131bded0"
-    },
-    {
-      "path": "recipes/chicken-fried-rice.html",
-      "sizeBytes": 16938,
-      "blobSha": "414c6f001b43332ebd8bc0c2e3186382caf1475f"
-    },
-    {
-      "path": "recipes/chicken-tomato-stew.html",
-      "sizeBytes": 7533,
-      "blobSha": "279dfdf9a56612d7d34955ca6de3583861267d3c"
-    },
-    {
-      "path": "recipes/chocolate-chip-cookies.html",
-      "sizeBytes": 5292,
-      "blobSha": "2f3d8fddc9815243454400b8b942ff75fe1d7390"
-    },
-    {
-      "path": "recipes/classic-pancakes.html",
-      "sizeBytes": 4900,
-      "blobSha": "d1bb97b641f24487d824f85a34b5e1a293645241"
-    },
-    {
-      "path": "recipes/coconut-lime-rice-bowl.html",
-      "sizeBytes": 8989,
-      "blobSha": "4f072c09264f6d25204a71575a42a3f79b61bdc3"
-    },
-    {
-      "path": "recipes/creamy-garlic-chicken.html",
-      "sizeBytes": 5599,
-      "blobSha": "c61b1cacf969cb8ad686622cd8ceebbdd8df9763"
-    },
-    {
-      "path": "recipes/creamy-garlic-parmesan-chicken.html",
-      "sizeBytes": 6673,
-      "blobSha": "aed4d53da9110004f9537d64c5454aa48fe080a3"
-    },
-    {
-      "path": "recipes/creamy-pasta.html",
-      "sizeBytes": 7313,
-      "blobSha": "53c23feae6a0fc796f8ce2711595c13aebac4f08"
-    },
-    {
-      "path": "recipes/creamy-tomato-tortellini-soup.html",
-      "sizeBytes": 16688,
-      "blobSha": "71d4b5dca97c39fd3ccf1a574843b520849395b3"
-    },
-    {
-      "path": "recipes/crispy-baked-chicken-thighs.html",
-      "sizeBytes": 16721,
-      "blobSha": "15bf9f8562747391b5f9769d79d2625973d80e29"
-    },
-    {
-      "path": "recipes/crispy-oven-potato-wedges.html",
-      "sizeBytes": 8600,
-      "blobSha": "6f6d2b7a4ae64a7e89a852fee1800f497bd0d9cf"
-    },
-    {
-      "path": "recipes/easy-chickpea-curry.html",
-      "sizeBytes": 9287,
-      "blobSha": "53e202c3ba93283309b1cc36ba3e682dbe5c09ba"
-    },
-    {
-      "path": "recipes/easy-fudgy-brownies.html",
-      "sizeBytes": 9063,
-      "blobSha": "a64848dc08723fb2b268f3eb08df37e69500d709"
-    },
-    {
-      "path": "recipes/easy-shakshuka.html",
-      "sizeBytes": 16448,
-      "blobSha": "ed8edd17d162cb92f6c400446e6a22126564384b"
-    },
-    {
-      "path": "recipes/fresh-greek-salad.html",
-      "sizeBytes": 5810,
-      "blobSha": "eca6ba8516535758f1cff65d0139f07cf9e68e0d"
-    },
-    {
-      "path": "recipes/garlic-butter-pasta.html",
-      "sizeBytes": 8944,
-      "blobSha": "96280465765a900740bdf0dfc61b879b2b20f8b6"
-    },
-    {
-      "path": "recipes/ground-beef-tacos.html",
-      "sizeBytes": 16657,
-      "blobSha": "f4d2958cf4f2d1ea5e3d6f81a5bca9b3e5d82928"
-    },
-    {
-      "path": "recipes/homemade-margherita-pizza.html",
-      "sizeBytes": 5993,
-      "blobSha": "0e3f5f88792cbedba4ebf62f609c919ae7ce50d5"
-    },
-    {
-      "path": "recipes/honey-mustard-roasted-carrots.html",
-      "sizeBytes": 8862,
-      "blobSha": "7d9c2f57dd2997fa2350634dbc8fdecce81e4749"
-    },
-    {
-      "path": "recipes/index.html",
-      "sizeBytes": 33161,
-      "blobSha": "b260085ef8c63df70e2d97345cb954ef647a97f7"
-    },
-    {
-      "path": "recipes/juicy-baked-chicken-breast.html",
-      "sizeBytes": 8864,
-      "blobSha": "345459dca717cf6fa5ae2d798048107c4cbf0962"
-    },
-    {
-      "path": "recipes/lemon-garlic-shrimp-pasta.html",
-      "sizeBytes": 16794,
-      "blobSha": "97054b56c2de9c173d75553dfc5943fa8429b44f"
-    },
-    {
-      "path": "recipes/lemon-herb-lentil-salad.html",
-      "sizeBytes": 9036,
-      "blobSha": "1567398f0e6cf4a7448c159ceb64a7a096da68f8"
-    },
-    {
-      "path": "recipes/lemon-ricotta-gnocchi.html",
-      "sizeBytes": 9117,
-      "blobSha": "1716126b34491cb5d8ac9991ae9257fa70fc4642"
-    },
-    {
-      "path": "recipes/marry-me-chicken.html",
-      "sizeBytes": 17432,
-      "blobSha": "d3bc4f7e93b4fc4f48fd6cffde6d1226f0762fd8"
-    },
-    {
-      "path": "recipes/marry-me-chickpeas.html",
-      "sizeBytes": 17849,
-      "blobSha": "6dc5532db8b0cc5072566b89dfb9ee539ff5d749"
-    },
-    {
-      "path": "recipes/mediterranean-pasta.html",
-      "sizeBytes": 5056,
-      "blobSha": "03bb08925179f038a5ebe78fa9006d9d37a60f12"
-    },
-    {
-      "path": "recipes/miso-glazed-salmon.html",
-      "sizeBytes": 8868,
-      "blobSha": "34b470488f24d4959d4e6a543c2f81c7554a729c"
-    },
-    {
-      "path": "recipes/moist-banana-bread.html",
-      "sizeBytes": 16739,
-      "blobSha": "857993be22d641a7d39dbd94b527896a97dbcf3d"
-    },
-    {
-      "path": "recipes/mushroom-barley-soup.html",
-      "sizeBytes": 8960,
-      "blobSha": "3595da266adf4bc68666aa2156879f9b083c21e6"
-    },
-    {
-      "path": "recipes/no-bake-chocolate-oat-bars.html",
-      "sizeBytes": 8437,
-      "blobSha": "508e60f715c374d5d8ef4bc6490366d8d7cb392a"
-    },
-    {
-      "path": "recipes/one-pot-chicken-orzo.html",
-      "sizeBytes": 17570,
-      "blobSha": "c45cb1bbcef9a7cc9dffea85ea7f5c9f49bbbd04"
-    },
-    {
-      "path": "recipes/overnight-oats.html",
-      "sizeBytes": 8098,
-      "blobSha": "658299e3f213326078c606ad8c8a984142b2913a"
-    },
-    {
-      "path": "recipes/pear-walnut-oatmeal.html",
-      "sizeBytes": 8559,
-      "blobSha": "cdf6ebb571773742b15f4dd4725adf9a0afa7346"
-    },
-    {
-      "path": "recipes/recipe-template.html",
-      "sizeBytes": 1665,
-      "blobSha": "12ae059c0367a846dc93a919b3619c60324f5ed3"
-    },
-    {
-      "path": "recipes/roasted-chickpea-bowl.html",
-      "sizeBytes": 8975,
-      "blobSha": "fb9e888217db3d68760b7822dd194fce9a58f2a1"
-    },
-    {
-      "path": "recipes/roasted-red-pepper-hummus.html",
-      "sizeBytes": 8722,
-      "blobSha": "24700b976dc2797487eadf2b2b1567fcbe5afd00"
-    },
-    {
-      "path": "recipes/roasted-vegetable-salad.html",
-      "sizeBytes": 7708,
-      "blobSha": "91359528582a431e731693344274aaaae30a6c20"
-    },
-    {
-      "path": "recipes/scrambled-eggs-on-toast.html",
-      "sizeBytes": 8746,
-      "blobSha": "09ce720c72e86831de7a991e8f1664cdaf494d9a"
-    },
-    {
-      "path": "recipes/sesame-tofu-lettuce-wraps.html",
-      "sizeBytes": 9106,
-      "blobSha": "d779d856acf40223bc4551f2069e9541fb295893"
-    },
-    {
-      "path": "recipes/spaghetti-pasta.html",
-      "sizeBytes": 7656,
-      "blobSha": "9fe52a11db720eeff46bae3d2ee404c3859af3b8"
-    },
-    {
-      "path": "recipes/stuffed-bell-peppers.html",
-      "sizeBytes": 7754,
-      "blobSha": "53d8eb34ecbd19cbe8a994efeb9623349b7a8c74"
-    },
-    {
-      "path": "recipes/tomato-pasta-soup.html",
-      "sizeBytes": 7416,
-      "blobSha": "b5ea61825890a0f361b9dfd9da286b170ddb4145"
-    },
-    {
-      "path": "recipes/turkey-spinach-meatballs.html",
-      "sizeBytes": 8904,
-      "blobSha": "dea4e1fe64c8641f058f6f8c6f5a748faac56aaf"
-    },
-    {
-      "path": "robots.txt",
-      "sizeBytes": 69,
-      "blobSha": "1a6afa4131549e9f1f5ff441d2ee06e8bfda2cf5"
-    },
-    {
-      "path": "ru/article/apple-cinnamon-crumble-bars.html",
-      "sizeBytes": 14500,
-      "blobSha": "d0feecd86703a14f31c4b18566a10e43f006fb19"
-    },
-    {
-      "path": "ru/article/avocado-toast.html",
-      "sizeBytes": 12194,
-      "blobSha": "204b76f7927102bc2c533f715903622a63b6018b"
-    },
-    {
-      "path": "ru/article/beef-vegetable-stir-fry.html",
-      "sizeBytes": 12707,
-      "blobSha": "361201b32da8f12350e68610556165c5563d3c5d"
-    },
-    {
-      "path": "ru/article/blueberry-muffins.html",
-      "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8"
-    },
-    {
-      "path": "ru/article/cauliflower-cheese-bake.html",
-      "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298"
-    },
-    {
-      "path": "ru/article/chicken-broccoli-mash.html",
-      "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e"
-    },
-    {
-      "path": "ru/article/chicken-curry-rice.html",
-      "sizeBytes": 12438,
-      "blobSha": "0e26395fad8bfa5b78b194404b9f5ea08eab59b4"
-    },
-    {
-      "path": "ru/article/chicken-fried-rice.html",
-      "sizeBytes": 16557,
-      "blobSha": "d12e26a8b9a6594c7b2c10d7bb64aa335f1be98c"
-    },
-    {
-      "path": "ru/article/chicken-tomato-stew.html",
-      "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381"
-    },
-    {
-      "path": "ru/article/chocolate-chip-cookies.html",
-      "sizeBytes": 6408,
-      "blobSha": "eeed3435798127eb7cce376f5d9be6b509e0956d"
-    },
-    {
-      "path": "ru/article/classic-pancakes.html",
-      "sizeBytes": 6059,
-      "blobSha": "112ac894145ec3fb48f8460cdbce17d1a11bdaf3"
-    },
-    {
-      "path": "ru/article/coconut-lime-rice-bowl.html",
-      "sizeBytes": 7348,
-      "blobSha": "7d4ec67cbb03cd230ae2078b191d0263a10b35aa"
-    },
-    {
-      "path": "ru/article/creamy-garlic-chicken.html",
-      "sizeBytes": 6911,
-      "blobSha": "01b969cf6859daa97bf81197d7088eaad2cd706a"
-    },
-    {
-      "path": "ru/article/creamy-garlic-parmesan-chicken.html",
-      "sizeBytes": 7201,
-      "blobSha": "1f11716651c2ded569dd89c4e6523ba40acd2073"
-    },
-    {
-      "path": "ru/article/creamy-pasta.html",
-      "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6"
-    },
-    {
-      "path": "ru/article/creamy-tomato-tortellini-soup.html",
-      "sizeBytes": 16339,
-      "blobSha": "c44b68d0d57b81a5e94f8aaa765d3c8a262c20ac"
-    },
-    {
-      "path": "ru/article/crispy-baked-chicken-thighs.html",
-      "sizeBytes": 16378,
-      "blobSha": "ea0d085e70a2bcfe0f13495ddc432e476c21daf8"
-    },
-    {
-      "path": "ru/article/crispy-oven-potato-wedges.html",
-      "sizeBytes": 8263,
-      "blobSha": "3678f3ecfc27687a9225b263989592fb74bb8dc1"
-    },
-    {
-      "path": "ru/article/easy-chickpea-curry.html",
-      "sizeBytes": 8903,
-      "blobSha": "7e0deeec6b8c0d10aa453b8367cb85fcd7f4d0dc"
-    },
-    {
-      "path": "ru/article/easy-fudgy-brownies.html",
-      "sizeBytes": 8744,
-      "blobSha": "52f8fb9f8f8fe49ff2f4c4590d4f2105193073fc"
-    },
-    {
-      "path": "ru/article/easy-shakshuka.html",
-      "sizeBytes": 16079,
-      "blobSha": "5e6391919e2f726d31cc18668a2ab0c4c874a035"
-    },
-    {
-      "path": "ru/article/fresh-greek-salad.html",
-      "sizeBytes": 7926,
-      "blobSha": "5042ad5f8f86fb4ea91e976554be87ec083fc72b"
-    },
-    {
-      "path": "ru/article/garlic-butter-pasta.html",
-      "sizeBytes": 14825,
-      "blobSha": "847e84dbb6f14b105fed2cd3864bd08368c0100d"
-    },
-    {
-      "path": "ru/article/ground-beef-tacos.html",
-      "sizeBytes": 16279,
-      "blobSha": "a27237e9343062b0b74deebdb0d9f70db824ef9a"
-    },
-    {
-      "path": "ru/article/homemade-margherita-pizza.html",
-      "sizeBytes": 8092,
-      "blobSha": "632a4ff11029b8ee7dc9e17488602fc001a2cb86"
-    },
-    {
-      "path": "ru/article/honey-mustard-roasted-carrots.html",
-      "sizeBytes": 7251,
-      "blobSha": "339087c66aa8c34a90fffcca3d16ad8d13b7e7b0"
-    },
-    {
-      "path": "ru/article/juicy-baked-chicken-breast.html",
-      "sizeBytes": 8524,
-      "blobSha": "a721d717152dbbdde93839a899103c840e2cac57"
-    },
-    {
-      "path": "ru/article/lemon-garlic-shrimp-pasta.html",
-      "sizeBytes": 16457,
-      "blobSha": "0587a4c503b30933518c5a551267c6e00f3de16e"
-    },
-    {
-      "path": "ru/article/lemon-herb-lentil-salad.html",
-      "sizeBytes": 8705,
-      "blobSha": "3d3aedb86f93a7e66a09208700fe3594ab0c6cd2"
-    },
-    {
-      "path": "ru/article/lemon-ricotta-gnocchi.html",
-      "sizeBytes": 7682,
-      "blobSha": "df41a157337828dffb6e8e1056a6f1e0c1d599a3"
-    },
-    {
-      "path": "ru/article/marry-me-chicken.html",
-      "sizeBytes": 17057,
-      "blobSha": "1fa6f7e887175177cb50c3700667d9d342889233"
-    },
-    {
-      "path": "ru/article/mediterranean-pasta.html",
-      "sizeBytes": 8682,
-      "blobSha": "7e5c24af26ff2da4904b4c921ca1ab524e446979"
-    },
-    {
-      "path": "ru/article/miso-glazed-salmon.html",
-      "sizeBytes": 7719,
-      "blobSha": "e1066b12926ded3cd8841f3cad04ae820016f9ea"
-    },
-    {
-      "path": "ru/article/moist-banana-bread.html",
-      "sizeBytes": 16361,
-      "blobSha": "16ebade15e5c24c783deb8e4fe7a28f28a157c2f"
-    },
-    {
-      "path": "ru/article/mushroom-barley-soup.html",
-      "sizeBytes": 7284,
-      "blobSha": "8297065778eaa31162f4215245deb1130913febe"
-    },
-    {
-      "path": "ru/article/no-bake-chocolate-oat-bars.html",
-      "sizeBytes": 8097,
-      "blobSha": "21a7e36eb9433757fb9d88a0762907581a07657d"
-    },
-    {
-      "path": "ru/article/one-pot-chicken-orzo.html",
-      "sizeBytes": 17248,
-      "blobSha": "55f30e4e07ecf904f7ac61db89412418d4f6021f"
-    },
-    {
-      "path": "ru/article/overnight-oats.html",
-      "sizeBytes": 12185,
-      "blobSha": "7d942e5304959669da1deee7d1b8554537dc884e"
-    },
-    {
-      "path": "ru/article/pear-walnut-oatmeal.html",
-      "sizeBytes": 7024,
-      "blobSha": "04ce2852f6911e7da7dec8b0ea51414cdecef289"
-    },
-    {
-      "path": "ru/article/roasted-chickpea-bowl.html",
-      "sizeBytes": 8650,
-      "blobSha": "b60f42e9cdbb99e5d8f2f2346b243e2a56095e25"
-    },
-    {
-      "path": "ru/article/roasted-red-pepper-hummus.html",
-      "sizeBytes": 7269,
-      "blobSha": "9a15f455747f5abad910000497b8c2a72481d0ff"
-    },
-    {
-      "path": "ru/article/roasted-vegetable-salad.html",
-      "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88"
-    },
-    {
-      "path": "ru/article/scrambled-eggs-on-toast.html",
-      "sizeBytes": 8415,
-      "blobSha": "0e1a6f4b39a913f50b76f331feab08c1b33ebaf6"
-    },
-    {
-      "path": "ru/article/sesame-tofu-lettuce-wraps.html",
-      "sizeBytes": 7294,
-      "blobSha": "ea08d6abb096d58fdca214ad71fe7cd07bfd6593"
-    },
-    {
-      "path": "ru/article/spaghetti-pasta.html",
-      "sizeBytes": 7349,
-      "blobSha": "a1fb35468f546b871a1bda9befcfe7e9b60882c2"
-    },
-    {
-      "path": "ru/article/stuffed-bell-peppers.html",
-      "sizeBytes": 7370,
-      "blobSha": "9cef824aa78ea79b7aa1a15b25ed224503123a21"
-    },
-    {
-      "path": "ru/article/tomato-pasta-soup.html",
-      "sizeBytes": 7103,
-      "blobSha": "981e192b82e37da7410436f96147c91ef83315a3"
-    },
-    {
-      "path": "ru/article/turkey-spinach-meatballs.html",
-      "sizeBytes": 7376,
-      "blobSha": "c1f2cbcaf109b105d3bfe3c242d4c3361649fdfa"
-    },
-    {
-      "path": "ru/index.html",
-      "sizeBytes": 3860,
-      "blobSha": "72677c6282d9379ff6f838ddbc1b3318e380a8d9"
-    },
-    {
-      "path": "ru/pages/about.html",
-      "sizeBytes": 3240,
-      "blobSha": "108e7eafc0d9760af451bc570bdafbdbcd576322"
-    },
-    {
-      "path": "ru/pages/contact.html",
-      "sizeBytes": 3558,
-      "blobSha": "afd7c978cc33e1fd540481db4a669baa8c63e970"
-    },
-    {
-      "path": "ru/pages/disclaimer.html",
-      "sizeBytes": 3394,
-      "blobSha": "c8c2803a2b472f689babf08afd035591ae6fcf13"
-    },
-    {
-      "path": "ru/pages/privacy-policy.html",
-      "sizeBytes": 4884,
-      "blobSha": "9453e93df7009f0e29d35b643024b6933a31a734"
-    },
-    {
-      "path": "ru/pages/terms.html",
-      "sizeBytes": 3705,
-      "blobSha": "2490e7c01c06bd81e727844d0a81637967c6a2a9"
-    },
-    {
-      "path": "ru/recipes.html",
-      "sizeBytes": 4429,
-      "blobSha": "a2b40ee8e431396ddabb14e468ad0f5ef6b78fcd"
-    },
-    {
-      "path": "scripts/add-seo-css.py",
-      "sizeBytes": 556,
-      "blobSha": "54db7ce0b5025ba02166ac6211f09e70cb8b2c8d"
-    },
-    {
-      "path": "scripts/apply-author-attribution.py",
-      "sizeBytes": 3377,
-      "blobSha": "ccf77804da0b825e2a43760b5e77ca2ce6fd3e0d"
-    },
-    {
-      "path": "scripts/audit-i18n-content.py",
-      "sizeBytes": 10059,
-      "blobSha": "33782de8ac72bfc8415cad6b027a20850015a255"
-    },
-    {
-      "path": "scripts/enhance-recipe-schema.py",
-      "sizeBytes": 8431,
-      "blobSha": "7bcde458a2aa86c899fcad5767d7c2a25eab2dbc"
-    },
-    {
-      "path": "scripts/generate-responsive-images.mjs",
-      "sizeBytes": 918,
-      "blobSha": "80172e4387de65479c37164af46645c0e4ec455d"
-    },
-    {
-      "path": "scripts/generate_recipe_image.py",
-      "sizeBytes": 9862,
-      "blobSha": "d5f93e0da53ffd9ad8de3c50bdc4142209615be3"
-    },
-    {
-      "path": "scripts/import-public-domain-recipe-photos.py",
-      "sizeBytes": 7914,
-      "blobSha": "864b40bbb0eb097ea407c976112d2e321f110218"
-    },
-    {
-      "path": "scripts/optimize-responsive-images.py",
-      "sizeBytes": 9389,
-      "blobSha": "6551ba8090395eb22b9abde5e4b790b4e9b67f07"
-    },
-    {
-      "path": "scripts/seo-build-v2.py",
-      "sizeBytes": 9925,
-      "blobSha": "b61e1fdf31dc8a3cf296881e75faeaf55c852cb2"
-    },
-    {
-      "path": "scripts/seo-build.py",
-      "sizeBytes": 13176,
-      "blobSha": "f0767cf7fd4f1ca61c7df2f9c4eba5fa2719f2b4"
-    },
-    {
-      "path": "scripts/seo-description-fix.py",
-      "sizeBytes": 1678,
-      "blobSha": "734375f9b0e106719665fedcb24b3f0f452c6a08"
-    },
-    {
-      "path": "scripts/seo-geo-keywords.py",
-      "sizeBytes": 12682,
-      "blobSha": "a0aa0d9dbc695a457df1da112c359e4c130b6a93"
-    },
-    {
-      "path": "scripts/seo-pipeline.version",
-      "sizeBytes": 40,
-      "blobSha": "9522e53513ae34508760b208f5ac6b0dc82087c3"
-    },
-    {
-      "path": "scripts/seo_audit.py",
-      "sizeBytes": 8211,
-      "blobSha": "df793e5eb87b701bce3885c48b19f0da40c2101f"
-    },
-    {
-      "path": "scripts/site-verification.py",
-      "sizeBytes": 1572,
-      "blobSha": "18df725b7fc3dbf10a18bffe08996011b9c7f52d"
-    },
-    {
-      "path": "scripts/validate-i18n.py",
-      "sizeBytes": 11717,
-      "blobSha": "2f26e082829ebe6afef8f7a905acb19026660245"
-    },
-    {
-      "path": "scripts/validate-recipe-structured-data.py",
-      "sizeBytes": 9681,
-      "blobSha": "2906dfc9bad16047ce88c0c545b4fb044da754de"
-    },
-    {
-      "path": "sitemap.xml",
-      "sizeBytes": 16485,
-      "blobSha": "5a983749f123f069e7374528739289d76dee75d7"
-    },
-    {
-      "path": "supabase/schema.sql",
-      "sizeBytes": 3235,
-      "blobSha": "1a9a85604cf7b5c88546a18d5c233e75f8be0ef5"
-    },
-    {
-      "path": "video-recipes.html",
-      "sizeBytes": 51454,
-      "blobSha": "979314ade6dac035713a8d26695254408f56ce26"
-    },
-    {
-      "path": "video-search.html",
-      "sizeBytes": 9907,
-      "blobSha": "a96f81a65bd71eb6c590c0729f141c04bf650453"
+      "blobSha": "a96f81a65bd71eb6c590c0729f141c04bf650453",
+      "targetHugoPermalink": "/video-search.html"
     }
   ]
 }

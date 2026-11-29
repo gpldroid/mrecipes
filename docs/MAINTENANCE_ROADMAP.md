@@ -98,3 +98,16 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [x] Validate native review pages during the build, then remove `public/__hugo-native/` before artifact upload.
 - [x] Remove the visitor-facing Hugo preview link from the shared header while preserving the language selector.
 - [ ] After PR merge, verify the deployed custom domain returns 404 for `/__hugo-native/` and normal 200 responses for the homepage and representative recipe routes.
+
+
+## Phase 3 content inventory correction and controls — 2026-11-29
+
+- [x] Reconciled the repository-wide 575 HTML baseline entries with the actual public-site inventory.
+- [x] Confirmed the 575 entries consist of 282 root public HTML files, 282 committed copies under `hugo-site/static/`, and 11 Hugo layout HTML files. These are not 575 distinct public URLs.
+- [x] Confirmed 282 canonical public HTML source files: 241 recipe detail routes, 5 homepages, 25 information/legal pages, 6 recipe indexes, 2 video pages, 1 not-found page, 1 Google verification file, and 1 recipe template.
+- [x] Confirmed 281 pages are migrated into Hugo content; the Google verification HTML remains static and unchanged.
+- [x] Replaced the stale content manifest (which referenced an old branch/commit) with a canonical manifest derived from the approved route map.
+- [x] Added a CI validator for exact manifest coverage and immutable Git blob hashes.
+- [x] Added a reproducible taxonomy inventory from normalized recipe records. Categories and cuisines are included only when explicitly present in source data; no inferred values are added.
+- [ ] Review the generated category/cuisine inventory and decide whether taxonomy URLs should be introduced. Hugo taxonomy output remains disabled until route/canonical/SEO design is approved.
+- [ ] Continue native template visual and browser parity review before replacing any public HTML route.
