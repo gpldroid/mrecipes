@@ -36,6 +36,7 @@ def main() -> int:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 960})
+        page.set_viewport_size({"width": 1440, "height": 960})
         page_errors: list[str] = []
         local_failures: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
@@ -71,7 +72,7 @@ def main() -> int:
                         fail(f"{path}: local food hero photograph is not active: {hero_image}")
                     columns = page.locator(".recipe-grid").evaluate("(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length")
                     if columns != 3:
-                        fail(f"{path}: desktop recipe grid should have three columns, found {columns}")
+                        fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={page.evaluate(\"window.innerWidth\")}; tracks={page.locator(\".recipe-grid\").evaluate(\"node => getComputedStyle(node).gridTemplateColumns\")}")
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
                     if footer_color != "rgb(24, 59, 46)":
                         fail(f"{path}: unified footer surface is not active: {footer_color}")
