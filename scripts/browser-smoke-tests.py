@@ -56,10 +56,13 @@ def main() -> int:
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
                 html = page.locator("html")
-                if html.get_attribute("lang") != locale:
-                    fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}")
-                if html.get_attribute("dir") != direction:
-                    fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}")
+                is_untranslated_duplicate = path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
+                expected_locale = "en" if is_untranslated_duplicate else locale
+                expected_direction = "ltr" if is_untranslated_duplicate else direction
+                if html.get_attribute("lang") != expected_locale:
+                    fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}; expected {expected_locale!r}")
+                if html.get_attribute("dir") != expected_direction:
+                    fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}; expected {expected_direction!r}")
                 heading = page.locator("h1").first
                 if heading.count() < 1 or not heading.inner_text().strip():
                     fail(f"{path}: missing page heading")
@@ -77,11 +80,21 @@ def main() -> int:
                 if not canonical.startswith("https://mrecipes.online/"):
                     fail(f"{path}: missing or incorrect production canonical {canonical!r}")
                 alternates = page.locator('link[rel="alternate"][hreflang]')
-                if alternates.count() < 1:
-                    fail(f"{path}: missing hreflang alternates")
-                for href in alternates.evaluate_all("(nodes) => nodes.map(node => node.href)"):
-                    if not href.startswith("https://mrecipes.online/"):
-                        fail(f"{path}: hreflang points outside production domain: {href}")
+                if is_untranslated_duplicate:
+                    robots = (page.locator('meta[name="robots"]').get_attribute("content") or "").casefold()
+                    expected_canonical = "https://mrecipes.online/recipes/" + path.rsplit("/", 1)[-1]
+                    if "noindex" not in robots:
+                        fail(f"{path}: untranslated duplicate must remain noindex")
+                    if canonical != expected_canonical:
+                        fail(f"{path}: untranslated duplicate canonical must consolidate to English: {canonical!r}")
+                    if alternates.count() != 0:
+                        fail(f"{path}: noindex duplicate should not advertise hreflang alternates")
+                else:
+                    if alternates.count() < 1:
+                        fail(f"{path}: missing hreflang alternates")
+                    for href in alternates.evaluate_all("(nodes) => nodes.map(node => node.href)"):
+                        if not href.startswith("https://mrecipes.online/"):
+                            fail(f"{path}: hreflang points outside production domain: {href}")
 
                 images = page.locator("main img")
                 if kind in {"home", "recipe"} and images.count() < 1:
