@@ -22,7 +22,7 @@ class Stylesheets(HTMLParser):
         rel = {part.lower() for part in values.get("rel", "").split()}
         href = urlsplit(values.get("href", "")).path
         # GitHub Pages project-path builds prefix root assets with /mrecipes.
-        if "stylesheet" in rel and (href == ASSET or href.endswith(ASSET)):
+        if "stylesheet" in rel and (href == ASSET or href == ASSET.lstrip("/") or href.endswith(ASSET)):
             self.matches.append(values.get("href", ""))
 
 def output_path(site: Path, route: str) -> Path:
@@ -37,6 +37,9 @@ def self_test() -> None:
     assert len(parser.matches) == 1
     parser = Stylesheets()
     parser.feed(f'<html><head><link rel="stylesheet" href="/mrecipes{ASSET}?v=test"></head></html>')
+    assert len(parser.matches) == 1
+    parser = Stylesheets()
+    parser.feed(f'<html><head><link rel="stylesheet" href="{ASSET.lstrip("/")}?v=test"></head></html>')
     assert len(parser.matches) == 1
     parser = Stylesheets()
     parser.feed(f'<html><head><link rel="preload" href="{ASSET}"></head></html>')
