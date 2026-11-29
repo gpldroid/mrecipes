@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "526c856fb7c8ddc3f46589922a30dc23587788a6",
-      "reason": "Record successful 135/135 live sitemap crawl and the pending expansion to all 281 Hugo-managed routes."
+      "expectedGitBlobSha": "59da85463dce495e3ca0cec12edf61e0a3352b72",
+      "reason": "Record verified 281/281 live route crawl and the new pending live SEO metadata audit."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "3329a1324836842a0e42449d5781ae02c728897f",
-      "reason": "Extend the existing post-deploy live sitemap crawl to all 281 Hugo-managed public routes from the canonical content manifest."
+      "expectedGitBlobSha": "e751860b145c1d9c3fa4b9d0a08d8b48eb2bbdaa",
+      "reason": "Run the live SEO metadata audit after the full 281-route Hugo-managed HTTP crawl on successful production deployments."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "19f4295ef012a9b898f64d0f0eb09619f03aaccf",
-      "reason": "Record production sitemap crawl success and pending 281-route live verification while reaffirming single-Hugo architecture."
+      "expectedGitBlobSha": "286bc34380c3394a9eaaffc8cd0b8c6880f1cd02",
+      "reason": "Record 281/281 live route verification and pending full live SEO metadata audit while retaining single-Hugo architecture."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "c383d37ee9c608f881590360691d273dbbe0c581",
-      "reason": "Document full live route-manifest crawl as the next acceptance gate, distinguishing it from sitemap coverage."
+      "expectedGitBlobSha": "c6c7351932e5937d902472bd4c9b1c47564406ec",
+      "reason": "Record complete 281-route live crawl and define live canonical/hreflang metadata validation as the next QA gate."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5203,6 +5203,10 @@
     "scripts/seo-build-v2.py": {
       "expectedGitBlobSha": "8a020cfc788701fd95edff23515a310ea2e692a6",
       "reason": "Intentional SEO fix: preserve authored hreflang on static pages and source locale metadata on noindex localized recipe routes while retaining English canonical consolidation."
+    },
+    "scripts/check-live-sitemap.py": {
+      "expectedGitBlobSha": "f676d463a4dbc5116fa591379b867d20733f8d55",
+      "reason": "Add read-only live HTML metadata validation for title, description, robots, canonical targets, and hreflang references across all Hugo-managed routes."
     }
   }
 }
