@@ -87,3 +87,18 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - The 575 HTML entries in the repository-wide baseline are not 575 distinct public pages: they include 282 root public HTML files, their 282 committed Hugo static mirror copies, and 11 Hugo layout HTML files.
 - The public inventory is 282 HTML files; 281 are Hugo-managed pages because the Google Search Console verification HTML remains a byte-exact static file.
 - No public routes, recipes, source content, SEO files, ad integrations, analytics code, or verification assets were changed.
+
+
+## [2026-11-29] — Phase 3 release and taxonomy review preparation
+
+### Added
+- Merged the canonical 282-file public content manifest, exact route/hash validator, and source-faithful taxonomy inventory builder.
+- Added a follow-up CI artifact step to retain the generated category/cuisine inventory for 14 days so its terms and source provenance can be reviewed before taxonomy URL decisions.
+
+### Verified
+- Production Pages run 46264673055 completed successfully on merge commit `7062c6382eb964a3677bfbaf1d46e4422a8841c5`; both Hugo build and GitHub Pages deploy jobs passed.
+- 281/281 public HTML routes passed byte-identical parity; 241/241 normalized recipes and 241 native review pages passed validation with zero recipe warnings.
+- Native Hugo review pages remain excluded from the public artifact; existing public routes and taxonomy URL output remain unchanged.
+
+### Pending
+- External live-domain HTTP and browser verification, plus review of the generated taxonomy artifact before approving any new taxonomy routes.
