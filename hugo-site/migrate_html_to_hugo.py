@@ -471,7 +471,7 @@ for source in sorted(STATIC.rglob("*.html")):
         head_html = head_match.group(1)
         # Recipe JSON-LD is emitted from the normalized Hugo data model below.
         head_html = re.sub(
-            r"<script\b(?=[^>]*type=[\\"']application/ld\+json[\\"'])[^>]*>.*?</script\s*>",
+            r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?</script\s*>""",
             "",
             head_html,
             flags=re.I | re.S,
@@ -482,7 +482,7 @@ for source in sorted(STATIC.rglob("*.html")):
         )
         content_body = main_match.group(0)
         layout = "native-recipe"
-        direction_match = re.search(r"<html\b[^>]*\bdir=[\\"']([^\\"']+)", raw, re.I)
+        direction_match = re.search(r"""<html\b[^>]*\bdir=["']([^"']+)""", raw, re.I)
         direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
