@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "6c4b2c754e1892d2a4b358f2f73d31b9ef67dc33",
-      "reason": "Record the unified Hugo visual design implementation and its explicit production visual acceptance gate."
+      "expectedGitBlobSha": "cf6e05c7b4777a3452b3d7ffa2786184d081ebbb",
+      "reason": "Record the move of shared header and footer rendering into reusable Hugo partials while preserving existing client interactions."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
@@ -5165,8 +5165,8 @@
       "reason": "Inject the shared design stylesheet into the final Hugo Pages artifact and validate exact one-per-route coverage after path compatibility rewriting."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "69bf6f97d1240676c9975674b2f859e4f8f78f39",
-      "reason": "Record the unified design layer, coverage validation, and remaining reusable-shell migration work."
+      "expectedGitBlobSha": "f4eecf0623af4f9c8c4902bfebc5cc1eef74705b",
+      "reason": "Record the Hugo-native shared shell migration, five-locale coverage, and production acceptance requirements."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
@@ -5213,12 +5213,20 @@
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     },
     "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "38b1767d2f1ededa6b0db164d1e4fe041e3055a8",
-      "reason": "Load the shared Hugo design-asset partial on the homepage while preserving the original homepage main/body content."
+      "expectedGitBlobSha": "7725dc370e2cee90f7e4e20c48009f9bbed1ae9f",
+      "reason": "Render the Hugo-native localized header and footer partials on the homepage while preserving original main content and shared design assets."
     },
     "scripts/validate-hugo-design.py": {
       "expectedGitBlobSha": "de0fe6f126ad3f2c23f7c06e304637f942c2b6b0",
       "reason": "Inject the unified visual stylesheet into final Hugo output on all managed routes and verify exact coverage plus required responsive, RTL, dark-theme and accessibility rules."
+    },
+    "assets/js/components/header.js": {
+      "expectedGitBlobSha": "231cffb934e923b7fd43df66ab96d923235772f0",
+      "reason": "Keep existing localized menu and search interactions while using Hugo-rendered header markup instead of rebuilding the shared header in JavaScript."
+    },
+    "assets/js/components/footer.js": {
+      "expectedGitBlobSha": "fb41d6c51635701cf9ce8541a7f5bcff22bbc072",
+      "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     }
   }
 }
