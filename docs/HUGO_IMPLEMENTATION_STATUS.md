@@ -46,16 +46,17 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 - Missing preparation/cooking times remain absent rather than fabricated.
 - Generated JSON data is reproducibly derived from the preserved source snapshot during CI; the source HTML snapshot is not rewritten.
 
-### Stage 6 — isolate production SEO scans from Hugo source files
+### Stage 6 — isolate production SEO and site validation from Hugo source files
 
 - Updated the production SEO build, description-fix, author-attribution, and static audit scripts to exclude the parallel `hugo-site/` source tree.
-- Excluded the Google verification HTML from sitemap generation and SEO metadata scans while keeping the verification file itself intact.
-- This prevents Hugo layout files and the preserved source snapshot from being mistaken for public site pages or being rewritten by production SEO transforms.
+- Excluded the Google verification HTML from sitemap generation and SEO metadata scans while keeping the verification file intact.
+- Updated the Pages workflow's structural validator to apply the same exclusions. Hugo layout and source snapshot HTML are no longer treated as production pages or expected sitemap URLs.
 
 ## Latest successful validation
 
-- [Hugo validation – PR run 46205120587](https://github.com/gpldroid/mrecipes/actions/runs/46205120587): build, route checks, normalized data validation, and all 281 byte-for-byte SHA-256 comparisons passed.
-- [SEO preflight – PR run 46205120633](https://github.com/gpldroid/mrecipes/actions/runs/46205120633): locale inventory and static SEO audit passed after excluding the parallel Hugo source tree and Google verification file.
+- [Hugo preview – PR run 46205233660](https://github.com/gpldroid/mrecipes/actions/runs/46205233660): build, route checks, normalized data validation, and all 281 byte-for-byte SHA-256 comparisons passed.
+- [SEO preflight – PR run 46205233663](https://github.com/gpldroid/mrecipes/actions/runs/46205233663): locale inventory and static SEO audit passed.
+- [Pages build validation – PR run 46205233672](https://github.com/gpldroid/mrecipes/actions/runs/46205233672): responsive images, JavaScript checks, SEO/local-link validation, site structure, and sitemap validation passed. The deploy job was skipped because this was a pull-request run.
 - The Hugo test generated and validated **241/241** recipe JSON records and reported **zero recipe-data warnings**.
 
 ## Current scope boundary
@@ -66,7 +67,7 @@ The Hugo content inventory and multilingual recipe data layer are complete for t
 
 1. Build reusable native Hugo recipe templates from the normalized model, one component at a time, behind route and HTML regression checks.
 2. Audit the five locale experiences, JavaScript behavior, Supabase integration, search, consent, and internal links.
-3. Review the separate full Pages build workflow before any deployment or production switch.
+3. Review a non-production Hugo preview before considering same-domain routing or an engine switch.
 
 ## Production safety
 
