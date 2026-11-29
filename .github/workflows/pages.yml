@@ -430,7 +430,7 @@ jobs:
           printf '%s\\n' "${paths[@]}" | xargs -P 6 -I '{}' bash -c '
             set -euo pipefail
             path="$1"
-            out="/tmp/mrecipes-live-check/$(printf "%s" "$path" | tr "/." "__")"
+            out="$(mktemp /tmp/mrecipes-live-check/response.XXXXXX)"
             code="$(curl --location --silent --show-error --connect-timeout 5 --max-time 20 --retry 2 --retry-delay 3 --retry-all-errors --output "$out" --write-out "%{http_code}" "$base$path")"
             if [[ "$code" != "200" ]]; then
               echo "::error::HTTP $code for $path"
@@ -442,6 +442,7 @@ jobs:
               grep -qi "^Sitemap: https://mrecipes.online/sitemap.xml" "$out"
             elif [[ "$path" == "/sitemap.xml" ]]; then
               grep -qi "<urlset" "$out"
+              cp "$out" /tmp/mrecipes-live-check/sitemap.xml
             else
               grep -qi "<html" "$out"
             fi
@@ -450,7 +451,7 @@ jobs:
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from pathlib import Path
-          root = ET.parse("/tmp/mrecipes-live-check/__sitemap__xml").getroot()
+          root = ET.parse("/tmp/mrecipes-live-check/sitemap.xml").getroot()
           locs = [node.text or "" for node in root.iter() if node.tag.endswith("loc")]
           assert len(locs) >= 100, f"Unexpectedly small sitemap: {len(locs)} URLs"
           required = {
