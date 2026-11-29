@@ -270,7 +270,7 @@ jobs:
           mismatches = []
           import re
           def restore_shared_shell_placeholders(fragment):
-              tokens = list(re.finditer(r"</?div\\b[^>]*>", fragment, re.I))
+              tokens = list(re.finditer(r"</?div\b[^>]*>", fragment, re.I))
               active = None
               depth = 0
               start = 0
@@ -278,12 +278,12 @@ jobs:
               for token in tokens:
                   tag = token.group(0)
                   if active is None:
-                      if re.match(r"<div\\b", tag, re.I) and re.search(r"\\bdata-site-header\\b", tag, re.I):
+                      if re.match(r"<div\b", tag, re.I) and re.search(r"\bdata-site-header\b", tag, re.I):
                           active, depth, start = "header", 1, token.start()
-                      elif re.match(r"<div\\b", tag, re.I) and re.search(r"\\bdata-site-footer\\b", tag, re.I):
+                      elif re.match(r"<div\b", tag, re.I) and re.search(r"\bdata-site-footer\b", tag, re.I):
                           active, depth, start = "footer", 1, token.start()
                       continue
-                  if re.match(r"<div\\b", tag, re.I):
+                  if re.match(r"<div\b", tag, re.I):
                       depth += 1
                   elif re.match(r"</div", tag, re.I):
                       depth -= 1
