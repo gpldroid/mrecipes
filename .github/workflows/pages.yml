@@ -234,6 +234,8 @@ jobs:
         run: python3 scripts/sync-site-to-hugo.py
       - name: Generate Hugo page inventory and normalized recipe data
         run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Validate the unified Hugo production architecture
+        run: python3 scripts/validate-hugo-architecture.py
       - name: Build source-faithful recipe taxonomy inventory
         run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Upload source-faithful taxonomy inventory for review
