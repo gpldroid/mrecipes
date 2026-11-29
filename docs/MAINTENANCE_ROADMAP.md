@@ -119,7 +119,7 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [x] Confirmed production Pages run [46264673055](https://github.com/gpldroid/mrecipes/actions/runs/46264673055) completed successfully: Hugo build and deploy jobs both succeeded; 281/281 public HTML routes passed byte-identical parity and 241/241 recipe records passed validation with zero recipe warnings.
 - [x] Confirmed native Hugo review pages were validated and excluded from the public artifact before deployment.
 - [ ] Verify live HTTP responses for the custom domain and representative locale/content/asset URLs. The web inspection environment could not access `mrecipes.online`; GitHub Actions success is not a substitute for this external check.
-- [ ] Review the actual generated category/cuisine inventory and decide whether any taxonomy terms merit public routes. The inventory is generated inside CI but was not retained as a reviewable artifact in the production run.
+- [x] Retained the generated category/cuisine inventory as a CI artifact and reviewed it; see `docs/TAXONOMY_AUDIT.md`. Public taxonomy routes remain disabled pending vocabulary normalization.
 - [ ] Continue native template visual QA and browser regression before replacing any existing public HTML route.
 
 ## Native Hugo production document rollout — 2026-11-29
@@ -133,3 +133,12 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [ ] Run interactive regression for navigation, search/filtering, consent, ads/analytics gating, YouTube, optional Supabase behavior, print/share, and keyboard accessibility.
 - [ ] Verify live HTTP responses for the custom domain, localized pages, robots, sitemap, and representative assets.
 - [ ] Continue converting repeated body sections into Hugo-native reusable partials/data structures only where source parity and editorial completeness remain demonstrably intact.
+
+## Post-merge verification and taxonomy decision — 2026-11-29
+
+- [x] Confirmed production Pages run [46274123175](https://github.com/gpldroid/mrecipes/actions/runs/46274123175) completed successfully: 31/31 build steps and 3/3 deploy steps passed on merge commit `ac50ee51c04af7ff1687890a10cba63b32f7be39`.
+- [x] Confirmed 281/281 managed routes rendered through native Hugo layouts with exact source body/main hashes; 241/241 recipe records validated; zero recipe warnings; native preview pages excluded from public output.
+- [x] Inspected the latest taxonomy artifact and recorded the source audit in `docs/TAXONOMY_AUDIT.md`.
+- [x] Decision: keep taxonomy/term output disabled until multilingual labels, semantic classification, and indexable page value are reviewed and approved.
+- [ ] Verify live HTTP responses for the custom domain and representative locale/content/asset URLs. The web/container inspection environments could not resolve or access `mrecipes.online`; GitHub Pages deployment success is independently confirmed.
+- [ ] Run browser-based visual QA and interaction regression at mobile and desktop breakpoints for all five locales and the homepage, recipe pages, indexes, legal pages, and video pages.
