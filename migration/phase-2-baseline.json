@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "cf6e05c7b4777a3452b3d7ffa2786184d081ebbb",
-      "reason": "Record the move of shared header and footer rendering into reusable Hugo partials while preserving existing client interactions."
+      "expectedGitBlobSha": "348ce9a2b34788e76be09b0bc9338a0ca306f585",
+      "reason": "Record the new desktop/mobile Playwright visual regression assertions."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
@@ -5165,8 +5165,8 @@
       "reason": "Render the Hugo-native shared header/footer partials and normalize explicitly marked shell boundaries during exact source-body hash comparison."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "f4eecf0623af4f9c8c4902bfebc5cc1eef74705b",
-      "reason": "Record the Hugo-native shared shell migration, five-locale coverage, and production acceptance requirements."
+      "expectedGitBlobSha": "40afe2d49a977527e1aa35b63af9a87dfc761f08",
+      "reason": "Record visual regression coverage for desktop/mobile design and the remaining production/manual review gates."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
@@ -5227,6 +5227,10 @@
     "assets/js/components/footer.js": {
       "expectedGitBlobSha": "fb41d6c51635701cf9ce8541a7f5bcff22bbc072",
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
+    },
+    "scripts/browser-smoke-tests.py": {
+      "expectedGitBlobSha": "e189e03760bbac38b202b620311804dc50c6b4",
+      "reason": "Add computed-style visual checks for the Hugo design system on desktop and mobile while preserving existing locale, SEO, recipe, navigation and consent regression tests."
     }
   }
 }
