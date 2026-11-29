@@ -51,12 +51,13 @@ jobs:
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
           assert report["page_count"] >= 270, report["page_count"]
-          assert report["recipe_route_count"] == 240, report["recipe_route_count"]
+          assert report["recipe_route_count"] == 241, report["recipe_route_count"]
+          assert len(report["recipes"]) == report["recipe_route_count"], (len(report["recipes"]), report["recipe_route_count"])
           assert report["recipe_count"] >= 236, (
               report["recipe_count"], report["recipe_warnings"][:10]
           )
           assert report["arabic_js_source_records"] == 38, report["arabic_js_source_records"]
-          assert all(recipe.get("name") for recipe in report["recipes"]), "Extracted recipe names must be present"
+          assert all(recipe.get("name") for recipe in report["recipes"] if recipe.get("recipe_source")), "Extracted recipe names must be present"
           for recipe in report["recipes"]:
               if not recipe.get("missing_required_fields"):
                   assert recipe["ingredient_count"] > 0, recipe

@@ -223,6 +223,7 @@ for source in sorted(STATIC.rglob("*.html")):
         }
         if recipe is None:
             record["issue"] = "No usable Recipe data found in source HTML or Arabic recipe data"
+            record["missing_required_fields"] = ["name", "recipeIngredient", "recipeInstructions"]
             recipe_warnings.append(record)
         else:
             ingredients = recipe.get("recipeIngredient", [])
@@ -237,7 +238,7 @@ for source in sorted(STATIC.rglob("*.html")):
             if missing:
                 record["issue"] = "Required Recipe fields missing"
                 recipe_warnings.append(record)
-            recipe_pages.append(record)
+        recipe_pages.append(record)
 
     target = CONTENT / (rel + ".md")
     target.parent.mkdir(parents=True, exist_ok=True)
