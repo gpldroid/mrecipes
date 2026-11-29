@@ -111,3 +111,13 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [x] Added a reproducible taxonomy inventory from normalized recipe records. Categories and cuisines are included only when explicitly present in source data; no inferred values are added.
 - [ ] Review the generated category/cuisine inventory and decide whether taxonomy URLs should be introduced. Hugo taxonomy output remains disabled until route/canonical/SEO design is approved.
 - [ ] Continue native template visual and browser parity review before replacing any public HTML route.
+
+
+## Phase 3 production release and Phase 4 taxonomy review preparation — 2026-11-29
+
+- [x] Merged PR #48 (`7062c6382eb964a3677bfbaf1d46e4422a8841c5`) after the Phase 2 baseline, Hugo preview, SEO preflight, and production build checks succeeded.
+- [x] Confirmed production Pages run [46264673055](https://github.com/gpldroid/mrecipes/actions/runs/46264673055) completed successfully: Hugo build and deploy jobs both succeeded; 281/281 public HTML routes passed byte-identical parity and 241/241 recipe records passed validation with zero recipe warnings.
+- [x] Confirmed native Hugo review pages were validated and excluded from the public artifact before deployment.
+- [ ] Verify live HTTP responses for the custom domain and representative locale/content/asset URLs. The web inspection environment could not access `mrecipes.online`; GitHub Actions success is not a substitute for this external check.
+- [ ] Review the actual generated category/cuisine inventory and decide whether any taxonomy terms merit public routes. The inventory is generated inside CI but was not retained as a reviewable artifact in the production run.
+- [ ] Continue native template visual QA and browser regression before replacing any existing public HTML route.
