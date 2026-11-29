@@ -31,7 +31,7 @@ jobs:
         run: python3 hugo-site/migrate_html_to_hugo.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
-      - name: Verify routes, structured recipe coverage, and byte preservation
+      - name: Verify routes, recipe data recovery, and byte preservation
         shell: bash
         run: |
           set -euo pipefail
@@ -51,10 +51,16 @@ jobs:
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
           assert report["page_count"] >= 270, report["page_count"]
-          assert report["recipe_route_count"] >= 200, report["recipe_route_count"]
-          coverage = report["recipe_count"] / report["recipe_route_count"]
-          assert coverage >= 0.80, (coverage, report["recipe_warnings"][:10])
-          assert all(recipe.get("name") for recipe in report["recipes"]), "Recipe entries must have a name"
+          assert report["recipe_route_count"] == 240, report["recipe_route_count"]
+          assert report["recipe_count"] >= 236, (
+              report["recipe_count"], report["recipe_warnings"][:10]
+          )
+          assert report["arabic_js_source_records"] == 38, report["arabic_js_source_records"]
+          assert all(recipe.get("name") for recipe in report["recipes"]), "Extracted recipe names must be present"
+          for recipe in report["recipes"]:
+              if not recipe.get("missing_required_fields"):
+                  assert recipe["ingredient_count"] > 0, recipe
+                  assert recipe["instruction_count"] > 0, recipe
           mismatches = []
           for page in report["pages"]:
               output = Path("hugo-preview") / page["url"].lstrip("/")
@@ -70,8 +76,11 @@ jobs:
               raise SystemExit(f"HTML parity failures: {mismatches[:20]}")
           print(
               f"Verified {report['page_count']} routes byte-for-byte; "
-              f"extracted {report['recipe_count']}/{report['recipe_route_count']} "
-              f"recipe records ({coverage:.1%})."
+              f"recipe data available for {report['recipe_count']}/{report['recipe_route_count']} routes."
           )
-          print(f"Unresolved source-data warnings: {len(report['recipe_warnings'])}")
+          print(
+              f"Schema.org records: {report['schema_recipe_count']}; "
+              f"Arabic JS supplements: {report['arabic_js_fallback_count']}; "
+              f"source warnings: {len(report['recipe_warnings'])}."
+          )
           PY

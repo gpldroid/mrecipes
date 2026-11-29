@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Migrate the preserved MRecipes HTML snapshot into Hugo content.
 
-Page bodies remain byte-preserved. Recipe JSON-LD is additionally extracted into
-structured Hugo front matter so the next migration step can use real recipe data
-without rewriting or losing the original document.
+The original HTML body is kept byte-for-byte. Recipe data is read first from
+Schema.org JSON-LD and, for Arabic routes, supplemented from the existing
+ar-recipes.js source data used by the live pages.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -22,8 +24,13 @@ RECIPE_FIELDS = (
     "name", "description", "image", "author", "datePublished", "dateModified",
     "prepTime", "cookTime", "totalTime", "recipeYield", "recipeCategory",
     "recipeCuisine", "keywords", "recipeIngredient", "recipeInstructions",
-    "nutrition", "aggregateRating", "video",
+    "nutrition", "aggregateRating", "video", "inLanguage",
 )
+ARABIC_IMAGE_OVERRIDES = {
+    "avocado-toast": "assets/images/recipehub/avocado-toast.webp",
+    "beef-vegetable-stir-fry": "assets/images/recipehub/beef-vegetable-stir-fry.webp",
+    "chicken-curry-rice": "assets/images/recipehub/chicken-curry-rice.jpg",
+}
 
 
 class Metadata(HTMLParser):
@@ -52,7 +59,7 @@ class Metadata(HTMLParser):
                 self.description = (attrs.get("content") or "").strip()
             elif prop == "og:image":
                 self.og_image = (attrs.get("content") or "").strip()
-        elif tag == "link" and (attrs.get("rel") or "").lower() == "canonical":
+        elif tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.canonical = (attrs.get("href") or "").strip()
         elif tag == "script" and (attrs.get("type") or "").lower() == "application/ld+json":
             self.in_jsonld = True
@@ -102,6 +109,65 @@ def recipe_payload(documents):
     return None
 
 
+def load_arabic_recipe_data():
+    """Read the exact data array consumed by the existing Arabic page renderer."""
+    source = STATIC / "assets/js/ar-recipes.js"
+    if not source.is_file():
+        return {}
+    js = source.read_text(encoding="utf-8")
+    match = re.search(r"const\s+R\s*=\s*\[(.*?)\n\];\s*const\s+recipes", js, re.S)
+    if not match:
+        raise SystemExit("Could not locate the Arabic recipe data array in ar-recipes.js")
+    records = {}
+    for line in match.group(1).splitlines():
+        line = line.strip().rstrip(",")
+        if not line:
+            continue
+        try:
+            row = ast.literal_eval(line)
+        except (SyntaxError, ValueError) as exc:
+            raise SystemExit(f"Could not parse an Arabic recipe data row: {exc}")
+        if not isinstance(row, list) or len(row) != 6:
+            raise SystemExit("Unexpected row shape in ar-recipes.js; refusing partial extraction")
+        slug, title, category, description, ingredients, instructions = row
+        if not slug or not title or not ingredients or not instructions:
+            raise SystemExit(f"Incomplete Arabic recipe source row: {slug}")
+        image_path = ARABIC_IMAGE_OVERRIDES.get(slug, f"assets/images/recipes/{slug}.webp")
+        image = None
+        if (STATIC / image_path).is_file():
+            image = "https://mrecipes.online/" + image_path
+        records[slug] = {
+            "name": title,
+            "description": description,
+            "recipeCategory": category,
+            "recipeIngredient": ingredients,
+            "recipeInstructions": [
+                {"@type": "HowToStep", "position": index + 1, "text": step}
+                for index, step in enumerate(instructions)
+            ],
+            "author": {"@type": "Person", "name": "Imad Limrani"},
+            "inLanguage": "ar",
+            **({"image": [image]} if image else {}),
+        }
+    return records
+
+
+def merge_missing(primary, fallback):
+    merged = dict(primary or {})
+    filled = []
+    for key, value in fallback.items():
+        if not merged.get(key):
+            merged[key] = value
+            filled.append(key)
+    return merged or None, filled
+
+
+def is_recipe_route(rel):
+    if rel.startswith("recipes/"):
+        return rel not in {"recipes/index.html", "recipes/recipe-template.html"}
+    return any(rel.startswith(f"{language}/article/") for language in LOCALES - {"en"})
+
+
 def yaml_quote(value):
     return json.dumps(value, ensure_ascii=False)
 
@@ -110,6 +176,7 @@ if not STATIC.is_dir():
     raise SystemExit("Missing preserved Hugo static snapshot.")
 CONTENT.mkdir(parents=True, exist_ok=True)
 REPORT.parent.mkdir(parents=True, exist_ok=True)
+arabic_data = load_arabic_recipe_data()
 pages, skipped, recipe_pages, recipe_warnings = [], [], [], []
 
 for source in sorted(STATIC.rglob("*.html")):
@@ -132,25 +199,44 @@ for source in sorted(STATIC.rglob("*.html")):
     elif rel.endswith("/index.html"):
         route = "/" + rel[:-len("index.html")]
 
-    is_recipe_route = rel.startswith("recipes/") or any(
-        rel.startswith(f"{language}/article/") for language in LOCALES - {"en"}
-    )
-    recipe = recipe_payload(parser.jsonld_documents) if is_recipe_route else None
-    if is_recipe_route:
-        record = {"source": rel, "language": locale, "url": route}
+    is_recipe = is_recipe_route(rel)
+    recipe = recipe_payload(parser.jsonld_documents) if is_recipe else None
+    recipe_source = "schema-jsonld" if recipe is not None else None
+    fallback_fields = []
+    if is_recipe and locale == "ar":
+        fallback = arabic_data.get(Path(rel).stem)
+        if fallback:
+            recipe, fallback_fields = merge_missing(recipe, fallback)
+            recipe_source = (
+                "schema-jsonld+ar-recipes.js" if recipe_source and fallback_fields
+                else "schema-jsonld" if recipe_source
+                else "ar-recipes.js"
+            )
+
+    if is_recipe:
+        record = {
+            "source": rel,
+            "language": locale,
+            "url": route,
+            "recipe_source": recipe_source,
+            "fallback_fields": fallback_fields,
+        }
         if recipe is None:
-            recipe_warnings.append({**record, "issue": "Recipe JSON-LD not found or invalid"})
+            record["issue"] = "No usable Recipe data found in source HTML or Arabic recipe data"
+            recipe_warnings.append(record)
         else:
-            required = ("name", "recipeIngredient", "recipeInstructions")
-            missing = [field for field in required if not recipe.get(field)]
+            ingredients = recipe.get("recipeIngredient", [])
+            instructions = recipe.get("recipeInstructions", [])
+            missing = [field for field in ("name", "recipeIngredient", "recipeInstructions") if not recipe.get(field)]
             record.update({
                 "name": recipe.get("name", ""),
-                "ingredient_count": len(recipe.get("recipeIngredient", [])) if isinstance(recipe.get("recipeIngredient"), list) else 0,
-                "instruction_count": len(recipe.get("recipeInstructions", [])) if isinstance(recipe.get("recipeInstructions"), list) else 0,
+                "ingredient_count": len(ingredients) if isinstance(ingredients, list) else 0,
+                "instruction_count": len(instructions) if isinstance(instructions, list) else 0,
                 "missing_required_fields": missing,
             })
             if missing:
-                recipe_warnings.append({**record, "issue": "Required Recipe fields missing"})
+                record["issue"] = "Required Recipe fields missing"
+                recipe_warnings.append(record)
             recipe_pages.append(record)
 
     target = CONTENT / (rel + ".md")
@@ -163,6 +249,7 @@ for source in sorted(STATIC.rglob("*.html")):
         f"url: {yaml_quote(route)}\n"
         f"canonical: {yaml_quote(parser.canonical)}\n"
         f"og_image: {yaml_quote(parser.og_image)}\n"
+        f"recipe_source: {yaml_quote(recipe_source or '')}\n"
         f"recipe: {json.dumps(recipe, ensure_ascii=False) if recipe is not None else 'null'}\n"
         'layout: "raw-document"\n'
         'outputs: ["HTML"]\n'
@@ -186,26 +273,30 @@ for source in sorted(STATIC.rglob("*.html")):
 if len(pages) < 270:
     raise SystemExit(f"Expected at least 270 HTML pages; found {len(pages)}")
 recipe_count = sum(1 for page in pages if page["has_recipe_data"])
-recipe_route_count = sum(1 for page in pages if (
-    page["source"].startswith("recipes/") or any(
-        page["source"].startswith(f"{language}/article/") for language in LOCALES - {"en"}
-    )
-))
-if recipe_count == 0 or recipe_count != len(recipe_pages):
-    raise SystemExit(f"Recipe JSON-LD extraction failed: {recipe_count} extracted from {recipe_route_count} recipe routes")
+recipe_route_count = sum(1 for page in pages if is_recipe_route(page["source"]))
+schema_count = sum(1 for item in recipe_pages if item["recipe_source"] in {"schema-jsonld", "schema-jsonld+ar-recipes.js"})
+fallback_count = sum(1 for item in recipe_pages if item["recipe_source"] in {"ar-recipes.js", "schema-jsonld+ar-recipes.js"})
+if len(recipe_pages) != recipe_route_count:
+    raise SystemExit(f"Recipe audit inventory mismatch: {len(recipe_pages)} records for {recipe_route_count} routes")
 
 report = {
-    "format": 2,
-    "mode": "Hugo content with structured Recipe JSON-LD front matter and byte-preserved HTML bodies",
+    "format": 3,
+    "mode": "Schema.org Recipe data supplemented from the existing Arabic renderer data; original HTML bodies byte-preserved",
     "page_count": len(pages),
     "recipe_route_count": recipe_route_count,
     "recipe_count": recipe_count,
+    "schema_recipe_count": schema_count,
+    "arabic_js_fallback_count": fallback_count,
+    "arabic_js_source_records": len(arabic_data),
     "recipe_warnings": recipe_warnings,
     "skipped": skipped,
     "recipes": recipe_pages,
     "pages": pages,
 }
 REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Prepared {len(pages)} Hugo pages; extracted structured Recipe data for {recipe_count}/{recipe_route_count} recipe routes.")
+print(
+    f"Prepared {len(pages)} Hugo pages; normalized {recipe_count}/{recipe_route_count} "
+    f"recipe routes ({schema_count} Schema.org records, {fallback_count} Arabic JS supplements)."
+)
 if recipe_warnings:
     print(f"Recipe data warnings: {len(recipe_warnings)} (see .migration-report.json)")
