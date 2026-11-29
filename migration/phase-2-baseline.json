@@ -5153,20 +5153,20 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "7b9104568da7266142c5249e60f195114e87c1e5",
-      "reason": "Record failed live SEO audit and the diagnostic steps to separate artifact parity from stale CDN output."
+      "expectedGitBlobSha": "6c4b2c754e1892d2a4b358f2f73d31b9ef67dc33",
+      "reason": "Record the unified Hugo visual design implementation and its explicit production visual acceptance gate."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "f71542d5803d388cf5c571c3f158464f0d5c9a19",
-      "reason": "Run final Hugo head metadata parity validation before deployment and use a deployment-specific cache buster for live SEO checks."
+      "expectedGitBlobSha": "6e8c21efe4964803a34685f197c319f3e7156184",
+      "reason": "Add the unified Hugo visual-system coverage gate to production build validation without changing route or content policy."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "a5ccfe821bdf34b9f0d9e9ce15dd38939ac2f182",
-      "reason": "Record live SEO mismatch evidence and the follow-up artifact/cache diagnosis while preserving single-Hugo architecture."
+      "expectedGitBlobSha": "69bf6f97d1240676c9975674b2f859e4f8f78f39",
+      "reason": "Record the unified design layer, coverage validation, and remaining reusable-shell migration work."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
@@ -5211,6 +5211,10 @@
     "scripts/validate-hugo-head-metadata.py": {
       "expectedGitBlobSha": "39f5e5441ac976d4368e952eda836a9cb6f0a857",
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
+    },
+    "hugo-site/layouts/index.html": {
+      "expectedGitBlobSha": "38b1767d2f1ededa6b0db164d1e4fe041e3055a8",
+      "reason": "Load the shared Hugo design-asset partial on the homepage while preserving the original homepage main/body content."
     }
   }
 }
