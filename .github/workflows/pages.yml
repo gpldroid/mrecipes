@@ -215,6 +215,74 @@ jobs:
           if errors: print('\n'.join('ERROR: '+e for e in errors)); sys.exit(1)
           print(f'Validation passed: {len(html_files)} HTML files, metadata, robots, canonical, JSON-LD, consent-gated advertising, local links and sitemap.')
           PY
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.152.2"
+          extended: false
+      - name: Sync prepared public website files into Hugo
+        run: python3 scripts/sync-site-to-hugo.py
+      - name: Generate Hugo page inventory and normalized recipe data
+        run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Build production artifact with Hugo
+        run: hugo --source hugo-site --destination ../public --cleanDestinationDir
+      - name: Verify Hugo production output and native recipe review pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s public/index.html
+          test -s public/recipes.html
+          test -s public/CNAME
+          test -s public/sitemap.xml
+          test -s public/robots.txt
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          report = json.loads(Path("hugo-site/.migration-report.json").read_text(encoding="utf-8"))
+          assert report["page_count"] == 281, report["page_count"]
+          assert report["recipe_route_count"] == 241, report["recipe_route_count"]
+          assert report["recipe_count"] == 241, report["recipe_count"]
+          assert report["data_file_count"] == 241, report["data_file_count"]
+          assert report["native_preview_count"] == 241, report["native_preview_count"]
+          assert not report["recipe_warnings"], report["recipe_warnings"]
+          mismatches = []
+          for page in report["pages"]:
+              output = Path("public") / page["url"].lstrip("/")
+              if page["url"].endswith("/"):
+                  output = output / "index.html"
+              if not output.is_file():
+                  mismatches.append((page["url"], "missing"))
+                  continue
+              if hashlib.sha256(output.read_bytes()).hexdigest() != page["source_sha256"]:
+                  mismatches.append((page["url"], "HTML differs from prepared source"))
+          if mismatches:
+              raise SystemExit(f"Hugo production route parity failed: {mismatches[:20]}")
+          native_index = Path("public/__hugo-native/index.html")
+          assert native_index.is_file(), "Native Hugo preview index missing"
+          index_html = native_index.read_text(encoding="utf-8")
+          assert 'name="robots" content="noindex,nofollow"' in index_html
+          assert index_html.count('<article class="recipe-card">') == 241, "Native preview card inventory mismatch"
+          locale_labels = {
+              "en": ("Ingredients", "Step-by-step instructions"),
+              "ar": ("المكونات", "طريقة التحضير"),
+              "fr": ("Ingrédients", "Instructions étape par étape"),
+              "es": ("Ingredientes", "Instrucciones paso a paso"),
+              "ru": ("Ингредиенты", "Пошаговое приготовление"),
+          }
+          for item in report["native_preview_entries"]:
+              output = Path("public") / item["url"].lstrip("/") / "index.html"
+              if not output.is_file():
+                  mismatches.append((item["url"], "native preview missing"))
+                  continue
+              html = output.read_text(encoding="utf-8")
+              markers = ('name="robots" content="noindex,nofollow"', "application/ld+json", *locale_labels[item["locale"]], item["original_url"])
+              for marker in markers:
+                  if marker not in html:
+                      mismatches.append((item["url"], f"missing {marker}"))
+          if mismatches:
+              raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
+          print("Hugo production artifact verified: 281/281 byte-identical HTML routes; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
+          PY
       - name: Persist generated sitemap on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
@@ -234,10 +302,10 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload site artifact
+      - name: Upload Hugo site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
   deploy:
     if: github.event_name != 'pull_request'
     environment:

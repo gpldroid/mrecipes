@@ -68,6 +68,30 @@ jobs:
               assert data["name"], recipe
               assert data["recipeIngredient"], recipe
               assert data["recipeInstructions"], recipe
+          assert report["native_preview_count"] == 241, report["native_preview_count"]
+          assert len(report["native_preview_entries"]) == 241, len(report["native_preview_entries"])
+          preview_failures = []
+          localized = {
+              "en": ("Ingredients", "Step-by-step instructions"),
+              "ar": ("المكونات", "طريقة التحضير"),
+              "fr": ("Ingrédients", "Instructions étape par étape"),
+              "es": ("Ingredientes", "Instrucciones paso a paso"),
+              "ru": ("Ингредиенты", "Пошаговое приготовление"),
+          }
+          for item in report["native_preview_entries"]:
+              preview_path = Path("hugo-preview") / item["url"].lstrip("/") / "index.html"
+              if not preview_path.is_file():
+                  preview_failures.append((item["url"], "missing preview"))
+                  continue
+              html = preview_path.read_text(encoding="utf-8")
+              markers = ('name="robots" content="noindex,nofollow"', 'application/ld+json', *localized[item["locale"]], item["original_url"])
+              for marker in markers:
+                  if marker not in html:
+                      preview_failures.append((item["url"], f"missing marker: {marker}"))
+          if preview_failures:
+              raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
+          index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
+          assert index_html.count('<article class="recipe-card">') == 241, "Native recipe card inventory mismatch"
           mismatches = []
           for page in report["pages"]:
               output = Path("hugo-preview") / page["url"].lstrip("/")

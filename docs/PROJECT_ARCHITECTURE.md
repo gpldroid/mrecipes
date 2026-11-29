@@ -1,13 +1,13 @@
 # MRecipes — project architecture and maintenance guide
 
-**Last verified:** 2026-11-28  
+**Last verified:** 2026-11-29  
 **Baseline:** `main` at `f01183938f7df7eaf6e32641dadf9a10c01a511f`
 
 ## 1. Current system at a glance
 
-MRecipes is currently a static multi-page website. HTML pages are stored directly in the repository. Shared CSS and browser JavaScript provide navigation, search, recipe listing, consent management, advertising/analytics loading, and optional integrations. GitHub Actions validates and deploys the repository to GitHub Pages.
+MRecipes retains its original multi-page HTML as the editorial/content source. Hugo now manages the route inventory and builds the production artifact through a byte-preserving compatibility layout. Shared CSS and browser JavaScript continue to provide navigation, search, recipe listing, consent management, advertising/analytics loading, and optional integrations. GitHub Actions prepares the public source files, builds with Hugo, validates route parity, and deploys the Hugo output to GitHub Pages.
 
-There is no evidence in the current baseline of Astro, Hugo, a Node package manifest, or a framework-generated source/build directory.
+No Astro source was found in the reviewed repository/branches. Per owner approval, Astro discovery is skipped; the original static site is not mislabeled as Astro.
 
 ## 2. Canonical source-of-truth locations
 
@@ -24,7 +24,9 @@ There is no evidence in the current baseline of Astro, Hugo, a Node package mani
 | Locale route contract | `i18n/config.json` |
 | Supabase schema and RLS | `supabase/schema.sql` |
 | SEO/image automation | `scripts/` |
-| Production deployment | `.github/workflows/pages.yml` |
+| Hugo page inventory and compatibility rendering | `hugo-site/` |
+| Public file synchronization before build | `scripts/sync-site-to-hugo.py` |
+| Production deployment | `.github/workflows/pages.yml` (Hugo output) |
 | SEO checks | `.github/workflows/seo-audit.yml` |
 | Responsive image generation | `.github/workflows/generate-responsive-images.yml` |
 | Image/source attribution | `assets/images/**/README.md`, `ATTRIBUTION.md`, source manifests |
@@ -58,9 +60,9 @@ The Pages build creates a generated YouTube browser config from a GitHub secret.
 
 ## 5. Build and deployment contract
 
-The production workflow is `.github/workflows/pages.yml`. It runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. It currently has write permissions because some build steps persist imported photo references and sitemap changes. Any refactor must deliberately decide whether to retain that behavior or move generated content into a separate controlled process.
+The production workflow is `.github/workflows/pages.yml`. It runs on pushes to `main`, pull requests targeting `main`, and manual dispatch. It prepares the original public files, then syncs them into the Hugo source snapshot, generates Hugo content and normalized recipe data, builds the `public/` artifact, validates every compatibility route against its source SHA-256, and deploys that artifact on non-PR events. It retains write permissions because some preparation steps persist imported photo references and sitemap changes.
 
-The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The Pages environment deploy is separate from static validation: only a successful deploy job and a live URL check confirm publication.
+The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The Pages environment deploy is separate from validation: only a successful deploy job and live URL checks confirm publication.
 
 ## 6. Change safety rules
 
@@ -74,7 +76,7 @@ The current production workflow expects `YOUTUBE_API_KEY` for non-PR builds. The
 8. Run all validators and inspect generated diffs before creating a PR.
 9. Do not merge or switch production hosting until explicit parity acceptance and rollback are ready.
 
-## 7. Astro + Hugo parallel architecture
+## 7. Hugo production architecture and Astro decision
 
 The required end state is two independent implementations, not a one-way migration:
 
@@ -84,18 +86,17 @@ The required end state is two independent implementations, not a one-way migrati
 - Implement one consistent visitor-facing switcher in both versions. It must preserve locale and equivalent page/recipe through a verified route map, with a safe localized fallback where no counterpart exists.
 - Serve both implementations under the same public domain only after choosing and testing a routing design compatible with the actual hosting platform.
 
-### Source-discovery blocker
+### Astro source discovery decision
 
-The inspected baseline `main` is static HTML/CSS/JavaScript; no Astro source files or configuration were found in that tree, and no Astro-named branch was found in the branch inventory reviewed on 2026-11-28. The static site must not be mislabeled as Astro. Locate the real Astro source repository, branch, or archive and preserve it before implementation proceeds.
+The inspected baseline is static HTML/CSS/JavaScript; no Astro source files or configuration were found in that tree or the reviewed branch inventory. The owner approved skipping Astro discovery and proceeding with Hugo. The static site must not be mislabeled as Astro. Reopen the Astro/switcher scope only if a real Astro source is later supplied.
 
 ### Implementation sequence
 
-1. Locate and snapshot Astro source; verify its build.
-2. Produce a complete content/route/asset/functionality manifest from the current site and Astro source.
-3. Create Hugo independently and port/copy the full content with no omissions.
-4. Validate content, routes, metadata, structured data, assets, and behavior in both builds.
-5. Implement and test the shared engine switcher and route mapping.
-6. Approve same-domain routing, canonical/hreflang/sitemap policy, preview isolation, and rollback.
-7. Only then request approval for public exposure. Keep production unchanged before that approval.
+1. Keep the current content manifest and source route inventory current.
+2. Validate Hugo build output and byte-for-byte compatibility for every original public HTML route.
+3. Review native recipe layouts visually and functionally across all five locales.
+4. Convert original routes to native Hugo templates only after parity is demonstrated.
+5. Keep canonical/hreflang/sitemap policy and rollback checks in every production release.
+6. Revisit a shared engine switcher only if a genuine Astro implementation is later supplied.
 
 The detailed acceptance gates and safeguards are maintained in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`.

@@ -1,14 +1,14 @@
 # MRecipes
 
-A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**.
+A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**. The production artifact is built with Hugo; the original page HTML is retained through a byte-preserving compatibility layout while native Hugo recipe templates are validated separately.
 
-> **Architecture status (reviewed 2026-11-28):** the current `main` branch is a static HTML/CSS/JavaScript website. It is **not currently an Astro or Hugo project**. No `astro.config.*`, `.astro` source files, `package.json`, Hugo configuration, or Hugo content/layout directories were found in the inspected `main` tree. Do not assume an Astro source copy exists until its repository, branch, or local archive is identified.
+ > **Architecture status (reviewed 2026-11-29):** the original content baseline is static HTML/CSS/JavaScript and no Astro source was found in the reviewed repository/branches. The Hugo implementation now manages the page inventory and builds the production artifact. Original HTML bodies remain unchanged during the compatibility phase. Per owner approval, Astro discovery is skipped; do not describe the old static baseline as Astro or claim an Astro/Hugo switcher exists.
 
 ## Current production architecture
 
 - Hosting: GitHub Pages, deployed by `.github/workflows/pages.yml`.
 - Domain: `mrecipes.online`, configured by the root `CNAME` file.
-- Rendering: static HTML pages with shared CSS and browser JavaScript; there is no current Node-based site build manifest.
+- Rendering/build: Hugo manages routes and emits the preserved HTML documents through `hugo-site/layouts/_default/raw-document.html`; CSS and browser JavaScript remain shared static assets. There is no Node-based production build.
 - Languages: English (default), Arabic (RTL), French, Spanish, and Russian.
 - English recipes: `recipes/<slug>.html`; localized recipes: `<locale>/article/<slug>.html`.
 - English homepage/index: `index.html`, `recipes.html`; localized home/index pages live under each locale directory.
@@ -22,7 +22,7 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 
 ```text
 .
-├── .github/workflows/       # GitHub Pages, SEO, and image workflows
+├── .github/workflows/       # GitHub Pages, Hugo, SEO, and image workflows
 ├── assets/
 │   ├── css/                 # Shared and page-specific styles
 │   ├── images/              # Logos, recipe photos, generated image assets
@@ -31,7 +31,9 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 ├── es/                      # Spanish pages and articles
 ├── fr/                      # French pages and articles
 ├── ru/                      # Russian pages and articles
-├── docs/                    # SEO, localization, and project documentation
+├── docs/                    # Architecture, Hugo status, SEO, localization, and runbooks
+├── hugo-site/               # Independent Hugo source, layouts, data model, and preserved static snapshot
+├── migration/               # Content manifest and migration evidence
 ├── i18n/
 │   ├── config.json          # Locale routing and hreflang configuration
 │   └── locales/             # Shared UI translations
@@ -48,11 +50,14 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 
 ## Local development and validation
 
-The production site is static. You can preview it with any local static HTTP server; use a local server rather than opening pages as `file://` because shared assets and browser APIs expect HTTP.
+The public HTML is preserved for compatibility, but the production artifact is built with Hugo. Use Hugo Extended 0.152.2 and Python 3 for a reproducible build. Use a local HTTP server rather than opening pages as `file://`.
 
 Recommended pre-PR checks (run from the repository root):
 
 ```bash
+python3 scripts/sync-site-to-hugo.py
+python3 hugo-site/migrate_html_to_hugo.py
+hugo --source hugo-site --destination ../public --cleanDestinationDir
 python3 scripts/seo-build-v2.py
 python3 scripts/seo-description-fix.py
 python3 scripts/seo-geo-keywords.py
@@ -74,7 +79,7 @@ The Pages workflow also checks local links/assets, required files, metadata, can
 1. In repository Settings → Pages, use **GitHub Actions** as the deployment source.
 2. The current Pages workflow requires the repository secret `YOUTUBE_API_KEY` for non-pull-request builds (push to `main` and manual runs). The workflow generates an ignored browser configuration file during the build; never commit that generated file or a secret/service-role key.
 3. Google/Bing verification values are read from their corresponding repository secrets when supplied; review `scripts/site-verification.py` before changing this behavior.
-4. The workflow deploys the checked-out site artifact to GitHub Pages. Confirm the deploy job and live domain separately after a successful run.
+4. After SEO, verification, attribution, responsive-image generation, and static checks, the workflow synchronizes the public website files into `hugo-site/static/`, generates Hugo content/data, builds the Hugo artifact, validates byte-for-byte route parity, and deploys `public/` to GitHub Pages. Confirm the deploy job and live domain separately after a successful run.
 
 Other workflows:
 - `seo-audit.yml`: scheduled and PR/push SEO preflight.

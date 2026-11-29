@@ -52,6 +52,20 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 - Excluded the Google verification HTML from sitemap generation and SEO metadata scans while keeping the verification file intact.
 - Updated the Pages workflow's structural validator to apply the same exclusions. Hugo layout and source snapshot HTML are no longer treated as production pages or expected sitemap URLs.
 
+### Stage 7 — native recipe components and review surface
+
+- Added shared Hugo partials for recipe data lookup, image URL selection, cards, detail sections, and Recipe JSON-LD.
+- Added a native Hugo preview index and one detail preview per normalized recipe, grouped across all five languages.
+- Preview URLs are isolated under `/__hugo-native/`, use `noindex,nofollow`, and link back to the corresponding original route.
+- These native layouts are a review surface only; original production recipe routes continue to use the byte-preserving compatibility layout until visual and behavior parity is approved.
+
+### Stage 8 — Hugo production build integration
+
+- Added a deterministic public-file sync step that refreshes `hugo-site/static/` from the files prepared by the existing Pages workflow.
+- The intended Pages artifact is built by Hugo only after SEO, verification, attribution, responsive-image generation, and existing validation steps.
+- The public route inventory, custom domain, metadata, and front-end runtime are preserved by the compatibility layer.
+- The original committed snapshot is retained in Git; CI refreshes its working copy without committing the refreshed snapshot.
+
 ## Latest successful validation
 
 - [Hugo preview – PR run 46205233660](https://github.com/gpldroid/mrecipes/actions/runs/46205233660): build, route checks, normalized data validation, and all 281 byte-for-byte SHA-256 comparisons passed.
@@ -59,16 +73,21 @@ The owner approved skipping discovery of the missing Astro source. The existing 
 - [Pages build validation – PR run 46205233672](https://github.com/gpldroid/mrecipes/actions/runs/46205233672): responsive images, JavaScript checks, SEO/local-link validation, site structure, and sitemap validation passed. The deploy job was skipped because this was a pull-request run.
 - The Hugo test generated and validated **241/241** recipe JSON records and reported **zero recipe-data warnings**.
 
+## Owner-approved Astro scope decision
+
+The owner approved skipping Astro source discovery and continuing with Hugo. The reviewed repository and branch inventory contained no Astro source/configuration, so the project does not fabricate an Astro implementation or expose a misleading Astro/Hugo switcher. The dual-engine switcher remains deferred unless a genuine Astro source is later supplied.
+
 ## Current scope boundary
 
 The Hugo content inventory and multilingual recipe data layer are complete for the current source snapshot. Page bodies still use preserved original HTML; native reusable recipe layouts have not replaced the compatibility layout. No production routing or engine switch has been made.
 
 ## Remaining work
 
-1. Build reusable native Hugo recipe templates from the normalized model, one component at a time, behind route and HTML regression checks.
-2. Audit the five locale experiences, JavaScript behavior, Supabase integration, search, consent, and internal links.
-3. Review a non-production Hugo preview before considering same-domain routing or an engine switch.
+1. Complete a visual review of the native recipe preview across all five locales and common mobile/desktop breakpoints.
+2. Test browser interactions (navigation, search, consent, recipe enhancements, video pages) on the Hugo-generated production artifact.
+3. Continue converting original recipe routes to native Hugo layouts only after visual, accessibility, metadata, structured-data, and behavior parity checks pass.
+4. Revisit an Astro/Hugo switcher only if a real Astro source implementation becomes available.
 
-## Production safety
+## Production and rollback
 
-Production `main`, `CNAME`, GitHub Pages settings, and live `mrecipes.online` have not been changed. The Hugo workflow builds only an isolated preview and never deploys to Pages.
+The Hugo production build must retain `CNAME` and all existing public routes. Rollback is a revert of the deployment integration commit or a redeploy of the previous `main` revision; do not manually change DNS or Pages settings. Confirm the live homepage, representative recipe routes in each locale, sitemap, robots.txt, verification file, and critical assets after deployment.
