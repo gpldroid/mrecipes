@@ -17,7 +17,8 @@
     <h2>{{ $locale | upper }} recipes</h2>
     <div class="recipe-grid">
       {{- range $slug, $recipe := $records }}
-        {{- partial "recipes/card.html" $recipe -}}
+        {{- $previewRecipe := merge $recipe (dict "preview_url" (printf "/__hugo-native/%s/%s/" $locale $slug)) -}}
+        {{- partial "recipes/card.html" $previewRecipe -}}
       {{- end }}
     </div>
   </section>
