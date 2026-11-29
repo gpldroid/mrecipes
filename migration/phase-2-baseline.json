@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "f91816197f6db25c1e93dc072498a27277cd99c7",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production route rollout and CI evidence."
+      "expectedGitBlobSha": "8e27390d1fe8cb6c85605246f7ef4c3c758e8e11",
+      "reason": "Intentional post-merge audit documentation: Record successful native Hugo deployment and taxonomy audit."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
@@ -5165,12 +5165,12 @@
       "reason": "Intentional complete Hugo native document rollout: production validates native shells and exact original main-body content for every managed public route."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "7888ab18069b98009a3c7a394f5c30f9acb59f32",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production rollout, evidence, and remaining QA gates."
+      "expectedGitBlobSha": "4ef133b4c576f60df2185f08f2d2fa2ad72cd35f",
+      "reason": "Intentional post-merge audit documentation: Record successful post-merge production deployment and taxonomy audit results."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "69c24dc8d28c4f0c6fc74264ee84ff656f6419b9",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production rollout and outstanding visual/browser/domain acceptance gates."
+      "expectedGitBlobSha": "e696f7b932c743bc9556108c2e388ae595ff10f6",
+      "reason": "Intentional post-merge audit documentation: Mark production deployment and taxonomy inventory review complete; retain external/browser QA gates."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
