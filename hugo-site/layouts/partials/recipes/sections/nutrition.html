@@ -1,0 +1,8 @@
+{{- $recipe := .recipe -}}
+{{- $labels := .labels -}}
+{{- with $recipe.nutrition }}
+<section aria-labelledby="nutrition-heading">
+  <h2 id="nutrition-heading">{{ $labels.nutrition }}</h2>
+  <dl>{{- range $key, $value := . }}<dt>{{ $key }}</dt><dd>{{ $value }}</dd>{{- end }}</dl>
+</section>
+{{- end }}

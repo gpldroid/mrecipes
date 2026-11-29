@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-29] — Modularize reusable Hugo recipe preview sections
+
+### Changed
+- Split the CI-only native recipe detail preview into reusable ingredient, instruction, nutrition, and source-attribution partials.
+- Kept the existing recipe data resolver, image helper, card partial, and Recipe JSON-LD partial as shared components.
+
+### Preserved
+- This refactor is limited to the noindex Hugo review surface. It does not replace or rewrite any of the 241 public editorial recipe bodies; those retain their source HTML and route-level hash checks.
+- Public layout, SEO metadata, structured data, URLs, and production behavior remain unchanged.
+
+
 ## [2026-11-29] — Keep native Hugo review pages off production
 
 ### Fixed
@@ -115,3 +126,42 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - PR #51 merged as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`.
 - Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build passed on the PR head.
 - Post-merge production deployment and external browser/domain QA remain pending verification.
+
+
+## [2026-11-29] — Hugo browser regression and completion-gate alignment
+
+### Added
+- Added Playwright browser smoke tests for the Hugo production artifact, covering representative public routes across all five locales, Recipe JSON-LD, responsive navigation, and cookie preference interactions.
+- Integrated the browser checks into the GitHub Pages build before artifact upload, so a browser regression blocks deployment.
+
+### Changed
+- Replaced the stale maintenance roadmap with current, evidence-based Hugo status and explicit remaining acceptance gates.
+- Clarified that Hugo owns all managed document shells while original editorial body fragments remain preserved as source HTML content.
+- Updated Hugo implementation metadata to describe the native-layout production architecture.
+
+### Pending
+- Playwright checks must pass on the PR and merged main build.
+- Live custom-domain HTTP verification, manual visual QA, full multilingual editorial review, and incremental native content decomposition remain open.
+
+## [2026-11-29] — Production verification and taxonomy source audit
+
+### Verified
+- Production Pages run 46274123175 completed successfully on merge commit `ac50ee51c04af7ff1687890a10cba63b32f7be39`; build and deploy jobs both succeeded.
+- 281/281 managed routes rendered through native Hugo layouts with exact source body/main hashes; 241/241 recipe records validated with zero recipe warnings.
+- SEO preflight 46273791495 passed on the production merge commit.
+
+### Added
+- Added `docs/TAXONOMY_REVIEW.md` with the source-faithful review of 48 category labels and 25 cuisine labels.
+- Kept public taxonomy URLs disabled because the source values are not yet a consistent multilingual taxonomy.
+
+
+## [2026-11-29] — SEO hreflang regression guard
+
+### Fixed
+- Preserve the authored `en` and `x-default` hreflang links on English-only static pages such as video recipes and video search. The SEO build previously removed them when a page did not belong to a localized route family.
+- Make browser regression expectations explicit for FR/ES/RU recipe pages that the current content policy marks `noindex,follow` and canonically consolidates to the English source until full translations are approved.
+
+### Verified
+- The browser suite now checks locale/direction, production canonical, hreflang policy, image alt/source presence, and Recipe JSON-LD parity on representative routes.
+
+- Preserved each localized duplicate recipe page's source `lang`/direction while keeping it `noindex,follow` and canonically consolidated to English; non-indexable does not mean its locale metadata should be falsified.

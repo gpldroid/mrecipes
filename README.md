@@ -2,7 +2,7 @@
 
 A multilingual, mobile-first recipe website published on GitHub Pages at **https://mrecipes.online/**. Hugo builds and deploys all 281 Hugo-managed public routes using native document layouts. The original page-body markup is preserved as source content; all 241 recipe routes use normalized multilingual recipe data for generated Recipe JSON-LD.
 
- > **Architecture status (reviewed 2026-11-29):** the original content baseline is static HTML/CSS/JavaScript and no Astro source was found in the reviewed repository/branches. The Hugo implementation now manages the page inventory and builds the production artifact. Original HTML bodies remain unchanged during the compatibility phase. Per owner approval, Astro discovery is skipped; do not describe the old static baseline as Astro or claim an Astro/Hugo switcher exists.
+ > **Architecture status (reviewed 2026-11-29):** the original content baseline is static HTML/CSS/JavaScript and no Astro source was found in the reviewed repository/branches. The Hugo implementation now manages the page inventory and builds the production artifact. Original editorial body fragments are retained as Hugo-managed page content and validated with per-route hashes; the HTML document shell is rendered by native Hugo layouts. Per owner approval, Astro discovery is skipped; do not describe the old static baseline as Astro or claim an Astro/Hugo switcher exists.
 
 ## Current production architecture
 

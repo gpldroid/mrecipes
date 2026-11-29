@@ -12,5 +12,5 @@ publishDir = "../hugo-preview"
 [outputs]
   home = ["HTML"]
 [params]
-  implementation = "Hugo-managed page content with byte-preserved HTML compatibility layout and normalized recipe data"
+  implementation = "Hugo native document layouts for all managed public routes with preserved source-body markup and normalized recipe data"
   sourceBaseline = "gpldroid/mrecipes@496c685e086b27d43764b9bf6dd10b83a764a679"

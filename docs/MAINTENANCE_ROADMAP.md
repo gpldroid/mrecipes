@@ -1,135 +1,98 @@
-# MRecipes — maintenance and completion roadmap
+# MRecipes — Hugo completion roadmap
 
-**Last audited:** 2026-11-29 00:43 UTC  
-**Production engine:** Hugo  
-**Production domain:** https://mrecipes.online/  
-**Production branch:** `main`
+**Audit date:** 2026-11-29  
+**Production engine:** Hugo 0.152.2  
+**Production branch:** `main`  
+**Production domain:** https://mrecipes.online/
 
-This is the active work queue after the Hugo production integration. It supersedes the historical dual-engine task ordering in `ASTRO_HUGO_MIGRATION_PLAN.md` where the two differ. Do not claim a task is complete solely because a build job passed.
+This document is the current authoritative work queue. Older migration notes and changelog entries are historical evidence; they must not override the current status below.
 
-## Confirmed baseline
+## Verified architecture and production state
 
-- PR #40 merged as `7492cda761f11e72156e2691c0628bf4e27621de`.
-- Production Pages run [46206585230](https://github.com/gpldroid/mrecipes/actions/runs/46206585230) succeeded.
-- Hugo generates the production artifact.
-- 281/281 original HTML routes pass byte-for-byte parity validation.
-- 241/241 recipe routes have normalized data records with required name, ingredients, and instructions; zero recipe-data warnings.
-- Native Hugo recipe review output contains 241 detail previews plus a locale-grouped index; CI validates it, but production excludes the review-only path.
-- Five locales are represented: en, ar, fr, es, ru.
-- Public content remains on the compatibility layout; native templates have not yet replaced production article bodies.
-- Astro source is absent; owner approved skipping discovery. No switcher exists or should be simulated.
+- PR #48 merged the source-faithful Hugo inventory and production workflow.
+- PR #50 merged the taxonomy inventory artifact; it is retained as a 14-day CI artifact and is not published to visitors.
+- PR #51 merged as `02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`: all 281 Hugo-managed public HTML routes now render through `native-document` or `native-recipe` layouts.
+- PR #52 merged as `ac50ee51c04af7ff1687890a10cba63b32f7be39`: implementation documentation and CI success messaging were synchronized with the native-layout rollout.
+- The Google Search Console verification HTML remains a static file outside the 281 Hugo-managed routes.
+- The build validates 241 normalized recipe records and generated Recipe JSON-LD, with no recipe-data warnings on the recorded successful runs.
+- Five locale editions are represented: English, Arabic, French, Spanish, and Russian. Arabic pages preserve RTL direction.
+- Existing public paths, canonical URLs, hreflang, CNAME, sitemap policy, ads/analytics integrations, verification files, CSS, JavaScript, and editorial body fragments are preserved by the current release design.
+- The Hugo layouts own the document shell. The original editorial body is retained as HTML content inside generated Hugo pages and is checked with per-route body/main hashes. This is a deliberate fidelity-preserving step; it is not yet a full editorial conversion of every body section into Markdown or reusable Hugo partials.
+- The original root HTML files remain the upstream content source synchronized into the Hugo project during CI. The build/deploy engine is Hugo, but a future content-authoring migration would move the source of truth into reviewed Hugo content/data files.
 
-## Priority 1 — verify the deployed site externally
+## Confirmed successful checks
 
-- [ ] Open `https://mrecipes.online/` and confirm HTTP 200 and correct homepage rendering.
-- [ ] Check representative routes: English home/recipe, Arabic home/recipe (RTL), French, Spanish, Russian, and information/legal pages.
-- [ ] Check `/robots.txt`, `/sitemap.xml`, `/CNAME` is not exposed as a public page, and representative CSS/JS/image assets.
-- [ ] Confirm canonical and hreflang URLs point to the intended public domain.
-- [ ] Confirm the GitHub Pages environment URL and custom domain resolve to the same current deployment.
+- PR #51 checks passed: immutable baseline, SEO preflight, isolated Hugo preview, and production artifact build.
+- The post-merge production run for PR #51, [46273791481](https://github.com/gpldroid/mrecipes/actions/runs/46273791481), completed successfully with Hugo build and GitHub Pages deployment.
+- PR #52 checks passed on head `a0eff8f2d6f4fe68f6aca6dd1b662b2a3a8e14e6`: baseline, SEO preflight, isolated Hugo preview, and Pages build.
+- The production workflow triggered by PR #52 merge is [46274123175](https://github.com/gpldroid/mrecipes/actions/runs/46274123175); its final deployment result must be checked before release status is updated.
+- Taxonomy inventory artifact from the successful main build is available in [run 46273791481](https://github.com/gpldroid/mrecipes/actions/runs/46273791481). Its source inventory reports 48 category labels and 25 cuisine labels across normalized recipe records. These are raw source terms, not approved public URL groups.
 
-**Acceptance:** sampled pages/assets return expected status/content; no unexpected redirect, 404, mixed-content, or wrong-domain canonical.
+## Remaining acceptance gates
 
-## Priority 2 — visual QA of native Hugo recipe templates (CI-only output)
+### 1. Production deployment and live HTTP verification
 
-- [ ] Review the CI-only preview index and at least one detail page in each locale.
-- [ ] Compare with the equivalent original public page at mobile and desktop breakpoints.
-- [ ] Verify Arabic RTL, ingredient/instruction ordering, image crop/alt text, typography, cards, navigation/footer, and responsive overflow.
-- [ ] Inspect missing optional fields and ensure they remain omitted rather than fabricated.
-- [ ] Check the preview is noindex/nofollow and links back to the original route.
+- [ ] Confirm the latest main Pages build and deploy jobs both succeed after PR #52.
+- [ ] Verify `https://mrecipes.online/`, all locale homepages, a recipe page per locale, an information page, and video pages return the expected HTTP status and content.
+- [ ] Verify `/robots.txt`, `/sitemap.xml`, CSS, JavaScript, and representative images.
+- [ ] Confirm canonical and hreflang values resolve to the intended custom domain and that the GitHub Pages project URL also behaves correctly.
 
-**Acceptance:** no content truncation, layout breakage, wrong locale, broken images, or misleading structured data.
+**Known limitation:** direct retrieval of the custom domain was unavailable in the current web inspection environment. That is not evidence that the website is down; an independent browser/HTTP check remains required.
 
-## Priority 3 — browser behavior regression
+### 2. Browser and interaction regression
 
-- [ ] Header/footer mounting and mobile navigation.
-- [ ] Search, recipe directory, filters/pagination, and internal links.
-- [ ] Recipe enhancements, print/share controls, and video pages.
-- [ ] Consent banner, preference editing, and consent-gated analytics/ads.
-- [ ] Supabase optional integration and static fallback when unavailable/unconfigured.
-- [ ] YouTube API integration with and without generated key configuration.
-- [ ] Keyboard navigation, focus visibility, and basic screen-reader labels.
+- [ ] Run the Playwright browser regression against the Hugo-built artifact for all five locales, recipe pages, indexes, information pages, and video pages.
+- [ ] Verify responsive navigation, language selector, search, cookie consent and preferences, recipe filters/pagination, print/share, and video behavior.
+- [ ] Verify consent gating for analytics and advertising, and static fallback behavior when optional Supabase or YouTube configuration is unavailable.
+- [ ] Check keyboard navigation, visible focus, accessible names, and critical browser-console errors.
 
-**Acceptance:** core static recipe reading works without backend services; no browser console errors in critical flows.
+The Playwright test and Pages-workflow integration are being added in the current QA branch. They are not considered merged until their pull request checks pass and the request is merged.
 
-## Priority 4 — SEO and content integrity
+### 3. Visual parity
 
-- [ ] Re-run sitemap/canonical/hreflang checks on the actual built artifact.
-- [ ] Spot-check Recipe JSON-LD against visible ingredients and instructions in all locales.
-- [ ] Check noindex rules for preview/template/duplicate localized pages.
-- [ ] Review localized-content completeness separately from route existence.
-- [ ] Confirm image attribution/licensing records survive image workflows.
-- [ ] Confirm no generated secrets or private API credentials enter the repository/artifact.
+- [ ] Compare homepage, recipe detail, recipe index, legal/information, and video layouts at desktop and mobile breakpoints.
+- [ ] Check Arabic RTL, image crops and alt text, typography, cards, navigation/footer, responsive overflow, and cookie dialog layout.
+- [ ] Capture and review screenshots for representative routes. Automated HTTP/DOM smoke tests do not replace visual inspection.
 
-**Acceptance:** no duplicate/conflicting canonicals, invalid structured data, broken locale links, or exposed credentials.
+### 4. Multilingual editorial completeness
 
-## Priority 5 — native Hugo rollout, incremental only
+- [ ] Re-run `scripts/audit-i18n-content.py` and inspect the latest diagnostic report.
+- [ ] Review every localized recipe body and its Recipe JSON-LD against the English source; verify ingredient quantities, instructions, storage/serving guidance, and safety details.
+- [ ] Review localized homepages, recipe indexes, and all information/legal pages for completeness and meaning.
+- [ ] Keep missing or unverified translations explicitly flagged; do not equate route existence or a successful Hugo build with translation completeness.
 
-- [ ] Choose a small representative set of recipes across locales.
-- [ ] Implement native templates without changing their public route.
-- [ ] Compare page content, metadata, JSON-LD, accessibility, and browser behavior.
-- [ ] Run route parity and regression checks for each batch.
-- [ ] Expand only after the pilot is accepted; keep a revertable compatibility path.
+See `docs/i18n-full-content-audit.md` for the existing audit findings and editorial acceptance rules.
 
-**Acceptance:** each migrated route passes the same checks as the compatibility page before rollout.
+### 5. Hugo content-model evolution
 
-## Priority 6 — automation and documentation
+- [x] Modularized the CI-only native recipe detail preview into ingredient, instruction, nutrition, and attribution partials; retained shared recipe data, image, card, and structured-data partials.
+- [ ] Identify repeated sections in the public editorial bodies and migrate them in small route batches only after exact source/body, metadata, structured-data, accessibility, and browser parity checks.
+- [x] Keep original source HTML and per-route hashes as the rollback/reference during incremental migration.
+- [x] Explicitly prohibit replacing public recipe bodies with the simplified native preview until full editorial parity is demonstrated.
 
-- [x] Record the responsive-image workflow failure: derivative generation succeeded; final Git push failed because main advanced concurrently.
-- [x] Harden that workflow to fetch/rebase onto latest main before pushing.
-- [ ] Confirm the next responsive-image workflow run completes successfully.
-- [ ] Keep README, CHANGELOG, architecture, migration status, and this roadmap synchronized.
-- [ ] Record every release SHA, workflow run, and rollback point.
+### 6. Taxonomy policy
 
-## Deferred: Astro and engine switcher
+- [x] Reviewed the retained inventory from 241 normalized recipe records: 48 category labels (229 memberships) and 25 cuisine labels (137 memberships); 21 category labels and 9 cuisine labels are single-recipe terms.
+- [x] Recorded the source audit in `docs/TAXONOMY_REVIEW.md`, including mixed-language labels and generic descriptors incorrectly occupying the cuisine field.
+- [x] Decision: do not enable public taxonomy URLs. Keep Hugo taxonomy and term output disabled.
+- [ ] Normalize multilingual vocabulary, separate cuisines from meal/dish/editorial labels, define stable taxonomy IDs and locale display names, then reassess useful indexable coverage.
 
-Astro source discovery was explicitly skipped by owner direction. Do not create `astro.config.*`, `package.json`, placeholder Astro pages, or a fake switcher to satisfy the old plan. Reopen this only if the owner supplies a genuine MRecipes Astro project that can be independently built. Any future same-domain engine switch requires a hosting/routing and canonical/hreflang design first.
+### 7. Automation and release hygiene
+
+- [ ] Confirm the responsive-image workflow's rebase-before-push fix succeeds on a fresh run.
+- [ ] Keep the canonical content manifest and immutable baseline checks green.
+- [ ] Record every merged SHA, production workflow run, artifact, and rollback point in the changelog/status document.
+
+## Explicitly deferred
+
+- **Astro and an engine switcher:** owner direction approved proceeding with Hugo because no genuine MRecipes Astro source was found. Do not fabricate an Astro project or claim a working switcher.
+- **Taxonomy URLs:** disabled pending review and SEO route design.
+- **Lossy HTML-to-Markdown conversion:** not allowed. Preserve source content and migrate only when parity is testable.
 
 ## Release and rollback rules
 
-- Work on a feature branch and review diffs before merge.
-- Do not change CNAME, DNS, or GitHub Pages settings as part of routine template work.
-- Deploy only through the reviewed Pages workflow.
-- If production regresses, revert the responsible deployment integration commit and redeploy the last known-good main revision; verify the domain and key routes afterward.
-
-
-## Production route isolation — 2026-11-29
-
-- [x] Keep Hugo as the GitHub Pages production builder; latest main deployment for `a5453b4` completed successfully.
-- [x] Validate native review pages during the build, then remove `public/__hugo-native/` before artifact upload.
-- [x] Remove the visitor-facing Hugo preview link from the shared header while preserving the language selector.
-- [ ] After PR merge, verify the deployed custom domain returns 404 for `/__hugo-native/` and normal 200 responses for the homepage and representative recipe routes.
-
-
-## Phase 3 content inventory correction and controls — 2026-11-29
-
-- [x] Reconciled the repository-wide 575 HTML baseline entries with the actual public-site inventory.
-- [x] Confirmed the 575 entries consist of 282 root public HTML files, 282 committed copies under `hugo-site/static/`, and 11 Hugo layout HTML files. These are not 575 distinct public URLs.
-- [x] Confirmed 282 canonical public HTML source files: 241 recipe detail routes, 5 homepages, 25 information/legal pages, 6 recipe indexes, 2 video pages, 1 not-found page, 1 Google verification file, and 1 recipe template.
-- [x] Confirmed 281 pages are migrated into Hugo content; the Google verification HTML remains static and unchanged.
-- [x] Replaced the stale content manifest (which referenced an old branch/commit) with a canonical manifest derived from the approved route map.
-- [x] Added a CI validator for exact manifest coverage and immutable Git blob hashes.
-- [x] Added a reproducible taxonomy inventory from normalized recipe records. Categories and cuisines are included only when explicitly present in source data; no inferred values are added.
-- [ ] Review the generated category/cuisine inventory and decide whether taxonomy URLs should be introduced. Hugo taxonomy output remains disabled until route/canonical/SEO design is approved.
-- [ ] Continue native template visual and browser parity review before replacing any public HTML route.
-
-
-## Phase 3 production release and Phase 4 taxonomy review preparation — 2026-11-29
-
-- [x] Merged PR #48 (`7062c6382eb964a3677bfbaf1d46e4422a8841c5`) after the Phase 2 baseline, Hugo preview, SEO preflight, and production build checks succeeded.
-- [x] Confirmed production Pages run [46264673055](https://github.com/gpldroid/mrecipes/actions/runs/46264673055) completed successfully: Hugo build and deploy jobs both succeeded; 281/281 public HTML routes passed byte-identical parity and 241/241 recipe records passed validation with zero recipe warnings.
-- [x] Confirmed native Hugo review pages were validated and excluded from the public artifact before deployment.
-- [ ] Verify live HTTP responses for the custom domain and representative locale/content/asset URLs. The web inspection environment could not access `mrecipes.online`; GitHub Actions success is not a substitute for this external check.
-- [ ] Review the actual generated category/cuisine inventory and decide whether any taxonomy terms merit public routes. The inventory is generated inside CI but was not retained as a reviewable artifact in the production run.
-- [ ] Continue native template visual QA and browser regression before replacing any existing public HTML route.
-
-## Native Hugo production document rollout — 2026-11-29
-
-- [x] Merged PR #51 (`02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`): all 281 Hugo-managed routes now use native Hugo document layouts.
-- [x] Rendered all 241 recipe routes through the native recipe layout and generated Recipe JSON-LD from the normalized multilingual data model.
-- [x] Preserved original body/main fragments, canonical/hreflang metadata, locale direction, scripts, public routes, and the static Google verification file; CI checks body/main hashes.
-- [x] PR checks passed for baseline integrity, SEO preflight, isolated Hugo preview, and production artifact build.
-- [ ] Confirm the post-merge GitHub Pages deployment completes successfully.
-- [ ] Run browser-based visual QA at mobile and desktop breakpoints for homepage, recipe pages in all five locales, indexes, information/legal pages, and video pages.
-- [ ] Run interactive regression for navigation, search/filtering, consent, ads/analytics gating, YouTube, optional Supabase behavior, print/share, and keyboard accessibility.
-- [ ] Verify live HTTP responses for the custom domain, localized pages, robots, sitemap, and representative assets.
-- [ ] Continue converting repeated body sections into Hugo-native reusable partials/data structures only where source parity and editorial completeness remain demonstrably intact.
+- Work on a dedicated branch and review the full diff.
+- Merge only after all required checks pass. The owner has authorized automatic merge after successful checks.
+- Deploy only through the GitHub Pages workflow.
+- Do not change CNAME, DNS, public routes, canonical policy, or sitemap behavior as part of unrelated QA work.
+- If production regresses, revert the responsible deployment commit and redeploy the last known-good main revision; then verify key routes and assets.

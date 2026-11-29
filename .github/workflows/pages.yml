@@ -332,6 +332,34 @@ jobs:
           rm -rf public/__hugo-native
           test ! -e public/__hugo-native
           echo "Verified: /__hugo-native/ is excluded from the GitHub Pages artifact."
+      - name: Install Playwright Chromium for browser regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/mrecipes-playwright-venv
+          /tmp/mrecipes-playwright-venv/bin/pip install --disable-pip-version-check playwright
+          /tmp/mrecipes-playwright-venv/bin/python -m playwright install --with-deps chromium
+      - name: Run browser regression against the Hugo production artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/mrecipes-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          /tmp/mrecipes-playwright-venv/bin/python - <<'PY'
+          import time
+          import urllib.request
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8765/", timeout=2) as response:
+                      if response.status == 200:
+                          break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Local Hugo artifact server did not become ready")
+          PY
+          MRECIPES_TEST_URL=http://127.0.0.1:8765 /tmp/mrecipes-playwright-venv/bin/python scripts/browser-smoke-tests.py
       - name: Persist generated sitemap on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash

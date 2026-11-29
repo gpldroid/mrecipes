@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Browser smoke/regression checks for the Hugo-built MRecipes public artifact."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from playwright.sync_api import sync_playwright
+
+BASE_URL = os.environ.get("MRECIPES_TEST_URL", "http://127.0.0.1:8765").rstrip("/")
+ROUTES = [
+    ("/", "en", "ltr", "home"),
+    ("/ar/", "ar", "rtl", "home"),
+    ("/fr/", "fr", "ltr", "home"),
+    ("/es/", "es", "ltr", "home"),
+    ("/ru/", "ru", "ltr", "home"),
+    ("/recipes/apple-cinnamon-crumble-bars.html", "en", "ltr", "recipe"),
+    ("/ar/article/apple-cinnamon-crumble-bars.html", "ar", "rtl", "recipe"),
+    ("/fr/article/apple-cinnamon-crumble-bars.html", "fr", "ltr", "recipe"),
+    ("/es/article/apple-cinnamon-crumble-bars.html", "es", "ltr", "recipe"),
+    ("/ru/article/apple-cinnamon-crumble-bars.html", "ru", "ltr", "recipe"),
+    ("/recipes.html", "en", "ltr", "index"),
+    ("/ar/recipes.html", "ar", "rtl", "index"),
+    ("/pages/about.html", "en", "ltr", "information"),
+    ("/ar/pages/about.html", "ar", "rtl", "information"),
+    ("/video-recipes.html", "en", "ltr", "video"),
+    ("/video-search.html", "en", "ltr", "video"),
+]
+
+def fail(message: str) -> None:
+    raise AssertionError(message)
+
+def main() -> int:
+    failures: list[str] = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1440, "height": 960})
+        page_errors: list[str] = []
+        local_failures: list[str] = []
+        page.on("pageerror", lambda error: page_errors.append(str(error)))
+        def record_request_failure(request):
+            if not request.url.startswith(BASE_URL):
+                return
+            failure = request.failure or "unknown"
+            # A new route navigation may abort requests that were still pending on the previous page.
+            if "ERR_ABORTED" not in failure:
+                local_failures.append(f"{request.url} ({failure})")
+        page.on("requestfailed", record_request_failure)
+
+        for path, locale, direction, kind in ROUTES:
+            try:
+                response = page.goto(BASE_URL + path, wait_until="load", timeout=30000)
+                if response is None or response.status != 200:
+                    fail(f"{path}: HTTP status {None if response is None else response.status}")
+                page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
+                page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
+                html = page.locator("html")
+                is_untranslated_duplicate = path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
+                if html.get_attribute("lang") != locale:
+                    fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}; expected {locale!r}")
+                if html.get_attribute("dir") != direction:
+                    fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}; expected {direction!r}")
+                heading = page.locator("h1").first
+                if heading.count() < 1 or not heading.inner_text().strip():
+                    fail(f"{path}: missing page heading")
+                base_uri = page.evaluate("document.baseURI")
+                if base_uri != BASE_URL + "/":
+                    fail(f"{path}: incorrect base URI {base_uri!r}")
+
+                title = page.title().strip()
+                description = page.locator('meta[name="description"]').get_attribute("content") or ""
+                if not title:
+                    fail(f"{path}: missing SEO title")
+                if not 50 <= len(description.strip()) <= 160:
+                    fail(f"{path}: meta description length outside 50-160 characters")
+                canonical = page.locator('link[rel="canonical"]').get_attribute("href") or ""
+                if not canonical.startswith("https://mrecipes.online/"):
+                    fail(f"{path}: missing or incorrect production canonical {canonical!r}")
+                alternates = page.locator('link[rel="alternate"][hreflang]')
+                if is_untranslated_duplicate:
+                    robots = (page.locator('meta[name="robots"]').get_attribute("content") or "").casefold()
+                    expected_canonical = "https://mrecipes.online/recipes/" + path.rsplit("/", 1)[-1]
+                    if "noindex" not in robots:
+                        fail(f"{path}: untranslated duplicate must remain noindex")
+                    if canonical != expected_canonical:
+                        fail(f"{path}: untranslated duplicate canonical must consolidate to English: {canonical!r}")
+                    if alternates.count() != 0:
+                        fail(f"{path}: noindex duplicate should not advertise hreflang alternates")
+                else:
+                    if alternates.count() < 1:
+                        fail(f"{path}: missing hreflang alternates")
+                    for href in alternates.evaluate_all("(nodes) => nodes.map(node => node.href)"):
+                        if not href.startswith("https://mrecipes.online/"):
+                            fail(f"{path}: hreflang points outside production domain: {href}")
+
+                image_data = page.locator("main img").evaluate_all(
+                    "(nodes) => nodes.map(node => ({src: node.getAttribute('src'), alt: node.getAttribute('alt')}))"
+                )
+                if kind in {"home", "recipe"} and not image_data:
+                    fail(f"{path}: expected editorial image missing")
+                for index, image in enumerate(image_data):
+                    if image["src"] is None:
+                        fail(f"{path}: image {index} has no src")
+                    if image["alt"] is None:
+                        fail(f"{path}: image {index} has no alt attribute")
+
+                if kind == "recipe":
+                    schema = page.locator('script[type="application/ld+json"]').all_text_contents()
+                    recipes = []
+                    for raw in schema:
+                        try:
+                            value = json.loads(raw)
+                        except json.JSONDecodeError:
+                            continue
+                        if isinstance(value, dict) and value.get("@type") == "Recipe":
+                            recipes.append(value)
+                    if not recipes:
+                        fail(f"{path}: missing Recipe JSON-LD")
+                    recipe = recipes[0]
+                    visible = " ".join(page.locator("main").inner_text().split()).casefold()
+                    visible_heading = " ".join(heading.inner_text().split()).casefold()
+                    if " ".join(str(recipe.get("name", "")).split()).casefold() != visible_heading:
+                        fail(f"{path}: Recipe JSON-LD name does not match visible H1")
+                    ingredients = recipe.get("recipeIngredient") or []
+                    instructions = recipe.get("recipeInstructions") or []
+                    if not ingredients or not instructions:
+                        fail(f"{path}: Recipe JSON-LD is missing ingredients or instructions")
+                    first_ingredient = " ".join(str(ingredients[0]).split()).casefold()
+                    first_instruction = instructions[0].get("text", "") if isinstance(instructions[0], dict) else str(instructions[0])
+                    first_instruction = " ".join(str(first_instruction).split()).casefold()
+                    if first_ingredient and first_ingredient not in visible:
+                        fail(f"{path}: first structured ingredient is absent from visible recipe body")
+                    if first_instruction and first_instruction not in visible:
+                        fail(f"{path}: first structured instruction is absent from visible recipe body")
+                if kind == "video" and not page.locator("main").is_visible():
+                    fail(f"{path}: video main content is not visible")
+            except Exception as exc:
+                failures.append(f"{path}: {exc}")
+
+        # Exercise responsive navigation and the consent preference lifecycle.
+        try:
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto(BASE_URL + "/", wait_until="domcontentloaded")
+            page.wait_for_selector("[data-site-header] .header-inner")
+            toggle = page.locator(".menu-toggle")
+            toggle.click()
+            if "is-open" not in (page.locator(".primary-nav").get_attribute("class") or ""):
+                fail("mobile navigation did not open")
+            toggle.click()
+            if "is-open" in (page.locator(".primary-nav").get_attribute("class") or ""):
+                fail("mobile navigation did not close")
+
+            page.evaluate("localStorage.clear()")
+            page.reload(wait_until="domcontentloaded")
+            reject = page.locator("[data-cookie-reject]")
+            reject.wait_for(state="visible", timeout=12000)
+            reject.click()
+            page.locator("[data-open-cookie-preferences]").click()
+            page.locator("[data-cookie-panel]").wait_for(state="visible", timeout=8000)
+        except Exception as exc:
+            failures.append(f"interaction regression: {exc}")
+
+        if page_errors:
+            failures.extend(f"browser page error: {item}" for item in page_errors)
+        if local_failures:
+            failures.extend(f"same-origin request failed: {item}" for item in sorted(set(local_failures)))
+
+        browser.close()
+
+    if failures:
+        print("\n".join("FAIL: " + item for item in failures))
+        return 1
+    print(f"Browser smoke tests passed: {len(ROUTES)} public routes, five locales, native recipe JSON-LD, responsive navigation, and consent preferences.")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

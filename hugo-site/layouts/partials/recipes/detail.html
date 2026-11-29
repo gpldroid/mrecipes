@@ -27,19 +27,8 @@
     <img src="{{ . }}" alt="{{ $recipe.name }}" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
   </figure>
   {{- end }}
-  <section aria-labelledby="ingredients-heading">
-    <h2 id="ingredients-heading">{{ $text.ingredients }}</h2>
-    <ul>{{- range $recipe.recipeIngredient }}<li>{{ . }}</li>{{- end }}</ul>
-  </section>
-  <section aria-labelledby="instructions-heading">
-    <h2 id="instructions-heading">{{ $text.instructions }}</h2>
-    <ol>{{- range $recipe.recipeInstructions }}<li>{{ .text | default .name }}</li>{{- end }}</ol>
-  </section>
-  {{- with $recipe.nutrition }}
-  <section aria-labelledby="nutrition-heading">
-    <h2 id="nutrition-heading">{{ $text.nutrition }}</h2>
-    <dl>{{- range $key, $value := . }}<dt>{{ $key }}</dt><dd>{{ $value }}</dd>{{- end }}</dl>
-  </section>
-  {{- end }}
-  <p class="recipe-meta">{{ $text.language }}: {{ $recipe.locale }} · <a href="{{ $.Params.original_url }}">View original page</a></p>
+  {{ partial "recipes/sections/ingredients.html" (dict "recipe" $recipe "labels" $text) }}
+  {{ partial "recipes/sections/instructions.html" (dict "recipe" $recipe "labels" $text) }}
+  {{ partial "recipes/sections/nutrition.html" (dict "recipe" $recipe "labels" $text) }}
+  {{ partial "recipes/sections/attribution.html" (dict "recipe" $recipe "labels" $text "page" $) }}
 </article>

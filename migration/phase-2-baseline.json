@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "f91816197f6db25c1e93dc072498a27277cd99c7",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production route rollout and CI evidence."
+      "expectedGitBlobSha": "79183fb3483068790a76f3c3433e66d75b6d70ad",
+      "reason": "Intentional QA changelog: document native Hugo partials, taxonomy review, static hreflang preservation, and source-locale metadata handling for noindex duplicates."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "494c0a003934986bdbffd8fa339a037d1e0e7827",
-      "reason": "Intentional complete Hugo native document rollout: production validates native shells and exact original main-body content for every managed public route."
+      "expectedGitBlobSha": "a6146caf8bb0809dacb31163321e710a33bacaeb",
+      "reason": "Intentional Hugo QA improvement: run Playwright browser regression against the built public artifact before Pages upload."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "7888ab18069b98009a3c7a394f5c30f9acb59f32",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production rollout, evidence, and remaining QA gates."
+      "expectedGitBlobSha": "ff72c2d3c6b6585f7d6ae2596e4df348bdb475c3",
+      "reason": "Intentional implementation status update: record native recipe section partial extraction and current Hugo QA gates."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "69c24dc8d28c4f0c6fc74264ee84ff656f6419b9",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production rollout and outstanding visual/browser/domain acceptance gates."
+      "expectedGitBlobSha": "304c3395e26b3fada5d05b3725cdc4eea3e9d737",
+      "reason": "Intentional maintenance roadmap update: record safe Hugo recipe partial extraction while preserving source-body content."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5181,12 +5181,28 @@
       "reason": "Intentional complete Hugo native document rollout: extract source head/body/scripts into Hugo-managed page content and report native-layout coverage."
     },
     "README.md": {
-      "expectedGitBlobSha": "dfdf85ce8e5de89a2722d8154b7c4d14158ea1b8",
-      "reason": "Intentional post-merge documentation update: Update project architecture to document native Hugo production layouts and remaining QA."
+      "expectedGitBlobSha": "c82d173f07505231601ce6ce52dd3a29e0b03705",
+      "reason": "Intentional documentation correction: clarify that native Hugo layouts own document shells while original editorial body fragments are preserved as Hugo content."
     },
     "hugo-site/README.md": {
       "expectedGitBlobSha": "3fae0f5015dc7f13ceb6566225bced6e927215fb",
       "reason": "Intentional post-merge documentation update: Update Hugo project documentation to reflect native layouts for all managed public routes."
+    },
+    "hugo-site/hugo.toml": {
+      "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
+      "reason": "Intentional Hugo configuration metadata update to reflect native document layouts and source-body preservation."
+    },
+    "docs/PROJECT_ARCHITECTURE.md": {
+      "expectedGitBlobSha": "7c85e3f72bc06d4159b31ed1370ddb38489135f9",
+      "reason": "Intentional architecture documentation update: replace obsolete compatibility-renderer descriptions with the verified native Hugo production architecture."
+    },
+    "hugo-site/layouts/partials/recipes/detail.html": {
+      "expectedGitBlobSha": "fb6138ef88cbc6efb5805c31fbac4c8567a6fd61",
+      "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
+    },
+    "scripts/seo-build-v2.py": {
+      "expectedGitBlobSha": "8a020cfc788701fd95edff23515a310ea2e692a6",
+      "reason": "Intentional SEO fix: preserve authored hreflang on static pages and source locale metadata on noindex localized recipe routes while retaining English canonical consolidation."
     }
   }
 }
