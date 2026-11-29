@@ -462,32 +462,31 @@ for source in sorted(STATIC.rglob("*.html")):
     content_body = raw
     native_fields = ""
     page_evidence = {}
-    if native_recipe:
-        head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
-        main_match = re.search(r"<main\b[^>]*>.*?</main\s*>", raw, re.I | re.S)
-        body_close = re.search(r"</body\s*>", raw, re.I)
-        if not head_match or not main_match or not body_close or body_close.start() < main_match.end():
-            raise SystemExit(f"Cannot safely split native recipe document: {rel}")
+    head_match = re.search(r"<head\\b[^>]*>(.*?)</head\\s*>", raw, re.I | re.S)
+    main_match = re.search(r"<main\\b[^>]*>.*?</main\\s*>", raw, re.I | re.S)
+    body_close = re.search(r"</body\\s*>", raw, re.I)
+    if head_match and main_match and body_close and body_close.start() >= main_match.end():
         head_html = head_match.group(1)
-        # Recipe JSON-LD is emitted from the normalized Hugo data model below.
-        head_html = re.sub(
-            r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?</script\s*>""",
-            "",
-            head_html,
-            flags=re.I | re.S,
-        )
+        if native_recipe:
+            # Recipe JSON-LD is emitted from the normalized Hugo data model below.
+            head_html = re.sub(
+                r"""<script\\b[^>]*type=["']application/ld\\+json["'][^>]*>.*?</script\\s*>""",
+                "",
+                head_html,
+                flags=re.I | re.S,
+            )
         scripts_html = "".join(
-            re.findall(r"<script\b[^>]*>.*?</script\s*>",
+            re.findall(r"<script\\b[^>]*>.*?</script\\s*>",
                        raw[main_match.end():body_close.start()], re.I | re.S)
         )
         content_body = main_match.group(0)
-        layout = "native-recipe"
-        direction_match = re.search(r"""<html\b[^>]*\bdir=["']([^"']+)""", raw, re.I)
+        layout = "native-recipe" if native_recipe else "native-document"
+        direction_match = re.search(r"""<html\\b[^>]*\\bdir=["']([^"']+)""", raw, re.I)
         direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
         native_fields = (
-            f"direction: {yaml_quote(direction)}\n"
-            f"head_html: {yaml_quote(head_html)}\n"
-            f"scripts_html: {yaml_quote(scripts_html)}\n"
+            f"direction: {yaml_quote(direction)}\\n"
+            f"head_html: {yaml_quote(head_html)}\\n"
+            f"scripts_html: {yaml_quote(scripts_html)}\\n"
         )
         page_evidence = {
             "native_layout": layout,
