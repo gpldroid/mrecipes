@@ -15,6 +15,14 @@ This document is the current authoritative work queue. Older migration notes and
 - Run the crawler's parser/self-test during PR build validation. The post-deploy crawl runs only after a successful production deployment.
 - Continue using Hugo 0.152.2 as the single production generator and maintain one shared architecture. No alternate framework, parallel generator, or duplicate production tree is in scope.
 
+## Full live route-manifest verification
+
+- The sitemap crawler was merged and production run [46281038838](https://github.com/gpldroid/mrecipes/actions/runs/46281038838) passed: 135/135 sitemap URLs returned HTTP 200 HTML.
+- Extend the same post-deploy checker to the canonical content manifest and validate all 281 Hugo-managed public routes, including noindex/unlisted pages not present in the sitemap.
+- Exclude only the Google Search Console verification HTML from the managed-route crawl; it remains a static verification file and is not modified.
+- Treat the expanded crawl as pending until a production deployment reports 281/281. Keep the sitemap result and route-manifest result distinct.
+- Hugo remains the single production generator and the existing unified architecture remains unchanged.
+
 ## Verified architecture and production state
 
 - PR #48 merged the source-faithful Hugo inventory and production workflow.
