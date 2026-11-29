@@ -270,8 +270,8 @@ jobs:
                   continue
               rendered = output.read_text(encoding="utf-8")
               if page.get("native_layout") in ("native-recipe", "native-document"):
-                  main = re.search(r"<main\\b[^>]*>.*?</main\\s*>", rendered, re.I | re.S)
-                  body = re.search(r"<body\\b[^>]*>(.*?)</body\\s*>", rendered, re.I | re.S)
+                  main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
+                  body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
                   if page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
