@@ -276,7 +276,7 @@ if (nativePreviewHref) {
   nativePreviewLink.href = nativePreviewHref;
   nativePreviewLink.setAttribute('aria-label', nativePreviewLabels[localeKey]);
   nativePreviewLink.title = nativePreviewLabels[localeKey];
-  nativePreviewLink.innerHTML = '<i class="fa-solid fa-code-branch hugo-preview-icon" aria-hidden="true"></i><span>${nativePreviewLabels[localeKey]}</span>';
+  nativePreviewLink.innerHTML = '<i class="fa-solid fa-code-branch hugo-preview-icon" aria-hidden="true"></i><span>' + nativePreviewLabels[localeKey] + '</span>';
 }
 
 const mobileToolsQuery = window.matchMedia('(max-width: 760px)');
