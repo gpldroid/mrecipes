@@ -285,6 +285,10 @@ jobs:
               raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
           print("Hugo production artifact verified: 281/281 byte-identical HTML routes; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
           PY
+      - name: Test dual-host GitHub Pages project-path compatibility
+        run: python3 scripts/apply-github-pages-project-path.py --self-test
+      - name: Apply dual-host GitHub Pages project-path compatibility
+        run: python3 scripts/apply-github-pages-project-path.py --site-dir public
       - name: Exclude native Hugo review pages from the public Pages artifact
         shell: bash
         run: |
