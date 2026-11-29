@@ -5157,12 +5157,12 @@
       "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "c6b11ad30c5745bf15151f6f597566a9042550a0",
-      "reason": "Intentional native Hugo recipe rollout: isolated preview verifies preserved editorial main-body markup and generated structured data on native recipe routes."
+      "expectedGitBlobSha": "9e422f2551e7dba571fcb26de524165e9fed929e",
+      "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "46e9ca9d819dab32eafe559039df243659be7b04",
-      "reason": "Intentional native Hugo recipe production rollout: validate native route output while preserving exact editorial main-body content and public metadata."
+      "expectedGitBlobSha": "5c1760111b6431fcb1b3e05a78be8ddf18ca4d3f",
+      "reason": "Intentional complete Hugo native document rollout: production validates native shells and exact original main-body content for every managed public route."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "f4a0b14ef7c8e58c42fc6cd254e03ad1330f9979",
@@ -5177,8 +5177,8 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "6e8952de402386c705094a71b71f02db2ff07e3f",
-      "reason": "Intentional native Hugo recipe production rollout: extract recipe page shells and body fragments for Hugo-native rendering with preserved content."
+      "expectedGitBlobSha": "383d21ee8ba45a524e1b4e7c0f58549d3f507796",
+      "reason": "Intentional complete Hugo native document rollout: extract source head/body/scripts into Hugo-managed page content and report native-layout coverage."
     }
   }
 }
