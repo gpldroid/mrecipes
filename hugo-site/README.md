@@ -1,6 +1,6 @@
 # MRecipes — Hugo production implementation
 
-Hugo is the production build engine for MRecipes. It manages the page inventory and generates the GitHub Pages artifact while preserving the existing public HTML output through a compatibility layout.
+Hugo is the production build engine for MRecipes. All 281 Hugo-managed public routes render through native document layouts. The original page-body markup is preserved as source content; all 241 recipe routes use normalized multilingual Hugo data for generated Recipe JSON-LD.
 
 ## Current architecture
 
@@ -8,12 +8,12 @@ Hugo is the production build engine for MRecipes. It manages the page inventory 
 - Generated Hugo content inventory: `generated-content/`.
 - Normalized multilingual recipe data: `generated-data/recipes/<locale>/<slug>.json`.
 - Preserved source snapshot: `static/` (tracked in Git; refreshed in the CI working copy from the prepared public website before production build).
-- Compatibility renderer: `layouts/_default/raw-document.html`.
-- Native recipe templates: `layouts/partials/recipes/` and `layouts/native-recipe-preview/`.
-- Native template review surface: `/__hugo-native/` in the generated artifact; all preview pages must remain `noindex,nofollow`.
+- Native document layouts: `layouts/_default/native-document.html` and `layouts/_default/native-recipe.html`.
+- Recipe data/partials: `layouts/partials/recipes/`.
+- Native template review surface: `/__hugo-native/` is generated and validated in CI, but excluded from the public production artifact.
 - Public assets and existing browser runtime remain in the static website source.
 
-The compatibility layout is intentionally retained until native templates pass visual, accessibility, content, metadata, structured-data, and browser-behavior parity checks. Do not replace production routes merely because the Hugo build succeeds.
+All managed public routes are now rendered through Hugo-native document layouts. Source body fragments remain preserved to avoid content loss while the document shell and recipe structured data are Hugo-managed. Further content decomposition into reusable partials must preserve the same source parity.
 
 ## Production build
 
@@ -31,9 +31,9 @@ The standalone preview workflow `.github/workflows/hugo-preview.yml` validates t
 
 ## Validation and release safety
 
-- The production build expects 281 source HTML pages and validates byte-for-byte SHA-256 parity for each generated public page.
-- The recipe migration expects 241 recipe routes and 241 normalized records, with no missing required name/ingredient/instruction data.
-- Native preview inventory expects 241 detail pages plus the locale-grouped index.
+- The production build expects 281 Hugo-managed pages and validates exact original body/main-fragment hashes for every native-layout route.
+- The recipe migration expects 241 recipe routes and 241 normalized records, with no missing required name/ingredient/instruction data; Recipe JSON-LD is generated from this model.
+- Native preview inventory expects 241 detail pages plus the locale-grouped index and remains noindex/excluded from production.
 - The Google verification file, `CNAME`, `robots.txt`, sitemap, canonical URLs, hreflang, JSON-LD, and existing JavaScript/CSS behavior must remain valid.
 - A successful CI build is not a substitute for checking live HTTP responses and visually testing the deployed site.
 
@@ -43,4 +43,4 @@ The owner approved skipping Astro discovery. No genuine Astro source exists in t
 
 ## Next work
 
-Follow `../docs/MAINTENANCE_ROADMAP.md` for the ordered visual QA, browser regression, SEO/live-domain verification, native-template rollout, and automation fixes. Record each completed gate in `../docs/HUGO_IMPLEMENTATION_STATUS.md`.
+Follow `../docs/MAINTENANCE_ROADMAP.md` for visual QA, browser regression, SEO/live-domain verification, and remaining native content-model improvements. Record each completed gate in `../docs/HUGO_IMPLEMENTATION_STATUS.md`.

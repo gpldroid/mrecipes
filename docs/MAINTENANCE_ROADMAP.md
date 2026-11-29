@@ -121,3 +121,15 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [ ] Verify live HTTP responses for the custom domain and representative locale/content/asset URLs. The web inspection environment could not access `mrecipes.online`; GitHub Actions success is not a substitute for this external check.
 - [ ] Review the actual generated category/cuisine inventory and decide whether any taxonomy terms merit public routes. The inventory is generated inside CI but was not retained as a reviewable artifact in the production run.
 - [ ] Continue native template visual QA and browser regression before replacing any existing public HTML route.
+
+## Native Hugo production document rollout — 2026-11-29
+
+- [x] Merged PR #51 (`02cdbdfcccd62ccd681c0b82a8d3cf95ebc6a9cc`): all 281 Hugo-managed routes now use native Hugo document layouts.
+- [x] Rendered all 241 recipe routes through the native recipe layout and generated Recipe JSON-LD from the normalized multilingual data model.
+- [x] Preserved original body/main fragments, canonical/hreflang metadata, locale direction, scripts, public routes, and the static Google verification file; CI checks body/main hashes.
+- [x] PR checks passed for baseline integrity, SEO preflight, isolated Hugo preview, and production artifact build.
+- [ ] Confirm the post-merge GitHub Pages deployment completes successfully.
+- [ ] Run browser-based visual QA at mobile and desktop breakpoints for homepage, recipe pages in all five locales, indexes, information/legal pages, and video pages.
+- [ ] Run interactive regression for navigation, search/filtering, consent, ads/analytics gating, YouTube, optional Supabase behavior, print/share, and keyboard accessibility.
+- [ ] Verify live HTTP responses for the custom domain, localized pages, robots, sitemap, and representative assets.
+- [ ] Continue converting repeated body sections into Hugo-native reusable partials/data structures only where source parity and editorial completeness remain demonstrably intact.
