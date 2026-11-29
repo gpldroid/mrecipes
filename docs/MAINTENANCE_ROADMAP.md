@@ -65,10 +65,10 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 
 ### 5. Hugo content-model evolution
 
-- [ ] Identify repeated editorial sections that can be represented as reusable Hugo partials or structured data without dropping source details.
-- [ ] Migrate in small route batches with source-body hash, metadata, structured-data, accessibility, and browser parity checks.
-- [ ] Keep the original source body available as a rollback/reference until each batch is verified.
-- [ ] Do not replace recipe body content with the simplified native preview partial unless full editorial parity is demonstrated.
+- [x] Modularized the CI-only native recipe detail preview into ingredient, instruction, nutrition, and attribution partials; retained shared recipe data, image, card, and structured-data partials.
+- [ ] Identify repeated sections in the public editorial bodies and migrate them in small route batches only after exact source/body, metadata, structured-data, accessibility, and browser parity checks.
+- [x] Keep original source HTML and per-route hashes as the rollback/reference during incremental migration.
+- [x] Explicitly prohibit replacing public recipe bodies with the simplified native preview until full editorial parity is demonstrated.
 
 ### 6. Taxonomy policy
 
