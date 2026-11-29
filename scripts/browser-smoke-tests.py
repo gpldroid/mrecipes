@@ -57,12 +57,10 @@ def main() -> int:
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
                 html = page.locator("html")
                 is_untranslated_duplicate = path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
-                expected_locale = "en" if is_untranslated_duplicate else locale
-                expected_direction = "ltr" if is_untranslated_duplicate else direction
-                if html.get_attribute("lang") != expected_locale:
-                    fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}; expected {expected_locale!r}")
-                if html.get_attribute("dir") != expected_direction:
-                    fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}; expected {expected_direction!r}")
+                if html.get_attribute("lang") != locale:
+                    fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}; expected {locale!r}")
+                if html.get_attribute("dir") != direction:
+                    fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}; expected {direction!r}")
                 heading = page.locator("h1").first
                 if heading.count() < 1 or not heading.inner_text().strip():
                     fail(f"{path}: missing page heading")
