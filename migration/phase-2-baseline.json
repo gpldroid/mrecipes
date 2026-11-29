@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "f91816197f6db25c1e93dc072498a27277cd99c7",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production route rollout and CI evidence."
+      "expectedGitBlobSha": "113f3994d48a582353e7413ad3bc823d23ec3e73",
+      "reason": "Intentional changelog entry documenting Playwright browser QA, Hugo metadata, and remaining completion gates."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
       "reason": "Intentional complete Hugo native document rollout: isolated preview validates native document shells and exact editorial body preservation for every managed public route."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "494c0a003934986bdbffd8fa339a037d1e0e7827",
-      "reason": "Intentional complete Hugo native document rollout: production validates native shells and exact original main-body content for every managed public route."
+      "expectedGitBlobSha": "a6146caf8bb0809dacb31163321e710a33bacaeb",
+      "reason": "Intentional Hugo QA improvement: run Playwright browser regression against the built public artifact before Pages upload."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "7888ab18069b98009a3c7a394f5c30f9acb59f32",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production rollout, evidence, and remaining QA gates."
+      "expectedGitBlobSha": "0b05e933ec37aad301ee454f06c0d98008470b71",
+      "reason": "Intentional status update: add authoritative native Hugo production state and distinguish verified work from open QA gates."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "69c24dc8d28c4f0c6fc74264ee84ff656f6419b9",
-      "reason": "Intentional post-merge documentation update: Record native Hugo production rollout and outstanding visual/browser/domain acceptance gates."
+      "expectedGitBlobSha": "e4003ea9a4687c73df098c27e9d9f89c4f4bb630",
+      "reason": "Intentional roadmap replacement: record current native Hugo state and remaining verified acceptance gates."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5181,12 +5181,16 @@
       "reason": "Intentional complete Hugo native document rollout: extract source head/body/scripts into Hugo-managed page content and report native-layout coverage."
     },
     "README.md": {
-      "expectedGitBlobSha": "dfdf85ce8e5de89a2722d8154b7c4d14158ea1b8",
-      "reason": "Intentional post-merge documentation update: Update project architecture to document native Hugo production layouts and remaining QA."
+      "expectedGitBlobSha": "c82d173f07505231601ce6ce52dd3a29e0b03705",
+      "reason": "Intentional documentation correction: clarify that native Hugo layouts own document shells while original editorial body fragments are preserved as Hugo content."
     },
     "hugo-site/README.md": {
       "expectedGitBlobSha": "3fae0f5015dc7f13ceb6566225bced6e927215fb",
       "reason": "Intentional post-merge documentation update: Update Hugo project documentation to reflect native layouts for all managed public routes."
+    },
+    "hugo-site/hugo.toml": {
+      "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
+      "reason": "Intentional Hugo configuration metadata update to reflect native document layouts and source-body preservation."
     }
   }
 }
