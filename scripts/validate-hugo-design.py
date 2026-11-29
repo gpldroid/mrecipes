@@ -33,6 +33,7 @@ class SharedShell(HTMLParser):
         self.footer_roots = 0
         self.headers = 0
         self.footers = 0
+        self.body_types = []
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         classes = set(values.get("class", "").split())
@@ -44,6 +45,8 @@ class SharedShell(HTMLParser):
             self.headers += 1
         if tag.lower() == "footer" and "site-footer" in classes:
             self.footers += 1
+        if tag.lower() == "body":
+            self.body_types.append(values.get("data-page-type", ""))
 
 def output_path(site: Path, route: str) -> Path:
     target = site / route.lstrip("/")
@@ -125,6 +128,9 @@ def validate(site: Path, pages: list[dict]) -> int:
         shell.feed(html)
         if (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) != (1, 1, 1, 1):
             errors.append(f"{route}: expected one Hugo-rendered header/footer shell; found roots={shell.header_roots}/{shell.footer_roots}, elements={shell.headers}/{shell.footers}")
+        expected_type = page.get("page_type", "document")
+        if shell.body_types != [expected_type]:
+            errors.append(f"{route}: expected Hugo page type {expected_type!r}, found {shell.body_types}")
         checked += 1
     if errors:
         print("\n".join("ERROR: " + item for item in errors))
