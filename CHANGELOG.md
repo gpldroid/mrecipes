@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026-11-29] — Add complete live sitemap route crawl
+
+### Added
+- Added `scripts/check-live-sitemap.py`, a standard-library, bounded-concurrency crawler for every URL published in the live XML sitemap.
+- The crawler validates HTTPS/canonical-host scope, duplicate-free sitemap entries, all five locale homepages, HTTP 200 responses, final redirect host, and HTML content types.
+- Added crawler self-tests to the Hugo production build and wired the full read-only crawl after successful GitHub Pages deployment. The existing 14-route smoke remains as a fast diagnostic layer.
+
+### Scope
+- The crawl covers every URL currently listed in the sitemap; it does not claim coverage of all 281 Hugo-managed routes where noindex or other sitemap policy excludes a route.
+- Hugo remains the single production generator and the only site architecture. No second framework, parallel production build, or route migration was introduced.
+
 ## [2026-11-29] — Hugo production deployment and live-domain acceptance passed
 
 ### Verified
