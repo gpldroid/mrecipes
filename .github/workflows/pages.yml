@@ -13,7 +13,9 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Keep PR validation isolated from production deployments. A new PR build
+  # must never cancel the main branch's deploy job.
+  group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -394,3 +396,71 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  live-domain-smoke:
+    name: Verify custom domain after deployment
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    needs: deploy
+    timeout-minutes: 10
+    steps:
+      - name: Check public routes and critical assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://mrecipes.online"
+          paths=(
+            "/"
+            "/ar/"
+            "/fr/"
+            "/es/"
+            "/ru/"
+            "/recipes.html"
+            "/ar/recipes.html"
+            "/video-recipes.html"
+            "/video-search.html"
+            "/fr/article/apple-cinnamon-crumble-bars.html"
+            "/robots.txt"
+            "/sitemap.xml"
+            "/assets/css/main.css"
+            "/assets/js/components/header.js"
+          )
+          mkdir -p /tmp/mrecipes-live-check
+          export base
+          printf '%s\\n' "${paths[@]}" | xargs -P 6 -I '{}' bash -c '
+            set -euo pipefail
+            path="$1"
+            out="/tmp/mrecipes-live-check/$(printf "%s" "$path" | tr "/." "__")"
+            code="$(curl --location --silent --show-error --connect-timeout 5 --max-time 20 --retry 2 --retry-delay 3 --retry-all-errors --output "$out" --write-out "%{http_code}" "$base$path")"
+            if [[ "$code" != "200" ]]; then
+              echo "::error::HTTP $code for $path"
+              exit 1
+            fi
+            if [[ "$path" == *.css || "$path" == *.js ]]; then
+              test -s "$out"
+            elif [[ "$path" == "/robots.txt" ]]; then
+              grep -qi "^Sitemap: https://mrecipes.online/sitemap.xml" "$out"
+            elif [[ "$path" == "/sitemap.xml" ]]; then
+              grep -qi "<urlset" "$out"
+            else
+              grep -qi "<html" "$out"
+            fi
+            echo "HTTP 200 $path"
+          ' _ '{}'
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = ET.parse("/tmp/mrecipes-live-check/__sitemap__xml").getroot()
+          locs = [node.text or "" for node in root.iter() if node.tag.endswith("loc")]
+          assert len(locs) >= 100, f"Unexpectedly small sitemap: {len(locs)} URLs"
+          required = {
+              "https://mrecipes.online/",
+              "https://mrecipes.online/ar/",
+              "https://mrecipes.online/fr/",
+              "https://mrecipes.online/es/",
+              "https://mrecipes.online/ru/",
+          }
+          missing = sorted(required.difference(locs))
+          assert not missing, f"Missing locale homepages from sitemap: {missing}"
+          print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
+          PY
