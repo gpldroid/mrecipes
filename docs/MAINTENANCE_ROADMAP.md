@@ -16,7 +16,7 @@ This is the active work queue after the Hugo production integration. It supersed
 - 241/241 recipe routes have normalized data records with required name, ingredients, and instructions; zero recipe-data warnings.
 - Native Hugo recipe review output contains 241 detail previews plus a locale-grouped index; CI validates it, but production excludes the review-only path.
 - Five locales are represented: en, ar, fr, es, ru.
-- Public content remains on the compatibility layout; native templates have not yet replaced production article bodies.
+- All 281 Hugo-managed public routes now render through native Hugo document layouts; original body/main fragments remain source-preserved and hash-validated.
 - Astro source is absent; owner approved skipping discovery. No switcher exists or should be simulated.
 
 ## Priority 1 — verify the deployed site externally
@@ -109,7 +109,7 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [x] Replaced the stale content manifest (which referenced an old branch/commit) with a canonical manifest derived from the approved route map.
 - [x] Added a CI validator for exact manifest coverage and immutable Git blob hashes.
 - [x] Added a reproducible taxonomy inventory from normalized recipe records. Categories and cuisines are included only when explicitly present in source data; no inferred values are added.
-- [ ] Review the generated category/cuisine inventory and decide whether taxonomy URLs should be introduced. Hugo taxonomy output remains disabled until route/canonical/SEO design is approved.
+- [x] Reviewed the generated category/cuisine inventory; findings and the decision to keep public taxonomy routes disabled are recorded in `docs/TAXONOMY_REVIEW.md`.
 - [ ] Continue native template visual and browser parity review before replacing any public HTML route.
 
 
@@ -128,8 +128,26 @@ Astro source discovery was explicitly skipped by owner direction. Do not create 
 - [x] Rendered all 241 recipe routes through the native recipe layout and generated Recipe JSON-LD from the normalized multilingual data model.
 - [x] Preserved original body/main fragments, canonical/hreflang metadata, locale direction, scripts, public routes, and the static Google verification file; CI checks body/main hashes.
 - [x] PR checks passed for baseline integrity, SEO preflight, isolated Hugo preview, and production artifact build.
-- [ ] Confirm the post-merge GitHub Pages deployment completes successfully.
+- [x] Confirmed PR #51 post-merge GitHub Pages deployment run [46273664549](https://github.com/gpldroid/mrecipes/actions/runs/46273664549): build and deploy jobs both succeeded.
 - [ ] Run browser-based visual QA at mobile and desktop breakpoints for homepage, recipe pages in all five locales, indexes, information/legal pages, and video pages.
 - [ ] Run interactive regression for navigation, search/filtering, consent, ads/analytics gating, YouTube, optional Supabase behavior, print/share, and keyboard accessibility.
 - [ ] Verify live HTTP responses for the custom domain, localized pages, robots, sitemap, and representative assets.
-- [ ] Continue converting repeated body sections into Hugo-native reusable partials/data structures only where source parity and editorial completeness remain demonstrably intact.
+- [ ] Continue extracting reusable Hugo partials/data structures only where source parity, accessibility, metadata, structured-data and browser behavior remain demonstrably intact.
+
+
+## Phase 5 — source taxonomy review and production status — 2026-11-29
+
+- [x] Reviewed the generated inventory artifact from workflow [46267013327](https://github.com/gpldroid/mrecipes/actions/runs/46267013327), artifact `15312308960`.
+- [x] Confirmed 48 explicit category labels across 229 recipe records and 25 cuisine labels across 137 recipe records; 12 recipes have no explicit category and 104 have no explicit cuisine.
+- [x] Documented mixed-language labels, inconsistent category granularity, cuisine-field contamination, near-duplicates, and incomplete coverage in `docs/TAXONOMY_REVIEW.md`.
+- [x] Decision: keep Hugo taxonomy and term output disabled. Do not publish raw taxonomy archives until a reviewed locale-aware mapping, slug/canonical/hreflang policy, minimum archive-content rule, and sitemap policy exist.
+- [x] Confirmed PR #51 post-merge Pages workflow [46273664549](https://github.com/gpldroid/mrecipes/actions/runs/46273664549): build and deploy jobs both succeeded. All 281 managed routes rendered with native Hugo layouts; the native review surface was excluded from production.
+- [x] Confirmed PR #52 validation workflow [46274026563](https://github.com/gpldroid/mrecipes/actions/runs/46274026563): Hugo, SEO, manifest, taxonomy artifact, Pages build and artifact upload succeeded; deploy was correctly skipped for the pull-request event.
+- [ ] Verify the latest merged main revision's production deployment separately from PR validation.
+- [ ] Complete browser visual and interaction QA across five locales and mobile/desktop breakpoints.
+- [ ] Complete external HTTP checks for `mrecipes.online`, representative pages/assets, robots, sitemap, canonical and hreflang. The domain is not accessible through the current external inspection path.
+- [ ] Continue extracting reusable Hugo partials/data only where exact content, accessibility, metadata, structured-data and behavior parity can be demonstrated.
+
+### Taxonomy release gate
+
+Raw inventory review is complete; public taxonomy publication is **not approved**. The current source values are not a coherent multilingual taxonomy. Do not change `hugo-site/hugo.toml` taxonomy settings until the mapping and SEO acceptance gates above are satisfied.
