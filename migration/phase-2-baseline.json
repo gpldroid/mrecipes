@@ -5177,8 +5177,8 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "171e9e4495d164491bae71fe8a1c64afa5402048",
-      "reason": "Intentional complete Hugo native document rollout: extract source head/body/scripts into Hugo-managed page content and report native-layout coverage."
+      "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
+      "reason": "Assign dedicated Hugo page-family layouts and persist page_type metadata while retaining exact source body/main evidence."
     },
     "README.md": {
       "expectedGitBlobSha": "c82d173f07505231601ce6ce52dd3a29e0b03705",
