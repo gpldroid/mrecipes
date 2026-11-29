@@ -1,1 +1,4 @@
-{{- .RawContent | safeHTML -}}
+{{- $html := .RawContent -}}
+{{- $assets := partial "site/design-assets.html" . -}}
+{{- $html = replace $html "</head>" (printf "%s</head>" $assets) -}}
+{{- $html | safeHTML -}}
