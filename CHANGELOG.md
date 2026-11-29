@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026-11-29] — Hugo production deployment and live-domain acceptance passed
+
+### Verified
+- PR #56 merged as `534636ef2de8ee870fe4ddfece92297498e0f2fd`; PR #58 merged as `a679a64a1eabf9910a3fee66df2d18a222625695`.
+- Main Pages deployment [run 46279026089](https://github.com/gpldroid/mrecipes/actions/runs/46279026089) completed successfully: Hugo build, GitHub Pages deploy, and post-deploy custom-domain smoke all passed.
+- Live smoke returned HTTP 200 for 14 representative routes/assets: five locale homepages, recipe indexes, video pages, a French recipe, `robots.txt`, `sitemap.xml`, main CSS, and header JavaScript.
+- The live sitemap parsed successfully and contained 135 URLs, including all five locale homepages.
+- Browser-like request headers resolved the earlier 403 seen with the previous command-line request profile; no HTTP 403 remained in the successful post-deploy smoke.
+
+### Remaining
+- Live smoke is representative, not a full crawl of all 281 managed routes or a recipe-per-locale audit.
+- Manual visual/accessibility review, full localized editorial review, broad interaction coverage, and public editorial-body partial decomposition remain open.
+
+
 ## [2026-11-29] — Browser regression passed and Hugo QA PR merged
 
 ### Verified
