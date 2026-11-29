@@ -5161,8 +5161,8 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "47eb7faa176a77c1150e669c8af95383e8f1d27c",
-      "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
+      "expectedGitBlobSha": "46e9ca9d819dab32eafe559039df243659be7b04",
+      "reason": "Intentional native Hugo recipe production rollout: validate native route output while preserving exact editorial main-body content and public metadata."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "f4a0b14ef7c8e58c42fc6cd254e03ad1330f9979",
@@ -5175,6 +5175,10 @@
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+    },
+    "hugo-site/migrate_html_to_hugo.py": {
+      "expectedGitBlobSha": "6e8952de402386c705094a71b71f02db2ff07e3f",
+      "reason": "Intentional native Hugo recipe production rollout: extract recipe page shells and body fragments for Hugo-native rendering with preserved content."
     }
   }
 }
