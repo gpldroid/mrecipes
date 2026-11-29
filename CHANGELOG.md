@@ -191,3 +191,13 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 ### Release gate
 - The live-domain smoke job runs only after the GitHub Pages deployment job succeeds on `main` or a manual production workflow run; it is skipped for pull-request builds.
+
+
+## [2026-11-29] — Fix post-deploy live smoke route splitting
+
+### Fixed
+- Correct the Bash `printf` newline escape in the post-deploy HTTP smoke job so each route is passed to `curl` as an independent request rather than one concatenated path.
+- The previous live-check failure was caused by the malformed route list; it did not establish that the production site itself returned 403 for the intended routes.
+
+### Validation
+- Re-run the main Pages deployment and post-deploy live-domain checks after this fix merges.
