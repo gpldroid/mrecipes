@@ -242,3 +242,11 @@ html[dir=rtl] .brand{letter-spacing:0}
 @media(max-width:430px){
   .home-primary .recipe-grid{grid-template-columns:1fr !important}
 }
+
+/* Page-type hooks are emitted by dedicated Hugo layouts. */
+body[data-page-type="home"] .hero{padding-top:clamp(1.5rem,4vw,3.5rem)}
+body[data-page-type="recipe-index"] main{min-width:0}
+body[data-page-type="recipe-index"] .recipe-grid{gap:clamp(1rem,2vw,1.5rem)}
+body[data-page-type="video"] main{width:min(var(--mr-content),calc(100% - 3rem));margin-inline:auto}
+body[data-page-type="static"] .content-page{max-width:900px}
+body[data-page-type="recipe"] .recipe-article-layout{max-width:1240px}
