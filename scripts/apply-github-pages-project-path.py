@@ -154,11 +154,6 @@ def process_html(path: Path, root: Path) -> str:
     if relative.endswith("/index.html"):
         page_route = relative[:-len("index.html")]
 
-    if 'data-mrecipes-base' not in content:
-        match = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
-        if not match:
-            raise ValueError(f"{relative}: missing <head> element")
-        content = content[:match.end()] + "\n" + BASE_BOOTSTRAP + content[match.end():]
 
     def replace_attribute(match: re.Match[str]) -> str:
         value = match.group("value")
@@ -171,6 +166,12 @@ def process_html(path: Path, root: Path) -> str:
     content = ATTR_RE.sub(replace_attribute, content)
     content = CSS_URL_RE.sub(lambda m: "url(" + m.group("q") + "assets/", content)
     content = PATHNAME_RE.sub("window.MRECIPES_PATHNAME || location.pathname", content)
+
+    if 'data-mrecipes-base' not in content:
+        match = re.search(r"<head\\b[^>]*>", content, re.IGNORECASE)
+        if not match:
+            raise ValueError(f"{relative}: missing <head> element")
+        content = content[:match.end()] + "\\n" + BASE_BOOTSTRAP + content[match.end():]
     return content
 
 
