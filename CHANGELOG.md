@@ -1,3 +1,11 @@
+## [2026-11-29] — Add desktop and mobile visual regression gates
+
+### Added
+- Playwright now verifies the unified Hugo stylesheet and active design tokens on every representative locale/page route.
+- Added desktop checks for the real homepage food photograph, three-column recipe grid, and footer surface.
+- Added 390px mobile checks for bottom navigation visibility and the one-column recipe grid.
+- Kept the existing locale, RTL, SEO, recipe structured-data, menu interaction, and consent regression coverage.
+
 ## [2026-11-29] — Move shared header and footer rendering into Hugo
 
 ### Added
