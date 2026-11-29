@@ -5154,7 +5154,7 @@
   "allowedChanges": {
     "CHANGELOG.md": {
       "expectedGitBlobSha": "3f70dd016cc1485c57309252caa5dfda4c22c842",
-      "reason": "Intentional QA documentation: record successful Hugo deployment and the detailed source-faithful taxonomy review."
+      "reason": "Intentional QA documentation: record successful Hugo deployment, taxonomy review, and native recipe partial extraction."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
@@ -5166,11 +5166,11 @@
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "ff72c2d3c6b6585f7d6ae2596e4df348bdb475c3",
-      "reason": "Intentional QA documentation: record taxonomy inventory findings and Playwright regression work in the authoritative Hugo status."
+      "reason": "Intentional implementation status update: record native recipe section partial extraction and current Hugo QA gates."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "304c3395e26b3fada5d05b3725cdc4eea3e9d737",
-      "reason": "Intentional QA documentation: record reviewed taxonomy inventory, vocabulary normalization backlog, and remaining browser/live-domain acceptance gates."
+      "reason": "Intentional maintenance roadmap update: record safe Hugo recipe partial extraction while preserving source-body content."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
