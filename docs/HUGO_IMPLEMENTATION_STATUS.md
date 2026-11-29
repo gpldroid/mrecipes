@@ -2,6 +2,15 @@
 
 ## Current authoritative status — 2026-11-29 (post production deployment)
 
+## Current authoritative status — 2026-11-29 (sitemap crawl passed; full route crawl next)
+
+- PR #60 merged as `47826650ef8496d7d33a000787acf84861af01a7`.
+- Production workflow [46281038838](https://github.com/gpldroid/mrecipes/actions/runs/46281038838) succeeded: Hugo build, GitHub Pages deploy, representative live smoke, and full sitemap crawl all passed.
+- The live sitemap contained 135 URLs; the post-deploy crawler confirmed 135/135 returned HTTP 200 HTML on the canonical host.
+- The next QA increment extends the same checker to all 281 Hugo-managed routes from `migration/content-manifest.json`, including noindex/unlisted routes. The Google verification HTML remains static and excluded.
+- The 281-route live crawl is pending its next successful production deployment; do not mark it complete before the workflow reports 281/281.
+- Hugo 0.152.2 remains the sole production generator and the site retains one unified architecture.
+
 ## Current authoritative status — 2026-11-29 (full sitemap crawl added)
 
 - PR #59 merged as `001b460278706b3b9e437c0c0c8401cba793ca2f`; its documentation records the successful Hugo production deployment and representative live smoke.
