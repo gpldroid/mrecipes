@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026-11-29] — Verify all Hugo-managed routes in production
+
+### Verified
+- PR #60 merged as `47826650ef8496d7d33a000787acf84861af01a7`.
+- Production Pages run [46281038838](https://github.com/gpldroid/mrecipes/actions/runs/46281038838) passed Hugo build, deployment, representative smoke, and the new full sitemap crawl.
+- The live sitemap contained 135 URLs and all 135 returned HTTP 200 with HTML content on `mrecipes.online`.
+
+### Added
+- Extended the same crawler to read `migration/content-manifest.json` and validate all 281 Hugo-managed public routes, including routes intentionally excluded from the sitemap.
+- The Google Search Console verification HTML remains excluded from the Hugo-managed route crawl and unchanged as a static verification asset.
+- The next deployment will verify the expanded 281-route live crawl; it is not marked passed until that production run completes.
+
+### Architecture
+- Hugo remains the only production generator. This is an extension of the existing post-deploy QA, not a second architecture.
+
 ## [2026-11-29] — Add complete live sitemap route crawl
 
 ### Added
