@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "65a732d939f975112efdd283ab097282170de73d",
-      "reason": "Intentional QA changelog: record native Hugo partial extraction, taxonomy audit, and the static-page hreflang fix enforced by browser regression."
+      "expectedGitBlobSha": "79183fb3483068790a76f3c3433e66d75b6d70ad",
+      "reason": "Intentional QA changelog: document native Hugo partials, taxonomy review, static hreflang preservation, and source-locale metadata handling for noindex duplicates."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
