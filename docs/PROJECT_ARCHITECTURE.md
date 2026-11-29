@@ -82,7 +82,7 @@ The production site is now built by Hugo. The original public HTML remains the e
 
 - Hugo manages the page inventory and emits the original HTML through a byte-preserving compatibility layout.
 - The existing CSS, JavaScript, metadata, structured data, locale routing, canonical URLs, hreflang, sitemap, robots rules, and CNAME are retained.
-- Native Hugo recipe cards, detail sections, image handling, and Recipe JSON-LD are available on a separate `/__hugo-native/` review surface. Those templates have not yet replaced the original public recipe bodies.
+- Native Hugo recipe cards, detail sections, image handling, and Recipe JSON-LD are built and validated in a CI-only review output. The Pages workflow removes `/__hugo-native/` from the production artifact before upload; those templates have not yet replaced the original public recipe bodies.
 - The owner approved skipping Astro discovery because no genuine Astro source was found. The original static website is not Astro, and no misleading Astro/Hugo switcher is shipped.
 - Reopen the switcher scope only if an independently buildable Astro project is later supplied.
 
@@ -107,3 +107,8 @@ PR #40 was merged as `7492cda761f11e72156e2691c0628bf4e27621de`. GitHub Actions 
 - The current Pages workflow independently generates responsive images during its production build, so this auxiliary workflow failure did not block the successful Pages deployment.
 - No Astro project files are present. Astro/Hugo switching remains deferred by owner decision.
 - See `docs/MAINTENANCE_ROADMAP.md` for the next ordered QA gates and `docs/HUGO_IMPLEMENTATION_STATUS.md` for the implementation record.
+
+
+## Production route isolation — 2026-11-29
+
+The native Hugo template review surface is a CI-only output. The production Pages workflow validates all review pages and cards, then removes `public/__hugo-native/` before uploading the site artifact. The shared header no longer links to that internal path. This keeps the review implementation available to maintainers without exposing it on `mrecipes.online`.
