@@ -60,11 +60,39 @@ def main() -> int:
                     fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}")
                 if html.get_attribute("dir") != direction:
                     fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}")
-                if page.locator("h1").count() < 1:
+                heading = page.locator("h1").first
+                if heading.count() < 1 or not heading.inner_text().strip():
                     fail(f"{path}: missing page heading")
                 base_uri = page.evaluate("document.baseURI")
                 if base_uri != BASE_URL + "/":
                     fail(f"{path}: incorrect base URI {base_uri!r}")
+
+                title = page.title().strip()
+                description = page.locator('meta[name="description"]').get_attribute("content") or ""
+                if not title:
+                    fail(f"{path}: missing SEO title")
+                if not 50 <= len(description.strip()) <= 160:
+                    fail(f"{path}: meta description length outside 50-160 characters")
+                canonical = page.locator('link[rel="canonical"]').get_attribute("href") or ""
+                if not canonical.startswith("https://mrecipes.online/"):
+                    fail(f"{path}: missing or incorrect production canonical {canonical!r}")
+                alternates = page.locator('link[rel="alternate"][hreflang]')
+                if alternates.count() < 1:
+                    fail(f"{path}: missing hreflang alternates")
+                for href in alternates.evaluate_all("(nodes) => nodes.map(node => node.href)"):
+                    if not href.startswith("https://mrecipes.online/"):
+                        fail(f"{path}: hreflang points outside production domain: {href}")
+
+                images = page.locator("main img")
+                if kind in {"home", "recipe"} and images.count() < 1:
+                    fail(f"{path}: expected editorial image missing")
+                for index in range(images.count()):
+                    image = images.nth(index)
+                    if image.get_attribute("src") is None:
+                        fail(f"{path}: image {index} has no src")
+                    if image.get_attribute("alt") is None:
+                        fail(f"{path}: image {index} has no alt attribute")
+
                 if kind == "recipe":
                     schema = page.locator('script[type="application/ld+json"]').all_text_contents()
                     recipes = []
@@ -77,6 +105,22 @@ def main() -> int:
                             recipes.append(value)
                     if not recipes:
                         fail(f"{path}: missing Recipe JSON-LD")
+                    recipe = recipes[0]
+                    visible = " ".join(page.locator("main").inner_text().split()).casefold()
+                    visible_heading = " ".join(heading.inner_text().split()).casefold()
+                    if " ".join(str(recipe.get("name", "")).split()).casefold() != visible_heading:
+                        fail(f"{path}: Recipe JSON-LD name does not match visible H1")
+                    ingredients = recipe.get("recipeIngredient") or []
+                    instructions = recipe.get("recipeInstructions") or []
+                    if not ingredients or not instructions:
+                        fail(f"{path}: Recipe JSON-LD is missing ingredients or instructions")
+                    first_ingredient = " ".join(str(ingredients[0]).split()).casefold()
+                    first_instruction = instructions[0].get("text", "") if isinstance(instructions[0], dict) else str(instructions[0])
+                    first_instruction = " ".join(str(first_instruction).split()).casefold()
+                    if first_ingredient and first_ingredient not in visible:
+                        fail(f"{path}: first structured ingredient is absent from visible recipe body")
+                    if first_instruction and first_instruction not in visible:
+                        fail(f"{path}: first structured instruction is absent from visible recipe body")
                 if kind == "video" and not page.locator("main").is_visible():
                     fail(f"{path}: video main content is not visible")
             except Exception as exc:
