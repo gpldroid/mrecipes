@@ -135,3 +135,11 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - Added a manifest validator that checks every route against the approved Phase 2 route map and current Git blob SHA. It rejects missing/extra routes and any changed source blob.
 - Added a taxonomy inventory builder that reads normalized recipe JSON and records only explicit category/cuisine values with recipe/locale provenance. It does not infer tags or cuisines.
 - Wired both scripts into the production Pages build and isolated Hugo preview validation. Taxonomy URL generation remains disabled pending review of source terms and SEO route design.
+
+
+## Taxonomy audit handoff — 2026-11-29
+
+- Production deployment after Phase 3 merge completed successfully: [run 46264673055](https://github.com/gpldroid/mrecipes/actions/runs/46264673055).
+- The taxonomy generator reports 48 category terms and 25 cuisine terms from 241 normalized recipe records. These are source-derived terms, not an approved public taxonomy.
+- A follow-up change exports the generated JSON inventory as a short-lived CI artifact for review. Public taxonomy generation remains disabled pending term-level inspection and a canonical/hreflang/SEO decision.
+- External custom-domain verification remains outstanding because the available web retrieval environment could not fetch the site directly.
