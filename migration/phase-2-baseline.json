@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "b055d2e0465130b628681b6104a4fa01336dfb87",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "bd89f2a29f172730f03039b86bcd2e7feef507dd",
+      "reason": "Intentional Phase 3 follow-up: document the taxonomy review artifact and preserve the rule that public taxonomy routes remain disabled pending approval."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "b06d266b908cf1bc2506ceaad64e9e506e1b3252",
@@ -5165,12 +5165,12 @@
       "reason": "Intentional Phase 3 follow-up: publish the generated source-faithful taxonomy inventory as a short-lived review artifact; no public taxonomy URLs or site content are changed."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "7e7b508ae153e49ade665fb8718c45c122c500f6",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "2b03bcdd2991b8efcf636abd35f0636a69334872",
+      "reason": "Intentional Phase 3 follow-up: record production deployment and taxonomy review handoff."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "0a0014996b96521676da10024e5b6fc455117b52",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "1fcb0c363c27166163c9505884249fd082f6a2e8",
+      "reason": "Intentional Phase 3 follow-up: record successful production deployment, taxonomy inventory review gate, and outstanding external HTTP verification."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
