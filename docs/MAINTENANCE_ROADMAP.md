@@ -33,6 +33,9 @@ This document is the current authoritative work queue. Older migration notes and
 
 ## Live SEO mismatch — diagnose before acceptance
 
+- The first head-parity validator attempt failed because it tried to read `hugo-site/static` after the migration script had intentionally consumed that temporary snapshot. This was a validator-path defect, not a content loss.
+- Correct the source comparison to use the preserved root HTML files, which remain available after migration. Keep the final output parity gate enabled.
+
 - Production run [46282096044](https://github.com/gpldroid/mrecipes/actions/runs/46282096044) built and deployed successfully, but the live metadata audit failed with 235 issues across 281 routes.
 - Reported classes: missing robots metadata, FR/ES/RU duplicate recipe pages not marked noindex, missing titles, and descriptions outside the expected length. All routes still passed HTTP 200; do not conflate HTTP availability with SEO correctness.
 - The audit may be observing stale CDN responses or an artifact/head mismatch. Add a build-time comparison of prepared source head metadata against final Hugo output, then re-run live checks with a deployment-specific cache-busting query and no-store headers.
