@@ -171,7 +171,7 @@ def process_html(path: Path, root: Path) -> str:
         match = re.search(r"<head\b[^>]*>", content, re.IGNORECASE)
         if not match:
             raise ValueError(f"{relative}: missing <head> element")
-        content = content[:match.end()] + "\\n" + BASE_BOOTSTRAP + content[match.end():]
+        content = content[:match.end()] + "\n" + BASE_BOOTSTRAP + content[match.end():]
     return content
 
 
