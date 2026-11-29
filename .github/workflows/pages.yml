@@ -427,7 +427,7 @@ jobs:
           )
           mkdir -p /tmp/mrecipes-live-check
           export base
-          printf '%s\\n' "${paths[@]}" | xargs -P 6 -I '{}' bash -c '
+          printf '%s\n' "${paths[@]}" | xargs -P 6 -I '{}' bash -c '
             set -euo pipefail
             path="$1"
             out="$(mktemp /tmp/mrecipes-live-check/response.XXXXXX)"
