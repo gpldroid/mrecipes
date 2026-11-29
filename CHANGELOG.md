@@ -1,5 +1,22 @@
 # Changelog
 
+## [2026-11-29] — Establish unified Hugo visual design system
+
+### Added
+- Added one shared Hugo-injected stylesheet, `assets/css/hugo-redesign.css`, for the homepage, all managed documents, and all 241 recipe routes.
+- Introduced a coherent culinary art direction: warm editorial paper, deep herb-green surfaces, paprika accents, image-led recipe cards, restrained depth, and consistent typography.
+- Added responsive desktop/tablet/mobile layouts for the hero, recipe grids, sidebars, article reading surfaces, recipe detail sections, video/category cards, footer, and mobile navigation.
+- Added RTL-aware behavior, dark-theme variable support for the existing theme states, visible keyboard focus, and reduced-motion handling.
+- Added a shared Hugo partial, `site/design-assets.html`, so the design asset is injected by the Hugo templates rather than manually added to individual HTML pages.
+- Added `scripts/validate-hugo-design.py` and wired it into Pages CI to verify exactly one design stylesheet on every managed route and required responsive/accessibility rules.
+
+### Scope and preservation
+- Hugo remains the only production generator and GitHub Pages remains the deployment target.
+- Original page bodies, public URLs, canonical/hreflang metadata, recipe JSON-LD, consent logic, verification tokens, analytics/ad integrations, and recipe source images are not rewritten by this visual layer.
+- This is the first visual-system implementation pass; the production browser review at desktop/mobile and all five locales remains a required acceptance gate after CI deployment.
+
+# Changelog
+
 ## [2026-11-29] — Diagnose live SEO parity after deployment
 
 ### Verified

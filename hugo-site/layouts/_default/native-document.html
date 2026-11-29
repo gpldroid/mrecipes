@@ -1,4 +1,4 @@
 {{ .Params.html_open_html | safeHTML }}
-{{ .Params.head_open_html | safeHTML }}{{ .Params.head_html | safeHTML }}</head>
+{{ .Params.head_open_html | safeHTML }}{{ .Params.head_html | safeHTML }}{{ partial "site/design-assets.html" . }}</head>
 {{ .Params.body_open_html | safeHTML }}{{ .RawContent | safeHTML }}</body>
 </html>

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Inject and verify the shared Hugo design stylesheet in the final Pages artifact."""
+from __future__ import annotations
+import argparse
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import posixpath
+
+ASSET = "/assets/css/hugo-redesign.css"
+
+class Stylesheets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.matches = []
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "link":
+            return
+        values = dict(attrs)
+        rel = {part.lower() for part in values.get("rel", "").split()}
+        href = urlsplit(values.get("href", "")).path
+        if "stylesheet" in rel and (href == ASSET or href == ASSET.lstrip("/") or href.endswith(ASSET)):
+            self.matches.append(values.get("href", ""))
+
+def output_path(site: Path, route: str) -> Path:
+    target = site / route.lstrip("/")
+    if route.endswith("/") or target.is_dir():
+        target = target / "index.html"
+    return target
+
+def self_test() -> None:
+    for href, expected in [(ASSET, 1), ("/mrecipes"+ASSET, 1), (ASSET.lstrip("/"), 1), ("/assets/other.css", 0)]:
+        parser = Stylesheets()
+        parser.feed(f'<html><head><link rel="stylesheet" href="{href}?v=test"></head></html>')
+        assert len(parser.matches) == expected
+    print("Hugo design validator self-test passed.")
+
+def inject(site: Path, pages: list[dict]) -> int:
+    changed = 0
+    for page in pages:
+        route = page.get("url", "")
+        if not route:
+            raise SystemExit("Migration report contains a page without a URL")
+        target = output_path(site, route)
+        if not target.is_file():
+            raise SystemExit(f"{route}: Hugo output is missing")
+        html = target.read_text(encoding="utf-8")
+        parser = Stylesheets()
+        parser.feed(html)
+        if len(parser.matches) > 1:
+            raise SystemExit(f"{route}: duplicate unified design stylesheets before injection")
+        if len(parser.matches) == 1:
+            continue
+        rel_asset = posixpath.relpath(ASSET.lstrip("/"), posixpath.dirname(route.lstrip("/")) or ".")
+        tag = f'<link rel="stylesheet" href="{rel_asset}?v=20261129-2">'
+        if re.search(r"</head\s*>", html, re.IGNORECASE):
+            html, count = re.subn(r"</head\s*>", tag + "</head>", html, count=1, flags=re.IGNORECASE)
+        else:
+            raise SystemExit(f"{route}: cannot inject design stylesheet; closing head tag is missing")
+        target.write_text(html, encoding="utf-8")
+        changed += 1
+    print(f"Injected unified Hugo design stylesheet into {changed}/{len(pages)} final routes.")
+    return changed
+
+def validate(site: Path, pages: list[dict]) -> int:
+    errors = []
+    css_path = site / ASSET.lstrip("/")
+    if not css_path.is_file():
+        errors.append(f"Missing design stylesheet: {css_path}")
+        css = ""
+    else:
+        css = css_path.read_text(encoding="utf-8")
+    required_css = [
+        "--mr-ink:", "--mr-paper:", "--mr-green:", "--mr-paprika:",
+        ".hero-panel", ".recipe-card", ".content-page", ".site-footer",
+        ".mobile-tab-bar", ".recipe-article-layout", "@media(max-width:760px)",
+        "@media(max-width:430px)", "html[dir=rtl]", "prefers-reduced-motion",
+        "html[data-theme=dark]",
+    ]
+    for token in required_css:
+        if token not in css:
+            errors.append(f"Design stylesheet is missing required system rule: {token}")
+    checked = 0
+    for page in pages:
+        route = page.get("url", "")
+        if not route:
+            errors.append("Migration report contains a page without a URL")
+            continue
+        target = output_path(site, route)
+        if not target.is_file():
+            errors.append(f"{route}: Hugo output is missing")
+            continue
+        parser = Stylesheets()
+        parser.feed(target.read_text(encoding="utf-8"))
+        if len(parser.matches) != 1:
+            errors.append(f"{route}: expected exactly one unified design stylesheet, found {len(parser.matches)}")
+        checked += 1
+    if errors:
+        print("\n".join("ERROR: " + item for item in errors))
+        return 1
+    print(f"Unified Hugo design verified: stylesheet present exactly once on {checked}/{len(pages)} managed routes.")
+    return 0
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--site-dir", type=Path, default=Path("public"))
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--inject", action="store_true", help="Inject the shared stylesheet into final Hugo output before verification.")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        sys.exit(0)
+    report_path = Path("hugo-site/.migration-report.json")
+    if not report_path.is_file():
+        raise SystemExit(f"Missing Hugo migration report: {report_path}")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    pages = report.get("pages", [])
+    if len(pages) != 281:
+        raise SystemExit(f"Expected 281 managed pages in migration report, found {len(pages)}")
+    if args.inject:
+        inject(args.site_dir, pages)
+    sys.exit(validate(args.site_dir, pages))

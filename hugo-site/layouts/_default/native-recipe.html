@@ -4,6 +4,6 @@
   {{- errorf "Native Hugo recipe page has incomplete data: %s" .RelPermalink -}}
 {{- end -}}
 {{ .Params.html_open_html | safeHTML }}
-{{ .Params.head_open_html | safeHTML }}{{ .Params.head_html | safeHTML }}{{ partial "recipes/structured-data.html" $recipe }}</head>
+{{ .Params.head_open_html | safeHTML }}{{ .Params.head_html | safeHTML }}{{ partial "site/design-assets.html" . }}{{ partial "recipes/structured-data.html" $recipe }}</head>
 {{ .Params.body_open_html | safeHTML }}{{ .RawContent | safeHTML }}</body>
 </html>
