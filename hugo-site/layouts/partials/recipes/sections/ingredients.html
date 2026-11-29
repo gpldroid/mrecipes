@@ -1,0 +1,6 @@
+{{- $recipe := .recipe -}}
+{{- $labels := .labels -}}
+<section aria-labelledby="ingredients-heading">
+  <h2 id="ingredients-heading">{{ $labels.ingredients }}</h2>
+  <ul>{{- range $recipe.recipeIngredient }}<li>{{ . }}</li>{{- end }}</ul>
+</section>
