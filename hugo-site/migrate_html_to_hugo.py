@@ -457,23 +457,61 @@ for source in sorted(STATIC.rglob("*.html")):
 
     target = CONTENT / (rel + ".md")
     target.parent.mkdir(parents=True, exist_ok=True)
+    native_recipe = bool(recipe_key)
+    layout = "raw-document"
+    content_body = raw
+    native_fields = ""
+    page_evidence = {}
+    if native_recipe:
+        head_match = re.search(r"<head\\b[^>]*>(.*?)</head\\s*>", raw, re.I | re.S)
+        main_match = re.search(r"<main\\b[^>]*>.*?</main\\s*>", raw, re.I | re.S)
+        body_close = re.search(r"</body\\s*>", raw, re.I)
+        if not head_match or not main_match or not body_close or body_close.start() < main_match.end():
+            raise SystemExit(f"Cannot safely split native recipe document: {rel}")
+        head_html = head_match.group(1)
+        # Recipe JSON-LD is emitted from the normalized Hugo data model below.
+        head_html = re.sub(
+            r"<script\\b(?=[^>]*type=[\\\"']application/ld\\+json[\\\"'])[^>]*>.*?</script\\s*>",
+            "",
+            head_html,
+            flags=re.I | re.S,
+        )
+        scripts_html = "".join(
+            re.findall(r"<script\\b[^>]*>.*?</script\\s*>",
+                       raw[main_match.end():body_close.start()], re.I | re.S)
+        )
+        content_body = main_match.group(0)
+        layout = "native-recipe"
+        direction_match = re.search(r"<html\\b[^>]*\\bdir=[\\\"']([^\\\"']+)", raw, re.I)
+        direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
+        native_fields = (
+            f"direction: {yaml_quote(direction)}\\n"
+            f"head_html: {yaml_quote(head_html)}\\n"
+            f"scripts_html: {yaml_quote(scripts_html)}\\n"
+        )
+        page_evidence = {
+            "native_layout": layout,
+            "main_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+            "canonical": parser.canonical,
+        }
     front_matter = (
-        "---\n"
-        f"title: {yaml_quote(title)}\n"
-        f"description: {yaml_quote(parser.description)}\n"
-        f"language: {yaml_quote(locale)}\n"
-        f"url: {yaml_quote(route)}\n"
-        f"canonical: {yaml_quote(parser.canonical)}\n"
-        f"og_image: {yaml_quote(parser.og_image)}\n"
-        f"recipe_source: {yaml_quote(recipe_source or '')}\n"
-        f"recipe_key: {yaml_quote(recipe_key or '')}\n"
-        'layout: "raw-document"\n'
-        'outputs: ["HTML"]\n'
-        "build:\n"
-        '  render: "always"\n'
-        "---\n"
+        "---\\n"
+        f"title: {yaml_quote(title)}\\n"
+        f"description: {yaml_quote(parser.description)}\\n"
+        f"language: {yaml_quote(locale)}\\n"
+        f"url: {yaml_quote(route)}\\n"
+        f"canonical: {yaml_quote(parser.canonical)}\\n"
+        f"og_image: {yaml_quote(parser.og_image)}\\n"
+        f"recipe_source: {yaml_quote(recipe_source or '')}\\n"
+        f"recipe_key: {yaml_quote(recipe_key or '')}\\n"
+        f"{native_fields}"
+        f"layout: {yaml_quote(layout)}\\n"
+        'outputs: ["HTML"]\\n'
+        "build:\\n"
+        '  render: "always"\\n'
+        "---\\n"
     )
-    target.write_text(front_matter + raw, encoding="utf-8", newline="")
+    target.write_text(front_matter + content_body, encoding="utf-8", newline="")
     pages.append({
         "source": rel,
         "content": target.relative_to(ROOT).as_posix(),
@@ -483,6 +521,7 @@ for source in sorted(STATIC.rglob("*.html")):
         "source_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
         "has_recipe_data": recipe is not None and not any(not page for page in [recipe.get("name"), recipe.get("recipeIngredient"), recipe.get("recipeInstructions")]),
         "recipe_key": recipe_key,
+        **page_evidence,
     })
     # Remove only in the temporary CI checkout; the committed snapshot is untouched.
     source.unlink()
