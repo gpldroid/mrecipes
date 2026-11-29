@@ -5157,8 +5157,8 @@
       "reason": "Intentional Phase 4 change: preserve the generated taxonomy inventory as a short-lived CI review artifact and document Phase 3 production release evidence; no public route/content change."
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "b06d266b908cf1bc2506ceaad64e9e506e1b3252",
-      "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
+      "expectedGitBlobSha": "c6b11ad30c5745bf15151f6f597566a9042550a0",
+      "reason": "Intentional native Hugo recipe rollout: isolated preview verifies preserved editorial main-body markup and generated structured data on native recipe routes."
     },
     ".github/workflows/pages.yml": {
       "expectedGitBlobSha": "46e9ca9d819dab32eafe559039df243659be7b04",
