@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "532dd96d715ae665a307c1e94cbf0e4a89196778",
-      "reason": "Intentional QA documentation: record the successful native Hugo production deployment and the source-faithful taxonomy audit."
+      "expectedGitBlobSha": "3a6d5fef972dff3d8528f4f0fc381d4380e95e74",
+      "reason": "Intentional QA documentation: record successful Hugo deployment and the detailed source-faithful taxonomy review."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "7a6cc6c2c55ebe48e25b0476fcaf919dea13bf96",
@@ -5165,12 +5165,12 @@
       "reason": "Intentional Hugo QA improvement: run Playwright browser regression against the built public artifact before Pages upload."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "d983752f27b8642c5ad4f0b32a32869935a8eea2",
-      "reason": "Intentional QA documentation: record the current taxonomy audit findings and decision to keep taxonomy URL output disabled."
+      "expectedGitBlobSha": "a277878b02315cedb5311577d2e909de7d44206c",
+      "reason": "Intentional QA documentation: record taxonomy inventory findings and Playwright regression work in the authoritative Hugo status."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "b7a8d5dc68b6a4b98245c2aeaaefb39cb393d454",
-      "reason": "Intentional QA documentation: record reviewed taxonomy inventory, vocabulary normalization backlog, and no-public-taxonomy decision."
+      "expectedGitBlobSha": "869201a95a22b6d6b677b9d13b5d23e57a41a3d0",
+      "reason": "Intentional QA documentation: record reviewed taxonomy inventory, vocabulary normalization backlog, and remaining browser/live-domain acceptance gates."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5191,6 +5191,10 @@
     "hugo-site/hugo.toml": {
       "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
       "reason": "Intentional Hugo configuration metadata update to reflect native document layouts and source-body preservation."
+    },
+    "docs/PROJECT_ARCHITECTURE.md": {
+      "expectedGitBlobSha": "7c85e3f72bc06d4159b31ed1370ddb38489135f9",
+      "reason": "Intentional architecture documentation update: replace obsolete compatibility-renderer descriptions with the verified native Hugo production architecture."
     }
   }
 }
