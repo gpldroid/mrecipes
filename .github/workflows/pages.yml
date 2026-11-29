@@ -289,7 +289,7 @@ jobs:
                   mismatches.append((page["url"], "missing"))
                   continue
               rendered = output.read_text(encoding="utf-8")
-              if page.get("native_layout") in ("native-recipe", "native-document"):
+              if page.get("native_layout", "").startswith("native-"):
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
                   if page.get("main_sha256"):
