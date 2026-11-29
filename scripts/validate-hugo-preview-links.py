@@ -92,7 +92,7 @@ def main() -> int:
         failures.extend(f"Missing native preview card: {url}" for url in sorted(missing))
 
     if failures:
-        print("\\n".join(f"ERROR: {failure}" for failure in failures), file=sys.stderr)
+        print("\n".join(f"ERROR: {failure}" for failure in failures), file=sys.stderr)
         return 1
 
     print(
