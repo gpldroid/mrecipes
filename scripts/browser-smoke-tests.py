@@ -94,14 +94,15 @@ def main() -> int:
                         if not href.startswith("https://mrecipes.online/"):
                             fail(f"{path}: hreflang points outside production domain: {href}")
 
-                images = page.locator("main img")
-                if kind in {"home", "recipe"} and images.count() < 1:
+                image_data = page.locator("main img").evaluate_all(
+                    "(nodes) => nodes.map(node => ({src: node.getAttribute('src'), alt: node.getAttribute('alt')}))"
+                )
+                if kind in {"home", "recipe"} and not image_data:
                     fail(f"{path}: expected editorial image missing")
-                for index in range(images.count()):
-                    image = images.nth(index)
-                    if image.get_attribute("src") is None:
+                for index, image in enumerate(image_data):
+                    if image["src"] is None:
                         fail(f"{path}: image {index} has no src")
-                    if image.get_attribute("alt") is None:
+                    if image["alt"] is None:
                         fail(f"{path}: image {index} has no alt attribute")
 
                 if kind == "recipe":
@@ -135,7 +136,7 @@ def main() -> int:
                 if kind == "video" and not page.locator("main").is_visible():
                     fail(f"{path}: video main content is not visible")
             except Exception as exc:
-                failures.append(str(exc))
+                failures.append(f"{path}: {exc}")
 
         # Exercise responsive navigation and the consent preference lifecycle.
         try:
