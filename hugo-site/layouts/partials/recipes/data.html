@@ -1,15 +1,16 @@
-{{- $key := .Params.recipe_key | default "" -}}
-{{- $parts := split $key "/" -}}
-{{- if ne (len $parts) 2 -}}
-  {{- return dict -}}
+{{- $parts := split (.Params.recipe_key | default "") "/" -}}
+{{- if eq (len $parts) 2 -}}
+  {{- $localeRecipes := index .Site.Data.recipes (index $parts 0) -}}
+  {{- if $localeRecipes -}}
+    {{- $recipe := index $localeRecipes (index $parts 1) -}}
+    {{- if $recipe -}}
+      {{- $recipe | jsonify -}}
+    {{- else -}}
+      {}
+    {{- end -}}
+  {{- else -}}
+    {}
+  {{- end -}}
+{{- else -}}
+  {}
 {{- end -}}
-{{- $recipes := .Site.Data.recipes -}}
-{{- if not $recipes -}}
-  {{- return dict -}}
-{{- end -}}
-{{- $localeRecipes := index $recipes (index $parts 0) -}}
-{{- if not $localeRecipes -}}
-  {{- return dict -}}
-{{- end -}}
-{{- $recipe := index $localeRecipes (index $parts 1) -}}
-{{- return ($recipe | default dict) -}}
