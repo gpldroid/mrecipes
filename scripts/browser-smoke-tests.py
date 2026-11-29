@@ -55,6 +55,26 @@ def main() -> int:
                     fail(f"{path}: HTTP status {None if response is None else response.status}")
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
+                design_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"]')
+                if design_links.count() != 1:
+                    fail(f"{path}: expected exactly one unified Hugo design stylesheet, found {design_links.count()}")
+                design_tokens = page.evaluate("""() => ({
+                    green: getComputedStyle(document.documentElement).getPropertyValue('--mr-green').trim(),
+                    paper: getComputedStyle(document.documentElement).getPropertyValue('--mr-paper').trim()
+                })""")
+                if design_tokens["green"] != "#214c3b" or design_tokens["paper"] != "#f7f5ef":
+                    fail(f"{path}: unified design tokens are not active: {design_tokens}")
+                if kind == "home" and path == "/":
+                    page.wait_for_selector(".hero-panel", state="visible")
+                    hero_image = page.locator(".hero-plate").evaluate("(node) => getComputedStyle(node).backgroundImage")
+                    if "chicken-dinner-plate.webp" not in hero_image:
+                        fail(f"{path}: local food hero photograph is not active: {hero_image}")
+                    columns = page.locator(".recipe-grid").evaluate("(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length")
+                    if columns != 3:
+                        fail(f"{path}: desktop recipe grid should have three columns, found {columns}")
+                    footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
+                    if footer_color != "rgb(24, 59, 46)":
+                        fail(f"{path}: unified footer surface is not active: {footer_color}")
                 html = page.locator("html")
                 is_untranslated_duplicate = path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
                 if html.get_attribute("lang") != locale:
@@ -143,6 +163,11 @@ def main() -> int:
             page.set_viewport_size({"width": 390, "height": 844})
             page.goto(BASE_URL + "/", wait_until="domcontentloaded")
             page.wait_for_selector("[data-site-header] .header-inner")
+            if not page.locator(".mobile-tab-bar").is_visible():
+                fail("mobile bottom navigation is not visible at 390px")
+            mobile_columns = page.locator(".recipe-grid").evaluate("(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length")
+            if mobile_columns != 1:
+                fail(f"mobile recipe grid should have one column at 390px, found {mobile_columns}")
             toggle = page.locator(".menu-toggle")
             toggle.click()
             if "is-open" not in (page.locator(".primary-nav").get_attribute("class") or ""):
