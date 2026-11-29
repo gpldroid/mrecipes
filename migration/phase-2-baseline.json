@@ -5209,7 +5209,7 @@
       "reason": "Use a deployment-specific cache-busting query and no-store headers so live SEO checks do not validate stale CDN responses."
     },
     "scripts/validate-hugo-head-metadata.py": {
-      "expectedGitBlobSha": "",
+      "expectedGitBlobSha": "acd01e128cdef4f15cf9e6e0398b38ada0b49abc",
       "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
     }
   }
