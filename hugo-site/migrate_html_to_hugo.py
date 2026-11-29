@@ -174,7 +174,7 @@ def merge_missing(primary, fallback):
 def normalize_key_text(value):
     value = unicodedata.normalize("NFKD", value)
     value = "".join(char for char in value if not unicodedata.combining(char))
-    return re.sub(r"[\\s_:-]+", "", value).lower()
+    return re.sub(r"[\s_:-]+", "", value).lower()
 
 
 def normalize_localized_recipe_keys(recipe):
@@ -282,7 +282,7 @@ def html_recipe_payload(raw, parser):
         payload["name"] = heading
     elif parser.title_parts:
         page_title = " ".join("".join(parser.title_parts).split())
-        payload["name"] = re.sub(r"\\s*[|—-]\\s*MRecipes.*$", "", page_title).strip()
+        payload["name"] = re.sub(r"\s*[|—-]\s*MRecipes.*$", "", page_title).strip()
     if parser.description:
         payload["description"] = parser.description
     if parser.og_image:
