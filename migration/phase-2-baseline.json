@@ -5161,8 +5161,8 @@
       "reason": "Intentional Phase 3 append/update: canonical public content inventory, CI validation and taxonomy source audit."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "291fda2740ae09148f907a3a8ff82963466c0fa1",
-      "reason": "Phase 3: validate source hashes immediately after checkout only; subsequent build-time transformations intentionally modify working-tree HTML."
+      "expectedGitBlobSha": "cdbabf2aa13f75e8e22b893538ead678d6637ae1",
+      "reason": "Intentional Phase 3 follow-up: publish the generated source-faithful taxonomy inventory as a short-lived review artifact; no public taxonomy URLs or site content are changed."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "7e7b508ae153e49ade665fb8718c45c122c500f6",
