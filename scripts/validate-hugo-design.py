@@ -78,7 +78,7 @@ def validate(site: Path, pages: list[dict]) -> int:
         ".hero-panel", ".recipe-card", ".content-page", ".site-footer",
         ".mobile-tab-bar", ".recipe-article-layout", "@media(max-width:760px)",
         "@media(max-width:430px)", "html[dir=rtl]", "prefers-reduced-motion",
-        "html[data-theme=dark)",
+        "html[data-theme=dark]",
     ]
     for token in required_css:
         if token not in css:
