@@ -4,8 +4,8 @@
   {{- errorf "Native Hugo recipe page has incomplete data: %s" .RelPermalink -}}
 {{- end -}}
 {{- $body := .RawContent -}}
-{{- $header := partial "site/header.html" . -}}
-{{- $footer := partial "site/footer.html" . -}}
+{{- $header := printf "<!-- HUGO-SHELL-HEADER-START -->%s<!-- HUGO-SHELL-HEADER-END -->" (partial "site/header.html" .) -}}
+{{- $footer := printf "<!-- HUGO-SHELL-FOOTER-START -->%s<!-- HUGO-SHELL-FOOTER-END -->" (partial "site/footer.html" .) -}}
 {{- $body = replaceRE "<div data-site-header>\\s*</div>" $header $body -}}
 {{- $body = replaceRE "<div data-site-footer>\\s*</div>" $footer $body -}}
 {{ .Params.html_open_html | safeHTML }}
