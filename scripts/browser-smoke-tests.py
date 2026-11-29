@@ -39,7 +39,7 @@ def main() -> int:
         page_errors: list[str] = []
         local_failures: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
-        page.on("requestfailed", lambda request: local_failures.append(request.url)
+        page.on("requestfailed", lambda request: local_failures.append(f"{request.url} ({request.failure})")
                 if request.url.startswith(BASE_URL) else None)
 
         for path, locale, direction, kind in ROUTES:
@@ -55,6 +55,14 @@ def main() -> int:
                 if html.get_attribute("dir") != direction:
                     fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}")
                 if page.locator("main h1").count() < 1:
+                    debug = page.evaluate("""() => ({
+                      baseURI: document.baseURI,
+                      baseTag: document.querySelector('base')?.outerHTML || null,
+                      mainCount: document.querySelectorAll('main').length,
+                      mainText: document.querySelector('main')?.innerText?.slice(0, 240) || null,
+                      html: document.documentElement.outerHTML.slice(0, 900)
+                    })""")
+                    print(f"DEBUG {path}: {json.dumps(debug, ensure_ascii=False)}")
                     fail(f"{path}: missing main heading")
                 if kind == "recipe":
                     schema = page.locator('script[type="application/ld+json"]').all_text_contents()
