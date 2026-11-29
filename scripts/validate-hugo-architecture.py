@@ -74,11 +74,10 @@ def main() -> int:
         errors.append("Migration report missing; run migrate_html_to_hugo.py before architecture validation")
 
     if errors:
-        print("\\n".join("ERROR: " + error for error in errors))
+        print("\n".join("ERROR: " + error for error in errors))
         return 1
     print("Hugo architecture validated: one shared renderer, six dedicated page layouts, shared localized shell, and 281 managed routes.")
     return 0
 
 if __name__ == "__main__":
-    raise SystemExit(main())
     raise SystemExit(main())
