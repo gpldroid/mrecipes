@@ -180,3 +180,14 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - The browser suite now checks locale/direction, production canonical, hreflang policy, image alt/source presence, and Recipe JSON-LD parity on representative routes.
 
 - Preserved each localized duplicate recipe page's source `lang`/direction while keeping it `noindex,follow` and canonically consolidated to English; non-indexable does not mean its locale metadata should be falsified.
+
+
+## [2026-11-29] — Deployment isolation and live-domain verification
+
+### Fixed
+- Isolated Pages workflow concurrency by pull-request number or Git ref. PR validation can no longer cancel an in-progress production deployment on `main`.
+- Added a post-deploy live-domain smoke job that checks five locale homepages, representative recipe/index/video routes, robots.txt, sitemap.xml, and critical CSS/JavaScript assets.
+- Validate the live sitemap XML and require all five locale homepages to be present.
+
+### Release gate
+- The live-domain smoke job runs only after the GitHub Pages deployment job succeeds on `main` or a manual production workflow run; it is skipped for pull-request builds.
