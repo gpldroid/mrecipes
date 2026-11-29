@@ -324,7 +324,7 @@ jobs:
       - name: Apply dual-host GitHub Pages project-path compatibility
         run: python3 scripts/apply-github-pages-project-path.py --site-dir public
       - name: Validate Hugo final head metadata parity
-        run: python3 scripts/validate-hugo-head-metadata.py --source-dir hugo-site/static --site-dir public
+        run: python3 scripts/validate-hugo-head-metadata.py --source-dir . --site-dir public
       - name: Validate transformed browser JavaScript
         shell: bash
         run: |
