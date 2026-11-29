@@ -11,6 +11,7 @@ import ast
 import hashlib
 import json
 import re
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -42,6 +43,8 @@ class Metadata(HTMLParser):
         self.canonical = ""
         self.og_image = ""
         self.in_title = False
+        self.in_h1 = False
+        self.h1_parts = []
         self.in_jsonld = False
         self.jsonld_parts = []
         self.jsonld_documents = []
@@ -52,6 +55,8 @@ class Metadata(HTMLParser):
             self.lang = attrs.get("lang", "")
         elif tag == "title":
             self.in_title = True
+        elif tag == "h1":
+            self.in_h1 = True
         elif tag == "meta":
             name = (attrs.get("name") or "").lower()
             prop = (attrs.get("property") or "").lower()
@@ -68,6 +73,8 @@ class Metadata(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        elif tag == "h1":
+            self.in_h1 = False
         elif tag == "script" and self.in_jsonld:
             self.in_jsonld = False
             payload = "".join(self.jsonld_parts).strip()
@@ -80,6 +87,8 @@ class Metadata(HTMLParser):
     def handle_data(self, data):
         if self.in_title:
             self.title_parts.append(data)
+        if self.in_h1:
+            self.h1_parts.append(data)
         if self.in_jsonld:
             self.jsonld_parts.append(data)
 
@@ -105,7 +114,7 @@ def recipe_payload(documents):
     for document in documents:
         found = find_recipe(document)
         if found:
-            return {key: found[key] for key in RECIPE_FIELDS if key in found}
+            return {key: value for key, value in found.items() if key in RECIPE_FIELDS or key.startswith("recipe")}
     return None
 
 
@@ -162,6 +171,122 @@ def merge_missing(primary, fallback):
     return merged or None, filled
 
 
+def normalize_key_text(value):
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    return re.sub(r"[\\s_:-]+", "", value).lower()
+
+
+def normalize_localized_recipe_keys(recipe):
+    """Map translated, non-standard Recipe property names to Schema.org keys."""
+    if not recipe:
+        return [], recipe
+    normalized = []
+    instruction_aliases = {
+        "preparacion", "preparation", "instructions", "instruction",
+        "directions", "method", "приготовление", "طريقةالتحضير",
+        "التعليمات", "طريقةالاعداد",
+    }
+    ingredient_aliases = {"ingredients", "ingredientes", "ingrédients", "ингредиенты", "المكونات", "المقادير"}
+    cleaned = dict(recipe)
+    for key, value in list(recipe.items()):
+        if not key.startswith("recipe") or key in {"recipeInstructions", "recipeIngredient"}:
+            continue
+        suffix = normalize_key_text(key[len("recipe"):])
+        target = None
+        if suffix in instruction_aliases:
+            target = "recipeInstructions"
+        elif suffix in ingredient_aliases:
+            target = "recipeIngredient"
+        if target and not cleaned.get(target) and value:
+            cleaned[target] = value
+            normalized.append(key)
+            cleaned.pop(key, None)
+    return normalized, cleaned
+
+
+class VisibleRecipeSections(HTMLParser):
+    """Read ingredient and method lists from the visible article body."""
+    INGREDIENT_HEADINGS = {
+        "ingredients", "ingredient", "ingredientes", "ingredienti",
+        "ингредиенты", "المكونات", "المقادير",
+    }
+    INSTRUCTION_HEADINGS = {
+        "instructions", "instruction", "stepbystepinstructions",
+        "preparation", "preparacion", "method", "directions",
+        "приготовление", "инструкция", "طريقةالتحضير",
+        "التعليمات", "طريقةالاعداد",
+    }
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_heading = False
+        self.heading_parts = []
+        self.section = None
+        self.list_tag = None
+        self.in_item = False
+        self.item_parts = []
+        self.ingredients = []
+        self.instructions = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h2":
+            self.in_heading = True
+            self.heading_parts = []
+        elif tag in {"ul", "ol"} and self.section in {"ingredients", "instructions"}:
+            self.list_tag = tag
+        elif tag == "li" and self.list_tag:
+            self.in_item = True
+            self.item_parts = []
+
+    def handle_endtag(self, tag):
+        if tag == "h2":
+            heading = normalize_key_text("".join(self.heading_parts))
+            if heading in self.INGREDIENT_HEADINGS:
+                self.section = "ingredients"
+            elif heading in self.INSTRUCTION_HEADINGS:
+                self.section = "instructions"
+            else:
+                self.section = None
+            self.in_heading = False
+        elif tag == "li" and self.in_item:
+            value = " ".join("".join(self.item_parts).split())
+            if value and self.section == "ingredients":
+                self.ingredients.append(value)
+            elif value and self.section == "instructions":
+                self.instructions.append(value)
+            self.in_item = False
+        elif tag in {"ul", "ol"}:
+            self.list_tag = None
+
+    def handle_data(self, data):
+        if self.in_heading:
+            self.heading_parts.append(data)
+        if self.in_item:
+            self.item_parts.append(data)
+
+
+def html_recipe_payload(raw, parser):
+    sections = VisibleRecipeSections()
+    sections.feed(raw)
+    payload = {}
+    if sections.ingredients:
+        payload["recipeIngredient"] = sections.ingredients
+    if sections.instructions:
+        payload["recipeInstructions"] = [
+            {"@type": "HowToStep", "position": index + 1, "text": step}
+            for index, step in enumerate(sections.instructions)
+        ]
+    heading = " ".join("".join(parser.h1_parts).split())
+    if heading and sections.ingredients and sections.instructions:
+        payload["name"] = heading
+    if parser.description and sections.ingredients and sections.instructions:
+        payload["description"] = parser.description
+    if parser.og_image:
+        payload["image"] = [parser.og_image]
+    return payload
+
+
 def is_recipe_route(rel):
     if rel.startswith("recipes/"):
         return rel not in {"recipes/index.html", "recipes/recipe-template.html"}
@@ -203,14 +328,27 @@ for source in sorted(STATIC.rglob("*.html")):
     recipe = recipe_payload(parser.jsonld_documents) if is_recipe else None
     recipe_source = "schema-jsonld" if recipe is not None else None
     fallback_fields = []
+    normalized_jsonld_keys = []
+    if is_recipe and recipe is not None:
+        normalized_jsonld_keys, recipe = normalize_localized_recipe_keys(recipe)
     if is_recipe and locale == "ar":
         fallback = arabic_data.get(Path(rel).stem)
         if fallback:
-            recipe, fallback_fields = merge_missing(recipe, fallback)
+            recipe, filled = merge_missing(recipe, fallback)
+            fallback_fields.extend(filled)
             recipe_source = (
-                "schema-jsonld+ar-recipes.js" if recipe_source and fallback_fields
+                "schema-jsonld+ar-recipes.js" if recipe_source and filled
                 else "schema-jsonld" if recipe_source
                 else "ar-recipes.js"
+            )
+    if is_recipe:
+        visible_fallback = html_recipe_payload(raw, parser)
+        recipe, filled = merge_missing(recipe, visible_fallback)
+        fallback_fields.extend(filled)
+        if filled:
+            recipe_source = (
+                (recipe_source + "+html") if recipe_source
+                else "html-content"
             )
 
     if is_recipe:
@@ -220,6 +358,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "url": route,
             "recipe_source": recipe_source,
             "fallback_fields": fallback_fields,
+            "normalized_jsonld_keys": normalized_jsonld_keys,
         }
         if recipe is None:
             record["issue"] = "No usable Recipe data found in source HTML or Arabic recipe data"
@@ -289,6 +428,8 @@ report = {
     "schema_recipe_count": schema_count,
     "arabic_js_fallback_count": fallback_count,
     "arabic_js_source_records": len(arabic_data),
+    "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
+    "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
     "recipe_warnings": recipe_warnings,
     "skipped": skipped,
     "recipes": recipe_pages,
