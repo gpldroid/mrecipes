@@ -406,3 +406,15 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Validation
 - The Arabic generator is accepted only when all required Recipe fields are present in the shared JavaScript source.
 - The Russian time test uses the page's visible 20-minute preparation and 30-minute cooking values and expects PT50M total time.
+
+
+## [2026-11-30] — Correct schema audit and Russian recipe times
+
+### Fixed
+- Updated the multilingual content audit to recognize the validated shared Arabic runtime Recipe JSON-LD generator instead of reporting dynamically marked Arabic routes as missing static schema.
+- Corrected Russian cooking-time parsing for the visible label “Готовка”, allowing Recipe JSON-LD to derive cookTime and totalTime from the displayed values.
+- Removed a duplicated audit-test invocation and added regression coverage for dynamic Arabic schema and Russian time extraction.
+
+### Validation
+- The Arabic generator is accepted only when all required Recipe fields are present in the shared JavaScript source.
+- The Russian time regression test uses the visible 20-minute preparation and 30-minute cooking values and expects PT50M total time.
