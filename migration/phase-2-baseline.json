@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "c9c4442ed8fc892f33d33e09573bf24d0d6a4e52",
-      "reason": "Record the approved Dark & Gold redesign, multilingual image synchronization, validation coverage and release gates."
+      "expectedGitBlobSha": "ae7ed593b5ccac9712591845740b61eb7ce00754",
+      "reason": "Document the approved content-aware locale SEO policy and its verification requirements."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5162,15 +5162,15 @@
     },
     ".github/workflows/pages.yml": {
       "expectedGitBlobSha": "a6068575100a1db073ad7188b68be7636be207de",
-      "reason": "Run locale-policy self-tests and use a known English-duplicate route for the post-deploy SEO propagation check."
+      "reason": "Run locale-policy self-tests and use a confirmed English-duplicate route for the post-deploy SEO propagation check."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "433af8df848679cef9752ba0ca13a34b5eadd167",
-      "reason": "Maintain the current implementation handoff, verified photo audit results, live SEO blocker and merge acceptance criteria."
+      "expectedGitBlobSha": "93387e7be485d79b8e4be12227a9c021b29be4ee",
+      "reason": "Document the translated-page indexing correction, duplicate/stub policy and follow-up release gates."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
@@ -5254,7 +5254,7 @@
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "896286039af043e5b6b28ce5b4c102ec5ae6d165",
-      "reason": "Run the locale-aware indexing policy regression tests as part of SEO preflight."
+      "reason": "Run locale-aware indexing policy regression tests as part of SEO preflight."
     },
     "scripts/import-public-domain-recipe-photos.py": {
       "expectedGitBlobSha": "176ef01bb9e0ed459f9c445af3d4dbd7eb10d12d",
