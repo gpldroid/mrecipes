@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse
+from seo_locale_policy import is_untranslated_duplicate
 import re, datetime
 
 ROOT=Path(__file__).resolve().parents[1]; DOMAIN='https://mrecipes.online'
@@ -33,7 +34,8 @@ class P(HTMLParser):
 
 def pages(): return sorted(p for p in ROOT.rglob('*.html') if not any(part in {'.git', 'hugo-site', 'node_modules'} for part in p.parts) and p.name not in {'404.html', 'googledd5a51d8de510678.html'})
 def untranslated_duplicate(path):
- return any(path.startswith(f'/{k}/article/') for k in ('fr','es','ru'))
+ if not any(path.startswith(f'/{k}/article/') for k in ('ar','fr','es','ru')): return False
+ return is_untranslated_duplicate(ROOT/path.lstrip('/'), ROOT)
 def pathof(p):
  r=p.relative_to(ROOT).as_posix()
  if r=='index.html': return '/'
