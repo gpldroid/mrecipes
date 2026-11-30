@@ -156,13 +156,22 @@ def update_jsonld(html, locale):
         return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
     return pattern.sub(replace, html), changed
 
+def is_recipe_route(relative):
+    parts = relative.parts
+    return (len(parts) == 2 and parts[0] == "recipes" and relative.suffix == ".html" and relative.name not in {"index.html", "recipe-template.html"}) or (len(parts) == 3 and parts[0] in {"ar", "fr", "es", "ru"} and parts[1] == "article" and relative.suffix == ".html")
+
+def category_from_html(html):
+    match = re.search(r"<span[^>]*class=['\"][^'\"]*eyebrow[^'\"]*['\"][^>]*>(.*?)</span>", html, re.I | re.S)
+    return text_content(match.group(1)).split("·", 1)[0].strip() if match else ""
+
 def main():
     pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and p.name != "404.html")
     recipe_count = 0
     landing_count = 0
     for page in pages:
         relative = page.relative_to(ROOT)
-        if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and locale_recipe_status(page, ROOT) == "stub":
+        status = locale_recipe_status(page, ROOT) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
+        if status in {"stub", "duplicate"}:
             continue
         locale = locale_for(relative)
         html = page.read_text(encoding="utf-8")
@@ -175,7 +184,7 @@ def main():
         html, has_recipe = update_jsonld(html, locale)
         if has_recipe:
             dish = next((node.get("name", "") for schema in parser.schemas for node in recipe_nodes(schema)), h1)
-            category = next((node.get("recipeCategory", "") for schema in parser.schemas for node in recipe_nodes(schema)), "")
+            category = next((node.get("recipeCategory", "") for schema in parser.schemas for node in recipe_nodes(schema)), category_from_html(html))
             # Re-read the already localized JSON-LD to build matching page-level keywords.
             updated_parser = PageParser()
             updated_parser.feed(html)
@@ -184,6 +193,10 @@ def main():
                 dish = nodes[0].get("name", dish)
                 category = nodes[0].get("recipeCategory", category)
             keywords = clean_keywords(phrases_for(locale, dish or h1, category), 8)
+            html = replace_meta(html, "keywords", keywords)
+            recipe_count += 1
+        elif is_recipe_route(relative):
+            keywords = clean_keywords(phrases_for(locale, h1, category_from_html(html)), 8)
             html = replace_meta(html, "keywords", keywords)
             recipe_count += 1
         elif is_home or is_index:
@@ -196,7 +209,8 @@ def main():
     locale_counts = {code: 0 for code in sorted(LOCALES)}
     for page in pages:
         relative = page.relative_to(ROOT)
-        if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and locale_recipe_status(page, ROOT) == "stub":
+        status = locale_recipe_status(page, ROOT) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
+        if status in {"stub", "duplicate"}:
             continue
         locale = locale_for(relative)
         check = PageParser()
@@ -204,6 +218,8 @@ def main():
         check.feed(rendered)
         nodes = [node for schema in check.schemas for node in recipe_nodes(schema)]
         if not nodes:
+            if is_recipe_route(relative) and not check.meta_keywords:
+                raise SystemExit(f"{page}: missing localized page keyword metadata")
             continue
         checked += 1
         locale_counts[locale] += 1
