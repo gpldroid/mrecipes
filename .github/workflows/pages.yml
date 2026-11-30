@@ -60,6 +60,8 @@ jobs:
           set -euo pipefail
           python3 scripts/validate-recipe-image-uniqueness.py --self-test
           python3 scripts/validate-recipe-image-uniqueness.py
+      - name: Refresh canonical content hashes after photo synchronization
+        run: python3 scripts/update-content-manifest.py
       - name: Commit imported photos and local image references
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
