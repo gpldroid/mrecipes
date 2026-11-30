@@ -52,12 +52,12 @@ The audit was corrected to inspect the localized file on disk before calling a r
 | Confirmed English duplicates quarantined with noindex + English canonical | 0 | 26 | 26 | 26 | 78 |
 | Bodies below 55% of English visible-text length | 35 | 9 | 9 | 9 | 62 |
 | Known English-residue patterns | 9 | 7 | 6 | 6 | 28 |
-| Recipe JSON-LD missing | 26 | 0 | 0 | 0 | 26 |
+| Arabic Recipe JSON-LD served by shared runtime generator | 26 | 0 | 0 | 0 | 26 |
 | Ingredient/step count mismatches where Recipe JSON-LD exists | 0 | 0 | 0 | 0 | 0 |
 
 The four missing files are the same slug in each locale: `marry-me-chickpeas` (AR, FR, ES, RU). The 26 existing Arabic pages outside the sitemap are: `blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-broccoli-mash`, `chicken-fried-rice`, `chicken-tomato-stew`, `creamy-pasta`, `creamy-tomato-tortellini-soup`, `crispy-baked-chicken-thighs`, `crispy-oven-potato-wedges`, `easy-chickpea-curry`, `easy-fudgy-brownies`, `easy-shakshuka`, `ground-beef-tacos`, `juicy-baked-chicken-breast`, `lemon-garlic-shrimp-pasta`, `lemon-herb-lentil-salad`, `marry-me-chicken`, `moist-banana-bread`, `no-bake-chocolate-oat-bars`, `one-pot-chicken-orzo`, `roasted-chickpea-bowl`, `roasted-vegetable-salad`, `scrambled-eggs-on-toast`, `spaghetti-pasta`, `stuffed-bell-peppers`, and `tomato-pasta-soup`. They must be reviewed and completed; their presence on disk does not make them indexable.
 
-The short-body and English-residue groups overlap on six locale/recipe pairs: AR `roasted-red-pepper-hummus`, AR `roasted-vegetable-salad`, AR `scrambled-eggs-on-toast`, and `roasted-red-pepper-hummus` in FR, ES, and RU. These groups contain 84 distinct locale/recipe pairs in total. The 26 missing Recipe JSON-LD records are the same existing Arabic pages outside the sitemap; they are not 26 ingredient/step count mismatches.
+The short-body and English-residue groups overlap on six locale/recipe pairs: AR `roasted-red-pepper-hummus`, AR `roasted-vegetable-salad`, AR `scrambled-eggs-on-toast`, and `roasted-red-pepper-hummus` in FR, ES, and RU. These groups contain 84 distinct locale/recipe pairs in total. The 26 Arabic pages outside the sitemap do not contain an inline Recipe JSON-LD block because the shared `assets/js/ar-recipes.js` generator injects the Recipe node at runtime. The structured-data validator checks that generator's required fields. These pages should not be counted as missing schema solely because their JSON-LD is dynamic; their content and indexing eligibility still require completion review.
 
 The full table is retained in the `mrecipes-page-level-i18n-audit` artifact from the PR #79 Pages validation run. These are automated triage findings, not linguistic approval.
 
