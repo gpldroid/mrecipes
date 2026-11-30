@@ -6,9 +6,10 @@ import re
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from seo_locale_policy import locale_recipe_status, is_english_duplicate
+from seo_locale_policy import load_locale_status_map, status_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 DOMAIN = "https://mrecipes.online"
 LOCALES = {"ar", "fr", "es", "ru"}
 
@@ -38,7 +39,7 @@ def walk(value):
 def locale_for(path: Path) -> str:
     parts = path.relative_to(ROOT).parts
     if len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article":
-        return "en" if is_english_duplicate(path, ROOT) else parts[0]
+        return "en" if status_for_path("/" + path.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) == "duplicate" else parts[0]
     return parts[0] if parts and parts[0] in LOCALES else "en"
 
 def is_recipe_page(path: Path) -> bool:
@@ -191,7 +192,7 @@ def main() -> None:
     for page in sorted(ROOT.rglob("*.html")):
         if ".git" in page.parts or not is_recipe_page(page):
             continue
-        status = locale_recipe_status(page, ROOT) if len(page.relative_to(ROOT).parts) == 3 and page.relative_to(ROOT).parts[0] in LOCALES else "translated"
+        status = status_for_path("/" + page.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) if len(page.relative_to(ROOT).parts) == 3 and page.relative_to(ROOT).parts[0] in LOCALES else "translated"
         if status in {"stub", "duplicate"}:
             # Noindex localized stubs and English duplicates are not eligible for Recipe rich results.
             continue
