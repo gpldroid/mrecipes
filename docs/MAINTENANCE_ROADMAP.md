@@ -1,7 +1,7 @@
 # MRecipes — Hugo completion roadmap
 
 **Audit date:** 2026-11-29  
-**Production engine (upgrade PR):** Hugo 0.170.1; production remains on the last merged version until this upgrade passes CI and is merged.  
+**Production engine:** Hugo 0.170.1, pinned in the current Pages workflow and verified by the latest production build.  
 **Production branch:** `main`  
 **Production domain:** https://mrecipes.online/
 
@@ -13,7 +13,7 @@ This document is the current authoritative work queue. Older migration notes and
 - Validate sitemap host/scheme, uniqueness, five locale homepages, HTTP 200, same-host final redirect, and HTML content type; use bounded concurrency and retries to avoid stressing the origin.
 - Keep the existing representative smoke checks as fast diagnostics. The sitemap crawl is an additional check of all indexable URLs, not a claim that all 281 managed routes are in the sitemap.
 - Run the crawler's parser/self-test during PR build validation. The post-deploy crawl runs only after a successful production deployment.
-- Continue using Hugo 0.152.2 as the single production generator and maintain one shared architecture. No alternate framework, parallel generator, or duplicate production tree is in scope.
+- Continue using Hugo 0.170.1 as the single production generator and maintain one shared architecture. No alternate framework, parallel generator, or duplicate production tree is in scope.
 
 ## Full live route-manifest verification
 
@@ -40,7 +40,7 @@ This document is the current authoritative work queue. Older migration notes and
 - Reported classes: missing robots metadata, FR/ES/RU duplicate recipe pages not marked noindex, missing titles, and descriptions outside the expected length. All routes still passed HTTP 200; do not conflate HTTP availability with SEO correctness.
 - The audit may be observing stale CDN responses or an artifact/head mismatch. Add a build-time comparison of prepared source head metadata against final Hugo output, then re-run live checks with a deployment-specific cache-busting query and no-store headers.
 - Keep live SEO acceptance open until both artifact parity and cache-busted live checks pass. Do not weaken robots/canonical policy to make the audit green.
-- Hugo 0.152.2 remains the sole production generator and the architecture remains unified.
+- Hugo 0.170.1 remains the sole production generator and the architecture remains unified.
 
 ## Verified architecture and production state
 
