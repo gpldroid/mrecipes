@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "9c859b80876cfa375710fcb4370e0137c3b9d306",
-      "reason": "Record responsive recipe-card generation, embedded related-post Dark & Gold styling, source/derivative image uniqueness checks, and the current live SEO verification blocker."
+      "expectedGitBlobSha": "0280a674c4cc01eef497047e15f8a5b6e0634090",
+      "reason": "Record the successful 14-route public probe and the corrected edge-only live metadata verification path."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "448c9d58695f40e8eacad9d45ed91c331f791f97",
-      "reason": "Add the deterministic build-time transformation from related-recipe link lists to localized responsive image cards while retaining the current TLS-safe origin and edge SEO verification."
+      "expectedGitBlobSha": "0457c27e9db8d0bb000d49ffcd71003bb4a317bd",
+      "reason": "Verify deployed SEO metadata through the public custom-domain edge, avoiding a GitHub Pages origin Host/SNI probe that returned 404."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "6a230dac1cfe36ce123c583c17cc1c9a0deb70a8",
-      "reason": "Document canonical multilingual recipe photography, responsive derivative validation, related-card generation, and production acceptance requirements."
+      "expectedGitBlobSha": "fd9d73c7f3d17761a7a93e643a86b32dda4ae98b",
+      "reason": "Document the public-edge SEO verification flow and the latest live deployment probe results."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
