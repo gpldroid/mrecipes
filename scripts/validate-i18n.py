@@ -269,6 +269,12 @@ def main() -> int:
         elif status == "duplicate" and parser.lang != expected_lang:
             errors.append(f"{path}: English duplicate html lang={parser.lang!r}; expected 'en'.")
         expected_canonical = DOMAIN + f"/recipes/{slug}.html"
+        if not local_file(f"/recipes/{slug}.html").is_file():
+            errors.append(f"{path}: English canonical target does not exist.")
+        if parser.lang == "ar" and parser.direction != "rtl":
+            errors.append(f"{path}: Arabic noindex page must declare dir=\"rtl\".")
+        if parser.lang != "ar" and parser.direction == "rtl":
+            errors.append(f"{path}: non-Arabic noindex page unexpectedly declares dir=\"rtl\".")
         if parser.canonicals != [expected_canonical]:
             errors.append(f"{path}: noindex recipe canonical should be {expected_canonical}; found {parser.canonicals}.")
         robots = {token.strip() for token in parser.robots.split(",") if token.strip()}
