@@ -9,6 +9,7 @@ on:
       - '!assets/images/recipes/*-768.webp'
       - '!assets/images/recipes/*-1200.webp'
       - 'scripts/generate-responsive-images.mjs'
+      - 'scripts/validate-recipe-image-uniqueness.py'
       - '.github/workflows/generate-responsive-images.yml'
   workflow_dispatch:
 
@@ -28,7 +29,7 @@ jobs:
           node-version: 20
 
       - name: Install image tooling
-        run: npm install --no-save sharp
+        run: npm install --no-save --package-lock=false sharp
 
       - name: Generate WebP and AVIF variants
         run: node scripts/generate-responsive-images.mjs
@@ -47,6 +48,14 @@ jobs:
             echo 'No new responsive image variants.'
           else
             git commit -m 'Generate responsive WebP and AVIF recipe images'
+            # Discard build-only HTML synchronization and package-manager artifacts after the image commit.
+            git restore --worktree .
+            git clean -fd
+            if [[ -n "$(git status --porcelain)" ]]; then
+              echo "::error::Unexpected worktree changes remain before image-variant rebase."
+              git status --short
+              exit 1
+            fi
             # Pages and other asset workflows may update main while derivatives are generated.
             # Rebase the generated commit onto the newest main before pushing.
             git fetch origin main
