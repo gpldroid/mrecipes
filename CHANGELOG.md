@@ -361,7 +361,7 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 ### Changed
 - Replaced the blanket noindex rule for every French, Spanish and Russian recipe URL with a shared content-aware locale policy.
-- Fully translated Arabic, French, Spanish and Russian recipe pages remain indexable with self-canonicals and hreflang links.
+- Fully translated Arabic, French, Spanish and Russian recipe pages remain indexable with self-canonicals and hreflang links; missing Recipe JSON-LD is generated from the visible localized ingredients, steps, image and timing metadata.
 - Incomplete localized recipe stubs and pages whose main content is substantially identical to the English recipe are noindex,follow and canonicalize to the English recipe.
 - Added shared policy tests and applied the same classification in the SEO builder, GEO keyword localizer, Recipe schema enhancer and validator, i18n coverage validator, final Hugo head-metadata validator and live-domain SEO crawler.
 - Updated the post-deploy readiness check to use a confirmed English-duplicate French route rather than a fully translated page.
