@@ -56,6 +56,10 @@ def main() -> int:
                     fail(f"{path}: HTTP status {None if response is None else response.status}")
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
+                if page.locator("[data-site-footer] .footer-social a").count() != 3:
+                    fail(f"{path}: expected three accessible social sharing links")
+                if page.locator("[data-theme-toggle]").count() != 0:
+                    fail(f"{path}: obsolete theme toggle should not appear in the fixed Dark & Gold theme")
                 design_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"]')
                 gold_links = page.locator('link[rel="stylesheet"][href*="dark-gold.css"]')
                 if design_links.count() != 1 or gold_links.count() != 1:
