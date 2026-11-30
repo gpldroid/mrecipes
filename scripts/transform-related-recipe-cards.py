@@ -27,7 +27,11 @@ TAG_RE = re.compile(r"<[^>]+>")
 
 def recipe_slug(href: str) -> str | None:
     parsed = urlsplit(html.unescape(href.strip()))
-    if parsed.scheme or parsed.netloc or not parsed.path.lower().endswith(".html"):
+    if parsed.scheme and parsed.scheme.lower() not in {"http", "https"}:
+        return None
+    if parsed.netloc and parsed.netloc.lower() not in {"mrecipes.online", "www.mrecipes.online"}:
+        return None
+    if not parsed.path.lower().endswith(".html"):
         return None
     parts = [part for part in unquote(parsed.path).split("/") if part]
     if len(parts) == 2 and parts[0] == "recipes":
