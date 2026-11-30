@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "fd005e5f0b4114eaf9b4cdb2d208b5a08c2d5b03",
-      "reason": "Document the shared content-aware SEO policy across all builders and validators."
+      "expectedGitBlobSha": "1c131be9f1275b188ca77526c8ff1765c34e916a",
+      "reason": "Document the shared content-aware locale SEO policy across all builders and validators."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5169,8 +5169,8 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "c1e095d496a915ac334137178ae952a51c497194",
-      "reason": "Document the translated-page indexing correction and the unified validation policy across SEO/GEO, schema, i18n and live audit."
+      "expectedGitBlobSha": "cbd5ef8a754f7e295f8dcdd4fe97f5050c8d8b02",
+      "reason": "Document translated-page indexing correction and unified SEO/GEO, schema, i18n and live audit policy."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
@@ -5202,7 +5202,7 @@
     },
     "scripts/check-live-sitemap.py": {
       "expectedGitBlobSha": "a173534467c96e7d91eea5c896a85910c36de237",
-      "reason": "Apply the same locale-aware duplicate policy to live crawl, enforce self-canonicals on translated pages, and reject hreflang on noindex routes."
+      "reason": "Apply the same locale-aware duplicate policy to live crawl, enforce self-canonicals for translated pages, and reject hreflang on noindex routes."
     },
     "scripts/validate-hugo-head-metadata.py": {
       "expectedGitBlobSha": "fc49cb6522dc310755aeeb615fc8a3cdb678bb18",
@@ -5277,16 +5277,20 @@
       "reason": "Replace the reused chicken photo with a distinct licensed photograph in the Dark & Gold recipe image refresh."
     },
     "scripts/seo-geo-keywords.py": {
-      "expectedGitBlobSha": "e618c953246204a760ce026ea920f6009913a145",
-      "reason": "Generate localized Recipe keywords and inLanguage for actual FR/ES/RU translations; attribute only confirmed English duplicates to EN."
+      "expectedGitBlobSha": "7a3db36f120b5903702045cf51fbdc020410706e",
+      "reason": "Generate localized Recipe keywords and inLanguage for actual FR/ES/RU translations; skip incomplete stubs and attribute only confirmed English duplicates to EN."
     },
     "scripts/validate-i18n.py": {
       "expectedGitBlobSha": "3528e225ddd1d95d44fbdaf98de9ccd1093b7e71",
       "reason": "Validate sitemap membership, noindex stubs/duplicates, translated locale coverage, language, canonical, robots and hreflang using actual content."
     },
     "scripts/validate-recipe-structured-data.py": {
-      "expectedGitBlobSha": "d68f8691bd1cb1a91bf8b6acb12d2afd55f09e3a",
-      "reason": "Validate Recipe JSON-LD across all translated locales, treat English duplicates as EN, and exclude incomplete noindex stubs."
+      "expectedGitBlobSha": "68cc9a07f2da9411e9d25d29e68801da29bf2b10",
+      "reason": "Validate Recipe schema across translated locales, treat English duplicates as EN, and skip incomplete noindex stubs."
+    },
+    "scripts/enhance-recipe-schema.py": {
+      "expectedGitBlobSha": "e4e8a39344a6a0ec471897712dea901a25912573",
+      "reason": "Normalize publisher, URL, inLanguage and organization metadata for translated locales and confirmed English duplicates; skip incomplete noindex stubs."
     }
   }
 }
