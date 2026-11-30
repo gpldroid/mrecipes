@@ -5,9 +5,10 @@ from html import escape
 from html.parser import HTMLParser
 import json
 import re
-from seo_locale_policy import is_english_duplicate, locale_recipe_status
+from seo_locale_policy import load_locale_status_map, status_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 LOCALES = {"en", "ar", "fr", "es", "ru"}
 CATEGORY = {
     "en": {"dinner":"dinner","breakfast":"breakfast","lunch":"lunch","dessert":"dessert","baking":"baking","soup":"soup","snack":"snack","salad":"salad","main course":"main course","side dish":"side dish"},
@@ -70,7 +71,7 @@ class PageParser(HTMLParser):
 def locale_for(path):
     parts = path.parts
     if len(parts) > 1 and parts[0] in {"ar", "fr", "es", "ru"} and parts[1] == "article":
-        if is_english_duplicate(ROOT / path, ROOT):
+        if status_for_path("/" + path.as_posix(), ROOT, STATUS_MAP) == "duplicate":
             return "en"
         return parts[0]
     return parts[0] if parts and parts[0] in {"ar","fr","es","ru"} else "en"
@@ -170,7 +171,7 @@ def main():
     landing_count = 0
     for page in pages:
         relative = page.relative_to(ROOT)
-        status = locale_recipe_status(page, ROOT) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
+        status = status_for_path("/" + relative.as_posix(), ROOT, STATUS_MAP) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
         if status in {"stub", "duplicate"}:
             continue
         locale = locale_for(relative)
