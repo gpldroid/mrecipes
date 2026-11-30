@@ -104,6 +104,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/apply-author-attribution.py
+      - name: Transform related recipe links into localized image cards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/transform-related-recipe-cards.py --self-test
+          python3 scripts/transform-related-recipe-cards.py
       - name: Audit localized article completeness (diagnostic)
         shell: bash
         run: |
