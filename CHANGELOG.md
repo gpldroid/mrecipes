@@ -394,3 +394,15 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Verified diagnostic
 - The corrected PR #79 audit found 4 truly missing locale files (the `marry-me-chickpeas` slug in all four translated locales), 26 existing Arabic pages outside the sitemap, and 78 FR/ES/RU English duplicates correctly quarantined.
 - It flagged 62 short bodies, 28 English-residue cases, and 26 missing Arabic Recipe JSON-LD records; short-body and residue groups overlap on 6 locale/recipe pairs. No ingredient/step count mismatches remain when comparing records that actually contain Recipe JSON-LD.
+
+
+## [2026-11-30] — Correct schema audit and Russian recipe times
+
+### Fixed
+- Updated the multilingual content audit to recognize the validated shared Arabic runtime Recipe JSON-LD generator instead of reporting its 26 dynamically marked Arabic routes as missing static schema.
+- Corrected Russian cooking-time parsing for the visible label “Готовка”, allowing Recipe JSON-LD to derive the displayed cook and total duration without inventing values.
+- Removed a duplicated invocation of the multilingual audit unit tests and added regression coverage for dynamic Arabic schema and Russian time extraction.
+
+### Validation
+- The Arabic generator is accepted only when all required Recipe fields are present in the shared JavaScript source.
+- The Russian time test uses the page's visible 20-minute preparation and 30-minute cooking values and expects PT50M total time.
