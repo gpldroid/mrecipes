@@ -232,8 +232,8 @@ def main() -> None:
                 continue
             node = build_recipe_node(html, page, locale_for(page), canonical)
             script = '<script type="application/ld+json">' + json.dumps(node, ensure_ascii=False, separators=(",", ":")) + '</script>'
-            if re.search(r"</head\\s*>", html, re.I):
-                html = re.sub(r"</head\\s*>", script + "\\n</head>", html, count=1, flags=re.I)
+            if re.search(r"</head\s*>", html, re.I):
+                html = re.sub(r"</head\s*>", script + "\n</head>", html, count=1, flags=re.I)
             else:
                 raise SystemExit(f"{page}: cannot insert Recipe JSON-LD because </head> is missing.")
             page_nodes = 1
