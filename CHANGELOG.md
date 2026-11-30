@@ -382,3 +382,15 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - PR #73's content-aware SEO policy is already merged.
 - SEO preflight passed; Pages build/deploy passed; post-deploy live metadata propagation check failed and remains open.
 - The 88 localized sitemap recipe URLs are classifier-approved candidates only; they are not all manually certified. The 30 missing pages and all short-body/English-residue flags remain in the translation completion backlog.
+
+
+## [2026-11-30] — Correct page-level multilingual audit classification
+
+### Fixed
+- Corrected the i18n audit to check whether a localized HTML file exists before classifying a route absent from the sitemap as missing.
+- Report existing pages outside the sitemap separately from true missing files and correctly quarantined English duplicates.
+- Count missing Recipe JSON-LD separately from ingredient/step count mismatches.
+
+### Verified diagnostic
+- The corrected PR #79 audit found 4 truly missing locale files (the `marry-me-chickpeas` slug in all four translated locales), 26 existing Arabic pages outside the sitemap, and 78 FR/ES/RU English duplicates correctly quarantined.
+- It flagged 62 short bodies, 28 English-residue cases, and 26 missing Arabic Recipe JSON-LD records; short-body and residue groups overlap on 6 locale/recipe pairs. No ingredient/step count mismatches remain when comparing records that actually contain Recipe JSON-LD.
