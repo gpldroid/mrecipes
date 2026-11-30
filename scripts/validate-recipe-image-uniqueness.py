@@ -227,7 +227,7 @@ def audit_image_asset_hashes() -> list[str]:
     errors: list[str] = []
     source_images = [
         path for path in sorted(IMAGE_ROOT.glob("*.webp"))
-        if not re.search(r"-\\d{3,4}$", path.stem)
+        if not re.search(r"-\d{3,4}$", path.stem)
     ]
     source_hashes: dict[str, list[str]] = defaultdict(list)
     for source in source_images:
