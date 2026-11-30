@@ -5154,7 +5154,7 @@
   "allowedChanges": {
     "CHANGELOG.md": {
       "expectedGitBlobSha": "b99438348153ee9848d084e922e840809baa87be",
-      "reason": "Document the shared content-aware locale SEO policy and generated translated Recipe schema."
+      "reason": "Document content-aware locale indexing and localized Recipe schema generation."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5162,7 +5162,7 @@
     },
     ".github/workflows/pages.yml": {
       "expectedGitBlobSha": "3532fee4628ce6f013555ffefe34d50bc8d93c29",
-      "reason": "Run locale-policy self-tests, use a confirmed English-duplicate French route for readiness, and issue no-query no-cache requests to avoid CDN 403 responses."
+      "reason": "Use the frozen locale status map in the full site/sitemap validator, validate self-canonicals per route, and use no-query no-cache readiness requests."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
@@ -5170,7 +5170,7 @@
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "e703f5e0bfa792f75dcaa87f41090de0e4c6b78d",
-      "reason": "Document translated-page indexing correction, localized Recipe schema generation and unified validation."
+      "reason": "Document multilingual indexing, generated Recipe schema and the unified validation pipeline."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
@@ -5198,15 +5198,15 @@
     },
     "scripts/seo-build-v2.py": {
       "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
-      "reason": "Freeze content-aware locale status for all localized routes before any metadata or content mutation, then reuse it for canonical, robots, sitemap and hreflang generation."
+      "reason": "Freeze locale status before metadata mutation and generate truthful titles, robots, canonicals, sitemap and hreflang from that stable classification."
     },
     "scripts/check-live-sitemap.py": {
       "expectedGitBlobSha": "32efc64aa790a8cc1468e9ed75badf9d4e232895",
-      "reason": "Compute one stable locale map from the clean source checkout for live crawling; enforce self-canonicals for translated pages and no hreflang for noindex routes."
+      "reason": "Use a stable source-derived locale map for production crawling, enforce self-canonicals, and avoid query-string cache busting."
     },
     "scripts/validate-hugo-head-metadata.py": {
       "expectedGitBlobSha": "712e09ba5a2d1c69ea3541ce3774a657e9f38a72",
-      "reason": "Validate robots and canonical policy against the frozen locale classification generated at the start of the SEO build."
+      "reason": "Validate Hugo robots and canonical metadata against the frozen locale classification."
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
@@ -5225,8 +5225,8 @@
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "e8c1da433252e91550382d54d9952d4bdfad8c9a",
-      "reason": "Verify server-rendered page-type markers in browser regression across homepage, recipe, index, static, and video routes."
+      "expectedGitBlobSha": "b805a8f75b6dfca0102e4e58ea58672720d77566",
+      "reason": "Exercise translated, duplicate and incomplete locale routes using the same frozen SEO status map as the build; verify correct language, canonical, robots, hreflang and Recipe schema."
     },
     "scripts/validate-hugo-architecture.py": {
       "expectedGitBlobSha": "0f3f2d06eec5d145f983f7ce962fed3c849dde96",
@@ -5278,19 +5278,19 @@
     },
     "scripts/seo-geo-keywords.py": {
       "expectedGitBlobSha": "8776b1b6ed74097d91d80e57085d770590cbe860",
-      "reason": "Use the frozen locale map for localized GEO keywords, including full recipe pages that need generated JSON-LD; skip stubs and duplicates."
+      "reason": "Use frozen locale status for localized GEO keywords, including pages that need generated Recipe JSON-LD."
     },
     "scripts/validate-i18n.py": {
       "expectedGitBlobSha": "9b4e824bcf78bb09bb45e543afe2dd8c55f730f1",
-      "reason": "Use the frozen locale map to validate sitemap membership, noindex stubs/duplicates, translated locale coverage, language, canonical, robots and hreflang."
+      "reason": "Validate translated sitemap membership and noindex stub/duplicate policy against frozen locale status."
     },
     "scripts/validate-recipe-structured-data.py": {
       "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
-      "reason": "Use the frozen locale map to validate translated Recipe schema while excluding noindex stubs and English duplicates."
+      "reason": "Validate Recipe schema against frozen locale status; skip noindex stubs/duplicates and treat optional time fields as warnings."
     },
     "scripts/enhance-recipe-schema.py": {
       "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
-      "reason": "Use frozen locale status and generate missing Recipe JSON-LD from visible translated ingredients, steps, images and available metadata."
+      "reason": "Use frozen locale status and generate missing localized Recipe JSON-LD from visible ingredients, steps, images and available metadata."
     }
   }
 }
