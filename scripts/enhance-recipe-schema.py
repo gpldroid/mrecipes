@@ -192,8 +192,8 @@ def main() -> None:
         if ".git" in page.parts or not is_recipe_page(page):
             continue
         status = locale_recipe_status(page, ROOT) if len(page.relative_to(ROOT).parts) == 3 and page.relative_to(ROOT).parts[0] in LOCALES else "translated"
-        if status == "stub":
-            # Incomplete localized pages are noindex and are not eligible for Recipe rich results.
+        if status in {"stub", "duplicate"}:
+            # Noindex localized stubs and English duplicates are not eligible for Recipe rich results.
             continue
         html = page.read_text(encoding="utf-8")
         metadata = Metadata()
@@ -212,8 +212,7 @@ def main() -> None:
             if not nodes:
                 return match.group(0)
             for node in nodes:
-                if locale_for(page) == "ar":
-                    enrich_from_visible_content(node, html, page)
+                enrich_from_visible_content(node, html, page)
                 node["author"] = {"@type": "Person", "name": "Imad Limrani"}
                 node["publisher"] = {
                     "@type": "Organization",
@@ -231,7 +230,13 @@ def main() -> None:
             if locale_for(page) == "ar":
                 # Arabic article pages generate their Recipe node in ar-recipes.js.
                 continue
-            raise SystemExit(f"{page}: missing Recipe JSON-LD")
+            node = build_recipe_node(html, page, locale_for(page), canonical)
+            script = '<script type="application/ld+json">' + json.dumps(node, ensure_ascii=False, separators=(",", ":")) + '</script>'
+            if re.search(r"</head\\s*>", html, re.I):
+                html = re.sub(r"</head\\s*>", script + "\\n</head>", html, count=1, flags=re.I)
+            else:
+                raise SystemExit(f"{page}: cannot insert Recipe JSON-LD because </head> is missing.")
+            page_nodes = 1
         page.write_text(html, encoding="utf-8")
         updated_pages += 1
         updated_nodes += page_nodes
