@@ -19,6 +19,8 @@ class HeadMetadata(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title_parts: list[str] = []
+        self.html_lang = ""
+        self.html_dir = ""
         self.in_title = False
         self.descriptions: list[str] = []
         self.robots: list[str] = []
@@ -27,7 +29,10 @@ class HeadMetadata(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = {key.lower(): (value or "") for key, value in attrs}
-        if tag.lower() == "title":
+        if tag.lower() == "html":
+            self.html_lang = values.get("lang", "").strip().lower()
+            self.html_dir = values.get("dir", "").strip().lower()
+        elif tag.lower() == "title":
             self.in_title = True
         elif tag.lower() == "meta":
             name = values.get("name", "").strip().lower()
@@ -85,6 +90,25 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
 
     robots = {token.strip() for token in source.robots[0].split(",") if token.strip()} if len(source.robots) == 1 else set()
     duplicate = bool(source_path and status_for_path(public_path, source_root or Path(".").resolve(), status_map) in {"stub", "duplicate"})
+    if source_path:
+        locale_status = status_for_path(public_path, source_root or Path(".").resolve(), status_map)
+        parts = Path(public_path.lstrip("/")).parts
+        route_locale = parts[0] if parts and parts[0] in {"ar", "fr", "es", "ru"} else "en"
+        if locale_status == "duplicate":
+            if output.html_lang != "en" or output.html_dir != "ltr":
+                errors.append(f"English duplicate language must be en/ltr; found {output.html_lang!r}/{output.html_dir!r}")
+        elif locale_status == "stub":
+            allowed_langs = {route_locale, source.html_lang} - {""}
+            if output.html_lang not in allowed_langs:
+                errors.append(f"noindex stub language must be one of {sorted(allowed_langs)}; found {output.html_lang!r}")
+            expected_dir = "rtl" if output.html_lang == "ar" else "ltr"
+            if output.html_dir != expected_dir:
+                errors.append(f"noindex stub direction must be {expected_dir!r}; found {output.html_dir!r}")
+        elif output.html_lang != source.html_lang or output.html_dir != source.html_dir:
+            errors.append(
+                f"translated page language/direction changed: source={source.html_lang!r}/{source.html_dir!r}, "
+                f"output={output.html_lang!r}/{output.html_dir!r}"
+            )
     if duplicate:
         slug = public_path.rsplit("/", 1)[-1]
         expected = f"/recipes/{slug}"
