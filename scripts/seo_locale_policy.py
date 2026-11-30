@@ -91,15 +91,15 @@ def is_untranslated_duplicate(page: Path, root: Path) -> bool:
     if not complete:
         return True
 
-    if locale in {"fr", "es", "ru"}:
-        english_page = root / "recipes" / slug
-        english_text, _, _ = content_profile(english_page)
-        if english_text:
-            similarity = SequenceMatcher(None, localized_text, english_text, autojunk=False).ratio()
-            if similarity >= DUPLICATE_SIMILARITY:
-                return True
+    english_page = root / "recipes" / slug
+    english_text, _, _ = content_profile(english_page)
+    if english_text:
+        if localized_text == english_text:
+            return True
+        matcher = SequenceMatcher(None, localized_text, english_text, autojunk=True)
+        if matcher.quick_ratio() >= DUPLICATE_SIMILARITY and matcher.ratio() >= DUPLICATE_SIMILARITY:
+            return True
     return False
-
 
 def self_test() -> None:
     from tempfile import TemporaryDirectory
@@ -115,6 +115,8 @@ def self_test() -> None:
         (root / "recipes" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
         (root / "fr" / "article" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
         assert is_untranslated_duplicate(root / "fr" / "article" / "blueberry-muffins.html", root)
+        (root / "ar" / "article" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
+        assert is_untranslated_duplicate(root / "ar" / "article" / "blueberry-muffins.html", root)
 
         french_text = " ".join(["Une recette française complète avec ingrédients, préparation, cuisson et conseils de service."] * 12)
         french = f'<main><h1>Recette</h1><h2>Ingrédients</h2><h2>Préparation</h2><p>{french_text}</p></main><script type="application/ld+json">{{"@type":"Recipe"}}</script>'
