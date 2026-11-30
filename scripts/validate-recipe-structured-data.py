@@ -115,6 +115,10 @@ def main() -> int:
             expected_canonical = DOMAIN + f"/recipes/{parts[2]}"
             if page.canonical != expected_canonical:
                 errors.append(f"{path}: duplicate canonical should be {expected_canonical!r}, found {page.canonical!r}")
+        elif status == "translated":
+            expected_canonical = DOMAIN + (f"/{parts[0]}/article/{parts[2]}" if localized else f"/recipes/{parts[-1]}")
+            if page.canonical != expected_canonical:
+                errors.append(f"{path}: translated recipe canonical should be {expected_canonical!r}, found {page.canonical!r}")
         if not nodes:
             if expected_locale == "ar":
                 # Arabic article HTML is a lightweight shell; its shared JS module
