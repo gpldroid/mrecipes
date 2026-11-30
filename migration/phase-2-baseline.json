@@ -5213,8 +5213,8 @@
       "reason": "Route the homepage through the same shared Hugo document renderer as all other page families."
     },
     "scripts/validate-hugo-design.py": {
-      "expectedGitBlobSha": "cff6826cd46cb212a7a89d9bc313489336a5d224",
-      "reason": "Validate the Dark & Gold stylesheet independently from the base Hugo redesign stylesheet, including recipe-card focus, image overlay and title rules."
+      "expectedGitBlobSha": "a21957f0efb4f91b210adf4d1238f545705df6a7",
+      "reason": "Require the Dark & Gold stylesheet to include related-recipe and embedded related-post card styles."
     },
     "assets/js/components/header.js": {
       "expectedGitBlobSha": "46c0ab4721cc270d45df45b94568add266793aa0",
@@ -5225,8 +5225,8 @@
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "7b530224e0bf4efc1894e6f84b82071686eca025",
-      "reason": "Exercise translated, duplicate and incomplete locale routes using the same frozen SEO status map as the build; verify correct language, canonical, robots, hreflang and Recipe schema."
+      "expectedGitBlobSha": "840d28c2e62a541859155862b6c4bd70c499befb",
+      "reason": "Add a browser assertion that the localized related-recipe section renders accessible image cards in the responsive grid."
     },
     "scripts/validate-hugo-architecture.py": {
       "expectedGitBlobSha": "0f3f2d06eec5d145f983f7ce962fed3c849dde96",
