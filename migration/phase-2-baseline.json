@@ -5161,7 +5161,7 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "c62c32be4cd5fa79679013e5266a38641d0e9b40",
+      "expectedGitBlobSha": "848d58a78d33d2cdb558c9f5d188f8cae1b74682",
       "reason": "Run the recipe-image validator self-test and gate builds on one unique shared hero image per recipe across all available locale routes."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
