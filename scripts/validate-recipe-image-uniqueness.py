@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import html
 import posixpath
+import re
 import sys
 import urllib.parse
 from collections import defaultdict
@@ -19,17 +21,32 @@ class FirstMainImage(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.main_depth = 0
         self.image = ""
+        self.in_h1 = False
+        self.heading_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = {key.lower(): (value or "") for key, value in attrs}
         if tag.lower() == "main":
             self.main_depth += 1
+        elif tag.lower() == "h1":
+            self.in_h1 = True
+            self.heading_parts = []
         elif tag.lower() == "img" and self.main_depth and not self.image:
             self.image = values.get("src", "").strip()
 
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() == "main" and self.main_depth:
             self.main_depth -= 1
+        elif tag.lower() == "h1":
+            self.in_h1 = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_h1:
+            self.heading_parts.append(data)
+
+    @property
+    def heading(self) -> str:
+        return " ".join("".join(self.heading_parts).split())
 
 
 def recipe_route(path: Path) -> tuple[str, str] | None:
@@ -54,6 +71,56 @@ def normalize_image(src: str, page: Path) -> str:
         rel_parent = page.parent.relative_to(ROOT).as_posix()
         normalized = posixpath.normpath("/" + posixpath.join(rel_parent, path))
     return normalized
+
+
+def ensure_locale_hero_images(pages: list[Path]) -> int:
+    """Fill image-less localized stubs from the matching recipe's shared image."""
+    changed = 0
+    for page in pages:
+        route = recipe_route(page)
+        if route is None or route[0] == "en":
+            continue
+        locale, slug = route
+        raw = page.read_text(encoding="utf-8")
+        parser = FirstMainImage()
+        parser.feed(raw)
+        if parser.image:
+            continue
+
+        local_image = ROOT / "assets" / "images" / "recipes" / f"{slug}.webp"
+        source_image = ""
+        if local_image.is_file():
+            source_image = f"/assets/images/recipes/{slug}.webp"
+        else:
+            english = ROOT / "recipes" / f"{slug}.html"
+            if english.is_file():
+                source_parser = FirstMainImage()
+                source_parser.feed(english.read_text(encoding="utf-8"))
+                source_image = source_parser.image
+        if not source_image:
+            continue
+
+        alt = parser.heading or slug.replace("-", " ")
+        figure = (
+            '<figure class="recipe-image"><img '
+            f'src="{html.escape(source_image, quote=True)}" '
+            f'alt="{html.escape(alt, quote=True)}" '
+            'width="1200" height="525" loading="eager" decoding="async" '
+            'fetchpriority="high"></figure>'
+        )
+        pattern = r"""(<div\b[^>]*class=["'][^"']*\bcontent-page\b[^"']*["'][^>]*>)\s*</div>"""
+        updated, count = re.subn(pattern, lambda match: match.group(1) + figure + "</div>", raw, count=1, flags=re.I)
+        if count != 1:
+            raise SystemExit(f"{locale}/{slug}: cannot place the shared hero image in the content-page container")
+
+        absolute = source_image if source_image.startswith(("https://", "http://")) else "https://mrecipes.online" + source_image
+        if not re.search(r"""<meta\b[^>]*property=["']og:image["']""", updated, re.I):
+            updated = re.sub(r"</head\s*>", f'<meta property="og:image" content="{html.escape(absolute, quote=True)}"></head>', updated, count=1, flags=re.I)
+        if not re.search(r"""<meta\b[^>]*name=["']twitter:image["']""", updated, re.I):
+            updated = re.sub(r"</head\s*>", f'<meta name="twitter:image" content="{html.escape(absolute, quote=True)}"></head>', updated, count=1, flags=re.I)
+        page.write_text(updated, encoding="utf-8")
+        changed += 1
+    return changed
 
 
 def audit(records: list[tuple[str, str, str]]) -> list[str]:
@@ -86,8 +153,8 @@ def self_test() -> None:
     assert audit([("en", "a", "/assets/a.webp"), ("fr", "b", "/assets/a.webp")])
     assert audit([("en", "a", "/assets/a.webp"), ("ar", "a", "/assets/b.webp")])
     parser = FirstMainImage()
-    parser.feed('<header><img src="logo.svg"></header><main><figure><img src="/hero.webp"></figure></main>')
-    assert parser.image == "/hero.webp"
+    parser.feed('<header><img src="logo.svg"></header><main><figure><img src="/hero.webp"></figure><h1>Recipe title</h1></main>')
+    assert parser.image == "/hero.webp" and parser.heading == "Recipe title"
     print("Recipe image uniqueness validator self-test passed.")
 
 
@@ -99,10 +166,17 @@ def main() -> int:
         self_test()
         return 0
 
+    pages = [
+        page for page in sorted(ROOT.rglob("*.html"))
+        if recipe_route(page) is not None
+        and not any(part in {".git", "hugo-site", "node_modules"} for part in page.parts)
+    ]
+    repaired = ensure_locale_hero_images(pages)
+    if repaired:
+        print(f"Added the matching recipe photograph to {repaired} image-less localized page(s).")
+
     routes = []
-    for page in sorted(ROOT.rglob("*.html")):
-        if any(part in {".git", "hugo-site", "node_modules"} for part in page.parts):
-            continue
+    for page in pages:
         route = recipe_route(page)
         if route is None:
             continue
