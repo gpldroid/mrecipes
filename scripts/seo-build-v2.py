@@ -3,7 +3,7 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse
-from seo_locale_policy import is_untranslated_duplicate
+from seo_locale_policy import is_untranslated_duplicate, locale_recipe_status
 import re, datetime
 
 ROOT=Path(__file__).resolve().parents[1]; DOMAIN='https://mrecipes.online'
@@ -33,9 +33,26 @@ class P(HTMLParser):
   if self.it: self.buf.append(d)
 
 def pages(): return sorted(p for p in ROOT.rglob('*.html') if not any(part in {'.git', 'hugo-site', 'node_modules'} for part in p.parts) and p.name not in {'404.html', 'googledd5a51d8de510678.html'})
+def locale_status(path):
+ if not any(path.startswith(f'/{k}/article/') for k in ('ar','fr','es','ru')): return 'not-localized'
+ return locale_recipe_status(ROOT/path.lstrip('/'), ROOT)
+
 def untranslated_duplicate(path):
- if not any(path.startswith(f'/{k}/article/') for k in ('ar','fr','es','ru')): return False
- return is_untranslated_duplicate(ROOT/path.lstrip('/'), ROOT)
+ return locale_status(path) in ('stub', 'duplicate')
+def set_html_language(raw, language, direction):
+ def update_tag(match):
+  tag=match.group(0)
+  if re.search(r'\blang=["\'][^"\']*["\']', tag, re.I):
+   tag=re.sub(r'\blang=["\'][^"\']*["\']', f'lang="{language}"', tag, count=1, flags=re.I)
+  else:
+   tag=tag[:-1]+f' lang="{language}">'
+  if re.search(r'\bdir=["\'][^"\']*["\']', tag, re.I):
+   tag=re.sub(r'\bdir=["\'][^"\']*["\']', f'dir="{direction}"', tag, count=1, flags=re.I)
+  else:
+   tag=tag[:-1]+f' dir="{direction}">'
+  return tag
+ return re.sub(r'<html\b[^>]*>', update_tag, raw, count=1, flags=re.I)
+
 def pathof(p):
  r=p.relative_to(ROOT).as_posix()
  if r=='index.html': return '/'
@@ -116,9 +133,8 @@ allp=pages(); existing={pathof(p) for p in allp if not untranslated_duplicate(pa
 for page in allp:
  raw=page.read_text(encoding='utf-8'); path=pathof(page)
  if untranslated_duplicate(path):
-  # FR/ES/RU recipe URLs are not yet approved as complete translations.
-  # Keep their source locale metadata, but consolidate search indexing on the EN page.
-  slug=path.rsplit('/',1)[-1]
+  status=locale_status(path)
+  if status == 'duplicate': raw=set_html_language(raw, 'en', 'ltr')
   canonical=DOMAIN+'/recipes/'+slug
   source_path=ROOT/'recipes'/slug
   source_parser=P()
