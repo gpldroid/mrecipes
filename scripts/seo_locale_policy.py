@@ -75,31 +75,40 @@ def content_profile(path: Path) -> tuple[str, int, bool]:
     return text, parser.h2_count, has_recipe_schema
 
 
-def is_untranslated_duplicate(page: Path, root: Path) -> bool:
-    """True for incomplete localized stubs or locale pages substantially copied from EN."""
+def locale_recipe_status(page: Path, root: Path) -> str:
+    """Return translated, duplicate, stub, or not-localized for a recipe route."""
     try:
         relative = page.resolve().relative_to(root.resolve())
     except (OSError, ValueError):
-        return False
+        return "not-localized"
     parts = relative.parts
     if len(parts) != 3 or parts[0] not in LOCALES or parts[1] != "article" or not parts[2].endswith(".html"):
-        return False
+        return "not-localized"
 
-    locale, slug = parts[0], parts[2]
+    slug = parts[2]
     localized_text, h2_count, has_recipe_schema = content_profile(page)
     complete = len(localized_text) >= MIN_RECIPE_TEXT and (h2_count >= MIN_RECIPE_HEADINGS or has_recipe_schema)
     if not complete:
-        return True
+        return "stub"
 
-    english_page = root / "recipes" / slug
-    english_text, _, _ = content_profile(english_page)
+    english_text, _, _ = content_profile(root / "recipes" / slug)
     if english_text:
         if localized_text == english_text:
-            return True
+            return "duplicate"
         matcher = SequenceMatcher(None, localized_text, english_text, autojunk=True)
         if matcher.quick_ratio() >= DUPLICATE_SIMILARITY and matcher.ratio() >= DUPLICATE_SIMILARITY:
-            return True
-    return False
+            return "duplicate"
+    return "translated"
+
+
+def is_untranslated_duplicate(page: Path, root: Path) -> bool:
+    """True for incomplete localized stubs or locale pages substantially copied from EN."""
+    return locale_recipe_status(page, root) in {"stub", "duplicate"}
+
+
+def is_english_duplicate(page: Path, root: Path) -> bool:
+    """True only when the localized page is complete but substantially English-identical."""
+    return locale_recipe_status(page, root) == "duplicate"
 
 def self_test() -> None:
     from tempfile import TemporaryDirectory
