@@ -177,3 +177,12 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - The same policy is used by `seo-build-v2.py`, `seo-geo-keywords.py`, `enhance-recipe-schema.py`, `validate-recipe-structured-data.py`, `validate-i18n.py`, `validate-hugo-head-metadata.py`, and `check-live-sitemap.py`, preventing the build, schema/GEO checks, i18n coverage, artifact validator and production crawler from disagreeing.
 - The French blueberry-muffin page is the confirmed duplicate used by the post-deploy propagation test; the French apple-cinnamon page is translated and must remain indexable.
 - This is a semantic SEO correction, not merely a metadata green-check. Keep it separate from the already-merged visual/photo redesign until its preflight, full Hugo output validation, browser tests and post-deploy 281/281 live audit pass.
+
+
+## Recipe imagery and related-card consistency
+
+- Canonical recipe photos live at `assets/images/recipes/<recipe-slug>.webp`; every translated route for the same recipe must reuse that asset.
+- Responsive WebP/AVIF variants are generated only from canonical source photos. Numeric-width variants must never be treated as source inputs.
+- The responsive-image workflow validates source and derivative content hashes so the same photo cannot silently appear under different recipe slugs.
+- Related-recipe link lists are transformed during the Hugo build into localized image cards. Card titles and destinations remain language-specific while image paths remain shared by recipe slug.
+- The Dark & Gold stylesheet owns the related-card layout, hover treatment, focus state, and mobile grid behavior.
