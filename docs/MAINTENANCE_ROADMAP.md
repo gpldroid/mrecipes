@@ -195,3 +195,13 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Current PR #79 diagnostic: 4 missing files (`marry-me-chickpeas` in AR/FR/ES/RU); 26 existing Arabic pages outside sitemap; 78 confirmed FR/ES/RU English duplicates; 62 short-body flags; 28 English-residue flags; 26 missing Arabic Recipe JSON-LD records; zero ingredient/step count mismatches among records that exist.
 - Short-body and English-residue findings overlap on 6 locale/recipe pairs. The 26 missing JSON-LD records belong to the same 26 Arabic pages outside the sitemap.
 - Complete the four missing translations and the 26 existing Arabic stubs before revisiting sitemap eligibility. Keep English duplicates quarantined until actually translated.
+
+
+## Recipe photography and embedded card consistency
+
+- Canonical recipe photos live at `assets/images/recipes/<recipe-slug>.webp`; every translated route for the same recipe reuses that asset or the same canonical hero source.
+- Responsive WebP/AVIF variants are generated only from canonical source photos. Numeric-width derivatives must never be treated as source inputs.
+- The responsive-image workflow validates source and derivative content hashes so the same photo cannot silently appear under different recipe slugs.
+- Related-recipe link lists are transformed during the Hugo build into localized image cards. Card titles and destinations remain language-specific while image paths remain shared by recipe slug.
+- The Dark & Gold stylesheet owns related-recipe and embedded related-post card layouts, 3D hover treatment, focus states, and mobile grid behavior.
+- Production acceptance still requires a successful custom-domain live metadata crawl; the latest automated public-route probe received HTTP 403 before the crawl could start.

@@ -122,7 +122,15 @@ def validate(site: Path, pages: list[dict]) -> int:
         gold_css = ""
     else:
         gold_css = gold_css_path.read_text(encoding="utf-8")
-    required_gold_css = [".recipe-card:focus-within", ".recipe-card .recipe-image:after", ".recipe-content h3"]
+    required_gold_css = [
+        ".recipe-card:focus-within",
+        ".recipe-card .recipe-image:after",
+        ".recipe-content h3",
+        ".related-recipes-grid",
+        ".related-recipe-card",
+        ".related-posts__grid",
+        ".related-post-card",
+    ]
     for token in required_gold_css:
         if token not in gold_css:
             errors.append(f"Dark & Gold stylesheet is missing recipe-card rule: {token}")

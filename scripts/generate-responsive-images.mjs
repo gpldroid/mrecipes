@@ -4,7 +4,9 @@ import sharp from 'sharp';
 
 const inputDir = path.resolve('assets/images/recipes');
 const widths = [480, 768, 1200];
-const files = (await fs.readdir(inputDir)).filter(name => name.toLowerCase().endsWith('.webp'));
+const files = (await fs.readdir(inputDir))
+  .filter(name => name.toLowerCase().endsWith('.webp') && !/-\d{3,4}\.webp$/i.test(name))
+  .sort();
 
 for (const file of files) {
   const source = path.join(inputDir, file);
@@ -19,4 +21,4 @@ for (const file of files) {
   console.log(`Generated responsive variants for ${slug}`);
 }
 
-console.log(`Processed ${files.length} recipe images.`);
+console.log(`Processed ${files.length} canonical recipe source images.`);

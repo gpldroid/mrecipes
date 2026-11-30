@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import posixpath
@@ -13,6 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+IMAGE_ROOT = ROOT / "assets" / "images" / "recipes"
 LOCALES = {"ar", "fr", "es", "ru"}
 
 
@@ -217,6 +219,40 @@ def audit(records: list[tuple[str, str, str]]) -> list[str]:
     return errors
 
 
+def duplicate_slug_groups(by_hash: dict[str, list[str]]) -> list[list[str]]:
+    return [sorted(slugs) for slugs in by_hash.values() if len(set(slugs)) > 1]
+
+
+def audit_image_asset_hashes() -> list[str]:
+    errors: list[str] = []
+    source_images = [
+        path for path in sorted(IMAGE_ROOT.glob("*.webp"))
+        if not re.search(r"-\d{3,4}$", path.stem)
+    ]
+    source_hashes: dict[str, list[str]] = defaultdict(list)
+    for source in source_images:
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        source_hashes[digest].append(source.stem)
+    for slugs in duplicate_slug_groups(source_hashes):
+        errors.append(f"duplicate canonical recipe photo bytes used by different recipes: {slugs}")
+
+    for extension in ("webp", "avif"):
+        for width in (480, 768, 1200):
+            variant_hashes: dict[str, list[str]] = defaultdict(list)
+            for source in source_images:
+                variant = IMAGE_ROOT / f"{source.stem}-{width}.{extension}"
+                if not variant.is_file():
+                    errors.append(f"missing responsive recipe image variant: {variant.relative_to(ROOT).as_posix()}")
+                    continue
+                digest = hashlib.sha256(variant.read_bytes()).hexdigest()
+                variant_hashes[digest].append(source.stem)
+            for slugs in duplicate_slug_groups(variant_hashes):
+                errors.append(
+                    f"duplicate {width}px {extension.upper()} recipe image bytes across different recipes: {slugs}"
+                )
+    return errors
+
+
 def self_test() -> None:
     assert normalize_image("https://images.unsplash.com/photo-1?auto=format&w=1200", ROOT / "recipes/a.html") == "https://images.unsplash.com/photo-1"
     assert normalize_image("../assets/a.webp?v=1", ROOT / "recipes/a.html") == "/assets/a.webp"
@@ -226,12 +262,14 @@ def self_test() -> None:
     parser = FirstMainImage()
     parser.feed('<header><img src="logo.svg"></header><main><figure><img src="/hero.webp"></figure><h1>Recipe title</h1></main>')
     assert parser.image == "/hero.webp" and parser.heading == "Recipe title"
+    assert duplicate_slug_groups({"same": ["recipe-a", "recipe-b"], "unique": ["recipe-c"]}) == [["recipe-a", "recipe-b"]]
     print("Recipe image uniqueness validator self-test passed.")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--check-derivatives", action="store_true", help="reject duplicate or missing canonical/responsive image assets")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -256,6 +294,8 @@ def main() -> int:
         routes.append((route[0], route[1], normalize_image(image_parser.image, page) if image_parser.image else ""))
 
     errors = audit(routes)
+    if args.check_derivatives:
+        errors.extend(audit_image_asset_hashes())
     recipe_count = len({slug for _, slug, _ in routes})
     if errors:
         print(f"Recipe image audit FAILED: {len(errors)} issue(s) across {len(routes)} routes / {recipe_count} recipe slugs.")

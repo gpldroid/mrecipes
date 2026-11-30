@@ -162,6 +162,17 @@ def main() -> int:
                     if image["alt"] is None:
                         fail(f"{path}: image {index} has no alt attribute")
 
+                if path == "/fr/article/blueberry-muffins.html":
+                    related_grid = page.locator(".related-recipes-grid")
+                    related_cards = page.locator(".related-recipes .related-recipe-card")
+                    if related_grid.count() != 1 or related_cards.count() < 1:
+                        fail(f"{path}: related recipe links were not rendered as image cards")
+                    if related_grid.evaluate("(node) => getComputedStyle(node).display") != "grid":
+                        fail(f"{path}: related recipe cards are not displayed in a responsive grid")
+                    related_image = related_cards.first.locator("img")
+                    if not related_image.get_attribute("src") or not related_image.get_attribute("alt"):
+                        fail(f"{path}: related recipe card image is missing src or localized alt text")
+
                 if kind == "recipe" and not is_noindex_locale_route:
                     schema = page.locator('script[type="application/ld+json"]').all_text_contents()
                     recipes = []
