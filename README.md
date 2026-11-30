@@ -115,3 +115,30 @@ Current state:
 - No Astro/Hugo visitor switcher exists. Do not add one until a real, independently buildable Astro source is supplied and a same-domain routing/SEO design is approved.
 
 The historical dual-engine objective is documented in `docs/ASTRO_HUGO_MIGRATION_PLAN.md`. Current executable work and acceptance gates are tracked in `docs/MAINTENANCE_ROADMAP.md` and `docs/HUGO_IMPLEMENTATION_STATUS.md`.
+
+
+## Current implementation handoff — 2026-11-30
+
+The approved Modern Colorful redesign is merged into `main` (PR #71, commit `40aef784669c96edcb5dbabb7c85427d45aba2ca`). The current visual direction uses a coral-red accent, responsive recipe cards and shared Hugo shell, original MRecipes SVG logo/favicon assets, and a persistent Light/Dark theme control. This is an implementation handoff, not a claim that every editorial page has been visually or linguistically reviewed after deployment.
+
+### Current source-of-truth boundaries
+
+- Hugo 0.170.1 is the pinned production renderer in `.github/workflows/pages.yml`; Hugo is the only production generator.
+- Root-level public HTML and assets remain the upstream editorial source synchronized into `hugo-site/` during CI. Do not assume all article bodies have been converted into Hugo Markdown/content files.
+- Hugo owns the document shell and managed page layouts; preserved source body fragments and route/body parity checks protect existing editorial content.
+- Five locales remain in scope: EN, AR, FR, ES, RU. Arabic must retain RTL; localized content must be reviewed beyond translated titles.
+- Public URLs, canonical policy, recipe JSON-LD, consent-gated integrations, verification files, and GitHub Pages custom-domain behavior are release-critical.
+
+### Branding and theme
+
+- Canonical SVG assets: `assets/images/mrecipes-logo.svg`, `assets/images/mrecipes-logo-light.svg`, and `assets/images/mrecipes-favicon.svg`; synchronized Hugo copies live under `hugo-site/static/assets/images/`.
+- Shared design styles are sourced from root `assets/css/` and synchronized by the Pages workflow. Avoid maintaining a second divergent copy by hand.
+- Theme preference key: `mrecipes-theme`; the early theme bootstrap and header control are part of the shared Hugo shell. Test first visit, saved preference, system preference, and both themes.
+
+### Build and release
+
+Use the Pages workflow as the canonical production build; do not deploy a manually assembled `hugo-site` directory. The workflow includes source preparation, SEO/content checks, Hugo generation, route/body and metadata parity, browser regression, artifact validation, and deployment. The production build requires the repository secret `YOUTUBE_API_KEY`; never commit generated secret configuration or privileged keys. See `hugo-site/README.md`, `docs/MAINTENANCE_ROADMAP.md`, and `docs/HUGO_IMPLEMENTATION_STATUS.md`.
+
+### SEO handoff
+
+The deployed sitemap subset is 135 URLs, while the Hugo-managed route manifest contains 281 public routes; these are different inventories and must be reported separately. The latest recorded full sitemap crawl passed 135/135 HTTP 200, and the full managed-route crawl passed 281/281 HTTP 200. A later live metadata audit recorded 235 metadata issues across 281 routes; the mismatch is not accepted as resolved until final-artifact head parity and cache-busted live checks both pass. See `docs/SEO_BUILD_HANDOFF.md` and the maintenance roadmap. A successful build or HTTP crawl does not prove Google indexing or editorial translation completeness.
