@@ -175,6 +175,25 @@ def self_test() -> None:
         assert 'Moist Banana Bread' in updated and "<ul>" not in updated
         again, sections_again, cards_again, skipped_again = transform_html(updated, image_root)
         assert again == updated and sections_again == cards_again == skipped_again == 0
+
+    with TemporaryDirectory() as temp:
+        site_root = Path(temp) / "site"
+        image_root = site_root / "assets" / "images" / "recipes"
+        image_root.mkdir(parents=True)
+        target = site_root / "recipes" / "chocolate-chip-cookies.html"
+        target.parent.mkdir(parents=True)
+        target.write_text(
+            '<main><figure><img src="https://images.example.test/chocolate-chip-cookies.webp" alt=""></figure></main>',
+            encoding="utf-8",
+        )
+        sample = (
+            '<section class="related-recipes"><h2>More recipes</h2>'
+            '<ul><li><a href="/recipes/chocolate-chip-cookies.html">Chocolate Chip Cookies</a></li></ul>'
+            '</section>'
+        )
+        updated, sections, cards, skipped = transform_html(sample, image_root, site_root)
+        assert sections == 1 and cards == 1 and skipped == 0
+        assert 'src="https://images.example.test/chocolate-chip-cookies.webp"' in updated
     print("Related recipe card transformer self-test passed.")
 
 
