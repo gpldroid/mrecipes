@@ -5263,6 +5263,10 @@
     "scripts/import-public-domain-recipe-photos.py": {
       "expectedGitBlobSha": "176ef01bb9e0ed459f9c445af3d4dbd7eb10d12d",
       "reason": "Use unique curated public-domain recipe-photo mappings and fail the build if a fallback mapping or downloaded photo bytes are duplicated."
+    },
+    "hugo-site/layouts/partials/recipes/card.html": {
+      "expectedGitBlobSha": "ec56ca2a900df9acb59bee53e38af82cf7caad4f",
+      "reason": "Add intrinsic recipe-card image dimensions to prevent layout shift while retaining the existing shared recipe-card markup."
     }
   }
 }
