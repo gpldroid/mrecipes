@@ -7,6 +7,7 @@ import sys
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import locale_recipe_status, is_english_duplicate
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
