@@ -5161,8 +5161,8 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "20feaca985a2c23e43c129e39afc5c221bceb794",
-      "reason": "Publish the read-only per-page multilingual audit in the workflow summary and as a retained CI artifact; production HTML and SEO behavior are unchanged."
+      "expectedGitBlobSha": "5d19342e7cefbdecdfacf1b829d99dd6f3085d98",
+      "reason": "Run localized page-classification unit tests before publishing the page-level audit artifact; preserve existing deployment and SEO checks."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
@@ -5307,6 +5307,14 @@
     "docs/TRANSLATION_INDEXING_POLICY.md": {
       "expectedGitBlobSha": "5dc7a54d401f3aeb7ca4673bb077a369f33e37d7",
       "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
+    },
+    "scripts/audit-i18n-content.py": {
+      "expectedGitBlobSha": "c3db03f637a4260426fe658e1f2feb24a62c2a6f",
+      "reason": "Check the localized source file on disk before classifying a page absent from sitemap as missing; explicitly report existing pages omitted from sitemap."
+    },
+    "scripts/test_audit_i18n_content.py": {
+      "expectedGitBlobSha": "8cb839977b2a87f801e8c97a07676da85aca348e",
+      "reason": "Regression tests for missing, outside-sitemap, and correctly quarantined localized pages."
     }
   }
 }
