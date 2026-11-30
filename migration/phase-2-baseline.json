@@ -5293,8 +5293,8 @@
       "reason": "Use frozen locale status and generate missing localized Recipe JSON-LD from visible ingredients, steps, images and available metadata."
     },
     "scripts/build-hugo-taxonomy-inventory.py": {
-      "expectedGitBlobSha": "cfb4c2671a6628cd85a27cc40d1bdfc1118055c1",
-      "reason": "Build the Hugo taxonomy inventory from English recipes plus fully translated, indexable locale pages; exclude noindex stubs and duplicates."
+      "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
+      "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
     }
   }
 }
