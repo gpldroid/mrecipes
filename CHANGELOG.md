@@ -406,3 +406,14 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Validation
 - The Arabic generator is accepted only when all required Recipe fields are present in the shared JavaScript source.
 - The Russian time test uses the page's visible 20-minute preparation and 30-minute cooking values and expects PT50M total time.
+
+
+## [2026-11-30] — Fix GitHub Pages origin verification
+
+### Fixed
+- Corrected the post-deployment origin probe to use mrecipes.online for both TLS SNI and HTTP Host while pinning the request to a GitHub Pages origin IP.
+- The previous probe combined the gpldroid.github.io TLS hostname with a custom Host: mrecipes.online header and received 404 responses for all three representative origin routes before the edge-cache test could run.
+
+### Validation
+- Build, Hugo artifact validation, Playwright browser regression, and Pages deployment passed on run #979.
+- The live-domain verification remains pending until the corrected origin probe, custom-domain edge metadata check, and full sitemap crawl pass.
