@@ -5289,7 +5289,7 @@
       "reason": "Validate Recipe schema against frozen locale status; skip noindex stubs/duplicates and treat optional time fields as warnings."
     },
     "scripts/enhance-recipe-schema.py": {
-      "expectedGitBlobSha": "b1b80e7768391f56f5b7ec4d8d4752903a791ef6",
+      "expectedGitBlobSha": "47fa9a10e66cfb4a3038859b0983409fa2ed4a7b",
       "reason": "Recognize the visible Russian recipe-meta label Готовка when extracting cookTime and totalTime without inventing values."
     },
     "scripts/build-hugo-taxonomy-inventory.py": {
