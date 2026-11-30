@@ -5161,7 +5161,7 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "e0e7bdaf0fe022cdbc77f79b200351fc0d2ac4f7",
+      "expectedGitBlobSha": "aea2ead7556ac5983c606e9578af33b81340c4ff",
       "reason": "Validate locale-aware SEO on the live custom domain with browser user-agent and cache-busting query parameters; emit robots, description and canonical diagnostics if edge-cache propagation fails."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
