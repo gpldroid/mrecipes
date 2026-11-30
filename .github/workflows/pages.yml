@@ -510,33 +510,70 @@ jobs:
           ' _ '{}'
           # GitHub Pages and edge caches can take time to publish a new artifact.
           # Do not crawl all routes until representative pages expose this build's SEO head.
-          ready=false
-          for attempt in $(seq 1 30); do
+          # First verify the deployed GitHub Pages origin directly, bypassing the custom-domain edge cache.
+          origin_ip="185.199.108.153"
+          origin_recipe="$(curl --fail --silent --show-error --location --connect-timeout 4 --max-time 10 --resolve "mrecipes.online:443:${origin_ip}" --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/recipes/chicken-broccoli-mash.html" || true)"
+          origin_duplicate="$(curl --fail --silent --show-error --location --connect-timeout 4 --max-time 10 --resolve "mrecipes.online:443:${origin_ip}" --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/fr/article/blueberry-muffins.html" || true)"
+          origin_legal="$(curl --fail --silent --show-error --location --connect-timeout 4 --max-time 10 --resolve "mrecipes.online:443:${origin_ip}" --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/pages/about.html" || true)"
+          origin_ready=false
+          if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$origin_recipe" \
+            && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$origin_recipe" \
+            && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$origin_duplicate" \
+            && grep -Fq 'href="https://mrecipes.online/recipes/blueberry-muffins.html"' <<<"$origin_duplicate" \
+            && grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$origin_legal"; then
+            origin_ready=true
+            echo "GitHub Pages origin exposes the expected SEO metadata."
+          fi
+          if [ "$origin_ready" != true ]; then
+            echo "::group::GitHub Pages origin SEO diagnostics"
+            printf 'Origin recipe robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$origin_recipe" | head -n 1 || true)"
+            printf 'Origin recipe description: %s\n' "$(grep -Eio '<meta[^>]+name="description"[^>]+>' <<<"$origin_recipe" | head -n 1 || true)"
+            printf 'Origin duplicate robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$origin_duplicate" | head -n 1 || true)"
+            printf 'Origin duplicate canonical: %s\n' "$(grep -Eio '<link[^>]+canonical[^>]+>' <<<"$origin_duplicate" | head -n 1 || true)"
+            printf 'Origin legal robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$origin_legal" | head -n 1 || true)"
+            echo "::endgroup::"
+            echo "::error::GitHub Pages origin did not expose the expected SEO metadata."
+            exit 1
+          fi
+          # Then verify the custom domain edge. Parallel requests keep each retry bounded.
+          edge_ready=false
+          edge_dir="$(mktemp -d)"
+          trap 'rm -rf "$edge_dir"' EXIT
+          for attempt in $(seq 1 15); do
             token="${GITHUB_SHA}-${GITHUB_RUN_ID}-${attempt}"
-            recipe="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/recipes/chicken-broccoli-mash.html?v=${token}" || true)"
-            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/fr/article/blueberry-muffins.html?v=${token}" || true)"
-            legal="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/pages/about.html?v=${token}" || true)"
+            curl --fail --silent --show-error --location --connect-timeout 3 --max-time 8 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --output "$edge_dir/recipe.html" "${base}/recipes/chicken-broccoli-mash.html?v=${token}" &
+            recipe_pid=$!
+            curl --fail --silent --show-error --location --connect-timeout 3 --max-time 8 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --output "$edge_dir/duplicate.html" "${base}/fr/article/blueberry-muffins.html?v=${token}" &
+            duplicate_pid=$!
+            curl --fail --silent --show-error --location --connect-timeout 3 --max-time 8 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --output "$edge_dir/legal.html" "${base}/pages/about.html?v=${token}" &
+            legal_pid=$!
+            wait "$recipe_pid" || true
+            wait "$duplicate_pid" || true
+            wait "$legal_pid" || true
+            recipe="$(cat "$edge_dir/recipe.html" 2>/dev/null || true)"
+            duplicate="$(cat "$edge_dir/duplicate.html" 2>/dev/null || true)"
+            legal="$(cat "$edge_dir/legal.html" 2>/dev/null || true)"
             if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$duplicate" \
               && grep -Fq 'href="https://mrecipes.online/recipes/blueberry-muffins.html"' <<<"$duplicate" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$legal"; then
-              ready=true
-              echo "Live SEO head propagation verified on representative recipe, duplicate-locale and legal routes (attempt $attempt)."
+              edge_ready=true
+              echo "Live custom-domain SEO metadata verified (attempt $attempt)."
               break
             fi
-            echo "Waiting for the new Pages artifact to reach the live domain (attempt $attempt/30)."
+            echo "Waiting for the custom-domain edge to expose the deployed SEO metadata (attempt $attempt/15)."
             sleep 10
           done
-          if [ "$ready" != true ]; then
-            echo "::group::Live SEO metadata diagnostics"
-            printf 'Recipe robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$recipe" | head -n 1 || true)"
-            printf 'Recipe description: %s\n' "$(grep -Eio '<meta[^>]+name="description"[^>]+>' <<<"$recipe" | head -n 1 || true)"
-            printf 'Duplicate robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$duplicate" | head -n 1 || true)"
-            printf 'Duplicate canonical: %s\n' "$(grep -Eio '<link[^>]+canonical[^>]+>' <<<"$duplicate" | head -n 1 || true)"
-            printf 'Legal robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$legal" | head -n 1 || true)"
+          if [ "$edge_ready" != true ]; then
+            echo "::group::Custom-domain edge SEO diagnostics"
+            printf 'Edge recipe robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$recipe" | head -n 1 || true)"
+            printf 'Edge recipe description: %s\n' "$(grep -Eio '<meta[^>]+name="description"[^>]+>' <<<"$recipe" | head -n 1 || true)"
+            printf 'Edge duplicate robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$duplicate" | head -n 1 || true)"
+            printf 'Edge duplicate canonical: %s\n' "$(grep -Eio '<link[^>]+canonical[^>]+>' <<<"$duplicate" | head -n 1 || true)"
+            printf 'Edge legal robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$legal" | head -n 1 || true)"
             echo "::endgroup::"
-            echo "::error::The live domain did not expose this deployment's expected SEO metadata within five minutes."
+            echo "::error::GitHub Pages origin SEO metadata is correct, but the custom-domain edge has not refreshed. Purge or refresh the Cloudflare Worker/cache for mrecipes.online."
             exit 1
           fi
           python3 - <<'PY'
