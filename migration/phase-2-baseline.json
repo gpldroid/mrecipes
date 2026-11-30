@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "b99438348153ee9848d084e922e840809baa87be",
-      "reason": "Document content-aware locale indexing and localized Recipe schema generation."
+      "expectedGitBlobSha": "ac02f9a10ac5add1ea4ffe49b6bc42fc609f0055",
+      "reason": "Append the 2026-11-30 translation/indexing matrix handoff without changing earlier changelog entries."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "154693c23b7f8574bab6a8cdd81c6afeb93707f9",
-      "reason": "Verify the deployed GitHub Pages origin independently from the custom-domain edge cache; bound parallel cache-busted requests and report both origin and edge SEO metadata on failure."
+      "expectedGitBlobSha": "20feaca985a2c23e43c129e39afc5c221bceb794",
+      "reason": "Publish the read-only per-page multilingual audit in the workflow summary and as a retained CI artifact; production HTML and SEO behavior are unchanged."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "e703f5e0bfa792f75dcaa87f41090de0e4c6b78d",
-      "reason": "Document multilingual indexing, generated Recipe schema and the unified validation pipeline."
+      "expectedGitBlobSha": "b6a2c2f9dc121f86cd2156cd197dbddf982ad1e9",
+      "reason": "Append the 2026-11-30 translation completion backlog and release caveat without rewriting prior roadmap history."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5295,6 +5295,18 @@
     "scripts/build-hugo-taxonomy-inventory.py": {
       "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
       "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
+    },
+    "docs/i18n-full-content-audit.md": {
+      "expectedGitBlobSha": "5542d7e27b10188eb9a1823a6b9de9afdd3d36cb",
+      "reason": "Append current translation/indexing audit snapshot and page-level completion policy while retaining historical audit entries."
+    },
+    "docs/TRANSLATION_INDEXING_MATRIX.md": {
+      "expectedGitBlobSha": "33f26c5502e62b2afb70f0a25684f1f35dd78fc2",
+      "reason": "Add the measured multilingual translation/indexing matrix and editorial completion backlog."
+    },
+    "docs/TRANSLATION_INDEXING_POLICY.md": {
+      "expectedGitBlobSha": "5dc7a54d401f3aeb7ca4673bb077a369f33e37d7",
+      "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
     }
   }
 }
