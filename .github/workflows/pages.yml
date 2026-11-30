@@ -163,7 +163,14 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
           import sys, xml.etree.ElementTree as ET
+          from seo_locale_policy import load_locale_status_map, status_for_path
           root=Path('.'); errors=[]; html_files=sorted(p for p in root.rglob('*.html') if not any(part in {'.git','hugo-site','node_modules'} for part in p.parts) and p.name!='googledd5a51d8de510678.html')
+          locale_status_map=load_locale_status_map(root)
+          def recipe_locale_status(page):
+              parts=page.parts
+              if len(parts)==3 and parts[0] in {'ar','fr','es','ru'} and parts[1]=='article':
+                  return status_for_path('/'+page.as_posix(),root,locale_status_map)
+              return 'translated'
           class P(HTMLParser):
               def __init__(self):
                   super().__init__(convert_charrefs=True); self.title=''; self.on=False; self.buf=[]; self.meta={}; self.canon=[]; self.links=[]; self.schema=False
@@ -187,13 +194,20 @@ jobs:
               if not p.title: errors.append(f'{label}: missing title')
               if not 50 <= len(p.meta.get('description','')) <= 160: errors.append(f'{label}: meta description must be 50-160 characters')
               robots=p.meta.get('robots','').lower()
-              quarantined=page.as_posix().startswith(('fr/article/','es/article/','ru/article/'))
-              if quarantined:
+              robot_tokens={token.strip() for token in robots.split(',') if token.strip()}
+              locale_status=recipe_locale_status(page)
+              if locale_status in {'stub','duplicate'}:
                   expected_duplicate_canonical='https://mrecipes.online/recipes/'+page.name
-                  if 'noindex' not in robots or 'follow' not in robots: errors.append(f'{label}: untranslated duplicate must be noindex,follow')
-                  if p.canon != [expected_duplicate_canonical]: errors.append(f'{label}: untranslated duplicate must canonicalize to {expected_duplicate_canonical}')
-              elif 'noindex' in robots or 'nofollow' in robots or 'index' not in robots or 'follow' not in robots:
-                  errors.append(f'{label}: robots must allow index,follow')
+                  if 'noindex' not in robot_tokens or 'follow' not in robot_tokens or 'index' in robot_tokens or 'nofollow' in robot_tokens:
+                      errors.append(f'{label}: localized stub/duplicate must be noindex,follow')
+                  if p.canon != [expected_duplicate_canonical]:
+                      errors.append(f'{label}: localized stub/duplicate must canonicalize to {expected_duplicate_canonical}')
+              else:
+                  if 'noindex' in robot_tokens or 'nofollow' in robot_tokens or 'index' not in robot_tokens or 'follow' not in robot_tokens:
+                      errors.append(f'{label}: indexable page robots must allow index,follow')
+                  expected_self_canonical='https://mrecipes.online'+('/' if page.as_posix()=='index.html' else '/'+page.as_posix())
+                  if p.canon != [expected_self_canonical]:
+                      errors.append(f'{label}: indexable page must self-canonicalize to {expected_self_canonical}')
               if len(p.canon)!=1 or not p.canon[0].startswith('https://mrecipes.online/'): errors.append(f'{label}: invalid canonical')
               if page.parent.name=='recipes' and page.name not in ('recipe-template.html','index.html') and not p.schema: errors.append(f'{label}: missing JSON-LD Recipe schema')
               if 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' in page.read_text(encoding='utf-8'):
@@ -217,7 +231,7 @@ jobs:
                   if rel=='index.html': return '/'
                   if rel.endswith('/index.html'): return '/'+rel[:-10].strip('/')+'/'
                   return '/'+rel
-              expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and not p.as_posix().startswith(('fr/article/','es/article/','ru/article/'))}
+              expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and recipe_locale_status(p) not in {'stub','duplicate'}}
               actual=set(urls)
               for missing in sorted(expected-actual): errors.append(f'sitemap: missing eligible HTML page {missing}')
               for extra in sorted(actual-expected): errors.append(f'sitemap: URL has no eligible HTML page {extra}')
