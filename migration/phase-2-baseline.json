@@ -4,7 +4,7 @@
   "repository": "gpldroid/mrecipes",
   "baselineCommit": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
   "baselineTreeSha": "77e4a5b3d81c6f121120922f106db42d06a42d00",
-  "note": "Immutable source baseline at baselineCommit. Git blob SHA-1 values identify exact tracked file contents; the one explicitly documented append-only CHANGELOG.md update is validated separately through allowedChanges.",
+  "note": "Immutable source baseline at baselineCommit. Git blob SHA-1 values identify exact tracked file contents; documented controlled updates are validated separately through allowedChanges.",
   "summary": {
     "trackedFiles": 1015,
     "htmlFiles": 575,
@@ -5157,20 +5157,20 @@
       "reason": "Record the unified Hugo homepage renderer and mandatory architecture gate."
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "187f460269fdf6cf6ece5af5620de5572505ad86",
-      "reason": "Extend the Hugo preview route-parity gate to every dedicated native layout and normalize only marked Hugo header/footer replacements."
+      "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
+      "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "15c185743cbcd5a8d7cbad10b6fea6e07f36db19",
-      "reason": "Run a mandatory architecture validator after Hugo route generation to prove all 281 routes use the shared Hugo renderer and dedicated page-family layouts."
+      "expectedGitBlobSha": "d84f92b29c698a6ca2d7c3fcda3113a00f187f86",
+      "reason": "Upgrade production GitHub Pages Hugo build to stable v0.170.1; all existing route, metadata, body-parity, and browser checks remain required."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "784938566b7f49a3ca04a8e09e3a093787c30661",
-      "reason": "Record the shared homepage renderer and mandatory 281-route Hugo architecture validation."
+      "expectedGitBlobSha": "4ad43e1134456a0b9a36dcccbef0f868bfdcc99a",
+      "reason": "Record the Hugo v0.170.1 upgrade proposal, preservation scope, and the explicit taxonomy safety hold."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "fa9871069bafd7e2928918946bded9575131380e",
-      "reason": "Keep SEO acceptance open and require final Hugo head parity plus cache-busted live validation."
+      "expectedGitBlobSha": "afc15600af28edd62577518ee81b49de0e3cabe1",
+      "reason": "Record the proposed Hugo v0.170.1 upgrade and keep production version status explicit until CI passes and the PR is merged."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5185,8 +5185,8 @@
       "reason": "Intentional documentation correction: clarify that native Hugo layouts own document shells while original editorial body fragments are preserved as Hugo content."
     },
     "hugo-site/README.md": {
-      "expectedGitBlobSha": "3fae0f5015dc7f13ceb6566225bced6e927215fb",
-      "reason": "Intentional post-merge documentation update: Update Hugo project documentation to reflect native layouts for all managed public routes."
+      "expectedGitBlobSha": "424663e8ea8348f28b61b6c38f898d232bc8123d",
+      "reason": "Update local Hugo reproduction instructions to the version proposed for production in PR #70."
     },
     "hugo-site/hugo.toml": {
       "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
