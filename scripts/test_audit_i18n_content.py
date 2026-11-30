@@ -30,7 +30,7 @@ class UnlistedPageClassificationTests(unittest.TestCase):
         generator = self.root / "assets/js/ar-recipes.js"
         generator.parent.mkdir(parents=True, exist_ok=True)
         fragments = MODULE["ARABIC_SCHEMA_REQUIRED_FRAGMENTS"]
-        generator.write_text("\\n".join(fragments), encoding="utf-8")
+        generator.write_text("\n".join(fragments), encoding="utf-8")
         self.assertTrue(has_dynamic_schema(self.root))
 
     def test_incomplete_arabic_dynamic_schema_generator_is_not_accepted(self) -> None:
