@@ -6,8 +6,13 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seo_locale_policy import load_locale_status_map
 from playwright.sync_api import sync_playwright
 
+ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 BASE_URL = os.environ.get("MRECIPES_TEST_URL", "http://127.0.0.1:8765").rstrip("/")
 ROUTES = [
     ("/", "en", "ltr", "home"),
@@ -18,6 +23,7 @@ ROUTES = [
     ("/recipes/apple-cinnamon-crumble-bars.html", "en", "ltr", "recipe"),
     ("/ar/article/apple-cinnamon-crumble-bars.html", "ar", "rtl", "recipe"),
     ("/fr/article/apple-cinnamon-crumble-bars.html", "fr", "ltr", "recipe"),
+    ("/fr/article/blueberry-muffins.html", "fr", "ltr", "recipe"),
     ("/es/article/apple-cinnamon-crumble-bars.html", "es", "ltr", "recipe"),
     ("/ru/article/apple-cinnamon-crumble-bars.html", "ru", "ltr", "recipe"),
     ("/fr/article/blueberry-muffins.html", "en", "ltr", "duplicate"),
@@ -92,11 +98,24 @@ def main() -> int:
                 if actual_page_type != expected_page_type:
                     fail(f"{path}: expected Hugo page type {expected_page_type!r}, found {actual_page_type!r}")
                 html = page.locator("html")
-                is_untranslated_duplicate = path == "/fr/article/blueberry-muffins.html"
-                if html.get_attribute("lang") != locale:
-                    fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}; expected {locale!r}")
-                if html.get_attribute("dir") != direction:
-                    fail(f"{path}: wrong html dir {html.get_attribute('dir')!r}; expected {direction!r}")
+                locale_status = STATUS_MAP.get(path)
+                is_noindex_locale_route = locale_status in {"stub", "duplicate"}
+                actual_lang = html.get_attribute("lang")
+                actual_dir = html.get_attribute("dir")
+                if locale_status == "duplicate":
+                    if actual_lang != "en" or actual_dir != "ltr":
+                        fail(f"{path}: English duplicate must declare lang=en and dir=ltr; found {actual_lang!r}/{actual_dir!r}")
+                elif locale_status == "stub":
+                    if actual_lang not in {locale, "en"}:
+                        fail(f"{path}: incomplete stub has unexpected html lang {actual_lang!r}")
+                    expected_stub_dir = "rtl" if actual_lang == "ar" else "ltr"
+                    if actual_dir != expected_stub_dir:
+                        fail(f"{path}: incomplete stub has incorrect direction {actual_dir!r}")
+                else:
+                    if actual_lang != locale:
+                        fail(f"{path}: wrong html lang {actual_lang!r}; expected {locale!r}")
+                    if actual_dir != direction:
+                        fail(f"{path}: wrong html dir {actual_dir!r}; expected {direction!r}")
                 heading = page.locator("h1").first
                 if heading.count() < 1 or not heading.inner_text().strip():
                     fail(f"{path}: missing page heading")
@@ -114,16 +133,19 @@ def main() -> int:
                 if not canonical.startswith("https://mrecipes.online/"):
                     fail(f"{path}: missing or incorrect production canonical {canonical!r}")
                 alternates = page.locator('link[rel="alternate"][hreflang]')
-                if is_untranslated_duplicate:
+                if is_noindex_locale_route:
                     robots = (page.locator('meta[name="robots"]').get_attribute("content") or "").casefold()
                     expected_canonical = "https://mrecipes.online/recipes/" + path.rsplit("/", 1)[-1]
-                    if "noindex" not in robots:
-                        fail(f"{path}: untranslated duplicate must remain noindex")
+                    if "noindex" not in robots or "follow" not in robots:
+                        fail(f"{path}: localized stub/duplicate must remain noindex,follow")
                     if canonical != expected_canonical:
-                        fail(f"{path}: untranslated duplicate canonical must consolidate to English: {canonical!r}")
+                        fail(f"{path}: noindex locale canonical must consolidate to English: {canonical!r}")
                     if alternates.count() != 0:
-                        fail(f"{path}: noindex duplicate should not advertise hreflang alternates")
+                        fail(f"{path}: noindex route should not advertise hreflang alternates")
                 else:
+                    expected_canonical = "https://mrecipes.online" + path
+                    if canonical != expected_canonical:
+                        fail(f"{path}: translated page must be self-canonical: {canonical!r}")
                     if alternates.count() < 1:
                         fail(f"{path}: missing hreflang alternates")
                     for href in alternates.evaluate_all("(nodes) => nodes.map(node => node.href)"):
@@ -133,7 +155,7 @@ def main() -> int:
                 image_data = page.locator("main img").evaluate_all(
                     "(nodes) => nodes.map(node => ({src: node.getAttribute('src'), alt: node.getAttribute('alt')}))"
                 )
-                if kind in {"home", "recipe"} and not image_data:
+                if (kind == "home" or (kind == "recipe" and not is_noindex_locale_route)) and not image_data:
                     fail(f"{path}: expected editorial image missing")
                 for index, image in enumerate(image_data):
                     if image["src"] is None:
@@ -141,7 +163,7 @@ def main() -> int:
                     if image["alt"] is None:
                         fail(f"{path}: image {index} has no alt attribute")
 
-                if kind == "recipe":
+                if kind == "recipe" and not is_noindex_locale_route:
                     schema = page.locator('script[type="application/ld+json"]').all_text_contents()
                     recipes = []
                     for raw in schema:
