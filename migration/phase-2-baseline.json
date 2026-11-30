@@ -5311,6 +5311,10 @@
     "assets/css/dark-gold.css": {
       "expectedGitBlobSha": "caccda792b23b61012703da1a2d1f642b49e98c0",
       "reason": "Refine shared brand sizing, 3D card depth, shadows, category badges, sidebar descriptions, navigation/social icon states, and motion/accessibility safeguards."
+    },
+    "hugo-site/layouts/partials/site/design-assets.html": {
+      "expectedGitBlobSha": "19bb87ba304d9ddcc158a2642143f7ac80c2593e",
+      "reason": "Bump the Dark & Gold stylesheet cache key so updated card, logo and icon refinements are served consistently."
     }
   }
 }
