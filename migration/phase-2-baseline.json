@@ -5197,7 +5197,7 @@
       "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
     },
     "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "b9408b97d7448efdae9f5726c60d032bf8a947ef",
+      "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
       "reason": "Freeze content-aware locale status for all localized routes before any metadata or content mutation, then reuse it for canonical, robots, sitemap and hreflang generation."
     },
     "scripts/check-live-sitemap.py": {
