@@ -1,12 +1,20 @@
 {{- $recipe := . -}}
 {{- $image := partial "recipes/image-url.html" $recipe -}}
+{{- $title := $recipe.name | default $recipe.title | default "Recipe" -}}
+{{- $category := $recipe.recipeCategory | default $recipe.category | default $recipe.cuisine | default "Recipe" -}}
+{{- $description := $recipe.description | default $recipe.summary | default $recipe.excerpt -}}
+{{- if not $description -}}
+  {{- $lang := $recipe.language | default "en" -}}
+  {{- $fallbacks := dict "en" "Explore this recipe with clear ingredients and practical step-by-step instructions." "ar" "اكتشف هذه الوصفة بمكونات واضحة وخطوات تحضير عملية." "fr" "Découvrez cette recette avec des ingrédients clairs et des étapes simples." "es" "Descubre esta receta con ingredientes claros e instrucciones sencillas." "ru" "Приготовьте это блюдо по понятным ингредиентам и простым пошаговым инструкциям." -}}
+  {{- $description = index $fallbacks $lang | default (index $fallbacks "en") -}}
+{{- end -}}
 <article class="recipe-card">
-  <a class="recipe-image" href="{{ $recipe.preview_url | default $recipe.url }}" aria-label="{{ $recipe.name }}">
-    {{- with $image }}<img src="{{ . }}" alt="{{ $recipe.name }}" width="1200" height="900" loading="lazy" decoding="async">{{ else }}<span aria-hidden="true">🍽️</span>{{ end -}}
+  <a class="recipe-image" href="{{ $recipe.preview_url | default $recipe.url }}" aria-label="{{ $title }}">
+    {{- with $image }}<img src="{{ . }}" alt="{{ $title }}" width="1200" height="900" loading="lazy" decoding="async">{{ else }}<span aria-hidden="true">🍽️</span>{{ end -}}
   </a>
   <div class="recipe-content">
-    {{- with $recipe.recipeCategory }}<p class="recipe-meta">{{ . }}</p>{{ end -}}
-    <h3><a href="{{ $recipe.preview_url | default $recipe.url }}">{{ $recipe.name }}</a></h3>
-    {{- with $recipe.description }}<p>{{ . }}</p>{{ end -}}
+    <p class="recipe-meta"><span>{{ $category }}</span></p>
+    <h3><a href="{{ $recipe.preview_url | default $recipe.url }}">{{ $title }}</a></h3>
+    <p>{{ $description }}</p>
   </div>
 </article>

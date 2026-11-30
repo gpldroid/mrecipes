@@ -345,3 +345,141 @@ html[data-theme=dark] .mobile-tab-bar{background:rgba(16,16,15,.96)!important;bo
   .related-post-card,.related-post-card .recipe-image img { transition: none !important; }
   .related-post-card:hover,.related-post-card:hover .recipe-image img { transform: none; }
 }
+
+
+/* Unified brand asset: header and footer use the same light wordmark on the
+   shared dark surface, with matching optical sizing and restrained depth. */
+.brand-logo,.brand-logo-footer{
+  display:block;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 12px rgba(214,180,90,.16));
+}
+.brand-logo{width:clamp(9rem,13vw,11rem);max-height:3.2rem}
+.brand-logo-footer{width:clamp(9rem,14vw,11.5rem);max-height:3.2rem}
+.brand-footer{align-items:center;min-height:3.2rem}
+.brand-logo:focus-visible,.brand-logo-footer:focus-visible{outline-offset:5px}
+
+/* Consistent recipe-card hierarchy: category, title and summary remain visible
+   and aligned even when card text lengths differ. */
+.recipe-grid{perspective:1400px}
+.recipe-card{
+  position:relative;
+  isolation:isolate;
+  min-height:100%;
+  transform:translateZ(0);
+  box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.055);
+}
+.recipe-card::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(135deg,rgba(255,236,178,.12),transparent 38%,transparent 68%,rgba(214,180,90,.08));
+  transition:opacity .3s ease;
+}
+.recipe-card:hover::before,.recipe-card:focus-within::before{opacity:1}
+.recipe-card:hover{
+  transform:perspective(1100px) translateY(-7px) rotateX(1.25deg) rotateY(-.35deg);
+  box-shadow:0 30px 58px rgba(0,0,0,.52),0 0 0 1px rgba(226,189,104,.2),inset 0 1px rgba(255,255,255,.08);
+}
+.recipe-card .recipe-image{transform:translateZ(12px);transform-origin:center}
+.recipe-card .recipe-content{position:relative;z-index:3;min-height:10.5rem}
+.recipe-content .recipe-meta{
+  display:flex;
+  align-items:center;
+  min-height:1.55rem;
+  margin:0 0 .55rem;
+}
+.recipe-content .recipe-meta span{
+  display:inline-flex;
+  align-items:center;
+  min-height:1.45rem;
+  padding:.2rem .62rem;
+  border:1px solid rgba(214,180,90,.3);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(214,180,90,.16),rgba(214,180,90,.055));
+  color:#edcf7a;
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.035em;
+  line-height:1.25;
+  text-transform:none;
+}
+.recipe-content h3{min-height:2.55em}
+.recipe-content>p:not(.recipe-meta){
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+  min-height:4.5em;
+  margin-top:auto;
+  color:#c9beaa;
+  font-size:.9rem;
+  line-height:1.6;
+}
+.sidebar-recipe-copy{min-width:0}
+.sidebar-recipe-copy .recipe-meta{display:flex;flex-wrap:wrap;gap:.3rem .55rem;color:#d6b45a}
+.sidebar-recipe-description{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  margin:.35rem 0 0;
+  color:#b8ad9a;
+  font-size:.78rem;
+  line-height:1.5;
+}
+
+/* A consistent icon language across navigation, search and social actions. */
+.mobile-tab-bar a i,.mobile-tab-bar a svg{
+  width:1.2rem;
+  height:1.2rem;
+  color:#e6c66e;
+  font-size:1.12rem;
+  filter:drop-shadow(0 2px 5px rgba(214,180,90,.22));
+  transition:transform .22s ease,color .22s ease,filter .22s ease;
+}
+.mobile-tab-bar a:hover i,.mobile-tab-bar a[aria-current=page] i,
+.mobile-tab-bar a:hover svg,.mobile-tab-bar a[aria-current=page] svg{
+  color:#ffe5a0;
+  transform:translateY(-2px) scale(1.1);
+  filter:drop-shadow(0 4px 8px rgba(214,180,90,.34));
+}
+.language-trigger .fa-globe{
+  color:#e8c86d;
+  filter:drop-shadow(0 2px 5px rgba(214,180,90,.2));
+}
+.header-search button{
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.header-search button:hover{
+  transform:translateY(-2px) scale(1.04);
+  filter:brightness(1.08);
+  box-shadow:0 9px 20px rgba(214,180,90,.32);
+}
+.footer-social a{
+  transform:translateZ(0);
+  box-shadow:0 8px 20px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.07);
+}
+.footer-social a:hover{
+  transform:translateY(-4px) rotate(-3deg) scale(1.05);
+  box-shadow:0 14px 26px rgba(0,0,0,.42),0 0 0 1px rgba(214,180,90,.2);
+}
+@media(max-width:600px){
+  .brand-logo,.brand-logo-footer{width:clamp(8.25rem,43vw,10rem);max-height:2.8rem}
+  .recipe-card .recipe-content{min-height:0}
+  .recipe-content h3{min-height:0}
+  .recipe-content>p:not(.recipe-meta){min-height:0;-webkit-line-clamp:2}
+}
+@media(hover:none){
+  .recipe-card:hover{transform:none;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.055)}
+  .recipe-card:hover::before{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .recipe-card,.recipe-card::before,.recipe-image img,.mobile-tab-bar a i,.mobile-tab-bar a svg,.header-search button,.footer-social a{transition:none!important}
+  .recipe-card:hover,.footer-social a:hover,.mobile-tab-bar a:hover i{transform:none!important}
+}

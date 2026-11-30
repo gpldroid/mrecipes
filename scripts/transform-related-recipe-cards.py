@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import posixpath
 import re
 from pathlib import Path
@@ -62,6 +63,60 @@ class FirstMainImage(HTMLParser):
             self.main_depth -= 1
 
 
+class RecipeMetadata(HTMLParser):
+    """Read the localized visible description and Recipe category from a page."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.description = ""
+        self.category = ""
+        self._in_jsonld = False
+        self._jsonld = ""
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        values = {key.lower(): (value or "") for key, value in attrs}
+        if tag.lower() == "meta" and values.get("name", "").lower() == "description":
+            self.description = values.get("content", "").strip()
+        if tag.lower() == "script" and values.get("type", "").lower() == "application/ld+json":
+            self._in_jsonld = True
+            self._jsonld = ""
+
+    def handle_data(self, data: str) -> None:
+        if self._in_jsonld:
+            self._jsonld += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "script" and self._in_jsonld:
+            try:
+                payload = json.loads(self._jsonld)
+                candidates = payload if isinstance(payload, list) else [payload]
+                for item in candidates:
+                    if not isinstance(item, dict):
+                        continue
+                    if item.get("@type") == "Recipe":
+                        category = item.get("recipeCategory", "")
+                        if isinstance(category, list):
+                            category = ", ".join(str(value) for value in category if value)
+                        self.category = str(category).strip()
+                        break
+            except (json.JSONDecodeError, TypeError):
+                pass
+            self._in_jsonld = False
+
+
+def resolve_metadata(slug: str, href: str, root: Path) -> dict[str, str] | None:
+    href_path = unquote(urlsplit(html.unescape(href)).path)
+    candidates = [root / href_path.lstrip("/"), root / "recipes" / f"{slug}.html"]
+    for page in candidates:
+        if not page.is_file():
+            continue
+        parser = RecipeMetadata()
+        parser.feed(page.read_text(encoding="utf-8"))
+        if parser.description and parser.category:
+            return {"description": parser.description, "category": parser.category}
+    return None
+
+
 def resolve_image(slug: str, href: str, image_root: Path, root: Path) -> str | None:
     local_image = image_root / f"{slug}.webp"
     if local_image.is_file():
@@ -106,9 +161,10 @@ def extract_items(ul: str, image_root: Path, root: Path) -> list[dict[str, str]]
         title = html.unescape(TAG_RE.sub("", anchor.group(2))).strip()
         slug = recipe_slug(href)
         image = resolve_image(slug, href, image_root, root) if slug and title else None
-        if not image:
+        metadata = resolve_metadata(slug, href, root) if slug and title else None
+        if not image or not metadata:
             return None
-        items.append({"href": href, "title": title, "image": image})
+        items.append({"href": href, "title": title, "image": image, **metadata})
     return items or None
 
 
@@ -118,13 +174,17 @@ def render_cards(items: list[dict[str, str]]) -> str:
         href = html.escape(item["href"], quote=True)
         title = html.escape(item["title"], quote=True)
         image = html.escape(item["image"], quote=True)
+        category = html.escape(item["category"])
+        description = html.escape(item["description"])
         cards.append(
             '<article class="recipe-card related-recipe-card" role="listitem">'
             f'<a class="recipe-image" href="{href}" aria-label="{title}">'
             f'<img src="{image}" alt="{title}" width="1200" height="900" '
             'loading="lazy" decoding="async"></a>'
             '<div class="recipe-content">'
+            f'<p class="recipe-meta"><span>{category}</span></p>'
             f'<h3><a href="{href}">{title}</a></h3>'
+            f'<p>{description}</p>'
             '</div></article>'
         )
     return '<div class="related-recipes-grid" role="list">' + "".join(cards) + "</div>"
@@ -162,6 +222,12 @@ def self_test() -> None:
     with TemporaryDirectory() as temp:
         image_root = Path(temp)
         (image_root / "moist-banana-bread.webp").write_bytes(b"image")
+        (image_root.parent / "recipes").mkdir(parents=True)
+        (image_root.parent / "recipes" / "moist-banana-bread.html").write_text(
+            '<head><meta name="description" content="A soft banana loaf with ripe fruit and warm spice.">'
+            '<script type="application/ld+json">{"@type":"Recipe","recipeCategory":"Baking"}</script></head>',
+            encoding="utf-8",
+        )
         sample = (
             '<section class="related-recipes" aria-labelledby="related-title">'
             '<h2 id="related-title">More recipes</h2><p>Try these next.</p>'
@@ -173,6 +239,8 @@ def self_test() -> None:
         assert 'class="related-recipes-grid"' in updated
         assert 'src="/assets/images/recipes/moist-banana-bread.webp"' in updated
         assert 'Moist Banana Bread' in updated and "<ul>" not in updated
+        assert '<p class="recipe-meta"><span>Baking</span></p>' in updated
+        assert '<p>A soft banana loaf with ripe fruit and warm spice.</p>' in updated
         again, sections_again, cards_again, skipped_again = transform_html(updated, image_root)
         assert again == updated and sections_again == cards_again == skipped_again == 0
 
@@ -183,6 +251,8 @@ def self_test() -> None:
         target = site_root / "recipes" / "chocolate-chip-cookies.html"
         target.parent.mkdir(parents=True)
         target.write_text(
+            '<head><meta name="description" content="Chewy cookies filled with chocolate chips.">'
+            '<script type="application/ld+json">{"@type":"Recipe","recipeCategory":"Dessert"}</script></head>'
             '<main><figure><img src="https://images.example.test/chocolate-chip-cookies.webp" alt=""></figure></main>',
             encoding="utf-8",
         )
@@ -194,6 +264,8 @@ def self_test() -> None:
         updated, sections, cards, skipped = transform_html(sample, image_root, site_root)
         assert sections == 1 and cards == 1 and skipped == 0
         assert 'src="https://images.example.test/chocolate-chip-cookies.webp"' in updated
+        assert '<p class="recipe-meta"><span>Dessert</span></p>' in updated
+        assert '<p>Chewy cookies filled with chocolate chips.</p>' in updated
     print("Related recipe card transformer self-test passed.")
 
 
