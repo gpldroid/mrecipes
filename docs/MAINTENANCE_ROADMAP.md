@@ -138,3 +138,15 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Deploy only through the GitHub Pages workflow.
 - Do not change CNAME, DNS, public routes, canonical policy, or sitemap behavior as part of unrelated QA work.
 - If production regresses, revert the responsible deployment commit and redeploy the last known-good main revision; then verify key routes and assets.
+
+
+## Current handoff update — 2026-11-30
+
+- PR #71, “Modern colorful red redesign and MRecipes SVG brand identity”, is merged into `main` as `40aef784669c96edcb5dbabb7c85427d45aba2ca`.
+- The merged visual direction is Modern Colorful with coral-red accents, Light/Dark theme switching, updated shared Hugo presentation, and original SVG logo/favicon assets. Five locales remain supported; preserve Arabic RTL.
+- The merged PR's Hugo build, SEO preflight, and browser regression checks passed. This does not close the separately recorded post-deploy live SEO metadata mismatch below.
+- Inventory distinction: the current sitemap contains 135 URLs; the Hugo-managed route manifest contains 281 public routes. Do not describe the sitemap as containing all 281 routes.
+- Recorded production crawls: 135/135 sitemap URLs returned HTTP 200 and 281/281 managed routes returned HTTP 200. The later live metadata audit reported 235 issues across 281 routes. Keep the metadata acceptance gate open until final-artifact source/output parity and cache-busted live checks pass.
+- Search Console performance/indexing conclusions require access to the `mrecipes.online` property. If the connected account does not expose that property, record GSC coverage as unverified rather than inferring indexing from HTTP responses.
+- The canonical build/deploy workflow remains `../.github/workflows/pages.yml`; Hugo 0.170.1 is pinned there. Root HTML/assets are upstream sources synchronized into Hugo during CI; article body content has not all been converted to native Hugo Markdown.
+- Follow `docs/SEO_BUILD_HANDOFF.md` for next actions and the release checklist. Do not change canonical, hreflang, or noindex policy merely to silence a validator.
