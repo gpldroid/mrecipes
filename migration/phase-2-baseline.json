@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "b99438348153ee9848d084e922e840809baa87be",
-      "reason": "Document content-aware locale indexing and localized Recipe schema generation."
+      "expectedGitBlobSha": "e9c468936564622e622f17512c61e3688b84fb98",
+      "reason": "Record the localized related-recipe card transformation, canonical photo source pipeline, derivative hash audit, and current production verification status."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
