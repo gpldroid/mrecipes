@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const inputDir = path.resolve('assets/images/recipes');
 const widths = [480, 768, 1200];
 const files = (await fs.readdir(inputDir))
-  .filter(name => name.toLowerCase().endsWith('.webp') && !/-\\d{3,4}\\.webp$/i.test(name))
+  .filter(name => name.toLowerCase().endsWith('.webp') && !/-\d{3,4}\.webp$/i.test(name))
   .sort();
 
 for (const file of files) {
