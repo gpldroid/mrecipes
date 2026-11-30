@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "9c859b80876cfa375710fcb4370e0137c3b9d306",
-      "reason": "Record responsive recipe-card generation, embedded related-post Dark & Gold styling, source/derivative image uniqueness checks, and the current live SEO verification blocker."
+      "expectedGitBlobSha": "c6598d985e5bdc4a10c034f51623c9319c0f86f2",
+      "reason": "Record the shared logo asset, complete recipe-card information hierarchy and Dark & Gold visual refinements."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5169,8 +5169,8 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "6a230dac1cfe36ce123c583c17cc1c9a0deb70a8",
-      "reason": "Document canonical multilingual recipe photography, responsive derivative validation, related-card generation, and production acceptance requirements."
+      "expectedGitBlobSha": "28d3ea8a1e306cacc056250f71447786aa19c034",
+      "reason": "Document shared brand asset, category/description consistency, and Dark & Gold card/icon refinements."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5217,12 +5217,12 @@
       "reason": "Require the Dark & Gold stylesheet to include related-recipe and embedded related-post card styles."
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "46c0ab4721cc270d45df45b94568add266793aa0",
-      "reason": "Respect source-declared content language before route prefix so English duplicate routes keep lang=en while translated routes retain their language; preserve shared navigation and search behavior."
+      "expectedGitBlobSha": "e87a75855f688419ba2e3a3667d451c472ea5357",
+      "reason": "Use the shared light MRecipes logo asset in the legacy header component."
     },
     "assets/js/components/footer.js": {
-      "expectedGitBlobSha": "fb41d6c51635701cf9ce8541a7f5bcff22bbc072",
-      "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
+      "expectedGitBlobSha": "1b31d11fb2c955efbc7dea5c4b058492fdeeb276",
+      "reason": "Use the same shared light MRecipes logo asset in the legacy footer component."
     },
     "scripts/browser-smoke-tests.py": {
       "expectedGitBlobSha": "840d28c2e62a541859155862b6c4bd70c499befb",
@@ -5261,8 +5261,8 @@
       "reason": "Use unique curated public-domain recipe-photo mappings and fail the build if a fallback mapping or downloaded photo bytes are duplicated."
     },
     "hugo-site/layouts/partials/recipes/card.html": {
-      "expectedGitBlobSha": "ec56ca2a900df9acb59bee53e38af82cf7caad4f",
-      "reason": "Add intrinsic recipe-card image dimensions to prevent layout shift while retaining shared recipe-card markup."
+      "expectedGitBlobSha": "4320af870d383cccd5c8a117be044c5fe1f264dd",
+      "reason": "Ensure every Hugo recipe card renders category, title and description, with localized fallback copy when recipe descriptions are absent."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
@@ -5323,6 +5323,22 @@
     "scripts/generate-responsive-images.mjs": {
       "expectedGitBlobSha": "222c220b40f7630183608bdba69e7bed61bfab79",
       "reason": "Generate responsive WebP/AVIF variants only from canonical recipe source photos, avoiding derivative-of-derivative outputs."
+    },
+    "hugo-site/layouts/partials/site/header.html": {
+      "expectedGitBlobSha": "86c00252e37a00cd5a3ddaee82fecd5b3c30b1d0",
+      "reason": "Use the same light MRecipes wordmark asset as the footer on the dark header surface."
+    },
+    "assets/js/main.js": {
+      "expectedGitBlobSha": "70ea558991417155296f2d0cc1681205da1090bf",
+      "reason": "Ensure sidebar recipe cards display an explicit category badge and a short description."
+    },
+    "assets/css/dark-gold.css": {
+      "expectedGitBlobSha": "101087697290812a511353e9fab719294d44e1fe",
+      "reason": "Refine brand sizing, 3D card depth, layered shadows, category badges, sidebar summaries, navigation/social icon states and accessibility safeguards."
+    },
+    "hugo-site/layouts/partials/site/design-assets.html": {
+      "expectedGitBlobSha": "f0aefbfcf35e15ad3fe06324bbe98fa7e48bc40b",
+      "reason": "Bump the Dark & Gold stylesheet cache key so updated logo, card and icon styles are served."
     }
   }
 }
