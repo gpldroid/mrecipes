@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import posixpath
 import re
 from pathlib import Path
 from html.parser import HTMLParser
@@ -34,7 +35,8 @@ def recipe_slug(href: str) -> str | None:
         return None
     if not parsed.path.lower().endswith(".html"):
         return None
-    parts = [part for part in unquote(parsed.path).split("/") if part]
+    normalized_path = posixpath.normpath("/" + unquote(parsed.path).lstrip("/"))
+    parts = [part for part in normalized_path.split("/") if part]
     if len(parts) == 2 and parts[0] == "recipes":
         return Path(parts[-1]).stem
     if len(parts) == 3 and parts[0] in {"ar", "fr", "es", "ru"} and parts[1] == "article":
