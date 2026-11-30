@@ -159,6 +159,7 @@ def main() -> int:
     low_text_pages = 0
     residue_pages = 0
     schema_mismatch_pages = 0
+    schema_missing_pages = 0
     outside_sitemap_pages = 0
 
     for slug in sorted(recipe_paths):
@@ -221,12 +222,13 @@ def main() -> int:
                 findings.append("English residue")
                 residue_pages += 1
                 issues.append((f"{locale.upper()} {slug}", "English wording remains in localized HTML"))
-            if source_schema and (ingredients != source_ingredients or steps != source_steps):
+            if source_schema and schema and (ingredients != source_ingredients or steps != source_steps):
                 findings.append("recipe schema count differs")
                 schema_mismatch_pages += 1
                 issues.append((f"{locale.upper()} {slug}", f"ingredients {ingredients}/{source_ingredients}, steps {steps}/{source_steps}"))
             if not schema:
                 findings.append("Recipe JSON-LD missing")
+                schema_missing_pages += 1
             if not findings:
                 findings.append("no heuristic flags")
 
@@ -243,7 +245,8 @@ def main() -> int:
     print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
     print(f"- Localized pages with known English-residue patterns: **{residue_pages}**")
-    print(f"- Recipe JSON-LD ingredient/step count mismatches: **{schema_mismatch_pages}**")
+    print(f"- Recipe JSON-LD missing: **{schema_missing_pages}**")
+    print(f"- Recipe JSON-LD ingredient/step count mismatches (only where schema exists): **{schema_mismatch_pages}**")
     print()
     print("These are triage signals, not proof of translation quality. Similar text length does not establish linguistic accuracy; every article still requires content-level review.")
     return 0
