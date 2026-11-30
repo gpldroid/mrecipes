@@ -356,3 +356,16 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Fixed
 - Send standard browser-like Accept, Accept-Language, and User-Agent headers during live HTTP checks to avoid treating a command-line-client block as a site outage.
 - Print response headers and a short response-body excerpt when a live route still fails, so domain/CDN/GitHub Pages responses can be diagnosed precisely.
+
+## [2026-11-30] — Content-aware multilingual SEO indexing
+
+### Changed
+- Replaced the blanket noindex rule for every French, Spanish and Russian recipe URL with a shared content-aware locale policy.
+- Fully translated Arabic, French, Spanish and Russian recipe pages remain indexable with self-canonicals and hreflang links.
+- Incomplete localized recipe stubs and pages whose main content is substantially identical to the English recipe are noindex,follow and canonicalize to the English recipe.
+- Added shared policy tests and applied the same classification in the SEO builder, final Hugo head-metadata validator and live-domain SEO crawler.
+- Updated the post-deploy readiness check to use a confirmed English-duplicate French route rather than a fully translated page.
+
+### Validation
+- Regression tests cover a fully translated French page, an English duplicate, and an incomplete Arabic stub.
+- Full Hugo artifact and live 281-route SEO validation must pass on the new PR before this correction is considered released.
