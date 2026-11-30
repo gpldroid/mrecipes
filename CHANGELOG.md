@@ -369,3 +369,16 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Validation
 - Regression tests cover a fully translated French page, an English duplicate, and an incomplete Arabic stub.
 - Full Hugo artifact and live 281-route SEO validation must pass on the new PR before this correction is considered released.
+
+
+## [2026-11-30] — Translation backlog and indexing matrix
+
+### Added
+- Added `docs/TRANSLATION_INDEXING_MATRIX.md` to distinguish current sitemap candidates, English duplicates, missing localized recipe pages, and pages flagged for short content or English residue.
+- Added `docs/TRANSLATION_INDEXING_POLICY.md` with page-level requirements for indexing, canonical, hreflang, noindex, and translation completion.
+- Recorded the latest measured audit counts and explicitly separated technical CI success from editorial translation approval.
+
+### Validation status
+- PR #73's content-aware SEO policy is already merged.
+- SEO preflight passed; Pages build/deploy passed; post-deploy live metadata propagation check failed and remains open.
+- The 88 localized sitemap recipe URLs are classifier-approved candidates only; they are not all manually certified. The 30 missing pages and all short-body/English-residue flags remain in the translation completion backlog.
