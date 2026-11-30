@@ -5217,8 +5217,8 @@
       "reason": "Validate the Dark & Gold stylesheet independently from the base Hugo redesign stylesheet, including recipe-card focus, image overlay and title rules."
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "8495fb8f83d04d9f84744ddbeff66c2b5834ddcb",
-      "reason": "Add an accessible, localized, persistent light/dark theme control to the Hugo-rendered shared header while preserving the existing navigation and search behavior."
+      "expectedGitBlobSha": "46c0ab4721cc270d45df45b94568add266793aa0",
+      "reason": "Respect source-declared content language before route prefix so English duplicate routes keep lang=en while translated routes retain their language; preserve shared navigation and search behavior."
     },
     "assets/js/components/footer.js": {
       "expectedGitBlobSha": "fb41d6c51635701cf9ce8541a7f5bcff22bbc072",
