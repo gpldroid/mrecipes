@@ -210,7 +210,7 @@ def main():
     locale_counts = {code: 0 for code in sorted(LOCALES)}
     for page in pages:
         relative = page.relative_to(ROOT)
-        status = locale_recipe_status(page, ROOT) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
+        status = status_for_path("/" + relative.as_posix(), ROOT, STATUS_MAP) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
         if status in {"stub", "duplicate"}:
             continue
         locale = locale_for(relative)
