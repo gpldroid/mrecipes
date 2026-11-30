@@ -5153,7 +5153,7 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "e9c468936564622e622f17512c61e3688b84fb98",
+      "expectedGitBlobSha": "50197fea79459d2177130b7ee70b7485e1ed719e",
       "reason": "Record the localized related-recipe card transformation, canonical photo source pipeline, derivative hash audit, and current production verification status."
     },
     ".github/workflows/hugo-preview.yml": {
@@ -5169,7 +5169,7 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "8e1c61c095a2045d50df5bec9b42c421afb56302",
+      "expectedGitBlobSha": "b6c5dbd3479dbaf1f280ee9acca467599c3f1115",
       "reason": "Document canonical multilingual recipe photos, responsive derivative uniqueness checks, and related-recipe card generation."
     },
     "hugo-site/migrate_html_to_hugo.py": {
