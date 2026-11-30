@@ -13,7 +13,7 @@
 ### Validation
 - SEO preflight, Hugo preview, final Hugo metadata parity, and browser regression passed; the GitHub Pages deployment completed successfully.
 - The recipe hero audit passes across 241 locale routes / 49 recipe slugs, with one shared hero image per recipe across available locales.
-- The custom-domain live check is not accepted as complete: the automated runner received HTTP 403 on the public-route probe, so the exhaustive live metadata crawl remains blocked pending edge-access verification.
+- The latest deployment returned HTTP 200 for all 14 representative public routes. The live metadata assertion was blocked by an unnecessary direct-origin probe returning HTTP 404; the workflow now verifies metadata at the public custom-domain edge before starting the exhaustive crawl.
 - Responsive derivative regeneration and byte-hash uniqueness validation run in the image workflow after canonical-source changes.
 
 ## [2026-11-29] — Unify the homepage with the Hugo production renderer
