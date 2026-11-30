@@ -185,4 +185,4 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Responsive WebP/AVIF variants are generated only from canonical source photos. Numeric-width variants must never be treated as source inputs.
 - The responsive-image workflow validates source and derivative content hashes so the same photo cannot silently appear under different recipe slugs.
 - Related-recipe link lists are transformed during the Hugo build into localized image cards. Card titles and destinations remain language-specific while image paths remain shared by recipe slug.
-- The Dark & Gold stylesheet owns the related-card layout, hover treatment, focus state, and mobile grid behavior.
+- The Dark & Gold stylesheet owns the related-recipe and embedded related-post card layouts, 3D hover treatment, focus state, and mobile grid behavior.
