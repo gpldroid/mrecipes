@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "ac02f9a10ac5add1ea4ffe49b6bc42fc609f0055",
-      "reason": "Append the 2026-11-30 translation/indexing matrix handoff without changing earlier changelog entries."
+      "expectedGitBlobSha": "832348d04646aece806f10606bd3583768d1e41a",
+      "reason": "Record the corrected locale audit classification and verified current backlog."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5169,8 +5169,8 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "b6a2c2f9dc121f86cd2156cd197dbddf982ad1e9",
-      "reason": "Append the 2026-11-30 translation completion backlog and release caveat without rewriting prior roadmap history."
+      "expectedGitBlobSha": "9471436e28fbb1e6577af2394c7185666c69cc11",
+      "reason": "Update the actionable translation backlog from the corrected per-page locale audit."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5297,20 +5297,20 @@
       "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
     },
     "docs/i18n-full-content-audit.md": {
-      "expectedGitBlobSha": "5542d7e27b10188eb9a1823a6b9de9afdd3d36cb",
-      "reason": "Append current translation/indexing audit snapshot and page-level completion policy while retaining historical audit entries."
+      "expectedGitBlobSha": "30aba9845dce8e02140953aecac38790b0a7c288",
+      "reason": "Append corrected per-page locale audit counts and distinguish existing files outside sitemap from truly missing files."
     },
     "docs/TRANSLATION_INDEXING_MATRIX.md": {
-      "expectedGitBlobSha": "33f26c5502e62b2afb70f0a25684f1f35dd78fc2",
-      "reason": "Add the measured multilingual translation/indexing matrix and editorial completion backlog."
+      "expectedGitBlobSha": "fa9d4d2d9fbe5de0fb44d99a87e8a3e03a50aa10",
+      "reason": "Update the matrix with the corrected page-level per-locale audit, true missing files, outside-sitemap Arabic stubs, and overlapping triage flags."
     },
     "docs/TRANSLATION_INDEXING_POLICY.md": {
       "expectedGitBlobSha": "5dc7a54d401f3aeb7ca4673bb077a369f33e37d7",
       "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
     },
     "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "c3db03f637a4260426fe658e1f2feb24a62c2a6f",
-      "reason": "Check localized source files on disk before classifying absent sitemap routes as missing; distinguish existing outside-sitemap pages and true quarantined duplicates."
+      "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
+      "reason": "Classify missing and outside-sitemap localized files correctly and count absent Recipe JSON-LD separately from ingredient/step mismatches."
     },
     "scripts/test_audit_i18n_content.py": {
       "expectedGitBlobSha": "8cb839977b2a87f801e8c97a07676da85aca348e",
