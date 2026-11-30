@@ -144,6 +144,7 @@ def main() -> int:
         raise SystemExit(f"Manifest managed-route count mismatch: expected {expected}, found {len(managed)}")
     route_paths = {page["publicPath"] for page in managed}
     source_root, site_root = Path(args.source_dir), Path(args.site_dir)
+    status_map = load_locale_status_map(source_root)
     errors: list[str] = []
     checked = 0
     for page in managed:
