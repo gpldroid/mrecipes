@@ -272,7 +272,7 @@ def main() -> int:
     print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
     print(f"- Localized pages with known English-residue patterns: **{residue_pages}**")
-    print(f"- Recipe JSON-LD missing (including unverified dynamic Arabic generator): **{schema_missing_pages}**")
+    print(f"- Recipe JSON-LD missing (static pages and Arabic pages without a valid dynamic generator): **{schema_missing_pages}**")
     print(f"- Arabic pages covered by the shared dynamic Recipe JSON-LD generator: **{sum(1 for slug in recipe_paths if (ROOT / route_for('ar', slug)).is_file()) if arabic_dynamic_schema_valid else 0}**")
     print(f"- Recipe JSON-LD ingredient/step count mismatches (only where schema exists): **{schema_mismatch_pages}**")
     print()
