@@ -19,10 +19,12 @@ const locales = {
   ru: { prefix: '/ru', dir: 'ltr', home: '/ru/', recipes: '/ru/recipes.html', pages: '/ru/pages/', label: 'RU', name: 'Русский' }
 };
 
-const localeKey = Object.keys(locales).find(key => {
+const routeLocale = Object.keys(locales).find(key => {
   if (key === 'en') return path === '/' || path.startsWith('/recipes/') || path.startsWith('/pages/');
   return path === `/${key}` || path.startsWith(`/${key}/`);
 }) || 'en';
+const declaredLocale = (document.documentElement.lang || '').toLowerCase().split('-')[0];
+const localeKey = Object.prototype.hasOwnProperty.call(locales, declaredLocale) ? declaredLocale : routeLocale;
 const l = locales[localeKey];
 document.documentElement.lang = localeKey;
 document.documentElement.dir = l.dir;

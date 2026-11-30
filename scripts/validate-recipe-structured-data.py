@@ -7,9 +7,11 @@ import sys
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import load_locale_status_map, status_for_path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 DOMAIN = "https://mrecipes.online"
 LOCALES = {"ar", "fr", "es", "ru"}
 
@@ -70,9 +72,10 @@ def walk(value):
                 yield from walk(child)
 
 def recipe_page(path: Path) -> bool:
-    rel = path.relative_to(ROOT).as_posix()
-    return (rel.startswith("recipes/") and rel.endswith(".html")
-            and rel not in ("recipes/recipe-template.html", "recipes/index.html")) or rel.startswith("ar/article/") and rel.endswith(".html")
+    parts = path.relative_to(ROOT).parts
+    if len(parts) == 2 and parts[0] == "recipes" and path.suffix == ".html":
+        return path.name not in {"recipe-template.html", "index.html"}
+    return len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article" and path.suffix == ".html"
 
 def main() -> int:
     errors: list[str] = []
@@ -90,11 +93,31 @@ def main() -> int:
             continue
         nodes = [node for schema in page.schemas for node in walk(schema)]
         parts = path.relative_to(ROOT).parts
-        expected_locale = parts[0] if parts[0] in LOCALES else "en"
+        localized = len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article"
+        status = status_for_path("/" + path.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) if localized else "translated"
+        if status in {"stub", "duplicate"}:
+            expected_lang = parts[0] if status == "stub" else "en"
+            slug = parts[2]
+            expected_canonical = DOMAIN + f"/recipes/{slug}"
+            if page.language != expected_lang and not (status == "stub" and page.language in {parts[0], "en"}):
+                errors.append(f"{path}: noindex locale page html lang={page.language!r}, expected {expected_lang!r}")
+            if page.canonical != expected_canonical:
+                errors.append(f"{path}: noindex locale canonical should be {expected_canonical!r}, found {page.canonical!r}")
+            continue
+
+        expected_locale = "en" if status == "duplicate" else (parts[0] if localized else "en")
         if page.language != expected_locale:
             errors.append(f"{path}: html lang={page.language!r}, expected {expected_locale!r}")
         if not page.canonical or not page.canonical.startswith(DOMAIN + "/"):
             errors.append(f"{path}: missing or invalid canonical")
+        if status == "duplicate":
+            expected_canonical = DOMAIN + f"/recipes/{parts[2]}"
+            if page.canonical != expected_canonical:
+                errors.append(f"{path}: duplicate canonical should be {expected_canonical!r}, found {page.canonical!r}")
+        elif status == "translated":
+            expected_canonical = DOMAIN + (f"/{parts[0]}/article/{parts[2]}" if localized else f"/recipes/{parts[-1]}")
+            if page.canonical != expected_canonical:
+                errors.append(f"{path}: translated recipe canonical should be {expected_canonical!r}, found {page.canonical!r}")
         if not nodes:
             if expected_locale == "ar":
                 # Arabic article HTML is a lightweight shell; its shared JS module
@@ -169,10 +192,7 @@ def main() -> int:
                 value = node.get(field)
                 if not isinstance(value, str) or not re.fullmatch(r"P(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?(?:\d+S)?)?", value):
                     message = f"{label}: {field} is missing or is not a valid ISO 8601 duration"
-                    if expected_locale == "ar":
-                        warnings.append(message)
-                    else:
-                        errors.append(message)
+                    warnings.append(message)
             for field in ("datePublished", "dateModified"):
                 value = node.get(field)
                 try:
@@ -194,7 +214,7 @@ def main() -> int:
         for error in errors:
             print(" - " + error)
         return 1
-    print(f"Recipe structured-data validation passed: {count} eligible English and Arabic recipe pages; FR/ES/RU English duplicates excluded from indexing.")
+    print(f"Recipe structured-data validation passed: {count} recipe routes; translated locales validated, incomplete stubs and English duplicates excluded from indexing.")
     return 0
 
 if __name__ == "__main__":

@@ -78,6 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 scripts/seo_locale_policy.py --self-test
           python3 scripts/seo-build-v2.py
           python3 scripts/seo-description-fix.py
           python3 scripts/seo-geo-keywords.py
@@ -162,7 +163,20 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
           import sys, xml.etree.ElementTree as ET
+          sys.path.insert(0, "scripts")
+          from seo_locale_policy import load_locale_status_map, status_for_path
           root=Path('.'); errors=[]; html_files=sorted(p for p in root.rglob('*.html') if not any(part in {'.git','hugo-site','node_modules'} for part in p.parts) and p.name!='googledd5a51d8de510678.html')
+          locale_status_map=load_locale_status_map(root)
+          def recipe_locale_status(page):
+              parts=page.parts
+              if len(parts)==3 and parts[0] in {'ar','fr','es','ru'} and parts[1]=='article':
+                  return status_for_path('/'+page.as_posix(),root,locale_status_map)
+              return 'translated'
+          def page_url_path(page):
+              rel=page.as_posix()
+              if rel=='index.html': return '/'
+              if rel.endswith('/index.html'): return '/'+rel[:-10].strip('/')+'/'
+              return '/'+rel
           class P(HTMLParser):
               def __init__(self):
                   super().__init__(convert_charrefs=True); self.title=''; self.on=False; self.buf=[]; self.meta={}; self.canon=[]; self.links=[]; self.schema=False
@@ -186,13 +200,22 @@ jobs:
               if not p.title: errors.append(f'{label}: missing title')
               if not 50 <= len(p.meta.get('description','')) <= 160: errors.append(f'{label}: meta description must be 50-160 characters')
               robots=p.meta.get('robots','').lower()
-              quarantined=page.as_posix().startswith(('fr/article/','es/article/','ru/article/'))
-              if quarantined:
+              robot_tokens={token.strip() for token in robots.split(',') if token.strip()}
+              locale_status=recipe_locale_status(page)
+              if locale_status in {'stub','duplicate'}:
                   expected_duplicate_canonical='https://mrecipes.online/recipes/'+page.name
-                  if 'noindex' not in robots or 'follow' not in robots: errors.append(f'{label}: untranslated duplicate must be noindex,follow')
-                  if p.canon != [expected_duplicate_canonical]: errors.append(f'{label}: untranslated duplicate must canonicalize to {expected_duplicate_canonical}')
-              elif 'noindex' in robots or 'nofollow' in robots or 'index' not in robots or 'follow' not in robots:
-                  errors.append(f'{label}: robots must allow index,follow')
+                  if 'noindex' not in robot_tokens or 'follow' not in robot_tokens or 'index' in robot_tokens or 'nofollow' in robot_tokens:
+                      errors.append(f'{label}: localized stub/duplicate must be noindex,follow')
+                  if p.canon != [expected_duplicate_canonical]:
+                      errors.append(f'{label}: localized stub/duplicate must canonicalize to {expected_duplicate_canonical}')
+              else:
+                  if 'noindex' in robot_tokens or 'nofollow' in robot_tokens or 'index' not in robot_tokens or 'follow' not in robot_tokens:
+                      errors.append(f'{label}: indexable page robots must allow index,follow')
+                  rel=page.as_posix()
+                  expected_path='/' if rel=='index.html' else ('/'+rel[:-10].strip('/')+'/' if rel.endswith('/index.html') else '/'+rel)
+                  expected_self_canonical='https://mrecipes.online'+expected_path
+                  if p.canon != [expected_self_canonical]:
+                      errors.append(f'{label}: indexable page must self-canonicalize to {expected_self_canonical}')
               if len(p.canon)!=1 or not p.canon[0].startswith('https://mrecipes.online/'): errors.append(f'{label}: invalid canonical')
               if page.parent.name=='recipes' and page.name not in ('recipe-template.html','index.html') and not p.schema: errors.append(f'{label}: missing JSON-LD Recipe schema')
               if 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' in page.read_text(encoding='utf-8'):
@@ -211,12 +234,7 @@ jobs:
               if len(urls)!=len(set(urls)): errors.append('sitemap: duplicate URLs')
               # Require every eligible HTML page to be represented in the sitemap, and
               # reject sitemap entries that do not map to a real HTML page.
-              def page_url_path(page):
-                  rel=page.as_posix()
-                  if rel=='index.html': return '/'
-                  if rel.endswith('/index.html'): return '/'+rel[:-10].strip('/')+'/'
-                  return '/'+rel
-              expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and not p.as_posix().startswith(('fr/article/','es/article/','ru/article/'))}
+              expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and recipe_locale_status(p) not in {'stub','duplicate'}}
               actual=set(urls)
               for missing in sorted(expected-actual): errors.append(f'sitemap: missing eligible HTML page {missing}')
               for extra in sorted(actual-expected): errors.append(f'sitemap: URL has no eligible HTML page {extra}')
@@ -346,6 +364,10 @@ jobs:
         run: python3 scripts/apply-github-pages-project-path.py --site-dir public
       - name: Inject and validate unified Hugo design system on all managed routes
         run: python3 scripts/validate-hugo-design.py --site-dir public --inject
+      - name: Apply truthful language attributes to Hugo duplicate routes
+        run: |
+          python3 scripts/apply-hugo-locale-language.py --self-test
+          python3 scripts/apply-hugo-locale-language.py --site-dir public
       - name: Validate Hugo final head metadata parity
         run: python3 scripts/validate-hugo-head-metadata.py --source-dir . --site-dir public
       - name: Validate transformed browser JavaScript
@@ -450,7 +472,7 @@ jobs:
             "/ar/recipes.html"
             "/video-recipes.html"
             "/video-search.html"
-            "/fr/article/apple-cinnamon-crumble-bars.html"
+            "/fr/article/blueberry-muffins.html"
             "/robots.txt"
             "/sitemap.xml"
             "/assets/css/main.css"
@@ -491,13 +513,13 @@ jobs:
           ready=false
           for attempt in $(seq 1 30); do
             token="${GITHUB_SHA}-${GITHUB_RUN_ID}-${attempt}"
-            recipe="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/recipes/chicken-broccoli-mash.html" || true)"
-            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/fr/article/apple-cinnamon-crumble-bars.html" || true)"
-            legal="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/pages/about.html" || true)"
+            recipe="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/recipes/chicken-broccoli-mash.html" || true)"
+            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --header "X-MRecipes-Audit-Run: ${token}" "${base}/fr/article/blueberry-muffins.html" || true)"
+            legal="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --header "X-MRecipes-Audit-Run: ${token}" "${base}/pages/about.html" || true)"
             if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$duplicate" \
-              && grep -Fq 'href="https://mrecipes.online/recipes/apple-cinnamon-crumble-bars.html"' <<<"$duplicate" \
+              && grep -Fq 'href="https://mrecipes.online/recipes/blueberry-muffins.html"' <<<"$duplicate" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$legal"; then
               ready=true
               echo "Live SEO head propagation verified on representative recipe, duplicate-locale and legal routes (attempt $attempt)."
@@ -527,4 +549,4 @@ jobs:
           assert not missing, f"Missing locale homepages from sitemap: {missing}"
           print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
           PY
-          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit --cache-buster "${{ github.sha }}-${{ github.run_id }}"
+          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit

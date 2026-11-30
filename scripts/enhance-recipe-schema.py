@@ -6,8 +6,10 @@ import re
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import load_locale_status_map, status_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 DOMAIN = "https://mrecipes.online"
 LOCALES = {"ar", "fr", "es", "ru"}
 
@@ -36,52 +38,92 @@ def walk(value):
 
 def locale_for(path: Path) -> str:
     parts = path.relative_to(ROOT).parts
+    if len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article":
+        return "en" if status_for_path("/" + path.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) == "duplicate" else parts[0]
     return parts[0] if parts and parts[0] in LOCALES else "en"
 
 def is_recipe_page(path: Path) -> bool:
-    rel = path.relative_to(ROOT).as_posix()
-    return (rel.startswith("recipes/") and rel.endswith(".html")
-            and rel not in ("recipes/recipe-template.html", "recipes/index.html")) or rel.startswith("ar/article/") and rel.endswith(".html")
+    parts = path.relative_to(ROOT).parts
+    if len(parts) == 2 and parts[0] == "recipes" and path.suffix == ".html":
+        return path.name not in {"recipe-template.html", "index.html"}
+    return len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article" and path.suffix == ".html"
 
 def clean_text(value: str) -> str:
     return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value))).strip()
 
 def list_after_heading(html: str, heading_terms: tuple[str, ...], list_tag: str) -> list[str]:
-    pattern = re.compile(
-        r"<h[23]\b[^>]*>(.*?)</h[23]>(?:(?:\s*<p\b[^>]*>.*?</p>))*\s*<" +
-        re.escape(list_tag) + r"\b[^>]*>(.*?)</" + re.escape(list_tag) + r">",
-        re.IGNORECASE | re.DOTALL,
-    )
-    for match in pattern.finditer(html):
-        heading = clean_text(match.group(1)).casefold()
+    headings = list(re.finditer(r"<h([23])\b[^>]*>(.*?)</h\1>", html, re.I | re.S))
+    for index, match in enumerate(headings):
+        heading = clean_text(match.group(2)).casefold()
         if not any(term.casefold() in heading for term in heading_terms):
             continue
-        items = [clean_text(item) for item in re.findall(r"<li\b[^>]*>(.*?)</li>", match.group(2), re.I | re.S)]
+        level = int(match.group(1))
+        section_end = len(html)
+        for following in headings[index + 1:]:
+            if int(following.group(1)) <= level:
+                section_end = following.start()
+                break
+        section = html[match.end():section_end]
+        items: list[str] = []
+        for list_match in re.finditer(
+            r"<" + re.escape(list_tag) + r"\b[^>]*>(.*?)</" + re.escape(list_tag) + r">",
+            section,
+            re.I | re.S,
+        ):
+            items.extend(clean_text(item) for item in re.findall(r"<li\b[^>]*>(.*?)</li>", list_match.group(1), re.I | re.S))
         items = [item for item in items if item]
         if items:
             return items
     return []
 
+
+def meta_content(html: str, attribute: str, value: str) -> str:
+    tag_pattern = re.compile(
+        r"<meta\b(?=[^>]*\b" + re.escape(attribute) + r"=[\"']" + re.escape(value) + r"[\"'])[^>]*>",
+        re.I | re.S,
+    )
+    match = tag_pattern.search(html)
+    if not match:
+        return ""
+    content = re.search(r"\bcontent=[\"']([^\"']*)[\"']", match.group(0), re.I | re.S)
+    return unescape(content.group(1)).strip() if content else ""
+
+
+def visible_heading(html: str, tag: str) -> str:
+    match = re.search(r"<" + re.escape(tag) + r"\b[^>]*>(.*?)</" + re.escape(tag) + r">", html, re.I | re.S)
+    return clean_text(match.group(1)) if match else ""
+
+
 def enrich_from_visible_content(node: dict, html: str, page: Path) -> None:
+    ingredient_terms = ("ingredients", "المكونات", "المقادير", "ingrédients", "ingredientes", "ингредиенты")
+    instruction_terms = (
+        "instructions", "method", "directions", "préparation", "preparation",
+        "preparación", "preparacion", "приготовление", "способ приготовления",
+        "طريقة التحضير", "الطريقة",
+    )
     if not node.get("recipeIngredient"):
-        ingredients = list_after_heading(html, ("ingredients", "المكونات", "المقادير"), "ul")
+        ingredients = list_after_heading(html, ingredient_terms, "ul")
         if ingredients:
             node["recipeIngredient"] = ingredients
     if not node.get("recipeInstructions"):
-        steps = list_after_heading(html, ("instructions", "method", "طريقة التحضير", "الطريقة"), "ol")
+        steps = list_after_heading(html, instruction_terms, "ol")
         if steps:
             node["recipeInstructions"] = [
                 {"@type": "HowToStep", "position": index + 1, "text": step}
                 for index, step in enumerate(steps)
             ]
+
     meta = re.search(r"<[^>]+class=['\"][^'\"]*recipe-meta[^'\"]*['\"][^>]*>(.*?)</div>", html, re.I | re.S)
     meta_text = clean_text(meta.group(1)) if meta else ""
+    minute_unit = r"(?:min(?:ute)?s?|mins?|minutos?|мин(?:ут[а-я]*)?|دقيقة|دقائق)"
+    prep_terms = r"(?:prep(?:aration)?|préparation|preparación|preparacion|temps de préparation|tiempo de preparación|подготовка|время подготовки|التحضير|تحضير)"
+    cook_terms = r"(?:cook(?:ing)?|cuisson|cocción|coccion|tiempo de cocción|время приготовления|приготовление|الطهي|طهي)"
     if not node.get("prepTime"):
-        match = re.search(r"(?:prep(?:aration)?|التحضير|تحضير)\s*:?\s*(\d+)\s*(?:min|minutes?|دقيقة|دقائق)", meta_text, re.I)
+        match = re.search(prep_terms + r"\s*:?\s*(\d+)\s*" + minute_unit, meta_text, re.I)
         if match:
             node["prepTime"] = f"PT{match.group(1)}M"
     if not node.get("cookTime"):
-        match = re.search(r"(?:cook(?:ing)?|الطهي|طهي)\s*:?\s*(\d+)\s*(?:min|minutes?|دقيقة|دقائق)", meta_text, re.I)
+        match = re.search(cook_terms + r"\s*:?\s*(\d+)\s*" + minute_unit, meta_text, re.I)
         if match:
             node["cookTime"] = f"PT{match.group(1)}M"
     if not node.get("totalTime") and node.get("prepTime") and node.get("cookTime"):
@@ -89,9 +131,11 @@ def enrich_from_visible_content(node: dict, html: str, page: Path) -> None:
         cook = int(re.search(r"(\d+)", node["cookTime"]).group(1))
         node["totalTime"] = f"PT{prep + cook}M"
     if not node.get("recipeYield"):
-        match = re.search(r"(?:serves|yield|makes)\s*:?\s*(\d+)", meta_text, re.I)
-        if not match:
-            match = re.search(r"(?:تكفي\s*)(\d+)|(\d+)\s*(?:حصص|أشخاص|حصة)", meta_text)
+        match = re.search(
+            r"(?:serves?|yield|makes|pour|rinde)\s*:?\s*(\d+)|(\d+)\s*(?:servings?|porciones?|portions?|порци[йяи]|حصص|أشخاص|حصة)",
+            meta_text,
+            re.I,
+        )
         if match:
             amount = next(group for group in match.groups() if group)
             node["recipeYield"] = f"{amount} servings"
@@ -102,6 +146,42 @@ def enrich_from_visible_content(node: dict, html: str, page: Path) -> None:
             if category:
                 node["recipeCategory"] = category
 
+
+def build_recipe_node(html: str, page: Path, locale: str, canonical: str) -> dict:
+    name = visible_heading(html, "h1")
+    description = meta_content(html, "name", "description")
+    image = meta_content(html, "property", "og:image")
+    if not image:
+        image_match = re.search(r"<img\b[^>]*\bsrc=[\"']([^\"']+)[\"']", html, re.I | re.S)
+        image = unescape(image_match.group(1)).strip() if image_match else ""
+    keywords = meta_content(html, "name", "keywords")
+    node = {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": name,
+        "description": description,
+        "image": [image] if image else [],
+        "author": {"@type": "Person", "name": "Imad Limrani"},
+        "publisher": {
+            "@type": "Organization",
+            "@id": DOMAIN + "/#organization",
+            "name": "MRecipes",
+            "url": DOMAIN + "/",
+        },
+        "url": canonical,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+        "inLanguage": locale,
+        "keywords": [item.strip() for item in keywords.split(",") if item.strip()],
+    }
+    enrich_from_visible_content(node, html, page)
+    if not node["name"] or not node["description"] or not node["image"]:
+        raise SystemExit(f"{page}: cannot generate Recipe JSON-LD without h1, meta description and image.")
+    if not node.get("recipeIngredient"):
+        raise SystemExit(f"{page}: translated recipe is missing an Ingredients list.")
+    if not node.get("recipeInstructions"):
+        raise SystemExit(f"{page}: translated recipe is missing an Instructions list.")
+    return node
+
 def main() -> None:
     updated_pages = 0
     updated_nodes = 0
@@ -111,6 +191,10 @@ def main() -> None:
     )
     for page in sorted(ROOT.rglob("*.html")):
         if ".git" in page.parts or not is_recipe_page(page):
+            continue
+        status = status_for_path("/" + page.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) if len(page.relative_to(ROOT).parts) == 3 and page.relative_to(ROOT).parts[0] in LOCALES else "translated"
+        if status in {"stub", "duplicate"}:
+            # Noindex localized stubs and English duplicates are not eligible for Recipe rich results.
             continue
         html = page.read_text(encoding="utf-8")
         metadata = Metadata()
@@ -129,8 +213,7 @@ def main() -> None:
             if not nodes:
                 return match.group(0)
             for node in nodes:
-                if locale_for(page) == "ar":
-                    enrich_from_visible_content(node, html, page)
+                enrich_from_visible_content(node, html, page)
                 node["author"] = {"@type": "Person", "name": "Imad Limrani"}
                 node["publisher"] = {
                     "@type": "Organization",
@@ -145,10 +228,16 @@ def main() -> None:
             return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
         html = pattern.sub(replace, html)
         if not page_nodes:
-            if page.relative_to(ROOT).as_posix().startswith("ar/article/"):
+            if locale_for(page) == "ar":
                 # Arabic article pages generate their Recipe node in ar-recipes.js.
                 continue
-            raise SystemExit(f"{page}: missing Recipe JSON-LD")
+            node = build_recipe_node(html, page, locale_for(page), canonical)
+            script = '<script type="application/ld+json">' + json.dumps(node, ensure_ascii=False, separators=(",", ":")) + '</script>'
+            if re.search(r"</head\s*>", html, re.I):
+                html = re.sub(r"</head\s*>", script + "\n</head>", html, count=1, flags=re.I)
+            else:
+                raise SystemExit(f"{page}: cannot insert Recipe JSON-LD because </head> is missing.")
+            page_nodes = 1
         page.write_text(html, encoding="utf-8")
         updated_pages += 1
         updated_nodes += page_nodes

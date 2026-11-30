@@ -5,8 +5,10 @@ from html import escape
 from html.parser import HTMLParser
 import json
 import re
+from seo_locale_policy import load_locale_status_map, status_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 LOCALES = {"en", "ar", "fr", "es", "ru"}
 CATEGORY = {
     "en": {"dinner":"dinner","breakfast":"breakfast","lunch":"lunch","dessert":"dessert","baking":"baking","soup":"soup","snack":"snack","salad":"salad","main course":"main course","side dish":"side dish"},
@@ -68,10 +70,10 @@ class PageParser(HTMLParser):
 
 def locale_for(path):
     parts = path.parts
-    # These FR/ES/RU article URLs currently serve English duplicate content.
-    # Keep their HTML and Recipe schema language truthful until real translations ship.
-    if len(parts) > 1 and parts[0] in {"fr", "es", "ru"} and parts[1] == "article":
-        return "en"
+    if len(parts) > 1 and parts[0] in {"ar", "fr", "es", "ru"} and parts[1] == "article":
+        if status_for_path("/" + path.as_posix(), ROOT, STATUS_MAP) == "duplicate":
+            return "en"
+        return parts[0]
     return parts[0] if parts and parts[0] in {"ar","fr","es","ru"} else "en"
 
 def text_content(value):
@@ -155,12 +157,23 @@ def update_jsonld(html, locale):
         return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
     return pattern.sub(replace, html), changed
 
+def is_recipe_route(relative):
+    parts = relative.parts
+    return (len(parts) == 2 and parts[0] == "recipes" and relative.suffix == ".html" and relative.name not in {"index.html", "recipe-template.html"}) or (len(parts) == 3 and parts[0] in {"ar", "fr", "es", "ru"} and parts[1] == "article" and relative.suffix == ".html")
+
+def category_from_html(html):
+    match = re.search(r"<span[^>]*class=['\"][^'\"]*eyebrow[^'\"]*['\"][^>]*>(.*?)</span>", html, re.I | re.S)
+    return text_content(match.group(1)).split("·", 1)[0].strip() if match else ""
+
 def main():
     pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and p.name != "404.html")
     recipe_count = 0
     landing_count = 0
     for page in pages:
         relative = page.relative_to(ROOT)
+        status = status_for_path("/" + relative.as_posix(), ROOT, STATUS_MAP) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
+        if status in {"stub", "duplicate"}:
+            continue
         locale = locale_for(relative)
         html = page.read_text(encoding="utf-8")
         parser = PageParser()
@@ -172,7 +185,7 @@ def main():
         html, has_recipe = update_jsonld(html, locale)
         if has_recipe:
             dish = next((node.get("name", "") for schema in parser.schemas for node in recipe_nodes(schema)), h1)
-            category = next((node.get("recipeCategory", "") for schema in parser.schemas for node in recipe_nodes(schema)), "")
+            category = next((node.get("recipeCategory", "") for schema in parser.schemas for node in recipe_nodes(schema)), category_from_html(html))
             # Re-read the already localized JSON-LD to build matching page-level keywords.
             updated_parser = PageParser()
             updated_parser.feed(html)
@@ -181,6 +194,10 @@ def main():
                 dish = nodes[0].get("name", dish)
                 category = nodes[0].get("recipeCategory", category)
             keywords = clean_keywords(phrases_for(locale, dish or h1, category), 8)
+            html = replace_meta(html, "keywords", keywords)
+            recipe_count += 1
+        elif is_recipe_route(relative):
+            keywords = clean_keywords(phrases_for(locale, h1, category_from_html(html)), 8)
             html = replace_meta(html, "keywords", keywords)
             recipe_count += 1
         elif is_home or is_index:
@@ -193,12 +210,17 @@ def main():
     locale_counts = {code: 0 for code in sorted(LOCALES)}
     for page in pages:
         relative = page.relative_to(ROOT)
+        status = status_for_path("/" + relative.as_posix(), ROOT, STATUS_MAP) if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and relative.parts[1] == "article" else "translated"
+        if status in {"stub", "duplicate"}:
+            continue
         locale = locale_for(relative)
         check = PageParser()
         rendered = page.read_text(encoding="utf-8")
         check.feed(rendered)
         nodes = [node for schema in check.schemas for node in recipe_nodes(schema)]
         if not nodes:
+            if is_recipe_route(relative) and not check.meta_keywords:
+                raise SystemExit(f"{page}: missing localized page keyword metadata")
             continue
         checked += 1
         locale_counts[locale] += 1
@@ -212,14 +234,14 @@ def main():
                 raise SystemExit(f"{page}: missing named Recipe author")
         if not check.meta_keywords:
             raise SystemExit(f"{page}: missing localized page keyword metadata")
-    required_recipe_locales = {"en", "ar"}
+    required_recipe_locales = {"en", "ar", "fr", "es", "ru"}
     missing_locales = [code for code in sorted(required_recipe_locales) if locale_counts.get(code, 0) == 0]
     if missing_locales:
         raise SystemExit("No source Recipe pages found for: " + ", ".join(missing_locales))
     print(
         f"SEO/GEO keyword localization and validation passed: {checked} eligible Recipe pages "
-        f"and {landing_count} landing/index pages; source Recipe locales: EN and AR. "
-        f"FR/ES/RU English duplicates remain noindex until translated; counters: {locale_counts}."
+        f"and {landing_count} landing/index pages; source Recipe locales: EN, AR, FR, ES and RU. "
+        f"Only actual English duplicates are attributed to EN; counters: {locale_counts}."
     )
 
 if __name__ == "__main__":

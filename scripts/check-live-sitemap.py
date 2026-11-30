@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -20,6 +21,9 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import compute_locale_status_map
+
+ROOT = Path(__file__).resolve().parents[1]
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -144,7 +148,7 @@ class SEOHTMLParser(HTMLParser):
             self.title_parts.append(data)
 
 
-def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[str]) -> str | None:
+def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[str], duplicate_paths: set[str] | None = None) -> str | None:
     parser = SEOHTMLParser()
     parser.feed(html)
     parser.close()
@@ -167,16 +171,20 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
         return f"invalid or unresolved canonical URL: {parser.canonicals[0]}"
 
     robots = {token.strip() for token in parser.robots[0].split(",") if token.strip()}
-    duplicate_locale_recipe = page_path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
+    duplicate_locale_recipe = page_path in (duplicate_paths or set())
     if duplicate_locale_recipe:
         slug = page_path.rsplit("/", 1)[-1]
         expected_canonical = f"/recipes/{slug}"
         if "noindex" not in robots or "follow" not in robots:
-            return "localized duplicate recipe must be noindex,follow"
+            return "localized stub/duplicate recipe must be noindex,follow"
         if canonical.path != expected_canonical:
-            return f"localized duplicate canonical mismatch: expected {expected_canonical}, got {canonical.path}"
+            return f"localized stub/duplicate canonical mismatch: expected {expected_canonical}, got {canonical.path}"
+        if parser.hreflang:
+            return "noindex localized stub/duplicate must not publish hreflang"
     elif "index" not in robots or "follow" not in robots or "noindex" in robots or "nofollow" in robots:
         return "robots policy must allow index,follow"
+    elif canonical.path != page_path:
+        return f"indexable page must be self-canonical: expected {page_path}, got {canonical.path}"
 
     allowed_languages = {"en", "ar", "fr", "es", "ru", "x-default"}
     seen_languages: set[str] = set()
@@ -193,18 +201,12 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
     return None
 
 
-def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, cache_buster: str = "") -> tuple[str, str | None]:
+def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, duplicate_paths: set[str] | None = None) -> tuple[str, str | None]:
     last_error = "unknown failure"
     for attempt in range(attempts):
         try:
-            request_url = url
-            if cache_buster:
-                parsed = urllib.parse.urlsplit(url)
-                query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
-                query.append(("__mrecipes_audit", cache_buster))
-                request_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(query), parsed.fragment))
             request = urllib.request.Request(
-                request_url,
+                url,
                 headers={
                     "User-Agent": USER_AGENT,
                     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -229,7 +231,7 @@ def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool =
             if b"<html" not in sample and b"<!doctype html" not in sample:
                 raise RuntimeError("response does not begin with an HTML document")
             if seo_audit:
-                audit_error = audit_live_html(body.decode("utf-8", errors="replace"), url, expected_host, route_paths or set())
+                audit_error = audit_live_html(body.decode("utf-8", errors="replace"), url, expected_host, route_paths or set(), duplicate_paths or set())
                 if audit_error:
                     raise RuntimeError(f"SEO audit: {audit_error}")
             return url, None
@@ -263,6 +265,13 @@ def self_test() -> None:
     <link rel="alternate" hreflang="en" href="https://mrecipes.online/">
     <link rel="alternate" hreflang="x-default" href="https://mrecipes.online/"></head><body></body></html>"""
     assert audit_live_html(valid_html, "https://mrecipes.online/", "mrecipes.online", route_paths) is None
+    duplicate_paths = {"/fr/article/blueberry-muffins.html"}
+    duplicate_routes = route_paths | duplicate_paths | {"/recipes/blueberry-muffins.html", "/fr/article/apple-cinnamon-crumble-bars.html"}
+    duplicate_html = valid_html.replace('content="index,follow"', 'content="noindex,follow"', 1).replace('href="https://mrecipes.online/"', 'href="https://mrecipes.online/recipes/blueberry-muffins.html"', 1)
+    duplicate_html = re.sub(r"""<link\b[^>]*rel=["']alternate["'][^>]*>""", "", duplicate_html, flags=re.I)
+    assert audit_live_html(duplicate_html, "https://mrecipes.online/fr/article/blueberry-muffins.html", "mrecipes.online", duplicate_routes, duplicate_paths) is None
+    translated_html = valid_html.replace('href="https://mrecipes.online/"', 'href="https://mrecipes.online/fr/article/apple-cinnamon-crumble-bars.html"', 1)
+    assert audit_live_html(translated_html, "https://mrecipes.online/fr/article/apple-cinnamon-crumble-bars.html", "mrecipes.online", duplicate_routes, duplicate_paths) is None
     invalid_html = valid_html.replace('href="https://mrecipes.online/"', 'href="https://example.com/"', 1)
     assert audit_live_html(invalid_html, "https://mrecipes.online/", "mrecipes.online", route_paths) is not None
     for bad in (
@@ -306,9 +315,18 @@ def main() -> int:
         urls = sorted(set(manifest_routes))
         print(f"Manifest route inventory verified: {len(urls)} Hugo-managed routes; sitemap subset: {len(sitemap_urls)} URLs.", flush=True)
     route_paths = {urllib.parse.urlsplit(url).path for url in urls}
+    duplicate_paths: set[str] = set()
+    if args.manifest_file:
+        manifest_data = json.loads(Path(args.manifest_file).read_text(encoding="utf-8"))
+        source_status = compute_locale_status_map(ROOT)
+        for page in manifest_data.get("pages", []):
+            public_path = page.get("publicPath")
+            if public_path and source_status.get(public_path) in {"stub", "duplicate"}:
+                duplicate_paths.add(public_path)
+        print(f"Locale-aware duplicate policy loaded: {len(duplicate_paths)} noindex route(s).", flush=True)
     failures: list[tuple[str, str]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, args.cache_buster) for url in urls]
+        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, duplicate_paths) for url in urls]
         for future in as_completed(futures):
             url, error = future.result()
             if error:

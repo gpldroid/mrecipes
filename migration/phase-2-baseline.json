@@ -5153,28 +5153,28 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "c9c4442ed8fc892f33d33e09573bf24d0d6a4e52",
-      "reason": "Record the approved Dark & Gold redesign, multilingual image synchronization, validation coverage and release gates."
+      "expectedGitBlobSha": "b99438348153ee9848d084e922e840809baa87be",
+      "reason": "Document content-aware locale indexing and localized Recipe schema generation."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "951e0d6d99eea60f89c5cf6378d3f78c354386fb",
-      "reason": "Import and synchronize recipe photography at build time, commit only photo assets, and wait for live SEO metadata propagation before the exhaustive crawl."
+      "expectedGitBlobSha": "eb62c326a4b38dc37851f6ba4355335a58e3c056",
+      "reason": "Use the frozen locale status map in the full site/sitemap validator, validate self-canonicals per route, and use no-query no-cache readiness requests."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "433af8df848679cef9752ba0ca13a34b5eadd167",
-      "reason": "Maintain the current implementation handoff, verified photo audit results, live SEO blocker and merge acceptance criteria."
+      "expectedGitBlobSha": "e703f5e0bfa792f75dcaa87f41090de0e4c6b78d",
+      "reason": "Document multilingual indexing, generated Recipe schema and the unified validation pipeline."
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
-      "reason": "Assign dedicated Hugo page-family layouts and persist page_type metadata while retaining exact source body/main evidence."
+      "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
+      "reason": "Keep route locale for unique recipe data records while emitting source-content html lang/dir for noindex English duplicates and incomplete stubs; retain exact source body/main evidence."
     },
     "README.md": {
       "expectedGitBlobSha": "3062d7c1aaa595fec122715cb0f79631147ff175",
@@ -5197,16 +5197,16 @@
       "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
     },
     "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "8a020cfc788701fd95edff23515a310ea2e692a6",
-      "reason": "Intentional SEO fix: preserve authored hreflang on static pages and source locale metadata on noindex localized recipe routes while retaining English canonical consolidation."
+      "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
+      "reason": "Freeze locale status before metadata mutation and generate truthful titles, robots, canonicals, sitemap and hreflang from that stable classification."
     },
     "scripts/check-live-sitemap.py": {
-      "expectedGitBlobSha": "cbcbc4b921a73727f7ffa6d9dd243e8dbbae8188",
-      "reason": "Use a deployment-specific cache-busting query and no-store headers so live SEO checks do not validate stale CDN responses."
+      "expectedGitBlobSha": "32efc64aa790a8cc1468e9ed75badf9d4e232895",
+      "reason": "Use a stable source-derived locale map for production crawling, enforce self-canonicals, and avoid query-string cache busting."
     },
     "scripts/validate-hugo-head-metadata.py": {
-      "expectedGitBlobSha": "39f5e5441ac976d4368e952eda836a9cb6f0a857",
-      "reason": "Add build-time parity checks for title, description, robots, canonical, and hreflang metadata between prepared source and final Hugo output across all managed routes."
+      "expectedGitBlobSha": "d417b44308a892eb991329ae89fe5c8c4192a71a",
+      "reason": "Validate Hugo robots and canonical metadata against the frozen locale classification."
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
@@ -5217,16 +5217,16 @@
       "reason": "Validate the Dark & Gold stylesheet independently from the base Hugo redesign stylesheet, including recipe-card focus, image overlay and title rules."
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "8495fb8f83d04d9f84744ddbeff66c2b5834ddcb",
-      "reason": "Add an accessible, localized, persistent light/dark theme control to the Hugo-rendered shared header while preserving the existing navigation and search behavior."
+      "expectedGitBlobSha": "46c0ab4721cc270d45df45b94568add266793aa0",
+      "reason": "Respect source-declared content language before route prefix so English duplicate routes keep lang=en while translated routes retain their language; preserve shared navigation and search behavior."
     },
     "assets/js/components/footer.js": {
       "expectedGitBlobSha": "fb41d6c51635701cf9ce8541a7f5bcff22bbc072",
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "681c344eeeae780d76780202455c2e5d4a3332f2",
-      "reason": "Verify server-rendered page-type markers in browser regression across homepage, recipe, index, static, and video routes."
+      "expectedGitBlobSha": "7b530224e0bf4efc1894e6f84b82071686eca025",
+      "reason": "Exercise translated, duplicate and incomplete locale routes using the same frozen SEO status map as the build; verify correct language, canonical, robots, hreflang and Recipe schema."
     },
     "scripts/validate-hugo-architecture.py": {
       "expectedGitBlobSha": "0f3f2d06eec5d145f983f7ce962fed3c849dde96",
@@ -5253,8 +5253,8 @@
       "reason": "Accept the sitemap regenerated by the existing main-branch Hugo SEO workflow after the immutable Phase 2 baseline was recorded; the public route inventory remains validated independently by the content manifest and sitemap checks."
     },
     ".github/workflows/seo-audit.yml": {
-      "expectedGitBlobSha": "1b9d1d84df1f9478dcf72b8d50b244cf87a4c260",
-      "reason": "Expand the SEO preflight with recipe structured-data checks and validator self-tests; final Hugo artifact and live-domain SEO gates remain mandatory."
+      "expectedGitBlobSha": "896286039af043e5b6b28ce5b4c102ec5ae6d165",
+      "reason": "Run locale-aware indexing policy regression tests as part of SEO preflight."
     },
     "scripts/import-public-domain-recipe-photos.py": {
       "expectedGitBlobSha": "176ef01bb9e0ed459f9c445af3d4dbd7eb10d12d",
@@ -5267,6 +5267,34 @@
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
       "reason": "Carry forward the canonical public content inventory generated by the approved Hugo migration; route paths, locale assignments and Hugo permalinks remain unchanged."
+    },
+    "assets/images/recipes/juicy-baked-chicken-breast.webp": {
+      "expectedGitBlobSha": "51745c033257477b03eaf327447a32a144a77abe",
+      "reason": "Replace the duplicate chicken photo with a distinct licensed photograph in the Dark & Gold recipe image refresh."
+    },
+    "assets/images/recipes/marry-me-chicken.webp": {
+      "expectedGitBlobSha": "522f9c961887ae6239d040661d0f2443d2ab93b7",
+      "reason": "Replace the reused chicken photo with a distinct licensed photograph in the Dark & Gold recipe image refresh."
+    },
+    "scripts/seo-geo-keywords.py": {
+      "expectedGitBlobSha": "8776b1b6ed74097d91d80e57085d770590cbe860",
+      "reason": "Use frozen locale status for localized GEO keywords, including pages that need generated Recipe JSON-LD."
+    },
+    "scripts/validate-i18n.py": {
+      "expectedGitBlobSha": "9b4e824bcf78bb09bb45e543afe2dd8c55f730f1",
+      "reason": "Validate translated sitemap membership and noindex stub/duplicate policy against frozen locale status."
+    },
+    "scripts/validate-recipe-structured-data.py": {
+      "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
+      "reason": "Validate Recipe schema against frozen locale status; skip noindex stubs/duplicates and treat optional time fields as warnings."
+    },
+    "scripts/enhance-recipe-schema.py": {
+      "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
+      "reason": "Use frozen locale status and generate missing localized Recipe JSON-LD from visible ingredients, steps, images and available metadata."
+    },
+    "scripts/build-hugo-taxonomy-inventory.py": {
+      "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
+      "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
     }
   }
 }

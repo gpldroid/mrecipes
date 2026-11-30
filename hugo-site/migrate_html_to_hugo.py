@@ -490,12 +490,23 @@ for source in sorted(STATIC.rglob("*.html")):
             layout, page_type = "native-static", "static"
         else:
             layout, page_type = "native-document", "document"
-        direction_match = re.search(r"""<html\b[^>]*\bdir=["']([^"']+)""", html_open.group(0), re.I)
-        direction = direction_match.group(1).lower() if direction_match else ("rtl" if locale == "ar" else "ltr")
+        html_language = parser.lang if parser.lang in LOCALES else locale
+        direction = "rtl" if html_language == "ar" else "ltr"
+        html_open_tag = html_open.group(0)
+        lang_pattern = re.compile(r"""\blang=["'][^"']*["']""", re.I)
+        dir_pattern = re.compile(r"""\bdir=["'][^"']*["']""", re.I)
+        if lang_pattern.search(html_open_tag):
+            html_open_tag = lang_pattern.sub(f'lang="{html_language}"', html_open_tag, count=1)
+        else:
+            html_open_tag = html_open_tag[:-1] + f' lang="{html_language}">'
+        if dir_pattern.search(html_open_tag):
+            html_open_tag = dir_pattern.sub(f'dir="{direction}"', html_open_tag, count=1)
+        else:
+            html_open_tag = html_open_tag[:-1] + f' dir="{direction}">'
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
             f"page_type: {yaml_quote(page_type)}\n"
-            f"html_open_html: {yaml_quote(html_open.group(0))}\n"
+            f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
             f"body_open_html: {yaml_quote(body_open.group(0))}\n"

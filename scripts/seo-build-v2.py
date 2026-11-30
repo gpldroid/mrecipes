@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from html import escape
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse
-import re, datetime
+from seo_locale_policy import compute_locale_status_map
+import re, datetime, json
 
 ROOT=Path(__file__).resolve().parents[1]; DOMAIN='https://mrecipes.online'
 LOCALES={
@@ -32,8 +34,37 @@ class P(HTMLParser):
   if self.it: self.buf.append(d)
 
 def pages(): return sorted(p for p in ROOT.rglob('*.html') if not any(part in {'.git', 'hugo-site', 'node_modules'} for part in p.parts) and p.name not in {'404.html', 'googledd5a51d8de510678.html'})
+LOCALE_STATUS = {}
+
+def locale_status(path):
+ return LOCALE_STATUS.get(path, 'not-localized')
+
 def untranslated_duplicate(path):
- return any(path.startswith(f'/{k}/article/') for k in ('fr','es','ru'))
+ return locale_status(path) in ('stub', 'duplicate')
+def set_title(raw, value):
+ value=re.sub(r'\s+', ' ', value).strip()
+ if not value: return raw
+ if 'MRecipes' not in value:
+  value=(value[:52].rstrip() + ' | MRecipes') if len(value) > 52 else value + ' | MRecipes'
+ tag='<title>'+escape(value)+'</title>'
+ if re.search(r'<title\b[^>]*>.*?</title>', raw, re.I|re.S):
+  return re.sub(r'<title\b[^>]*>.*?</title>', tag, raw, count=1, flags=re.I|re.S)
+ return re.sub(r'</head\s*>', tag+'</head>', raw, count=1, flags=re.I)
+
+def set_html_language(raw, language, direction):
+ def update_tag(match):
+  tag=match.group(0)
+  if re.search(r'\blang=["\'][^"\']*["\']', tag, re.I):
+   tag=re.sub(r'\blang=["\'][^"\']*["\']', f'lang="{language}"', tag, count=1, flags=re.I)
+  else:
+   tag=tag[:-1]+f' lang="{language}">'
+  if re.search(r'\bdir=["\'][^"\']*["\']', tag, re.I):
+   tag=re.sub(r'\bdir=["\'][^"\']*["\']', f'dir="{direction}"', tag, count=1, flags=re.I)
+  else:
+   tag=tag[:-1]+f' dir="{direction}">'
+  return tag
+ return re.sub(r'<html\b[^>]*>', update_tag, raw, count=1, flags=re.I)
+
 def pathof(p):
  r=p.relative_to(ROOT).as_posix()
  if r=='index.html': return '/'
@@ -110,17 +141,32 @@ def toc(html,p,k):
  nav=f'<nav class="table-of-contents" aria-label="{escape(title)}"><strong>{escape(title)}</strong><ol>{"".join(rows)}</ol></nav>'
  return re.sub(r'(<article\b[^>]*>)',nav+'\n\\1',html,count=1,flags=re.I) if re.search(r'<article\b',html,re.I) else re.sub(r'(<main\b[^>]*>)',r'\\1\n'+nav,html,count=1,flags=re.I)
 
-allp=pages(); existing={pathof(p) for p in allp if not untranslated_duplicate(pathof(p))}
+allp=pages()
+LOCALE_STATUS.clear()
+LOCALE_STATUS.update(compute_locale_status_map(ROOT))
+(ROOT/".seo-locale-status.json").write_text(json.dumps(LOCALE_STATUS, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+existing={pathof(p) for p in allp if not untranslated_duplicate(pathof(p))}
 for page in allp:
  raw=page.read_text(encoding='utf-8'); path=pathof(page)
  if untranslated_duplicate(path):
-  # FR/ES/RU recipe URLs are not yet approved as complete translations.
-  # Keep their source locale metadata, but consolidate search indexing on the EN page.
+  status=locale_status(path)
+  if status == 'duplicate': raw=set_html_language(raw, 'en', 'ltr')
+  title_parser=P(); title_parser.feed(raw)
+  raw=set_title(raw, title_parser.h1 or title_parser.title)
   slug=path.rsplit('/',1)[-1]
   canonical=DOMAIN+'/recipes/'+slug
   source_path=ROOT/'recipes'/slug
   source_parser=P()
   if source_path.is_file(): source_parser.feed(source_path.read_text(encoding='utf-8'))
+  localized_parser=P()
+  localized_parser.feed(raw)
+  title_source = (source_parser.title or source_parser.h1) if status == 'duplicate' else (localized_parser.title or localized_parser.h1 or source_parser.title or source_parser.h1)
+  title = trim(title_source or 'MRecipes recipe', 60)
+  title_tag = f'<title>{escape(title)}</title>'
+  if re.search(r'<title\b', raw, re.I):
+   raw = re.sub(r'<title\b[^>]*>.*?</title>', title_tag, raw, count=1, flags=re.I|re.S)
+  else:
+   raw = re.sub(r'</head\s*>', title_tag+'\n</head>', raw, count=1, flags=re.I)
   description=trim(source_parser.desc or 'Read the original English recipe with ingredients and step-by-step instructions on MRecipes.')
   raw=re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>','',raw,flags=re.I)
   raw=meta(raw,'robots','noindex,follow')
