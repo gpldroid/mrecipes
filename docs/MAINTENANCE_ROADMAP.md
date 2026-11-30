@@ -177,3 +177,21 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - The same policy is used by `seo-build-v2.py`, `seo-geo-keywords.py`, `enhance-recipe-schema.py`, `validate-recipe-structured-data.py`, `validate-i18n.py`, `validate-hugo-head-metadata.py`, and `check-live-sitemap.py`, preventing the build, schema/GEO checks, i18n coverage, artifact validator and production crawler from disagreeing.
 - The French blueberry-muffin page is the confirmed duplicate used by the post-deploy propagation test; the French apple-cinnamon page is translated and must remain indexable.
 - This is a semantic SEO correction, not merely a metadata green-check. Keep it separate from the already-merged visual/photo redesign until its preflight, full Hugo output validation, browser tests and post-deploy 281/281 live audit pass.
+
+
+## 2026-11-30 — Translation completion is separate from green CI
+
+- Added `docs/TRANSLATION_INDEXING_MATRIX.md` and `docs/TRANSLATION_INDEXING_POLICY.md` to make the editorial backlog visible beside the SEO/indexing implementation.
+- Latest Pages build diagnostic: 49 EN recipe routes and 22 sitemap recipe routes in each of AR/FR/ES/RU; 78 English-duplicate localized routes quarantined; 30 missing localized article files; 36 short-body flags; 26 English-residue flags; zero ingredient/step schema count mismatches.
+- The 36 and 26 diagnostic groups can overlap. They must be reviewed by page and locale; they are not proof of translation quality.
+- PR #73 already implements locale-aware robots/canonical/hreflang/sitemap behavior. Do not reintroduce blanket noindex rules for all non-English routes.
+- SEO preflight and Pages deploy succeeded on run #958, but the post-deploy live-domain SEO propagation check failed. Re-verify live metadata and sitemap after propagation.
+- Outstanding: generate a fresh per-page locale/slug backlog, complete missing and incomplete translations, editorially approve pages individually, and only then allow indexing.
+
+
+## 2026-11-30 — Corrected locale-by-locale audit
+
+- The per-page audit now checks disk presence before calling an absent sitemap route a missing translation. Existing routes outside the sitemap are tracked separately.
+- Current PR #79 diagnostic: 4 missing files (`marry-me-chickpeas` in AR/FR/ES/RU); 26 existing Arabic pages outside sitemap; 78 confirmed FR/ES/RU English duplicates; 62 short-body flags; 28 English-residue flags; 26 missing Arabic Recipe JSON-LD records; zero ingredient/step count mismatches among records that exist.
+- Short-body and English-residue findings overlap on 6 locale/recipe pairs. The 26 missing JSON-LD records belong to the same 26 Arabic pages outside the sitemap.
+- Complete the four missing translations and the 26 existing Arabic stubs before revisiting sitemap eligibility. Keep English duplicates quarantined until actually translated.

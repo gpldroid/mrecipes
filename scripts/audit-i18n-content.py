@@ -92,6 +92,22 @@ def route_for(locale: str, slug: str) -> str:
     return f"recipes/{slug}.html" if locale == "en" else f"{locale}/article/{slug}.html"
 
 
+def classify_unlisted_page(locale: str, slug: str, root: Path = ROOT) -> tuple[str | None, str, str]:
+    """Distinguish a missing file from an existing route omitted from the sitemap."""
+    rel = route_for(locale, slug)
+    path = root / rel
+    if not path.is_file():
+        return None, "missing", ""
+    html = path.read_text(encoding="utf-8")
+    if locale in {"fr", "es", "ru"}:
+        robots = get_attr(html, r'<meta[^>]*name="robots"[^>]*content="([^"]+)')
+        canonical = get_attr(html, r'<link[^>]*rel="canonical"[^>]*href="([^"]+)')
+        expected_canonical = DOMAIN + "/recipes/" + slug + ".html"
+        if "noindex" in robots.lower() and canonical == expected_canonical:
+            return None, "quarantined", html
+    return rel, "outside_sitemap", html
+
+
 def main() -> int:
     if not SITEMAP.exists():
         print("ERROR: sitemap.xml not found", file=sys.stderr)
@@ -143,6 +159,8 @@ def main() -> int:
     low_text_pages = 0
     residue_pages = 0
     schema_mismatch_pages = 0
+    schema_missing_pages = 0
+    outside_sitemap_pages = 0
 
     for slug in sorted(recipe_paths):
         source_path = ROOT / recipe_paths[slug].get("en", route_for("en", slug))
@@ -154,25 +172,19 @@ def main() -> int:
 
         for locale in LOCALES:
             rel = recipe_paths[slug].get(locale)
-            if not rel and locale in {"fr", "es", "ru"}:
-                # These current article copies are intentionally excluded from the
-                # sitemap until their body text is translated; verify their noindex
-                # and English canonical instead of reporting them as missing files.
-                quarantined_path = ROOT / route_for(locale, slug)
-                if quarantined_path.is_file():
-                    quarantined_html = quarantined_path.read_text(encoding="utf-8")
-                    robots = get_attr(quarantined_html, r'<meta[^>]*name=["\']robots["\'][^>]*content=["\']([^"\']+)')
-                    canonical = get_attr(quarantined_html, r'<link[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)')
-                    expected_canonical = DOMAIN + "/recipes/" + slug + ".html"
-                    if "noindex" in robots.lower() and canonical == expected_canonical:
-                        quarantined_pages += 1
-                        print(f"| {slug} | {locale.upper()} | {len(visible_text(quarantined_html))} | — | 0 | 0 | QUARANTINED English duplicate; noindex, canonical EN |")
-                        continue
+            outside_sitemap = False
             if not rel:
-                missing_pages += 1
-                issues.append((f"{locale.upper()} {slug}", "missing page from sitemap mapping"))
-                print(f"| {slug} | {locale.upper()} | 0 | — | 0 | 0 | MISSING PAGE |")
-                continue
+                rel, page_state, page_html = classify_unlisted_page(locale, slug)
+                if page_state == "quarantined":
+                    quarantined_pages += 1
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | 0 | 0 | QUARANTINED English duplicate; noindex, canonical EN |")
+                    continue
+                if page_state == "missing":
+                    missing_pages += 1
+                    issues.append((f"{locale.upper()} {slug}", "localized article file does not exist"))
+                    print(f"| {slug} | {locale.upper()} | 0 | — | 0 | 0 | MISSING FILE |")
+                    continue
+                outside_sitemap = True
 
             path = ROOT / rel
             if not path.exists():
@@ -188,6 +200,10 @@ def main() -> int:
             ingredients = len(schema.get("recipeIngredient", []))
             steps = len(schema.get("recipeInstructions", []))
             findings = []
+            if outside_sitemap:
+                outside_sitemap_pages += 1
+                findings.append("exists outside sitemap")
+                issues.append((f"{locale.upper()} {slug}", "file exists but is absent from sitemap"))
 
             lang = get_attr(html, r"<html[^>]*\blang=[\"']([^\"']+)")
             direction = get_attr(html, r"<html[^>]*\bdir=[\"']([^\"']+)")
@@ -206,12 +222,13 @@ def main() -> int:
                 findings.append("English residue")
                 residue_pages += 1
                 issues.append((f"{locale.upper()} {slug}", "English wording remains in localized HTML"))
-            if source_schema and (ingredients != source_ingredients or steps != source_steps):
+            if source_schema and schema and (ingredients != source_ingredients or steps != source_steps):
                 findings.append("recipe schema count differs")
                 schema_mismatch_pages += 1
                 issues.append((f"{locale.upper()} {slug}", f"ingredients {ingredients}/{source_ingredients}, steps {steps}/{source_steps}"))
             if not schema:
                 findings.append("Recipe JSON-LD missing")
+                schema_missing_pages += 1
             if not findings:
                 findings.append("no heuristic flags")
 
@@ -223,11 +240,13 @@ def main() -> int:
     print()
     print("## Summary")
     print()
-    print(f"- Missing article pages/files: **{missing_pages}**")
+    print(f"- Missing localized article files: **{missing_pages}**")
+    print(f"- Existing localized pages outside the sitemap (not confirmed English duplicates): **{outside_sitemap_pages}**")
     print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
     print(f"- Localized pages with known English-residue patterns: **{residue_pages}**")
-    print(f"- Recipe JSON-LD ingredient/step count mismatches: **{schema_mismatch_pages}**")
+    print(f"- Recipe JSON-LD missing: **{schema_missing_pages}**")
+    print(f"- Recipe JSON-LD ingredient/step count mismatches (only where schema exists): **{schema_mismatch_pages}**")
     print()
     print("These are triage signals, not proof of translation quality. Similar text length does not establish linguistic accuracy; every article still requires content-level review.")
     return 0

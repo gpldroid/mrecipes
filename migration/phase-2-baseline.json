@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "b99438348153ee9848d084e922e840809baa87be",
-      "reason": "Document content-aware locale indexing and localized Recipe schema generation."
+      "expectedGitBlobSha": "832348d04646aece806f10606bd3583768d1e41a",
+      "reason": "Record the corrected locale audit classification and verified current backlog."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "1d38296d52c0a809a40363e65182acb65495856f",
-      "reason": "Verify GitHub Pages origin metadata through its matching TLS hostname while routing the HTTP Host header to mrecipes.online; separately validate the custom-domain edge cache with bounded requests."
+      "expectedGitBlobSha": "60f78a6e7bbe5c7c3c9c0c634848a9dfec93c869",
+      "reason": "Run page classification regression tests and publish the full read-only multilingual audit as a retained CI artifact; preserve latest TLS-safe Pages origin verification."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "e703f5e0bfa792f75dcaa87f41090de0e4c6b78d",
-      "reason": "Document multilingual indexing, generated Recipe schema and the unified validation pipeline."
+      "expectedGitBlobSha": "9471436e28fbb1e6577af2394c7185666c69cc11",
+      "reason": "Update the actionable translation backlog from the corrected per-page locale audit."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5295,6 +5295,26 @@
     "scripts/build-hugo-taxonomy-inventory.py": {
       "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
       "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
+    },
+    "docs/i18n-full-content-audit.md": {
+      "expectedGitBlobSha": "30aba9845dce8e02140953aecac38790b0a7c288",
+      "reason": "Append corrected per-page locale audit counts and distinguish existing files outside sitemap from truly missing files."
+    },
+    "docs/TRANSLATION_INDEXING_MATRIX.md": {
+      "expectedGitBlobSha": "fa9d4d2d9fbe5de0fb44d99a87e8a3e03a50aa10",
+      "reason": "Update the matrix with the corrected page-level per-locale audit, true missing files, outside-sitemap Arabic stubs, and overlapping triage flags."
+    },
+    "docs/TRANSLATION_INDEXING_POLICY.md": {
+      "expectedGitBlobSha": "5dc7a54d401f3aeb7ca4673bb077a369f33e37d7",
+      "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
+    },
+    "scripts/audit-i18n-content.py": {
+      "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
+      "reason": "Classify missing and outside-sitemap localized files correctly and count absent Recipe JSON-LD separately from ingredient/step mismatches."
+    },
+    "scripts/test_audit_i18n_content.py": {
+      "expectedGitBlobSha": "8cb839977b2a87f801e8c97a07676da85aca348e",
+      "reason": "Regression tests for missing, outside-sitemap, and correctly quarantined localized pages."
     }
   }
 }

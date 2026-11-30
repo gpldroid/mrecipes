@@ -108,8 +108,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 scripts/test_audit_i18n_content.py
+          python3 scripts/test_audit_i18n_content.py
           python3 scripts/audit-i18n-content.py > /tmp/i18n-content-audit.md
           sed -n '/## Summary/,$p' /tmp/i18n-content-audit.md
+          cat /tmp/i18n-content-audit.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload page-level multilingual audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: mrecipes-page-level-i18n-audit
+          path: /tmp/i18n-content-audit.md
+          if-no-files-found: error
+          retention-days: 14
       - name: Generate responsive WebP images and JPEG fallbacks
         shell: bash
         run: |

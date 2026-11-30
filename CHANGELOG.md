@@ -369,3 +369,28 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Validation
 - Regression tests cover a fully translated French page, an English duplicate, and an incomplete Arabic stub.
 - Full Hugo artifact and live 281-route SEO validation must pass on the new PR before this correction is considered released.
+
+
+## [2026-11-30] — Translation backlog and indexing matrix
+
+### Added
+- Added `docs/TRANSLATION_INDEXING_MATRIX.md` to distinguish current sitemap candidates, English duplicates, missing localized recipe pages, and pages flagged for short content or English residue.
+- Added `docs/TRANSLATION_INDEXING_POLICY.md` with page-level requirements for indexing, canonical, hreflang, noindex, and translation completion.
+- Recorded the latest measured audit counts and explicitly separated technical CI success from editorial translation approval.
+
+### Validation status
+- PR #73's content-aware SEO policy is already merged.
+- SEO preflight passed; Pages build/deploy passed; post-deploy live metadata propagation check failed and remains open.
+- The 88 localized sitemap recipe URLs are classifier-approved candidates only; they are not all manually certified. The 30 missing pages and all short-body/English-residue flags remain in the translation completion backlog.
+
+
+## [2026-11-30] — Correct page-level multilingual audit classification
+
+### Fixed
+- Corrected the i18n audit to check whether a localized HTML file exists before classifying a route absent from the sitemap as missing.
+- Report existing pages outside the sitemap separately from true missing files and correctly quarantined English duplicates.
+- Count missing Recipe JSON-LD separately from ingredient/step count mismatches.
+
+### Verified diagnostic
+- The corrected PR #79 audit found 4 truly missing locale files (the `marry-me-chickpeas` slug in all four translated locales), 26 existing Arabic pages outside the sitemap, and 78 FR/ES/RU English duplicates correctly quarantined.
+- It flagged 62 short bodies, 28 English-residue cases, and 26 missing Arabic Recipe JSON-LD records; short-body and residue groups overlap on 6 locale/recipe pairs. No ingredient/step count mismatches remain when comparing records that actually contain Recipe JSON-LD.
