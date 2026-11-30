@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "149e0ac1003cea519517ac50391b68979cf2b6a1",
-      "reason": "Record the unified Hugo homepage renderer and mandatory architecture gate."
+      "expectedGitBlobSha": "c9c4442ed8fc892f33d33e09573bf24d0d6a4e52",
+      "reason": "Record the approved Dark & Gold redesign, multilingual image synchronization, validation coverage and release gates."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5162,15 +5162,15 @@
     },
     ".github/workflows/pages.yml": {
       "expectedGitBlobSha": "951e0d6d99eea60f89c5cf6378d3f78c354386fb",
-      "reason": "Import and synchronize recipe photography at build time, commit only photo assets (preserving the immutable HTML route/blob baseline), and wait for live SEO metadata propagation before the exhaustive crawl."
+      "reason": "Import and synchronize recipe photography at build time, commit only photo assets, and wait for live SEO metadata propagation before the exhaustive crawl."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
-      "reason": "Carry forward the current verified Hugo implementation state and the outstanding production metadata acceptance gate."
+      "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "b806eba00eb5109cf0917382cc570b6606bea518",
-      "reason": "Maintain the current implementation handoff, Dark & Gold redesign scope, photo uniqueness work, and explicit SEO release blocker."
+      "expectedGitBlobSha": "433af8df848679cef9752ba0ca13a34b5eadd167",
+      "reason": "Maintain the current implementation handoff, verified photo audit results, live SEO blocker and merge acceptance criteria."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
@@ -5254,7 +5254,7 @@
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "1b9d1d84df1f9478dcf72b8d50b244cf87a4c260",
-      "reason": "Expand the SEO preflight with recipe structured-data checks and validator self-tests; the final Hugo artifact and live-domain SEO gates remain mandatory."
+      "reason": "Expand the SEO preflight with recipe structured-data checks and validator self-tests; final Hugo artifact and live-domain SEO gates remain mandatory."
     },
     "scripts/import-public-domain-recipe-photos.py": {
       "expectedGitBlobSha": "176ef01bb9e0ed459f9c445af3d4dbd7eb10d12d",
@@ -5262,7 +5262,7 @@
     },
     "hugo-site/layouts/partials/recipes/card.html": {
       "expectedGitBlobSha": "ec56ca2a900df9acb59bee53e38af82cf7caad4f",
-      "reason": "Add intrinsic recipe-card image dimensions to prevent layout shift while retaining the existing shared recipe-card markup."
+      "reason": "Add intrinsic recipe-card image dimensions to prevent layout shift while retaining shared recipe-card markup."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
