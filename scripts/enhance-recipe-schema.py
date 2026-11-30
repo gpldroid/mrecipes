@@ -117,7 +117,7 @@ def enrich_from_visible_content(node: dict, html: str, page: Path) -> None:
     meta_text = clean_text(meta.group(1)) if meta else ""
     minute_unit = r"(?:min(?:ute)?s?|mins?|minutos?|мин(?:ут[а-я]*)?|دقيقة|دقائق)"
     prep_terms = r"(?:prep(?:aration)?|préparation|preparación|preparacion|temps de préparation|tiempo de preparación|подготовка|время подготовки|التحضير|تحضير)"
-    cook_terms = r"(?:cook(?:ing)?|cuisson|cocción|coccion|tiempo de cocción|время приготовления|приготовление|الطهي|طهي)"
+    cook_terms = r"(?:cook(?:ing)?|cuisson|cocción|coccion|tiempo de cocción|время приготовления|приготовление|готовка|готовки|время готовки|الطهي|طهي)"
     if not node.get("prepTime"):
         match = re.search(prep_terms + r"\s*:?\s*(\d+)\s*" + minute_unit, meta_text, re.I)
         if match:
