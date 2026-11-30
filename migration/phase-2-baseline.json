@@ -5153,7 +5153,7 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "50197fea79459d2177130b7ee70b7485e1ed719e",
+      "expectedGitBlobSha": "fbfd09ff5fec774552bc79e860e97de77461e1b5",
       "reason": "Record the localized related-recipe card transformation, canonical photo source pipeline, derivative hash audit, and current production verification status."
     },
     ".github/workflows/hugo-preview.yml": {
@@ -5169,7 +5169,7 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "b6c5dbd3479dbaf1f280ee9acca467599c3f1115",
+      "expectedGitBlobSha": "a83b25f5ac5c1c743a2b1179c6ac33aecbd46a7f",
       "reason": "Document canonical multilingual recipe photos, responsive derivative uniqueness checks, and related-recipe card generation."
     },
     "hugo-site/migrate_html_to_hugo.py": {
@@ -5217,11 +5217,11 @@
       "reason": "Validate the Dark & Gold stylesheet independently from the base Hugo redesign stylesheet, including recipe-card focus, image overlay and title rules."
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "46c0ab4721cc270d45df45b94568add266793aa0",
+      "expectedGitBlobSha": "e87a75855f688419ba2e3a3667d451c472ea5357",
       "reason": "Respect source-declared content language before route prefix so English duplicate routes keep lang=en while translated routes retain their language; preserve shared navigation and search behavior."
     },
     "assets/js/components/footer.js": {
-      "expectedGitBlobSha": "fb41d6c51635701cf9ce8541a7f5bcff22bbc072",
+      "expectedGitBlobSha": "1b31d11fb2c955efbc7dea5c4b058492fdeeb276",
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
@@ -5261,7 +5261,7 @@
       "reason": "Use unique curated public-domain recipe-photo mappings and fail the build if a fallback mapping or downloaded photo bytes are duplicated."
     },
     "hugo-site/layouts/partials/recipes/card.html": {
-      "expectedGitBlobSha": "ec56ca2a900df9acb59bee53e38af82cf7caad4f",
+      "expectedGitBlobSha": "4320af870d383cccd5c8a117be044c5fe1f264dd",
       "reason": "Add intrinsic recipe-card image dimensions to prevent layout shift while retaining shared recipe-card markup."
     },
     "migration/content-manifest.json": {
@@ -5295,6 +5295,22 @@
     "scripts/build-hugo-taxonomy-inventory.py": {
       "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
       "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
+    },
+    "hugo-site/layouts/partials/site/header.html": {
+      "expectedGitBlobSha": "86c00252e37a00cd5a3ddaee82fecd5b3c30b1d0",
+      "reason": "Use the same light MRecipes wordmark asset as the footer on the dark header surface."
+    },
+    "assets/js/main.js": {
+      "expectedGitBlobSha": "70ea558991417155296f2d0cc1681205da1090bf",
+      "reason": "Add a consistent category badge and description to sidebar recipe cards."
+    },
+    "scripts/transform-related-recipe-cards.py": {
+      "expectedGitBlobSha": "953db75e39ef8ea39959273830f8b69e5881de28",
+      "reason": "Generate related recipe cards with localized page meta descriptions and Recipe JSON-LD categories; preserve original links if reliable metadata is unavailable."
+    },
+    "assets/css/dark-gold.css": {
+      "expectedGitBlobSha": "caccda792b23b61012703da1a2d1f642b49e98c0",
+      "reason": "Refine shared brand sizing, 3D card depth, shadows, category badges, sidebar descriptions, navigation/social icon states, and motion/accessibility safeguards."
     }
   }
 }
