@@ -2,6 +2,7 @@
 """Fetch public-domain food photography and replace recipe image assets/references."""
 from pathlib import Path
 from urllib.request import Request, urlopen
+import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,7 @@ def main():
         duplicates = sorted({name for name in PHOTO_MAP.values() if list(PHOTO_MAP.values()).count(name) > 1})
         raise SystemExit(f"Duplicate recipe photo assignments are not allowed: {duplicates}")
     DEST.mkdir(parents=True, exist_ok=True)
+    seen_image_hashes = {}
     for slug, source_name in PHOTO_MAP.items():
         target = DEST / f"{slug}.webp"
         # Prefer exact recipe-named photos from a second public-domain source.
@@ -108,6 +110,10 @@ def main():
                 failures.append(f"{url}: {exc}")
         if data is None:
             raise RuntimeError(f"No valid public-domain photo found for {slug}: " + " | ".join(failures))
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in seen_image_hashes:
+            raise RuntimeError(f"Duplicate photograph bytes assigned to {slug} and {seen_image_hashes[digest]}")
+        seen_image_hashes[digest] = slug
         target.write_bytes(data)
 
     # Make real photos visible in recipe cards throughout the site, not only on
