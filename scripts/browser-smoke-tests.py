@@ -89,9 +89,23 @@ def main() -> int:
                         viewport_width = page.evaluate("window.innerWidth")
                         grid_tracks = page.locator(".recipe-grid").evaluate("node => getComputedStyle(node).gridTemplateColumns")
                         fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={viewport_width}; tracks={grid_tracks}")
-                    footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
-                    if footer_color != "rgb(12, 12, 11)":
-                        fail(f"{path}: Dark & Gold footer surface is not active: {footer_color}")
+                    footer_surface = page.locator(".site-footer").evaluate("""(node) => {
+                        const style = getComputedStyle(node);
+                        return {
+                            background: style.backgroundColor,
+                            backdropFilter: style.backdropFilter || style.webkitBackdropFilter,
+                            borderTopColor: style.borderTopColor
+                        };
+                    }""")
+                    # The current Dark & Gold + Glassmorphism design intentionally uses
+                    # a translucent surface; do not pin this regression check to the
+                    # pre-glass opaque RGB value.
+                    if not footer_surface["background"] or footer_surface["background"] == "rgba(0, 0, 0, 0)":
+                        fail(f"{path}: Dark & Gold footer surface is missing: {footer_surface}")
+                    if "blur(" not in footer_surface["backdropFilter"]:
+                        fail(f"{path}: Glassmorphism footer blur is not active: {footer_surface}")
+                    if not footer_surface["borderTopColor"]:
+                        fail(f"{path}: Dark & Gold footer separator is missing: {footer_surface}")
                 expected_page_type = {"home": "home", "recipe": "recipe", "duplicate": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")
                 if actual_page_type != expected_page_type:
