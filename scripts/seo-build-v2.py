@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from html import escape
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 from seo_locale_policy import compute_locale_status_map
@@ -40,6 +41,16 @@ def locale_status(path):
 
 def untranslated_duplicate(path):
  return locale_status(path) in ('stub', 'duplicate')
+def set_title(raw, value):
+ value=re.sub(r'\s+', ' ', value).strip()
+ if not value: return raw
+ if 'MRecipes' not in value:
+  value=(value[:52].rstrip() + ' | MRecipes') if len(value) > 52 else value + ' | MRecipes'
+ tag='<title>'+escape(value)+'</title>'
+ if re.search(r'<title\b[^>]*>.*?</title>', raw, re.I|re.S):
+  return re.sub(r'<title\b[^>]*>.*?</title>', tag, raw, count=1, flags=re.I|re.S)
+ return re.sub(r'</head\s*>', tag+'</head>', raw, count=1, flags=re.I)
+
 def set_html_language(raw, language, direction):
  def update_tag(match):
   tag=match.group(0)
@@ -140,6 +151,8 @@ for page in allp:
  if untranslated_duplicate(path):
   status=locale_status(path)
   if status == 'duplicate': raw=set_html_language(raw, 'en', 'ltr')
+  title_parser=P(); title_parser.feed(raw)
+  raw=set_title(raw, title_parser.h1 or title_parser.title)
   slug=path.rsplit('/',1)[-1]
   canonical=DOMAIN+'/recipes/'+slug
   source_path=ROOT/'recipes'/slug
