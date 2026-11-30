@@ -6,6 +6,7 @@ import re
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import locale_recipe_status, is_english_duplicate
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://mrecipes.online"
@@ -36,12 +37,15 @@ def walk(value):
 
 def locale_for(path: Path) -> str:
     parts = path.relative_to(ROOT).parts
+    if len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article":
+        return "en" if is_english_duplicate(path, ROOT) else parts[0]
     return parts[0] if parts and parts[0] in LOCALES else "en"
 
 def is_recipe_page(path: Path) -> bool:
-    rel = path.relative_to(ROOT).as_posix()
-    return (rel.startswith("recipes/") and rel.endswith(".html")
-            and rel not in ("recipes/recipe-template.html", "recipes/index.html")) or rel.startswith("ar/article/") and rel.endswith(".html")
+    parts = path.relative_to(ROOT).parts
+    if len(parts) == 2 and parts[0] == "recipes" and path.suffix == ".html":
+        return path.name not in {"recipe-template.html", "index.html"}
+    return len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article" and path.suffix == ".html"
 
 def clean_text(value: str) -> str:
     return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value))).strip()
@@ -112,6 +116,10 @@ def main() -> None:
     for page in sorted(ROOT.rglob("*.html")):
         if ".git" in page.parts or not is_recipe_page(page):
             continue
+        status = locale_recipe_status(page, ROOT) if len(page.relative_to(ROOT).parts) == 3 and page.relative_to(ROOT).parts[0] in LOCALES else "translated"
+        if status == "stub":
+            # Incomplete localized pages are noindex and are not eligible for Recipe rich results.
+            continue
         html = page.read_text(encoding="utf-8")
         metadata = Metadata()
         metadata.feed(html)
@@ -145,7 +153,7 @@ def main() -> None:
             return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
         html = pattern.sub(replace, html)
         if not page_nodes:
-            if page.relative_to(ROOT).as_posix().startswith("ar/article/"):
+            if locale_for(page) == "ar":
                 # Arabic article pages generate their Recipe node in ar-recipes.js.
                 continue
             raise SystemExit(f"{page}: missing Recipe JSON-LD")
