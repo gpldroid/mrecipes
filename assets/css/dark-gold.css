@@ -147,3 +147,25 @@ html[data-theme=dark] .mobile-tab-bar{background:rgba(16,16,15,.96)!important;bo
 @media (max-width:900px){.home-content-layout{grid-template-columns:1fr}.home-sidebar{position:static}.home-primary .recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.video-grid,.videos-grid,.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.container{width:calc(100% - 1.5rem)}.header-inner{width:calc(100% - 1.5rem);min-height:70px}.hero-panel{border-radius:20px;padding:1.5rem}.hero-panel:after{inset:8px;border-radius:14px}.home-primary .recipe-grid,.video-grid,.videos-grid,.category-grid{grid-template-columns:1fr!important}.recipe-card{border-radius:17px}.recipe-content{padding:1rem}.content-page{width:calc(100% - 1.5rem);padding:1.25rem;border-radius:18px}.footer-social a{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Consistent editorial recipe cards across listings and embedded page sections. */
+.recipe-grid{align-items:stretch}
+.recipe-card{display:flex;min-width:0;flex-direction:column;isolation:isolate}
+.recipe-card:focus-within{border-color:rgba(240,210,125,.85);box-shadow:0 0 0 3px rgba(214,180,90,.18),0 22px 48px rgba(0,0,0,.48)}
+.recipe-image{position:relative;display:block;flex:0 0 auto;aspect-ratio:4/3;min-height:0}
+.recipe-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(10,9,7,.28));pointer-events:none}
+.recipe-image img{display:block;width:100%;height:100%;object-fit:cover}
+.recipe-content{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;min-width:0}
+.recipe-content .recipe-meta{display:flex;flex-wrap:wrap;align-items:center;min-height:1.2rem;margin:0 0 .55rem}
+.recipe-content h3{width:100%;margin:.15rem 0 .55rem;line-height:1.28;overflow-wrap:anywhere}
+.recipe-content h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.recipe-content>p:not(.recipe-meta){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:auto;padding-top:.25rem}
+.recipe-card .recipe-image:focus-visible{outline:3px solid #f0d27d;outline-offset:-5px}
+.content-page .recipe-grid{margin-block:1.5rem}
+.content-page .recipe-card{height:100%}
+@media(max-width:600px){
+  .recipe-card{border-radius:17px}
+  .recipe-content h3{font-size:1.16rem}
+  .recipe-content>p:not(.recipe-meta){-webkit-line-clamp:2}
+}
