@@ -288,3 +288,14 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - The PR checks passed: Phase 2 baseline, SEO preflight, isolated Hugo preview, and production artifact build. The PR Pages event correctly skipped deployment; the post-merge production deployment is tracked separately.
 - Original editorial body fragments remain HTML source content in generated Hugo pages. This is an intentional fidelity-preserving content representation, not a conversion of every paragraph/list into Markdown.
 - Remaining release gates: verify the post-merge Pages deployment, perform browser-based visual and interaction QA, verify the custom domain and representative locale/assets externally, and continue structured native partials for page-specific content where they can be introduced without loss of source detail.
+
+
+## Current implementation handoff — 2026-11-30
+
+- PR #71 (Modern Colorful red redesign and SVG brand identity) is merged into `main` as `40aef784669c96edcb5dbabb7c85427d45aba2ca`.
+- The approved visual system is Modern Colorful with coral-red accents, Light/Dark modes, responsive shared Hugo presentation, and original SVG logo/favicon assets. The theme preference is persisted under `mrecipes-theme`.
+- The PR's Hugo build, SEO preflight, and browser regression checks passed before merge. This statement is limited to the checks recorded for PR #71; it does not close the previously documented live SEO metadata mismatch.
+- Current inventory counts must remain distinct: 135 sitemap URLs versus 281 Hugo-managed public routes. Recorded production crawls passed 135/135 sitemap HTTP checks and 281/281 managed-route HTTP checks.
+- The latest recorded live metadata audit still reported 235 issues across 281 routes. Keep SEO acceptance open until final Hugo artifact metadata is compared with the SEO-prepared source and cache-busted live checks confirm the result.
+- Root HTML/assets remain upstream content sources synchronized into Hugo during the canonical Pages workflow. The body-preservation strategy is intentional; do not describe all editorial bodies as fully decomposed into native Hugo content.
+- Continue with Hugo 0.170.1 as the only production generator. See `docs/SEO_BUILD_HANDOFF.md` and `docs/MAINTENANCE_ROADMAP.md` for build and release steps.
