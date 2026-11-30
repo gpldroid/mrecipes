@@ -150,10 +150,10 @@ for page in allp:
   title_source = (source_parser.title or source_parser.h1) if status == 'duplicate' else (localized_parser.title or localized_parser.h1 or source_parser.title or source_parser.h1)
   title = trim(title_source or 'MRecipes recipe', 60)
   title_tag = f'<title>{escape(title)}</title>'
-  if re.search(r'<title\\b', raw, re.I):
-   raw = re.sub(r'<title\\b[^>]*>.*?</title>', title_tag, raw, count=1, flags=re.I|re.S)
+  if re.search(r'<title\b', raw, re.I):
+   raw = re.sub(r'<title\b[^>]*>.*?</title>', title_tag, raw, count=1, flags=re.I|re.S)
   else:
-   raw = re.sub(r'</head\\s*>', title_tag+'\\n</head>', raw, count=1, flags=re.I)
+   raw = re.sub(r'</head\s*>', title_tag+'\n</head>', raw, count=1, flags=re.I)
   description=trim(source_parser.desc or 'Read the original English recipe with ingredients and step-by-step instructions on MRecipes.')
   raw=re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>','',raw,flags=re.I)
   raw=meta(raw,'robots','noindex,follow')
