@@ -16,7 +16,7 @@ This matrix deliberately separates:
 
 ## Current observed inventory
 
-The latest main Pages build (run #958, commit `96d80eb7353ae3d62297eacc7fab39e00d1b5b56`) reported:
+The historical main Pages build (run #958, commit `96d80eb7353ae3d62297eacc7fab39e00d1b5b56`) reported the following sitemap recipe inventory:
 
 | Locale | Recipe URLs in sitemap | Current interpretation |
 |---|---:|---|
@@ -27,7 +27,7 @@ The latest main Pages build (run #958, commit `96d80eb7353ae3d62297eacc7fab39e00
 | Russian (RU) | 22 | Automated indexable candidates; editorial review still required |
 | **Total** | **137** | **49 source + 88 localized candidates** |
 
-The same build's full content diagnostic reported:
+The original run #958 content diagnostic reported the following historical counts; the corrected per-page recheck below supersedes its missing-file and short-body classification:
 
 | Finding | Count | Required action |
 |---|---:|---|
@@ -40,6 +40,26 @@ The same build's full content diagnostic reported:
 **Important:** the 36 short-body and 26 English-residue flags are diagnostic groups and may overlap. Do not add them together as unique pages. They are editorial triage signals, not proof of translation quality. The build log does not provide a verified per-locale split for the 30 missing files, so this matrix does not invent one.
 
 The 88 localized sitemap URLs are automated indexable candidates under PR #73's current classifier, not editorially certified translations. Pages flagged by the content audit must be manually checked and, if incomplete, moved out of the index until corrected. The classifier's technical result must not override the editorial findings.
+
+## Corrected per-page recheck — 2026-11-30 (PR #79)
+
+The audit was corrected to inspect the localized file on disk before calling a route absent from the sitemap a missing file. This matters because a page can exist but be intentionally excluded from the sitemap while awaiting completion.
+
+| Finding | AR | FR | ES | RU | Total |
+|---|---:|---:|---:|---:|---:|
+| Truly missing localized article files | 1 | 1 | 1 | 1 | 4 |
+| Existing localized pages outside sitemap (not confirmed English duplicates) | 26 | 0 | 0 | 0 | 26 |
+| Confirmed English duplicates quarantined with noindex + English canonical | 0 | 26 | 26 | 26 | 78 |
+| Bodies below 55% of English visible-text length | 35 | 9 | 9 | 9 | 62 |
+| Known English-residue patterns | 9 | 7 | 6 | 6 | 28 |
+| Recipe JSON-LD missing | 26 | 0 | 0 | 0 | 26 |
+| Ingredient/step count mismatches where Recipe JSON-LD exists | 0 | 0 | 0 | 0 | 0 |
+
+The four missing files are the same slug in each locale: `marry-me-chickpeas` (AR, FR, ES, RU). The 26 existing Arabic pages outside the sitemap are: `blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-broccoli-mash`, `chicken-fried-rice`, `chicken-tomato-stew`, `creamy-pasta`, `creamy-tomato-tortellini-soup`, `crispy-baked-chicken-thighs`, `crispy-oven-potato-wedges`, `easy-chickpea-curry`, `easy-fudgy-brownies`, `easy-shakshuka`, `ground-beef-tacos`, `juicy-baked-chicken-breast`, `lemon-garlic-shrimp-pasta`, `lemon-herb-lentil-salad`, `marry-me-chicken`, `moist-banana-bread`, `no-bake-chocolate-oat-bars`, `one-pot-chicken-orzo`, `roasted-chickpea-bowl`, `roasted-vegetable-salad`, `scrambled-eggs-on-toast`, `spaghetti-pasta`, `stuffed-bell-peppers`, and `tomato-pasta-soup`. They must be reviewed and completed; their presence on disk does not make them indexable.
+
+The short-body and English-residue groups overlap on six locale/recipe pairs: AR `roasted-red-pepper-hummus`, AR `roasted-vegetable-salad`, AR `scrambled-eggs-on-toast`, and `roasted-red-pepper-hummus` in FR, ES, and RU. These groups contain 84 distinct locale/recipe pairs in total. The 26 missing Recipe JSON-LD records are the same existing Arabic pages outside the sitemap; they are not 26 ingredient/step count mismatches.
+
+The full table is retained in the `mrecipes-page-level-i18n-audit` artifact from the PR #79 Pages validation run. These are automated triage findings, not linguistic approval.
 
 ## Page states
 
@@ -84,8 +104,8 @@ For every recipe and each of AR, FR, ES, RU, compare the localized page against 
 ## Next work
 
 1. Generate a current per-page report from `scripts/audit-i18n-content.py` and reconcile it with `scripts/seo_locale_policy.py`.
-2. Create an actionable list of the 30 missing localized article files by locale and slug.
-3. Review and complete the 36 short-body and 26 English-residue findings; record overlaps and actual page status rather than relying on aggregate counts.
+2. Complete the four truly missing `marry-me-chickpeas` locale files and the 26 existing Arabic pages outside the sitemap.
+3. Review and complete the 62 short-body and 28 English-residue findings; the two groups overlap on six locale/recipe pairs.
 4. Rebuild and confirm that only complete localized pages are in the sitemap.
 5. Complete the same source-to-translation review for localized homepages, recipe indexes, and all five information/legal pages.
 6. Verify production metadata and all sitemap URLs after the Pages artifact is live.
