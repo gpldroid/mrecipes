@@ -5277,7 +5277,7 @@
       "reason": "Replace the reused chicken photo with a distinct licensed photograph in the Dark & Gold recipe image refresh."
     },
     "scripts/seo-geo-keywords.py": {
-      "expectedGitBlobSha": "3b2877e8eadc74fe136a7505679db8b5b6f745a1",
+      "expectedGitBlobSha": "8776b1b6ed74097d91d80e57085d770590cbe860",
       "reason": "Use the frozen locale map for localized GEO keywords, including full recipe pages that need generated JSON-LD; skip stubs and duplicates."
     },
     "scripts/validate-i18n.py": {
