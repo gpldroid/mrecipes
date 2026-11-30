@@ -235,6 +235,11 @@
       link.textContent = titleLink.textContent.trim();
       heading.appendChild(link);
       copy.appendChild(heading);
+      const sourceDescription = card.querySelector('.recipe-content > p:not(.recipe-meta)');
+      const description = document.createElement('p');
+      description.className = 'sidebar-recipe-description';
+      description.textContent = sourceDescription?.textContent.trim() || titleLink.textContent.trim();
+      copy.appendChild(description);
       article.append(image, copy);
       return { article, category };
     };
