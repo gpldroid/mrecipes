@@ -5262,7 +5262,7 @@
     },
     "hugo-site/layouts/partials/recipes/card.html": {
       "expectedGitBlobSha": "4320af870d383cccd5c8a117be044c5fe1f264dd",
-      "reason": "Add intrinsic recipe-card image dimensions to prevent layout shift while retaining shared recipe-card markup."
+      "reason": "Ensure every Hugo recipe card renders category, title and description, using safe localized fallback copy only when recipe description fields are absent."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
