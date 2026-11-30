@@ -364,6 +364,10 @@ jobs:
         run: python3 scripts/apply-github-pages-project-path.py --site-dir public
       - name: Inject and validate unified Hugo design system on all managed routes
         run: python3 scripts/validate-hugo-design.py --site-dir public --inject
+      - name: Apply truthful language attributes to Hugo duplicate routes
+        run: |
+          python3 scripts/apply-hugo-locale-language.py --self-test
+          python3 scripts/apply-hugo-locale-language.py --site-dir public
       - name: Validate Hugo final head metadata parity
         run: python3 scripts/validate-hugo-head-metadata.py --source-dir . --site-dir public
       - name: Validate transformed browser JavaScript
