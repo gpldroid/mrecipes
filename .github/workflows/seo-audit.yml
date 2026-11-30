@@ -27,7 +27,15 @@ jobs:
         run: |
           python scripts/seo-build-v2.py
           python scripts/seo-description-fix.py
+          python scripts/seo-geo-keywords.py
+          python scripts/enhance-recipe-schema.py
+          python scripts/validate-recipe-structured-data.py
           python scripts/validate-i18n.py
           python scripts/apply-author-attribution.py
       - name: Run static SEO audit
         run: python scripts/seo_audit.py
+      - name: Test production SEO and Hugo audit validators
+        run: |
+          python scripts/check-live-sitemap.py --self-test
+          python scripts/validate-hugo-head-metadata.py --self-test
+          python scripts/validate-hugo-design.py --self-test
