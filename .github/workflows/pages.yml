@@ -61,7 +61,10 @@ jobs:
           python3 scripts/validate-recipe-image-uniqueness.py --self-test
           python3 scripts/validate-recipe-image-uniqueness.py
       - name: Refresh canonical content hashes after photo synchronization
-        run: python3 scripts/update-content-manifest.py
+        run: |
+          set -euo pipefail
+          python3 scripts/update-content-manifest.py
+          python3 scripts/validate-content-manifest.py
       - name: Commit imported photos and local image references
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
@@ -529,4 +532,4 @@ jobs:
           assert not missing, f"Missing locale homepages from sitemap: {missing}"
           print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
           PY
-          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit --cache-buster "${{ github.sha }}"
+          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit --cache-buster "${{ github.sha }}-${{ github.run_id }}"
