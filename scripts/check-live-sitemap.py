@@ -266,6 +266,12 @@ def self_test() -> None:
     <link rel="alternate" hreflang="en" href="https://mrecipes.online/">
     <link rel="alternate" hreflang="x-default" href="https://mrecipes.online/"></head><body></body></html>"""
     assert audit_live_html(valid_html, "https://mrecipes.online/", "mrecipes.online", route_paths) is None
+    duplicate_paths = {"/fr/article/blueberry-muffins.html"}
+    duplicate_routes = route_paths | duplicate_paths | {"/recipes/blueberry-muffins.html", "/fr/article/apple-cinnamon-crumble-bars.html"}
+    duplicate_html = valid_html.replace('content="index,follow"', 'content="noindex,follow"', 1).replace('href="https://mrecipes.online/"', 'href="https://mrecipes.online/recipes/blueberry-muffins.html"', 1)
+    assert audit_live_html(duplicate_html, "https://mrecipes.online/fr/article/blueberry-muffins.html", "mrecipes.online", duplicate_routes, duplicate_paths) is None
+    translated_html = valid_html.replace('href="https://mrecipes.online/"', 'href="https://mrecipes.online/fr/article/apple-cinnamon-crumble-bars.html"', 1)
+    assert audit_live_html(translated_html, "https://mrecipes.online/fr/article/apple-cinnamon-crumble-bars.html", "mrecipes.online", duplicate_routes, duplicate_paths) is None
     invalid_html = valid_html.replace('href="https://mrecipes.online/"', 'href="https://example.com/"', 1)
     assert audit_live_html(invalid_html, "https://mrecipes.online/", "mrecipes.online", route_paths) is not None
     for bad in (
