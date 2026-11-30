@@ -76,7 +76,7 @@ def main() -> int:
                         grid_tracks = page.locator(".recipe-grid").evaluate("node => getComputedStyle(node).gridTemplateColumns")
                         fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={viewport_width}; tracks={grid_tracks}")
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
-                    if footer_color != "rgb(24, 59, 46)":
+                    if footer_color != "rgb(41, 47, 61)":
                         fail(f"{path}: unified footer surface is not active: {footer_color}")
                 expected_page_type = {"home": "home", "recipe": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")
