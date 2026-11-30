@@ -5153,8 +5153,8 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "832348d04646aece806f10606bd3583768d1e41a",
-      "reason": "Record the corrected locale audit classification and verified current backlog."
+      "expectedGitBlobSha": "bd5af5348c14c8bceb10b468b149683ab49800ed",
+      "reason": "Record Arabic dynamic-schema audit correction, Russian cooking-time parsing fix, and regression tests."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
@@ -5169,8 +5169,8 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "9471436e28fbb1e6577af2394c7185666c69cc11",
-      "reason": "Update the actionable translation backlog from the corrected per-page locale audit."
+      "expectedGitBlobSha": "7e8341faa4a221093a6fadb359276c8fcca0c175",
+      "reason": "Correct the active Hugo production version and distinguish current toolchain state from historical upgrade notes."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5297,12 +5297,12 @@
       "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
     },
     "docs/i18n-full-content-audit.md": {
-      "expectedGitBlobSha": "30aba9845dce8e02140953aecac38790b0a7c288",
-      "reason": "Append corrected per-page locale audit counts and distinguish existing files outside sitemap from truly missing files."
+      "expectedGitBlobSha": "f0b47b89bfc9cf61a8379652c1160437523385a6",
+      "reason": "Correct the audit note to reflect Arabic runtime Recipe schema coverage rather than missing static JSON-LD."
     },
     "docs/TRANSLATION_INDEXING_MATRIX.md": {
-      "expectedGitBlobSha": "fa9d4d2d9fbe5de0fb44d99a87e8a3e03a50aa10",
-      "reason": "Update the matrix with the corrected page-level per-locale audit, true missing files, outside-sitemap Arabic stubs, and overlapping triage flags."
+      "expectedGitBlobSha": "7a6abefc05ee91d83175ab03168f41af7d6a2b95",
+      "reason": "Correct the audit interpretation: Arabic unlisted pages use the validated shared runtime Recipe JSON-LD generator."
     },
     "docs/TRANSLATION_INDEXING_POLICY.md": {
       "expectedGitBlobSha": "5dc7a54d401f3aeb7ca4673bb077a369f33e37d7",
