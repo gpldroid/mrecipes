@@ -192,6 +192,6 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 ## 2026-11-30 — Corrected locale-by-locale audit
 
 - The per-page audit now checks disk presence before calling an absent sitemap route a missing translation. Existing routes outside the sitemap are tracked separately.
-- Current PR #79 diagnostic: 4 missing files (`marry-me-chickpeas` in AR/FR/ES/RU); 26 existing Arabic pages outside sitemap; 78 confirmed FR/ES/RU English duplicates; 62 short-body flags; 28 English-residue flags; 26 missing Arabic Recipe JSON-LD records; zero ingredient/step count mismatches among records that exist.
-- Short-body and English-residue findings overlap on 6 locale/recipe pairs. The 26 missing JSON-LD records belong to the same 26 Arabic pages outside the sitemap.
+- Current PR #79 diagnostic: 4 missing files (`marry-me-chickpeas` in AR/FR/ES/RU); 26 existing Arabic pages outside sitemap; 78 confirmed FR/ES/RU English duplicates; 62 short-body flags; 28 English-residue flags; 26 Arabic pages rely on the shared runtime Recipe JSON-LD generator; zero ingredient/step count mismatches among static records that exist.
+- Short-body and English-residue findings overlap on 6 locale/recipe pairs. The 26 Arabic pages outside the sitemap use the shared runtime schema generator and should not be reported as missing schema.
 - Complete the four missing translations and the 26 existing Arabic stubs before revisiting sitemap eligibility. Keep English duplicates quarantined until actually translated.
