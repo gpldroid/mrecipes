@@ -5309,7 +5309,7 @@
       "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
     },
     "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "60309085f07e7cb2953a0fb17a75f35cc70958a",
+      "expectedGitBlobSha": "60309085f07e7cb2953a0fb17a75f35cc70958a9",
       "reason": "Recognize the validated shared Arabic runtime Recipe JSON-LD generator so dynamic schema is not misreported as missing."
     },
     "scripts/test_audit_i18n_content.py": {
