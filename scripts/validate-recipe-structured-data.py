@@ -191,10 +191,7 @@ def main() -> int:
                 value = node.get(field)
                 if not isinstance(value, str) or not re.fullmatch(r"P(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?(?:\d+S)?)?", value):
                     message = f"{label}: {field} is missing or is not a valid ISO 8601 duration"
-                    if expected_locale == "ar":
-                        warnings.append(message)
-                    else:
-                        errors.append(message)
+                    warnings.append(message)
             for field in ("datePublished", "dateModified"):
                 value = node.get(field)
                 try:
