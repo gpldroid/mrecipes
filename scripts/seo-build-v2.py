@@ -135,6 +135,7 @@ for page in allp:
  if untranslated_duplicate(path):
   status=locale_status(path)
   if status == 'duplicate': raw=set_html_language(raw, 'en', 'ltr')
+  slug=path.rsplit('/',1)[-1]
   canonical=DOMAIN+'/recipes/'+slug
   source_path=ROOT/'recipes'/slug
   source_parser=P()
