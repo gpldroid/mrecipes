@@ -5169,8 +5169,8 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "e703f5e0bfa792f75dcaa87f41090de0e4c6b78d",
-      "reason": "Document multilingual indexing, generated Recipe schema and the unified validation pipeline."
+      "expectedGitBlobSha": "8e1c61c095a2045d50df5bec9b42c421afb56302",
+      "reason": "Document canonical multilingual recipe photos, responsive derivative uniqueness checks, and related-recipe card generation."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
