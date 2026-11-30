@@ -5170,7 +5170,7 @@
     },
     "docs/MAINTENANCE_ROADMAP.md": {
       "expectedGitBlobSha": "e703f5e0bfa792f75dcaa87f41090de0e4c6b78d",
-      "reason": "Document translated-page indexing correction, localized Recipe schema generation and unified SEO/GEO, schema, i18n and live audit policy."
+      "reason": "Document translated-page indexing correction, localized Recipe schema generation and unified validation."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "a33093f3a37f268bc9cf7bef56e804eb487b553d",
@@ -5197,16 +5197,16 @@
       "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
     },
     "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "2fda1764a891ec3aef68d404a1c2b5f04790cf9b",
-      "reason": "Use content-aware locale classification; index full translations, noindex stubs and English duplicates, and set truthful lang/dir on English duplicate routes."
+      "expectedGitBlobSha": "a1c093fcd87189901472af9809493b70bb7278fb",
+      "reason": "Freeze content-aware locale status for all localized routes before any metadata or content mutation, then reuse it for canonical, robots, sitemap and hreflang generation."
     },
     "scripts/check-live-sitemap.py": {
-      "expectedGitBlobSha": "a90db22de84e71cd5e79f73d772651e40ebcfe63",
-      "reason": "Apply the same locale-aware duplicate policy to live crawl, enforce self-canonicals for translated pages, reject hreflang on noindex routes, and use no-cache headers without query strings."
+      "expectedGitBlobSha": "0ce29075baaf3b5100be22ed6618c135cb306969",
+      "reason": "Compute one stable locale map from the clean source checkout for live crawling; enforce self-canonicals for translated pages and no hreflang for noindex routes."
     },
     "scripts/validate-hugo-head-metadata.py": {
-      "expectedGitBlobSha": "fc49cb6522dc310755aeeb615fc8a3cdb678bb18",
-      "reason": "Validate robots and canonical policy against the shared content-aware locale classifier."
+      "expectedGitBlobSha": "32988455aa724ccd66eed1b3e0f8f79298c0f9dd",
+      "reason": "Validate robots and canonical policy against the frozen locale classification generated at the start of the SEO build."
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
@@ -5277,20 +5277,20 @@
       "reason": "Replace the reused chicken photo with a distinct licensed photograph in the Dark & Gold recipe image refresh."
     },
     "scripts/seo-geo-keywords.py": {
-      "expectedGitBlobSha": "b42fa8aa0ec16502ae80fedadef483d4d6e9fda6",
-      "reason": "Generate localized GEO keywords for all translated recipes, including pages missing JSON-LD; skip incomplete stubs and English duplicates."
+      "expectedGitBlobSha": "3b2877e8eadc74fe136a7505679db8b5b6f745a1",
+      "reason": "Use the frozen locale map for localized GEO keywords, including full recipe pages that need generated JSON-LD; skip stubs and duplicates."
     },
     "scripts/validate-i18n.py": {
-      "expectedGitBlobSha": "3528e225ddd1d95d44fbdaf98de9ccd1093b7e71",
-      "reason": "Validate sitemap membership, noindex stubs/duplicates, translated locale coverage, language, canonical, robots and hreflang using actual content."
+      "expectedGitBlobSha": "9b4e824bcf78bb09bb45e543afe2dd8c55f730f1",
+      "reason": "Use the frozen locale map to validate sitemap membership, noindex stubs/duplicates, translated locale coverage, language, canonical, robots and hreflang."
     },
     "scripts/validate-recipe-structured-data.py": {
-      "expectedGitBlobSha": "8df4a3d189a8ccf0b9ec09a16e70a25d0ab0ac71",
-      "reason": "Validate Recipe schema across translated locales, treat English duplicates and stubs as noindex, and treat optional time fields as warnings rather than inventing values."
+      "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
+      "reason": "Use the frozen locale map to validate translated Recipe schema while excluding noindex stubs and English duplicates."
     },
     "scripts/enhance-recipe-schema.py": {
-      "expectedGitBlobSha": "620acc2d9de2ea9ceacea9e256e426b56160b44e",
-      "reason": "Normalize existing Recipe schema and generate missing localized Recipe JSON-LD from visible ingredients, instructions, images and available metadata; skip noindex stubs/duplicates."
+      "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
+      "reason": "Use frozen locale status and generate missing Recipe JSON-LD from visible translated ingredients, steps, images and available metadata."
     }
   }
 }
