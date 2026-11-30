@@ -210,7 +210,7 @@
       if (!titleLink) return null;
       const meta = card.querySelector('.recipe-meta');
       const spans = meta ? [...meta.querySelectorAll('span')] : [];
-      const category = (spans[1]?.textContent || (card.dataset.tags || '').split(/\\s+/)[0] || 'Recipes').trim();
+      const category = (spans.length > 1 ? spans[1].textContent : spans[0]?.textContent || 'Recipes').trim();
       const article = document.createElement('article');
       article.className = 'sidebar-recipe-card';
       const image = document.createElement('a');
@@ -228,7 +228,12 @@
       } else image.textContent = imageLink?.textContent.trim() || '🍽️';
       const copy = document.createElement('div');
       copy.className = 'sidebar-recipe-copy';
-      if (meta) copy.appendChild(meta.cloneNode(true));
+      const categoryBadge = document.createElement('p');
+      categoryBadge.className = 'recipe-meta';
+      const categoryLabel = document.createElement('span');
+      categoryLabel.textContent = category;
+      categoryBadge.appendChild(categoryLabel);
+      copy.appendChild(categoryBadge);
       const heading = document.createElement('h3');
       const link = document.createElement('a');
       link.href = titleLink.href;
