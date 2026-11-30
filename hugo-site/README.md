@@ -44,3 +44,19 @@ The owner approved skipping Astro discovery. No genuine Astro source exists in t
 ## Next work
 
 Follow `../docs/MAINTENANCE_ROADMAP.md` for visual QA, browser regression, SEO/live-domain verification, and remaining native content-model improvements. Record each completed gate in `../docs/HUGO_IMPLEMENTATION_STATUS.md`.
+
+
+## Current visual and brand implementation — 2026-11-30
+
+- PR #71 is merged into `main` as `40aef784669c96edcb5dbabb7c85427d45aba2ca`.
+- Approved direction: Modern Colorful, coral-red accent, Light and Dark themes, responsive layout, and five-locale support (EN/AR/FR/ES/RU).
+- The Hugo shared shell loads the design assets and renders the localized header/footer. The theme toggle persists the preference using `mrecipes-theme` and respects the system preference when no saved value exists.
+- Canonical SVG brand files are maintained in the root asset source and mirrored into `static/assets/images/`: `mrecipes-logo.svg`, `mrecipes-logo-light.svg`, and `mrecipes-favicon.svg`.
+- Root assets are synchronized during the canonical Pages workflow. Edit the root source assets unless the workflow explicitly documents a generated-only Hugo artifact; do not let the copies drift.
+- The merge's Hugo, SEO preflight, and browser regression checks passed as recorded in PR #71. Continue to require post-deploy live checks and visual review; do not infer successful deployment or Google indexing from PR checks alone.
+
+## SEO and build handoff — 2026-11-30
+
+The current sitemap contains 135 URLs; the managed Hugo route manifest contains 281 routes. These counts serve different purposes. Recorded production checks report 135/135 sitemap URLs and 281/281 managed routes returning HTTP 200. A separate live SEO metadata audit recorded 235 issues across 281 routes and remains under diagnosis. Do not weaken the canonical/robots policy to make this audit pass. Resolve final-artifact metadata parity and repeat cache-busted live checks before declaring SEO acceptance.
+
+See `../docs/SEO_BUILD_HANDOFF.md` for the reproducible build sequence, release gates, and known SEO follow-up.
