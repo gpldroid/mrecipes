@@ -526,32 +526,8 @@ jobs:
           ' _ '{}'
           # GitHub Pages and edge caches can take time to publish a new artifact.
           # Do not crawl all routes until representative pages expose this build's SEO head.
-          # First verify the deployed GitHub Pages origin directly, bypassing the custom-domain edge cache.
-          origin_ip="185.199.108.153"
-          origin_recipe="$(curl --fail --silent --show-error --location --connect-timeout 4 --max-time 10 --resolve "gpldroid.github.io:443:${origin_ip}" --header "Host: mrecipes.online" --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "https://gpldroid.github.io/recipes/chicken-broccoli-mash.html" || true)"
-          origin_duplicate="$(curl --fail --silent --show-error --location --connect-timeout 4 --max-time 10 --resolve "gpldroid.github.io:443:${origin_ip}" --header "Host: mrecipes.online" --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "https://gpldroid.github.io/fr/article/blueberry-muffins.html" || true)"
-          origin_legal="$(curl --fail --silent --show-error --location --connect-timeout 4 --max-time 10 --resolve "gpldroid.github.io:443:${origin_ip}" --header "Host: mrecipes.online" --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "https://gpldroid.github.io/pages/about.html" || true)"
-          origin_ready=false
-          if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$origin_recipe" \
-            && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$origin_recipe" \
-            && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$origin_duplicate" \
-            && grep -Fq 'href="https://mrecipes.online/recipes/blueberry-muffins.html"' <<<"$origin_duplicate" \
-            && grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$origin_legal"; then
-            origin_ready=true
-            echo "GitHub Pages origin exposes the expected SEO metadata."
-          fi
-          if [ "$origin_ready" != true ]; then
-            echo "::group::GitHub Pages origin SEO diagnostics"
-            printf 'Origin recipe robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$origin_recipe" | head -n 1 || true)"
-            printf 'Origin recipe description: %s\n' "$(grep -Eio '<meta[^>]+name="description"[^>]+>' <<<"$origin_recipe" | head -n 1 || true)"
-            printf 'Origin duplicate robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$origin_duplicate" | head -n 1 || true)"
-            printf 'Origin duplicate canonical: %s\n' "$(grep -Eio '<link[^>]+canonical[^>]+>' <<<"$origin_duplicate" | head -n 1 || true)"
-            printf 'Origin legal robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$origin_legal" | head -n 1 || true)"
-            echo "::endgroup::"
-            echo "::error::GitHub Pages origin did not expose the expected SEO metadata."
-            exit 1
-          fi
-          # Then verify the custom domain edge. Parallel requests keep each retry bounded.
+          # Verify metadata through the public custom-domain edge used by visitors and crawlers.
+Parallel requests keep each retry bounded.
           edge_ready=false
           edge_dir="$(mktemp -d)"
           trap 'rm -rf "$edge_dir"' EXIT
@@ -589,7 +565,7 @@ jobs:
             printf 'Edge duplicate canonical: %s\n' "$(grep -Eio '<link[^>]+canonical[^>]+>' <<<"$duplicate" | head -n 1 || true)"
             printf 'Edge legal robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$legal" | head -n 1 || true)"
             echo "::endgroup::"
-            echo "::error::GitHub Pages origin SEO metadata is correct, but the custom-domain edge has not refreshed. Purge or refresh the Cloudflare Worker/cache for mrecipes.online."
+            echo "::error::The public custom-domain edge did not expose the expected SEO metadata after cache-busted retries. Check the Cloudflare Worker/cache for mrecipes.online."
             exit 1
           fi
           python3 - <<'PY'
