@@ -124,6 +124,7 @@ def self_test() -> None:
         (root / "recipes" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
         (root / "fr" / "article" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
         assert is_untranslated_duplicate(root / "fr" / "article" / "blueberry-muffins.html", root)
+        assert is_english_duplicate(root / "fr" / "article" / "blueberry-muffins.html", root)
         (root / "ar" / "article" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
         assert is_untranslated_duplicate(root / "ar" / "article" / "blueberry-muffins.html", root)
 
@@ -132,6 +133,7 @@ def self_test() -> None:
         (root / "fr" / "article" / "translated.html").write_text(french, encoding="utf-8")
         (root / "recipes" / "translated.html").write_text(english, encoding="utf-8")
         assert not is_untranslated_duplicate(root / "fr" / "article" / "translated.html", root)
+        assert not is_english_duplicate(root / "fr" / "article" / "translated.html", root)
 
         stub = '<main><h1>وصفة عربية</h1><p>اكتشف الوصفة بالعربية مع المقادير والخطوات والنصائح.</p></main>'
         (root / "ar" / "article" / "stub.html").write_text(stub, encoding="utf-8")
