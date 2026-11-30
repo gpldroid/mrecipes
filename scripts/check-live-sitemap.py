@@ -175,11 +175,15 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
         slug = page_path.rsplit("/", 1)[-1]
         expected_canonical = f"/recipes/{slug}"
         if "noindex" not in robots or "follow" not in robots:
-            return "localized duplicate recipe must be noindex,follow"
+            return "localized stub/duplicate recipe must be noindex,follow"
         if canonical.path != expected_canonical:
-            return f"localized duplicate canonical mismatch: expected {expected_canonical}, got {canonical.path}"
+            return f"localized stub/duplicate canonical mismatch: expected {expected_canonical}, got {canonical.path}"
+        if parser.hreflang:
+            return "noindex localized stub/duplicate must not publish hreflang"
     elif "index" not in robots or "follow" not in robots or "noindex" in robots or "nofollow" in robots:
         return "robots policy must allow index,follow"
+    elif canonical.path != page_path:
+        return f"indexable page must be self-canonical: expected {page_path}, got {canonical.path}"
 
     allowed_languages = {"en", "ar", "fr", "es", "ru", "x-default"}
     seen_languages: set[str] = set()
