@@ -3,8 +3,8 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse
-from seo_locale_policy import is_untranslated_duplicate, locale_recipe_status
-import re, datetime
+from seo_locale_policy import compute_locale_status_map
+import re, datetime, json
 
 ROOT=Path(__file__).resolve().parents[1]; DOMAIN='https://mrecipes.online'
 LOCALES={
@@ -33,9 +33,10 @@ class P(HTMLParser):
   if self.it: self.buf.append(d)
 
 def pages(): return sorted(p for p in ROOT.rglob('*.html') if not any(part in {'.git', 'hugo-site', 'node_modules'} for part in p.parts) and p.name not in {'404.html', 'googledd5a51d8de510678.html'})
+LOCALE_STATUS = {}
+
 def locale_status(path):
- if not any(path.startswith(f'/{k}/article/') for k in ('ar','fr','es','ru')): return 'not-localized'
- return locale_recipe_status(ROOT/path.lstrip('/'), ROOT)
+ return LOCALE_STATUS.get(path, 'not-localized')
 
 def untranslated_duplicate(path):
  return locale_status(path) in ('stub', 'duplicate')
@@ -129,7 +130,11 @@ def toc(html,p,k):
  nav=f'<nav class="table-of-contents" aria-label="{escape(title)}"><strong>{escape(title)}</strong><ol>{"".join(rows)}</ol></nav>'
  return re.sub(r'(<article\b[^>]*>)',nav+'\n\\1',html,count=1,flags=re.I) if re.search(r'<article\b',html,re.I) else re.sub(r'(<main\b[^>]*>)',r'\\1\n'+nav,html,count=1,flags=re.I)
 
-allp=pages(); existing={pathof(p) for p in allp if not untranslated_duplicate(pathof(p))}
+allp=pages()
+LOCALE_STATUS.clear()
+LOCALE_STATUS.update(compute_locale_status_map(ROOT))
+(ROOT/".seo-locale-status.json").write_text(json.dumps(LOCALE_STATUS, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+existing={pathof(p) for p in allp if not untranslated_duplicate(pathof(p))}
 for page in allp:
  raw=page.read_text(encoding='utf-8'); path=pathof(page)
  if untranslated_duplicate(path):
