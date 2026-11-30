@@ -200,7 +200,7 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
     return None
 
 
-def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, duplicate_paths: set[str] | None = None, cache_buster: str = "") -> tuple[str, str | None]:
+def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, duplicate_paths: set[str] | None = None) -> tuple[str, str | None]:
     last_error = "unknown failure"
     for attempt in range(attempts):
         try:
@@ -324,7 +324,7 @@ def main() -> int:
         print(f"Locale-aware duplicate policy loaded: {len(duplicate_paths)} noindex route(s).", flush=True)
     failures: list[tuple[str, str]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, duplicate_paths, args.cache_buster) for url in urls]
+        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, duplicate_paths) for url in urls]
         for future in as_completed(futures):
             url, error = future.result()
             if error:
