@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'assets/images/recipes/*.webp'
+      - '!assets/images/recipes/*-480.webp'
+      - '!assets/images/recipes/*-768.webp'
+      - '!assets/images/recipes/*-1200.webp'
       - 'scripts/generate-responsive-images.mjs'
       - '.github/workflows/generate-responsive-images.yml'
   workflow_dispatch:
@@ -29,6 +32,11 @@ jobs:
 
       - name: Generate WebP and AVIF variants
         run: node scripts/generate-responsive-images.mjs
+
+      - name: Validate unique source and responsive recipe images
+        run: |
+          python3 scripts/validate-recipe-image-uniqueness.py --self-test
+          python3 scripts/validate-recipe-image-uniqueness.py --check-derivatives
 
       - name: Commit generated variants
         run: |
