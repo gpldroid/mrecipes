@@ -9,6 +9,7 @@ import sys
 import urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import is_untranslated_duplicate
 
 DOMAIN = "https://mrecipes.online"
 EXCLUDED_VERIFICATION = "googledd5a51d8de510678.html"
@@ -61,7 +62,7 @@ def parse_html(path: Path) -> HeadMetadata:
     return parser
 
 
-def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, route_paths: set[str]) -> list[str]:
+def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, route_paths: set[str], source_path: Path | None = None, source_root: Path | None = None) -> list[str]:
     errors: list[str] = []
     if public_path == "/404.html":
         return errors
@@ -83,7 +84,7 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
             errors.append(f"prepared source canonical is invalid or unresolved: {source.canonicals[0]}")
 
     robots = {token.strip() for token in source.robots[0].split(",") if token.strip()} if len(source.robots) == 1 else set()
-    duplicate = public_path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
+    duplicate = bool(source_path and is_untranslated_duplicate(source_path, source_root or Path(".").resolve()))
     if duplicate:
         slug = public_path.rsplit("/", 1)[-1]
         expected = f"/recipes/{slug}"
@@ -163,7 +164,7 @@ def main() -> int:
         except (OSError, UnicodeDecodeError) as exc:
             errors.append(f"{public_path}: cannot parse HTML: {exc}")
             continue
-        for error in validate_page(source_meta, output_meta, public_path, route_paths):
+        for error in validate_page(source_meta, output_meta, public_path, route_paths, source, source_root):
             errors.append(f"{public_path}: {error}")
         checked += 1
     if errors:
