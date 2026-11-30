@@ -4,11 +4,13 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seo_locale_policy import compute_locale_status_map
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "hugo-site" / "generated-data" / "recipes"
 OUTPUT = ROOT / "hugo-site" / "generated-data" / "taxonomy-inventory.json"
-EXPECTED_RECORDS = 241
 
 def values(value):
     if isinstance(value, str):
@@ -19,8 +21,17 @@ def values(value):
 
 def main():
     files = sorted(DATA.glob("*/*.json"))
-    if len(files) != EXPECTED_RECORDS:
-        raise SystemExit(f"Expected {EXPECTED_RECORDS} normalized recipe records, found {len(files)}")
+    locale_status = compute_locale_status_map(ROOT)
+    english_recipes = [
+        path for path in (ROOT / "recipes").glob("*.html")
+        if path.name not in {"index.html", "recipe-template.html"}
+    ]
+    expected_records = len(english_recipes) + sum(status == "translated" for status in locale_status.values())
+    if len(files) != expected_records:
+        raise SystemExit(
+            f"Expected {expected_records} indexable normalized recipe records "
+            f"(English plus fully translated locales), found {len(files)}."
+        )
     inventory = {
         "schemaVersion": 1,
         "generatedFrom": "hugo-site/generated-data/recipes/**/*.json",
