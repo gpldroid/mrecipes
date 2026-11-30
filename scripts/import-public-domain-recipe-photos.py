@@ -2,6 +2,7 @@
 """Fetch public-domain food photography and replace recipe image assets/references."""
 from pathlib import Path
 from urllib.request import Request, urlopen
+import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,10 +60,10 @@ PHOTO_MAP = {
     "garlic-butter-pasta": "pasta-arrabbiata.webp",
     "ground-beef-tacos": "quesadilla.webp",
     "homemade-margherita-pizza": "herbs-pizza.webp",
-    "juicy-baked-chicken-breast": "pan-seared-chicken.webp",
+    "juicy-baked-chicken-breast": "chicken-pasta-casserole.webp",
     "lemon-garlic-shrimp-pasta": "pasta-navy-style.webp",
     "lemon-herb-lentil-salad": "lenten-lentil-curry.webp",
-    "marry-me-chicken": "chicken-pasta-casserole.webp",
+    "marry-me-chicken": "smoked-turkey.webp",
     "mediterranean-pasta": "baked-mostaccioli.webp",
     "moist-banana-bread": "coconutbread-lufemas.webp",
     "no-bake-chocolate-oat-bars": "tahini-short-bread.webp",
@@ -77,7 +78,13 @@ PHOTO_MAP = {
 }
 
 def main():
+    # Every recipe slug must resolve to a distinct fallback photograph. Exact-slug
+    # matches are naturally unique; this protects the curated fallback map.
+    if len(set(PHOTO_MAP.values())) != len(PHOTO_MAP):
+        duplicates = sorted({name for name in PHOTO_MAP.values() if list(PHOTO_MAP.values()).count(name) > 1})
+        raise SystemExit(f"Duplicate recipe photo assignments are not allowed: {duplicates}")
     DEST.mkdir(parents=True, exist_ok=True)
+    seen_image_hashes = {}
     for slug, source_name in PHOTO_MAP.items():
         target = DEST / f"{slug}.webp"
         # Prefer exact recipe-named photos from a second public-domain source.
@@ -103,6 +110,10 @@ def main():
                 failures.append(f"{url}: {exc}")
         if data is None:
             raise RuntimeError(f"No valid public-domain photo found for {slug}: " + " | ".join(failures))
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in seen_image_hashes:
+            raise RuntimeError(f"Duplicate photograph bytes assigned to {slug} and {seen_image_hashes[digest]}")
+        seen_image_hashes[digest] = slug
         target.write_bytes(data)
 
     # Make real photos visible in recipe cards throughout the site, not only on

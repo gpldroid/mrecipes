@@ -56,15 +56,23 @@ def main() -> int:
                     fail(f"{path}: HTTP status {None if response is None else response.status}")
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
+                if page.locator("[data-site-footer] .footer-social a").count() != 3:
+                    fail(f"{path}: expected three accessible social sharing links")
+                if page.locator("[data-theme-toggle]").count() != 0:
+                    fail(f"{path}: obsolete theme toggle should not appear in the fixed Dark & Gold theme")
                 design_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"]')
-                if design_links.count() != 1:
-                    fail(f"{path}: expected exactly one unified Hugo design stylesheet, found {design_links.count()}")
+                gold_links = page.locator('link[rel="stylesheet"][href*="dark-gold.css"]')
+                if design_links.count() != 1 or gold_links.count() != 1:
+                    fail(f"{path}: expected one Hugo base stylesheet and one Dark & Gold stylesheet; found {design_links.count()}/{gold_links.count()}")
+                gold_response = page.request.get(BASE_URL + "/assets/css/dark-gold.css")
+                if not gold_response.ok:
+                    fail(f"{path}: Dark & Gold stylesheet returned HTTP {gold_response.status}")
                 design_tokens = page.evaluate("""() => ({
                     green: getComputedStyle(document.documentElement).getPropertyValue('--mr-green').trim(),
                     paper: getComputedStyle(document.documentElement).getPropertyValue('--mr-paper').trim()
                 })""")
-                if design_tokens["green"] != "#e94343" or design_tokens["paper"] != "#fff9f7":
-                    fail(f"{path}: unified design tokens are not active: {design_tokens}")
+                if design_tokens["green"] != "#d6b45a" or design_tokens["paper"] != "#101010":
+                    fail(f"{path}: Dark & Gold design tokens are not active: {design_tokens}")
                 if kind == "home" and path == "/":
                     page.wait_for_selector(".hero-panel", state="visible")
                     hero_image = page.locator(".hero-plate").evaluate("(node) => getComputedStyle(node).backgroundImage")
@@ -76,8 +84,8 @@ def main() -> int:
                         grid_tracks = page.locator(".recipe-grid").evaluate("node => getComputedStyle(node).gridTemplateColumns")
                         fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={viewport_width}; tracks={grid_tracks}")
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
-                    if footer_color != "rgb(41, 47, 61)":
-                        fail(f"{path}: unified footer surface is not active: {footer_color}")
+                    if footer_color != "rgb(12, 12, 11)":
+                        fail(f"{path}: Dark & Gold footer surface is not active: {footer_color}")
                 expected_page_type = {"home": "home", "recipe": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")
                 if actual_page_type != expected_page_type:

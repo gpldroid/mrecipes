@@ -11,11 +11,13 @@ from urllib.parse import urlsplit
 import posixpath
 
 ASSET = "/assets/css/hugo-redesign.css"
+GOLD_ASSET = "/assets/css/dark-gold.css"
 
 class Stylesheets(HTMLParser):
     def __init__(self):
         super().__init__()
         self.matches = []
+        self.gold_matches = []
     def handle_starttag(self, tag, attrs):
         if tag.lower() != "link":
             return
@@ -24,6 +26,8 @@ class Stylesheets(HTMLParser):
         href = urlsplit(values.get("href", "")).path
         if "stylesheet" in rel and (href == ASSET or href == ASSET.lstrip("/") or href.endswith(ASSET)):
             self.matches.append(values.get("href", ""))
+        if "stylesheet" in rel and (href == GOLD_ASSET or href == GOLD_ASSET.lstrip("/") or href.endswith(GOLD_ASSET)):
+            self.gold_matches.append(values.get("href", ""))
 
 
 class SharedShell(HTMLParser):
@@ -59,6 +63,9 @@ def self_test() -> None:
         parser = Stylesheets()
         parser.feed(f'<html><head><link rel="stylesheet" href="{href}?v=test"></head></html>')
         assert len(parser.matches) == expected
+    gold = Stylesheets()
+    gold.feed("<html><head><link rel=\"stylesheet\" href=\"" + GOLD_ASSET + "?v=test\"></head></html>")
+    assert len(gold.gold_matches) == 1
     shell = SharedShell()
     shell.feed('<div data-site-header><header class="site-header"></header></div><div data-site-footer><footer class="site-footer"></footer></div>')
     assert (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) == (1, 1, 1, 1)
@@ -109,6 +116,16 @@ def validate(site: Path, pages: list[dict]) -> int:
     for token in required_css:
         if token not in css:
             errors.append(f"Design stylesheet is missing required system rule: {token}")
+    gold_css_path = site / GOLD_ASSET.lstrip("/")
+    if not gold_css_path.is_file():
+        errors.append(f"Missing Dark & Gold stylesheet: {gold_css_path}")
+        gold_css = ""
+    else:
+        gold_css = gold_css_path.read_text(encoding="utf-8")
+    required_gold_css = [".recipe-card:focus-within", ".recipe-card .recipe-image:after", ".recipe-content h3"]
+    for token in required_gold_css:
+        if token not in gold_css:
+            errors.append(f"Dark & Gold stylesheet is missing recipe-card rule: {token}")
     checked = 0
     for page in pages:
         route = page.get("url", "")
@@ -124,6 +141,8 @@ def validate(site: Path, pages: list[dict]) -> int:
         parser.feed(html)
         if len(parser.matches) != 1:
             errors.append(f"{route}: expected exactly one unified design stylesheet, found {len(parser.matches)}")
+        if len(parser.gold_matches) != 1:
+            errors.append(f"{route}: expected exactly one Dark & Gold stylesheet, found {len(parser.gold_matches)}")
         shell = SharedShell()
         shell.feed(html)
         if (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) != (1, 1, 1, 1):

@@ -55,19 +55,24 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/import-public-domain-recipe-photos.py
-      - name: Commit imported photos and local image references
+      - name: Verify unique recipe photography across all locales
+        run: |
+          set -euo pipefail
+          python3 scripts/validate-recipe-image-uniqueness.py --self-test
+          python3 scripts/validate-recipe-image-uniqueness.py
+      - name: Commit imported recipe photo assets only
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -- assets/images/recipes
           if ! git diff --cached --quiet; then
-            git commit -m "Add public-domain recipe photos and local references [skip ci]"
+            git commit -m "Add public-domain recipe photo assets [skip ci]"
             git push origin HEAD:main
           else
-            echo "No photo assets or local references to commit."
+            echo "No recipe photo assets to commit."
           fi
       - name: Build SEO metadata, hreflang, TOC and sitemap
         shell: bash
@@ -481,6 +486,30 @@ jobs:
             fi
             echo "HTTP 200 $path"
           ' _ '{}'
+          # GitHub Pages and edge caches can take time to publish a new artifact.
+          # Do not crawl all routes until representative pages expose this build's SEO head.
+          ready=false
+          for attempt in $(seq 1 30); do
+            token="${GITHUB_SHA}-${GITHUB_RUN_ID}-${attempt}"
+            recipe="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/recipes/chicken-broccoli-mash.html" || true)"
+            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/fr/article/apple-cinnamon-crumble-bars.html" || true)"
+            legal="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/pages/about.html" || true)"
+            if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$recipe" \
+              && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$recipe" \
+              && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$duplicate" \
+              && grep -Fq 'href="https://mrecipes.online/recipes/apple-cinnamon-crumble-bars.html"' <<<"$duplicate" \
+              && grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$legal"; then
+              ready=true
+              echo "Live SEO head propagation verified on representative recipe, duplicate-locale and legal routes (attempt $attempt)."
+              break
+            fi
+            echo "Waiting for the new Pages artifact to reach the live domain (attempt $attempt/30)."
+            sleep 10
+          done
+          if [ "$ready" != true ]; then
+            echo "::error::The live domain did not expose this deployment's expected SEO metadata within five minutes."
+            exit 1
+          fi
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from pathlib import Path
@@ -498,4 +527,4 @@ jobs:
           assert not missing, f"Missing locale homepages from sitemap: {missing}"
           print(f"Live sitemap verified: {len(locs)} URLs across all five locale homepages.")
           PY
-          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit --cache-buster "${{ github.sha }}"
+          python3 scripts/check-live-sitemap.py --base-url https://mrecipes.online --sitemap-file /tmp/mrecipes-live-check/sitemap.xml --workers 8 --manifest-file migration/content-manifest.json --exclude-path /googledd5a51d8de510678.html --seo-audit --cache-buster "${{ github.sha }}-${{ github.run_id }}"

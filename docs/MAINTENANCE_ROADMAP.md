@@ -150,3 +150,21 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Search Console performance/indexing conclusions require access to the `mrecipes.online` property. If the connected account does not expose that property, record GSC coverage as unverified rather than inferring indexing from HTTP responses.
 - The canonical build/deploy workflow remains `../.github/workflows/pages.yml`; Hugo 0.170.1 is pinned there. Root HTML/assets are upstream sources synchronized into Hugo during CI; article body content has not all been converted to native Hugo Markdown.
 - Follow `SEO_BUILD_HANDOFF.md` for next actions and the release checklist. Do not change canonical, hreflang, or noindex policy merely to silence a validator.
+
+
+## Dark & Gold redesign — 2026-11-30
+
+- PR #72 (feat/dark-gold-3d-redesign) introduces the shared Dark & Gold CSS layer, fixed dark default, CSS 3D card depth, redesigned navigation/buttons/categories/footer, and accessible share actions. All five locale routes continue to use the same Hugo partials and CSS asset.
+- The design PR intentionally does not replace recipe photography. The current image pipeline creates responsive derivatives from existing images; the manual Gemini workflow creates generic SVG illustrations rather than photorealistic recipe photography. Replacing images requires a recipe-by-recipe visual and licensing audit first. Locale pages share recipe slugs/assets, so one approved image per recipe can serve every translation without duplicating files.
+- Latest production Pages run 46335610032 (https://github.com/gpldroid/mrecipes/actions/runs/46335610032) completed the Hugo build and deployment, but the post-deploy route/SEO audit failed: 235 of 281 managed routes reported metadata findings. Classes include missing robots tags, incorrect noindex policy on FR/ES/RU duplicate recipes, and descriptions outside the 50–160 character requirement. Do not treat the successful separate SEO preflight as proof of live SEO health: .github/workflows/seo-audit.yml currently checks prepared source files, while pages.yml performs the stricter post-deploy audit.
+- PR #72 expands the separate SEO preflight with Recipe structured-data validation and self-tests for the live SEO, Hugo metadata, and design validators. The production live SEO failure remains an independent release blocker until the generated/live head mismatch is corrected and a fresh 281/281 audit passes.
+
+
+## 2026-11-30 — Dark & Gold and recipe image unification
+
+- PR #72 remains open on `feat/dark-gold-3d-redesign`; it has not been merged or deployed.
+- Dark & Gold is implemented as a shared Hugo stylesheet across the five locales. Recipe cards now have consistent aspect ratios, 3D hover depth, focus-visible treatment, bounded text, responsive spacing, and intrinsic image dimensions.
+- Recipe photography is synchronized at build time by recipe slug. The current audit covers 241 locale routes and 49 recipe slugs and passed with 49 distinct hero images. The build imports 38 distinct public-domain WebP photos, repairs 26 image-less Arabic stubs, and synchronizes hero, Open Graph, Twitter and Recipe JSON-LD image references across the available locale pages.
+- The synchronization is intentionally build-local for HTML: only photo assets are committed by the import step, so the canonical 282-route content manifest and immutable route map are not rewritten by generated image markup.
+- The live SEO crawler previously reported 235/281 metadata mismatches. Hugo source/preflight checks pass, and a cache-busted readiness gate now waits up to five minutes for representative indexable, noindex duplicate-locale, and legal pages to expose the newly deployed SEO head before crawling all routes. This is not yet considered resolved: require a fresh post-deploy result of 281/281.
+- Release acceptance remains: full Hugo artifact metadata parity, browser regression, successful Pages deployment, then successful live sitemap SEO crawl. Do not merge or deploy if any of those gates fail.

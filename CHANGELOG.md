@@ -1,3 +1,17 @@
+## [2026-11-30] — Dark & Gold redesign and multilingual recipe photography
+
+### Changed
+- Added the shared Dark & Gold visual layer across all five locales, including responsive recipe cards, CSS 3D depth, refined navigation/buttons/category chips, accessible share links, and reduced-motion handling.
+- Refined recipe cards inside listing and embedded page sections; fixed image dimensions to reduce layout shift.
+- Added a build-time photo synchronization pass: 38 distinct public-domain WebP photos, 26 previously image-less Arabic recipe stubs repaired, and 73 recipe locale routes normalized to the same hero image and image metadata.
+- Added a strict image audit covering 241 locale routes / 49 recipe slugs. It verifies one shared image per recipe across available locales and rejects reuse of a hero image across different recipes or byte-identical imported photographs.
+- Added a cache-busted live SEO propagation gate before the exhaustive production crawl, while retaining the strict robots, canonical, hreflang and description checks.
+
+### Validation
+- SEO preflight, Hugo preview validation, and the Phase 2 architecture baseline pass on the current implementation branch.
+- The image audit passed with 241 routes, 49 recipe slugs and 49 distinct hero images.
+- Final Hugo artifact validation, browser regression, and the post-deploy 281/281 live SEO crawl remain required before merge and production release.
+
 ## [2026-11-29] — Unify the homepage with the Hugo production renderer
 
 ### Changed
