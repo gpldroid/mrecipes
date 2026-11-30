@@ -108,7 +108,7 @@ def validate(site: Path, pages: list[dict]) -> int:
         css = css_path.read_text(encoding="utf-8")
     required_css = [
         "--mr-ink:", "--mr-paper:", "--mr-green:", "--mr-paprika:",
-        ".hero-panel", ".recipe-card", ".recipe-card:focus-within", ".recipe-card .recipe-image:after", ".recipe-content h3", ".content-page", ".site-footer",
+        ".hero-panel", ".recipe-card", ".content-page", ".site-footer",
         ".mobile-tab-bar", ".recipe-article-layout", "@media(max-width:760px)",
         "@media(max-width:430px)", "html[dir=rtl]", "prefers-reduced-motion",
         "html[data-theme=dark]",
@@ -116,6 +116,16 @@ def validate(site: Path, pages: list[dict]) -> int:
     for token in required_css:
         if token not in css:
             errors.append(f"Design stylesheet is missing required system rule: {token}")
+    gold_css_path = site / GOLD_ASSET.lstrip("/")
+    if not gold_css_path.is_file():
+        errors.append(f"Missing Dark & Gold stylesheet: {gold_css_path}")
+        gold_css = ""
+    else:
+        gold_css = gold_css_path.read_text(encoding="utf-8")
+    required_gold_css = [".recipe-card:focus-within", ".recipe-card .recipe-image:after", ".recipe-content h3"]
+    for token in required_gold_css:
+        if token not in gold_css:
+            errors.append(f"Dark & Gold stylesheet is missing recipe-card rule: {token}")
     checked = 0
     for page in pages:
         route = page.get("url", "")
