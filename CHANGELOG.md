@@ -15,6 +15,7 @@
 - The recipe hero audit passes across 241 locale routes / 49 recipe slugs, with one shared hero image per recipe across available locales.
 - The latest deployment returned HTTP 200 for all 14 representative public routes. The live metadata assertion was blocked by an unnecessary direct-origin probe returning HTTP 404; the workflow now verifies metadata at the public custom-domain edge before starting the exhaustive crawl.
 - Responsive derivative regeneration and byte-hash uniqueness validation run in the image workflow after canonical-source changes.
+- The image workflow's asset-only hash audit is read-only, and generated variants are committed from a clean worktree before rebasing onto the latest main.
 
 ## [2026-11-29] — Unify the homepage with the Hugo production renderer
 
