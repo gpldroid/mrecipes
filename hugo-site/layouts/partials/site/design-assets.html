@@ -1,13 +1,7 @@
 {{- /* Shared design assets are injected by Hugo into every managed document. */ -}}
 <script>
 (function () {
-  try {
-    var saved = localStorage.getItem('mrecipes-theme');
-    var preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : preferred);
-  } catch (error) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
+  document.documentElement.setAttribute('data-theme', 'dark');
 })();
 </script>
 <link rel="icon" type="image/svg+xml" href="/assets/images/mrecipes-favicon.svg">
