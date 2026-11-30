@@ -202,6 +202,7 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Canonical recipe photos live at `assets/images/recipes/<recipe-slug>.webp`; every translated route for the same recipe reuses that asset or the same canonical hero source.
 - Responsive WebP/AVIF variants are generated only from canonical source photos. Numeric-width derivatives must never be treated as source inputs.
 - The responsive-image workflow validates source and derivative content hashes so the same photo cannot silently appear under different recipe slugs.
+- The derivative hash audit is asset-only and read-only; the image workflow cleans build artifacts before rebasing and pushing generated variants.
 - Related-recipe link lists are transformed during the Hugo build into localized image cards. Card titles and destinations remain language-specific while image paths remain shared by recipe slug.
 - The Dark & Gold stylesheet owns related-recipe and embedded related-post card layouts, 3D hover treatment, focus states, and mobile grid behavior.
-- Production acceptance still requires a successful custom-domain live metadata crawl; the latest automated public-route probe received HTTP 403 before the crawl could start.
+- Production acceptance still requires a successful custom-domain live metadata crawl. The latest deployment returned HTTP 200 for 14 representative routes; a direct GitHub Pages origin probe returned HTTP 404, so the workflow now verifies the public edge metadata directly.

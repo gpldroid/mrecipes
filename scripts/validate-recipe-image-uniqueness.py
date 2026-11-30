@@ -229,6 +229,8 @@ def audit_image_asset_hashes() -> list[str]:
         path for path in sorted(IMAGE_ROOT.glob("*.webp"))
         if not re.search(r"-\d{3,4}$", path.stem)
     ]
+    if not source_images:
+        errors.append("no canonical recipe source photos found")
     source_hashes: dict[str, list[str]] = defaultdict(list)
     for source in source_images:
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -269,10 +271,27 @@ def self_test() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--check-derivatives", action="store_true", help="reject duplicate or missing canonical/responsive image assets")
+    parser.add_argument("--check-derivatives", action="store_true", help="audit canonical and responsive image bytes only, without modifying page HTML")
     args = parser.parse_args()
     if args.self_test:
         self_test()
+        return 0
+
+    if args.check_derivatives:
+        errors = audit_image_asset_hashes()
+        source_count = sum(
+            1 for path in IMAGE_ROOT.glob("*.webp")
+            if not re.search(r"-\d{3,4}$", path.stem)
+        )
+        if errors:
+            print(f"Recipe image asset audit FAILED: {len(errors)} issue(s) across {source_count} canonical source photos.")
+            for error in errors[:100]:
+                print("ERROR: " + error)
+            return 1
+        print(
+            f"Recipe image asset audit passed: {source_count} canonical source photos and "
+            f"{source_count * 6} unique responsive WebP/AVIF variants."
+        )
         return 0
 
     pages = [
@@ -294,8 +313,6 @@ def main() -> int:
         routes.append((route[0], route[1], normalize_image(image_parser.image, page) if image_parser.image else ""))
 
     errors = audit(routes)
-    if args.check_derivatives:
-        errors.extend(audit_image_asset_hashes())
     recipe_count = len({slug for _, slug, _ in routes})
     if errors:
         print(f"Recipe image audit FAILED: {len(errors)} issue(s) across {len(routes)} routes / {recipe_count} recipe slugs.")
