@@ -5161,7 +5161,7 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "3532fee4628ce6f013555ffefe34d50bc8d93c29",
+      "expectedGitBlobSha": "eb62c326a4b38dc37851f6ba4355335a58e3c056",
       "reason": "Use the frozen locale status map in the full site/sitemap validator, validate self-canonicals per route, and use no-query no-cache readiness requests."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
@@ -5205,7 +5205,7 @@
       "reason": "Use a stable source-derived locale map for production crawling, enforce self-canonicals, and avoid query-string cache busting."
     },
     "scripts/validate-hugo-head-metadata.py": {
-      "expectedGitBlobSha": "712e09ba5a2d1c69ea3541ce3774a657e9f38a72",
+      "expectedGitBlobSha": "d417b44308a892eb991329ae89fe5c8c4192a71a",
       "reason": "Validate Hugo robots and canonical metadata against the frozen locale classification."
     },
     "hugo-site/layouts/index.html": {
