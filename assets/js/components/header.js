@@ -129,7 +129,7 @@ if (!root.querySelector('.site-header')) {
 <a class="skip-link" href="#main-content">${t.skip}</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="${l.home}" aria-label="MRecipes ${t.home}"><img class="brand-logo" src="/assets/images/mrecipes-logo.svg" alt="" width="184" height="48"></a>
+    <a class="brand" href="${l.home}" aria-label="MRecipes ${t.home}"><img class="brand-logo" src="/assets/images/mrecipes-logo-light.svg" alt="" width="184" height="48"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="${localeKey === 'ar' ? 'فتح القائمة' : 'Open navigation'}"><span></span><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="${t.nav}">${navHtml}<div class="language-menu">
       <button class="language-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="language-options" aria-label="${t.openLanguage}" title="${t.language}">
