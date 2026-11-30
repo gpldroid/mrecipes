@@ -513,9 +513,9 @@ jobs:
           ready=false
           for attempt in $(seq 1 30); do
             token="${GITHUB_SHA}-${GITHUB_RUN_ID}-${attempt}"
-            recipe="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/recipes/chicken-broccoli-mash.html" || true)"
-            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --header "X-MRecipes-Audit-Run: ${token}" "${base}/fr/article/blueberry-muffins.html" || true)"
-            legal="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --header "X-MRecipes-Audit-Run: ${token}" "${base}/pages/about.html" || true)"
+            recipe="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/recipes/chicken-broccoli-mash.html?mrecipes-audit=${token}" || true)"
+            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" "${base}/fr/article/blueberry-muffins.html?mrecipes-audit=${token}" || true)"
+            legal="$(curl --fail --silent --show-error --location --max-time 20 --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" --header "Cache-Control: no-cache, no-store, max-age=0" --header "Pragma: no-cache" --header "X-MRecipes-Audit-Run: ${token}" "${base}/pages/about.html?mrecipes-audit=${token}" || true)"
             if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$duplicate" \
@@ -529,6 +529,13 @@ jobs:
             sleep 10
           done
           if [ "$ready" != true ]; then
+            echo "::group::Live SEO metadata diagnostics"
+            printf 'Recipe robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$recipe" | head -n 1 || true)"
+            printf 'Recipe description: %s\n' "$(grep -Eio '<meta[^>]+name="description"[^>]+>' <<<"$recipe" | head -n 1 || true)"
+            printf 'Duplicate robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$duplicate" | head -n 1 || true)"
+            printf 'Duplicate canonical: %s\n' "$(grep -Eio '<link[^>]+canonical[^>]+>' <<<"$duplicate" | head -n 1 || true)"
+            printf 'Legal robots: %s\n' "$(grep -Eio '<meta[^>]+name="robots"[^>]+>' <<<"$legal" | head -n 1 || true)"
+            echo "::endgroup::"
             echo "::error::The live domain did not expose this deployment's expected SEO metadata within five minutes."
             exit 1
           fi
