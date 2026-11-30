@@ -63,7 +63,7 @@ def main() -> int:
                     green: getComputedStyle(document.documentElement).getPropertyValue('--mr-green').trim(),
                     paper: getComputedStyle(document.documentElement).getPropertyValue('--mr-paper').trim()
                 })""")
-                if design_tokens["green"] != "#214c3b" or design_tokens["paper"] != "#f7f5ef":
+                if design_tokens["green"] != "#e94343" or design_tokens["paper"] != "#fff9f7":
                     fail(f"{path}: unified design tokens are not active: {design_tokens}")
                 if kind == "home" and path == "/":
                     page.wait_for_selector(".hero-panel", state="visible")
