@@ -108,7 +108,7 @@ def validate(site: Path, pages: list[dict]) -> int:
         css = css_path.read_text(encoding="utf-8")
     required_css = [
         "--mr-ink:", "--mr-paper:", "--mr-green:", "--mr-paprika:",
-        ".hero-panel", ".recipe-card", ".recipe-card:focus-within", ".recipe-image:after", ".recipe-content h3", ".content-page", ".site-footer",
+        ".hero-panel", ".recipe-card", ".recipe-card:focus-within", ".recipe-card .recipe-image:after", ".recipe-content h3", ".content-page", ".site-footer",
         ".mobile-tab-bar", ".recipe-article-layout", "@media(max-width:760px)",
         "@media(max-width:430px)", "html[dir=rtl]", "prefers-reduced-motion",
         "html[data-theme=dark]",
