@@ -11,6 +11,16 @@
   --line:var(--mr-line);--green:var(--mr-green);--green-dark:var(--mr-green-2);
   --lime:#322b1c;--orange:var(--mr-paprika);--radius:var(--mr-radius);--shadow:var(--mr-shadow);
 }
+/* Match the theme-state selector specificity used by the legacy design layer. */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --mr-ink:#f4efe4;--mr-muted:#b8ad9a;--mr-paper:#101010;--mr-surface:#191817;
+  --mr-surface-2:#211f1c;--mr-line:#39342b;--mr-green:#d6b45a;--mr-green-2:#f0d27d;
+  --mr-herb:#b18c3f;--mr-paprika:#e2bd68;--mr-gold:#d6b45a;
+  --mr-shadow:0 18px 50px rgba(0,0,0,.35);--mr-shadow-hover:0 28px 70px rgba(0,0,0,.55);
+  --ink:var(--mr-ink);--muted:var(--mr-muted);--paper:var(--mr-paper);--surface:var(--mr-surface);
+  --line:var(--mr-line);--green:var(--mr-green);--green-dark:var(--mr-green-2);
+}
 html,html[data-theme=light],html.dark,body{background:#101010;color:#f4efe4;color-scheme:dark}
 body,button,input,select,textarea{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-kerning:normal}
 body{background:radial-gradient(ellipse at 50% -15%,rgba(214,180,90,.09),transparent 45%),#101010;color:#f4efe4}
