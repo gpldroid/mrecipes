@@ -5153,7 +5153,7 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "0280a674c4cc01eef497047e15f8a5b6e0634090",
+      "expectedGitBlobSha": "23c311f9ee64970b9202b07ac8e5a58efcadb6d4",
       "reason": "Record the successful 14-route public probe and the corrected edge-only live metadata verification path."
     },
     ".github/workflows/hugo-preview.yml": {
@@ -5169,7 +5169,7 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "fd9d73c7f3d17761a7a93e643a86b32dda4ae98b",
+      "expectedGitBlobSha": "9a0a3d4d9d37573b5fb49c67247a77435327c7be",
       "reason": "Document the public-edge SEO verification flow and the latest live deployment probe results."
     },
     "hugo-site/migrate_html_to_hugo.py": {
@@ -5317,8 +5317,8 @@
       "reason": "Regression tests for missing, outside-sitemap, and correctly quarantined localized pages."
     },
     ".github/workflows/generate-responsive-images.yml": {
-      "expectedGitBlobSha": "fed57f0af98209f394d7bc368cd9fb46ae734546",
-      "reason": "Exclude responsive derivatives from source triggers and validate canonical and generated photo hashes before committing variants."
+      "expectedGitBlobSha": "9860bcc1cd0a554e7fc094ae9c1e760157e480fb",
+      "reason": "Run the derivative hash audit in read-only asset mode, avoid package-lock artifacts, clean the worktree before rebasing, and retrigger on validator changes."
     },
     "scripts/generate-responsive-images.mjs": {
       "expectedGitBlobSha": "222c220b40f7630183608bdba69e7bed61bfab79",
