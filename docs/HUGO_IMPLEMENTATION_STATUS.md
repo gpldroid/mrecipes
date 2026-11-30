@@ -1,3 +1,10 @@
+## Hugo 0.170.1 upgrade — 2026-11-29
+
+- Prepared on branch `chore/hugo-0.170.1-upgrade`; both production Pages and isolated preview workflows now pin the latest stable Hugo release, 0.170.1.
+- Existing 281 managed routes, 241 recipe records, source HTML, public URLs, consent-gated AdSense, analytics scripts, and Search Console verification files are left untouched by this version-only upgrade.
+- Taxonomy output remains disabled intentionally: the reviewed source inventory contains mixed-language and semantically inconsistent labels, so publishing taxonomy URLs before normalization would create thin/incorrect archives and risk SEO.
+- Merge/deployment is gated on the complete Pages PR workflow, including Hugo build, route/body parity, head metadata parity, Playwright regression, and live checks after merge. This note does not claim those checks have passed yet.
+
 ## Unified Hugo production rendering — 2026-11-29
 
 - The root homepage now calls `site/render-document.html`, the same renderer used by the five dedicated page-family layouts.

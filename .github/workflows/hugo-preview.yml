@@ -28,7 +28,7 @@ jobs:
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.152.2"
+          hugo-version: "0.170.1"
           extended: false
       - name: Validate canonical public content manifest
         run: python3 scripts/validate-content-manifest.py

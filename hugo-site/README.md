@@ -19,7 +19,7 @@ All managed public routes are now rendered through Hugo-native document layouts.
 
 The canonical production workflow is `../.github/workflows/pages.yml`. It prepares the existing website, runs SEO/content/image checks, synchronizes the prepared public files into this Hugo project, generates page/recipe data, builds Hugo, verifies route parity, and deploys the result to GitHub Pages.
 
-The workflow currently pins Hugo `0.152.2` (standard edition). For a local reproduction, install that exact version and run from the repository root:
+The workflow currently pins Hugo `0.170.1` (standard edition). For a local reproduction, install that exact version and run from the repository root:
 
 ```sh
 python3 scripts/sync-site-to-hugo.py
