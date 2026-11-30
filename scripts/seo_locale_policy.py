@@ -14,6 +14,7 @@ LOCALES = {"ar", "fr", "es", "ru"}
 DUPLICATE_SIMILARITY = 0.90
 MIN_RECIPE_TEXT = 500
 MIN_RECIPE_HEADINGS = 2
+MIN_SCHEMA_TEXT = 250
 
 
 class MainContent(HTMLParser):
@@ -87,7 +88,7 @@ def locale_recipe_status(page: Path, root: Path) -> str:
 
     slug = parts[2]
     localized_text, h2_count, has_recipe_schema = content_profile(page)
-    complete = len(localized_text) >= MIN_RECIPE_TEXT and (h2_count >= MIN_RECIPE_HEADINGS or has_recipe_schema)
+    complete = (has_recipe_schema and (h2_count >= 1 or len(localized_text) >= MIN_SCHEMA_TEXT)) or (len(localized_text) >= MIN_RECIPE_TEXT and h2_count >= MIN_RECIPE_HEADINGS)
     if not complete:
         return "stub"
 
