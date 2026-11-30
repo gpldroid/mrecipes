@@ -20,6 +20,7 @@ ROUTES = [
     ("/fr/article/apple-cinnamon-crumble-bars.html", "fr", "ltr", "recipe"),
     ("/es/article/apple-cinnamon-crumble-bars.html", "es", "ltr", "recipe"),
     ("/ru/article/apple-cinnamon-crumble-bars.html", "ru", "ltr", "recipe"),
+    ("/fr/article/blueberry-muffins.html", "fr", "ltr", "duplicate"),
     ("/recipes.html", "en", "ltr", "index"),
     ("/ar/recipes.html", "ar", "rtl", "index"),
     ("/pages/about.html", "en", "ltr", "information"),
@@ -86,12 +87,12 @@ def main() -> int:
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
                     if footer_color != "rgb(12, 12, 11)":
                         fail(f"{path}: Dark & Gold footer surface is not active: {footer_color}")
-                expected_page_type = {"home": "home", "recipe": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
+                expected_page_type = {"home": "home", "recipe": "recipe", "duplicate": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")
                 if actual_page_type != expected_page_type:
                     fail(f"{path}: expected Hugo page type {expected_page_type!r}, found {actual_page_type!r}")
                 html = page.locator("html")
-                is_untranslated_duplicate = path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
+                is_untranslated_duplicate = path == "/fr/article/blueberry-muffins.html"
                 if html.get_attribute("lang") != locale:
                     fail(f"{path}: wrong html lang {html.get_attribute('lang')!r}; expected {locale!r}")
                 if html.get_attribute("dir") != direction:
