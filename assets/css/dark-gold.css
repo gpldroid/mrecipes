@@ -344,3 +344,23 @@ html[data-theme=dark] .mobile-tab-bar{background:rgba(16,16,15,.96)!important;bo
   .related-post-card,.related-post-card .recipe-image img { transition: none !important; }
   .related-post-card:hover,.related-post-card:hover .recipe-image img { transform: none; }
 }
+
+
+/* Reconciled with the latest main.css Glassmorphism 3D layer (2026-11-30).
+   Preserve Dark & Gold accents while sharing the current glass surfaces and depth. */
+.brand-logo,.brand-logo-footer{display:block;width:clamp(9.25rem,14vw,11.5rem);max-width:100%;height:auto;max-height:3rem;object-fit:contain;filter:drop-shadow(0 4px 9px rgba(214,180,90,.18))}
+.brand-logo-footer{width:clamp(10rem,18vw,13rem);max-height:3.4rem}
+.footer-brand .brand{display:inline-flex;align-items:center;min-width:0}
+.site-header{background:color-mix(in srgb,var(--paper) 76%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--green) 30%,var(--line))!important;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+[data-site-footer],.site-footer{background:color-mix(in srgb,var(--surface) 76%,transparent)!important;border-top:1px solid color-mix(in srgb,var(--green) 28%,var(--line));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.recipe-card,.sidebar-panel,.latest-slider,.sidebar-category-panel,.related-recipe-card,.related-recipes,.related-posts{border-color:color-mix(in srgb,var(--green) 24%,var(--line));background:color-mix(in srgb,var(--surface) 82%,transparent);box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.075);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.recipe-card{border-radius:calc(var(--mr-radius,22px) + 2px);transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,border-color .32s ease}
+.recipe-card:hover,.related-recipe-card:hover{border-color:color-mix(in srgb,var(--green) 58%,var(--line));box-shadow:0 26px 52px rgba(0,0,0,.38),0 0 0 1px color-mix(in srgb,var(--green) 15%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.recipe-content h3 a{color:var(--ink)}
+.recipe-content p,.recipe-meta{color:var(--muted)}
+.recipe-content .recipe-meta{color:var(--green)}
+.recipe-card .recipe-image{overflow:hidden}
+.recipe-card .recipe-image img{display:block;width:100%;height:100%;object-fit:cover}
+.recipe-card:focus-within{outline:2px solid color-mix(in srgb,var(--green) 72%,white);outline-offset:3px}
+@media(max-width:600px){.brand-logo{width:clamp(8rem,36vw,9.5rem);max-height:2.65rem}.brand-logo-footer{width:min(11rem,65vw)}.recipe-card{border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.recipe-card,.related-recipe-card,.recipe-image img{transition:none!important}.recipe-card:hover,.related-recipe-card:hover,.recipe-card:hover .recipe-image img{transform:none!important}}
