@@ -168,3 +168,12 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - The synchronization is intentionally build-local for HTML: only photo assets are committed by the import step, so the canonical 282-route content manifest and immutable route map are not rewritten by generated image markup.
 - The live SEO crawler previously reported 235/281 metadata mismatches. Hugo source/preflight checks pass, and a cache-busted readiness gate now waits up to five minutes for representative indexable, noindex duplicate-locale, and legal pages to expose the newly deployed SEO head before crawling all routes. This is not yet considered resolved: require a fresh post-deploy result of 281/281.
 - Release acceptance remains: full Hugo artifact metadata parity, browser regression, successful Pages deployment, then successful live sitemap SEO crawl. Do not merge or deploy if any of those gates fail.
+
+
+## 2026-11-30 — Locale-aware SEO correction
+
+- Follow-up PR: `fix/locale-aware-seo-indexing`. This corrects an over-broad rule that had treated every `/fr/article/`, `/es/article/` and `/ru/article/` route as duplicate content.
+- The shared classifier now checks recipe completeness and compares localized main-content text with the English source. Fully translated Arabic/French/Spanish/Russian pages are indexable with self-canonicals; only incomplete stubs and near-identical English duplicates receive noindex,follow and an English canonical.
+- The same policy is used by `seo-build-v2.py`, `validate-hugo-head-metadata.py`, and `check-live-sitemap.py`, preventing the build, artifact validator and production crawler from disagreeing.
+- The French blueberry-muffin page is the confirmed duplicate used by the post-deploy propagation test; the French apple-cinnamon page is translated and must remain indexable.
+- This is a semantic SEO correction, not merely a metadata green-check. Keep it separate from the already-merged visual/photo redesign until its preflight, full Hugo output validation, browser tests and post-deploy 281/281 live audit pass.
