@@ -7,10 +7,11 @@ import sys
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-from seo_locale_policy import locale_recipe_status
+from seo_locale_policy import load_locale_status_map, status_for_path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 DOMAIN = "https://mrecipes.online"
 LOCALES = {"ar", "fr", "es", "ru"}
 
@@ -93,7 +94,7 @@ def main() -> int:
         nodes = [node for schema in page.schemas for node in walk(schema)]
         parts = path.relative_to(ROOT).parts
         localized = len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article"
-        status = locale_recipe_status(path, ROOT) if localized else "translated"
+        status = status_for_path("/" + path.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) if localized else "translated"
         if status in {"stub", "duplicate"}:
             expected_lang = parts[0] if status == "stub" else "en"
             slug = parts[2]
