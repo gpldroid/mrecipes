@@ -298,4 +298,4 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - Current inventory counts must remain distinct: 135 sitemap URLs versus 281 Hugo-managed public routes. Recorded production crawls passed 135/135 sitemap HTTP checks and 281/281 managed-route HTTP checks.
 - The latest recorded live metadata audit still reported 235 issues across 281 routes. Keep SEO acceptance open until final Hugo artifact metadata is compared with the SEO-prepared source and cache-busted live checks confirm the result.
 - Root HTML/assets remain upstream content sources synchronized into Hugo during the canonical Pages workflow. The body-preservation strategy is intentional; do not describe all editorial bodies as fully decomposed into native Hugo content.
-- Continue with Hugo 0.170.1 as the only production generator. See `docs/SEO_BUILD_HANDOFF.md` and `docs/MAINTENANCE_ROADMAP.md` for build and release steps.
+- Continue with Hugo 0.170.1 as the only production generator. See `SEO_BUILD_HANDOFF.md` and `docs/MAINTENANCE_ROADMAP.md` for build and release steps.
