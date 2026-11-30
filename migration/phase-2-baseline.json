@@ -5161,7 +5161,7 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "e9bb74af01eb940c8ed26f2f75b9fdb69d00b415",
+      "expectedGitBlobSha": "951e0d6d99eea60f89c5cf6378d3f78c354386fb",
       "reason": "Import and synchronize recipe photography at build time, commit only photo assets (preserving the immutable HTML route/blob baseline), and wait for live SEO metadata propagation before the exhaustive crawl."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
