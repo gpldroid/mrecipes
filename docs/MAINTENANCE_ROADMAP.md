@@ -195,3 +195,11 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Current PR #79 diagnostic: 4 missing files (`marry-me-chickpeas` in AR/FR/ES/RU); 26 existing Arabic pages outside sitemap; 78 confirmed FR/ES/RU English duplicates; 62 short-body flags; 28 English-residue flags; 26 Arabic pages rely on the shared runtime Recipe JSON-LD generator; zero ingredient/step count mismatches among static records that exist.
 - Short-body and English-residue findings overlap on 6 locale/recipe pairs. The 26 Arabic pages outside the sitemap use the shared runtime schema generator and should not be reported as missing schema.
 - Complete the four missing translations and the 26 existing Arabic stubs before revisiting sitemap eligibility. Keep English duplicates quarantined until actually translated.
+
+
+## 2026-11-30 — Correct GitHub Pages origin probe
+
+- The latest deployment built and deployed successfully, but the live smoke failed before the custom-domain edge check: its supposed origin request returned HTTP 404 for all three representative pages.
+- Root cause: the probe used gpldroid.github.io as the TLS hostname while overriding the HTTP Host header to mrecipes.online. GitHub Pages can route this mismatched SNI/Host combination to the wrong site.
+- The probe now pins mrecipes.online:443 to a GitHub Pages origin IP and requests https://mrecipes.online/..., keeping TLS SNI and HTTP Host aligned while bypassing DNS/Cloudflare. The separate custom-domain edge check remains enabled.
+- Do not mark live SEO verification successful until the updated origin probe and the subsequent edge + full sitemap crawl pass.
