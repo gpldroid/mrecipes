@@ -55,6 +55,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/import-public-domain-recipe-photos.py
+      - name: Verify unique recipe photography across all locales
+        run: python3 scripts/validate-recipe-image-uniqueness.py
       - name: Commit imported photos and local image references
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
