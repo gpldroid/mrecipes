@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+from seo_locale_policy import locale_recipe_status
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://mrecipes.online"
@@ -26,6 +27,7 @@ class PageParser(HTMLParser):
         self._in_title = False
         self._title_parts: list[str] = []
         self.description = ""
+        self.robots = ""
         self.canonicals: list[str] = []
         self.alternates: dict[str, str] = {}
 
@@ -39,6 +41,8 @@ class PageParser(HTMLParser):
             self._title_parts = []
         elif tag == "meta" and (attrs.get("name") or "").lower() == "description":
             self.description = (attrs.get("content") or "").strip()
+        elif tag == "meta" and (attrs.get("name") or "").lower() == "robots":
+            self.robots = (attrs.get("content") or "").strip().lower()
         elif tag == "link":
             rel = (attrs.get("rel") or "").lower().split()
             if "canonical" in rel and attrs.get("href"):
@@ -172,26 +176,39 @@ def main() -> int:
             errors.append(f"sitemap.xml is not valid XML: {exc}")
             sitemap_paths = set()
 
+    localized_recipe_status: dict[str, str] = {}
+    for locale in LOCALES:
+        if locale == "en":
+            continue
+        article_dir = ROOT / locale / "article"
+        if not article_dir.is_dir():
+            continue
+        for source in sorted(article_dir.glob("*.html")):
+            public_path = f"/{locale}/article/{source.name}"
+            localized_recipe_status[public_path] = locale_recipe_status(source, ROOT)
+
     pages_by_locale: dict[str, dict[str, set[str]]] = {
         locale: defaultdict(set) for locale in LOCALES
     }
-    parsed_pages: dict[str, PageParser] = {}
     for path in sorted(sitemap_paths):
         file_path = local_file(path)
         if not file_path.is_file():
             errors.append(f"sitemap target has no local HTML file: {path}")
             continue
+        kind, slug = page_kind(path)
+        status = localized_recipe_status.get(path)
+        if kind == "recipe" and status in {"stub", "duplicate"}:
+            errors.append(f"{path}: noindex localized recipe must not appear in sitemap (status={status}).")
+            continue
+
         parser = PageParser()
         try:
             parser.feed(file_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError) as exc:
             errors.append(f"{path}: cannot read HTML ({exc}).")
             continue
-        parsed_pages[path] = parser
         locale = locale_for(path)
-        kind, slug = page_kind(path)
-        if kind != "other":
-            pages_by_locale[locale][kind].add(slug or "__index__")
+        pages_by_locale[locale][kind].add(slug or "__index__")
         if parser.lang != locale:
             errors.append(f"{path}: html lang={parser.lang!r}; expected {locale!r}.")
         expected_dir = "rtl" if locale in RTL else "ltr"
@@ -203,6 +220,9 @@ def main() -> int:
             errors.append(f"{path}: missing or empty <title>.")
         if not parser.description:
             errors.append(f"{path}: missing meta description.")
+        robots = {token.strip() for token in parser.robots.split(",") if token.strip()}
+        if "index" not in robots or "follow" not in robots or "noindex" in robots:
+            errors.append(f"{path}: indexable sitemap route must declare index,follow.")
         expected_canonical = DOMAIN + path
         if parser.canonicals != [expected_canonical]:
             errors.append(
@@ -224,26 +244,50 @@ def main() -> int:
             if alternate_url not in {DOMAIN + p for p in sitemap_paths}:
                 errors.append(f"{path}: hreflang={alternate_locale!r} points outside the sitemap: {alternate_url}.")
 
-    # Localized recipe coverage may lag the English-first publishing schedule.
-    # A locale may omit an untranslated recipe, but it must not publish a recipe
-    # slug that has no English source. Shared navigation and policy pages remain
-    # required in every supported locale.
+    # Localized stubs and English duplicates stay out of the sitemap but retain
+    # a useful noindex,follow page with an English canonical.
+    translated_slugs: dict[str, set[str]] = {locale: set() for locale in LOCALES if locale != "en"}
+    for path, status in sorted(localized_recipe_status.items()):
+        locale = locale_for(path)
+        slug = path.rsplit("/", 1)[-1][:-5]
+        if status == "translated":
+            translated_slugs[locale].add(slug)
+            if path not in sitemap_paths:
+                errors.append(f"{path}: fully translated recipe is missing from sitemap.")
+            continue
+
+        file_path = local_file(path)
+        parser = PageParser()
+        try:
+            parser.feed(file_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError) as exc:
+            errors.append(f"{path}: cannot read noindex recipe page ({exc}).")
+            continue
+        expected_lang = "en" if status == "duplicate" else parser.lang
+        if status == "stub" and parser.lang not in {locale, "en"}:
+            errors.append(f"{path}: stub html lang={parser.lang!r}; expected {locale!r} or 'en'.")
+        elif status == "duplicate" and parser.lang != expected_lang:
+            errors.append(f"{path}: English duplicate html lang={parser.lang!r}; expected 'en'.")
+        expected_canonical = DOMAIN + f"/recipes/{slug}.html"
+        if parser.canonicals != [expected_canonical]:
+            errors.append(f"{path}: noindex recipe canonical should be {expected_canonical}; found {parser.canonicals}.")
+        robots = {token.strip() for token in parser.robots.split(",") if token.strip()}
+        if "noindex" not in robots or "follow" not in robots:
+            errors.append(f"{path}: localized stub/duplicate must declare noindex,follow.")
+        if parser.alternates:
+            errors.append(f"{path}: noindex stub/duplicate must not publish hreflang alternates.")
+        if not parser.title or not parser.description:
+            errors.append(f"{path}: noindex stub/duplicate is missing title or description.")
+
+    # Home, recipe-index and policy-page coverage remains complete in every locale.
     base = pages_by_locale.get("en", {})
     for locale in LOCALES:
         if locale not in pages_by_locale:
             errors.append(f"No sitemap pages found for locale {locale}.")
             continue
-        for kind in ("home", "recipes_index", "recipe", "page"):
+        for kind in ("home", "recipes_index", "page"):
             expected = base.get(kind, set())
             actual = pages_by_locale[locale].get(kind, set())
-            if kind == "recipe":
-                extra = sorted(actual - expected)
-                if extra:
-                    errors.append(
-                        f"Locale {locale}: recipe inventory contains slugs without "
-                        f"an English source; extra={extra}."
-                    )
-                continue
             if actual != expected:
                 missing = sorted(expected - actual)
                 extra = sorted(actual - expected)
@@ -251,6 +295,15 @@ def main() -> int:
                     f"Locale {locale}: {kind} inventory differs from en; "
                     f"missing={missing}, extra={extra}."
                 )
+        expected_recipes = base.get("recipe", set()) if locale == "en" else translated_slugs.get(locale, set())
+        actual_recipes = pages_by_locale[locale].get("recipe", set())
+        if actual_recipes != expected_recipes:
+            missing = sorted(expected_recipes - actual_recipes)
+            extra = sorted(actual_recipes - expected_recipes)
+            errors.append(
+                f"Locale {locale}: indexable recipe inventory differs from translated source pages; "
+                f"missing={missing}, extra={extra}."
+            )
 
     if errors:
         print(f"i18n validation failed with {len(errors)} issue(s):")
@@ -270,7 +323,7 @@ def main() -> int:
     print(f"Sitemap URLs checked: {len(sitemap_paths)}")
     print("Page inventory per locale: " + json.dumps(counts, ensure_ascii=False, sort_keys=True))
     print("Catalog structure: matching keys across all locale JSON files.")
-    print("SEO checks: language, Arabic RTL, title, description, canonical, hreflang.")
+    print("SEO checks: translated pages indexable; incomplete stubs and English duplicates noindex; language, RTL, canonical and hreflang aligned.")
     return 0
 
 
