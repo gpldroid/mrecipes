@@ -5154,22 +5154,22 @@
   "allowedChanges": {
     "CHANGELOG.md": {
       "expectedGitBlobSha": "1c131be9f1275b188ca77526c8ff1765c34e916a",
-      "reason": "Document the shared content-aware locale SEO policy across all builders and validators."
+      "reason": "Document the shared content-aware locale SEO policy and no-query live readiness gate."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a6068575100a1db073ad7188b68be7636be207de",
-      "reason": "Run locale-policy self-tests and warm the live SEO audit using a confirmed English-duplicate French recipe route."
+      "expectedGitBlobSha": "9b3e2e5ff44bf515cd5dc9e63d0fd6a04bdc4597",
+      "reason": "Run locale-policy self-tests, use a confirmed English-duplicate French route for readiness, and issue no-query no-cache requests to avoid CDN 403 responses."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "cbd5ef8a754f7e295f8dcdd4fe97f5050c8d8b02",
+      "expectedGitBlobSha": "42d8ffadbb93ecc90c87b677480fa2969463fa25",
       "reason": "Document translated-page indexing correction and unified SEO/GEO, schema, i18n and live audit policy."
     },
     "hugo-site/migrate_html_to_hugo.py": {
@@ -5201,8 +5201,8 @@
       "reason": "Use content-aware locale classification; index full translations, noindex stubs and English duplicates, and set truthful lang/dir on English duplicate routes."
     },
     "scripts/check-live-sitemap.py": {
-      "expectedGitBlobSha": "a173534467c96e7d91eea5c896a85910c36de237",
-      "reason": "Apply the same locale-aware duplicate policy to live crawl, enforce self-canonicals for translated pages, and reject hreflang on noindex routes."
+      "expectedGitBlobSha": "a90db22de84e71cd5e79f73d772651e40ebcfe63",
+      "reason": "Apply the same locale-aware duplicate policy to live crawl, enforce self-canonicals for translated pages, reject hreflang on noindex routes, and use no-cache headers without query strings."
     },
     "scripts/validate-hugo-head-metadata.py": {
       "expectedGitBlobSha": "fc49cb6522dc310755aeeb615fc8a3cdb678bb18",
