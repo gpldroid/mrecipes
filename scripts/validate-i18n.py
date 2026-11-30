@@ -9,9 +9,10 @@ from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
-from seo_locale_policy import locale_recipe_status
+from seo_locale_policy import load_locale_status_map, status_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_MAP = load_locale_status_map(ROOT)
 DOMAIN = "https://mrecipes.online"
 LOCALES = ("en", "ar", "fr", "es", "ru")
 RTL = {"ar"}
@@ -185,7 +186,7 @@ def main() -> int:
             continue
         for source in sorted(article_dir.glob("*.html")):
             public_path = f"/{locale}/article/{source.name}"
-            localized_recipe_status[public_path] = locale_recipe_status(source, ROOT)
+            localized_recipe_status[public_path] = status_for_path(public_path, ROOT, STATUS_MAP)
 
     pages_by_locale: dict[str, dict[str, set[str]]] = {
         locale: defaultdict(set) for locale in LOCALES
