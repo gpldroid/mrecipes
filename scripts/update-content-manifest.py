@@ -13,7 +13,7 @@ BASELINE = ROOT / "migration" / "phase-2-baseline.json"
 
 
 def git_blob_sha1(data: bytes) -> str:
-    return hashlib.sha1(f"blob {len(data)}\\0".encode("ascii") + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 
 def main() -> int:
@@ -44,7 +44,7 @@ def main() -> int:
         return 0
 
     manifest["generatedAt"] = date.today().isoformat()
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     allowed = baseline.setdefault("allowedChanges", {})
@@ -52,7 +52,7 @@ def main() -> int:
         "expectedGitBlobSha": git_blob_sha1(MANIFEST.read_bytes()),
         "reason": "Refresh public HTML blob hashes after licensed recipe-photo import and cross-locale hero-image synchronization; route paths and Hugo permalinks remain unchanged."
     }
-    BASELINE.write_text(json.dumps(baseline, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    BASELINE.write_text(json.dumps(baseline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"Refreshed {len(changed)} HTML blob hash(es) in the canonical manifest; public route and permalink inventory unchanged.")
     for rel in changed[:30]:
