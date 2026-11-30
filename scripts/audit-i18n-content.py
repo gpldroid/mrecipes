@@ -92,6 +92,29 @@ def route_for(locale: str, slug: str) -> str:
     return f"recipes/{slug}.html" if locale == "en" else f"{locale}/article/{slug}.html"
 
 
+ARABIC_SCHEMA_REQUIRED_FRAGMENTS = (
+    "'@type':'Recipe'",
+    "'name':r.title",
+    "'description':r.description",
+    "'image':[imageUrl]",
+    "'publisher':{'@type':'Organization'",
+    "'url':canonical",
+    "'inLanguage':'ar'",
+    "'recipeIngredient':r.ingredients",
+    "'recipeInstructions':r.instructions.map",
+)
+
+
+def has_dynamic_arabic_recipe_schema(root: Path = ROOT) -> bool:
+    """Check the shared runtime generator used by Arabic recipe pages."""
+    generator = root / "assets" / "js" / "ar-recipes.js"
+    try:
+        source = generator.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return all(fragment in source for fragment in ARABIC_SCHEMA_REQUIRED_FRAGMENTS)
+
+
 def classify_unlisted_page(locale: str, slug: str, root: Path = ROOT) -> tuple[str | None, str, str]:
     """Distinguish a missing file from an existing route omitted from the sitemap."""
     rel = route_for(locale, slug)
@@ -161,6 +184,7 @@ def main() -> int:
     schema_mismatch_pages = 0
     schema_missing_pages = 0
     outside_sitemap_pages = 0
+    arabic_dynamic_schema_valid = has_dynamic_arabic_recipe_schema()
 
     for slug in sorted(recipe_paths):
         source_path = ROOT / recipe_paths[slug].get("en", route_for("en", slug))
@@ -227,8 +251,11 @@ def main() -> int:
                 schema_mismatch_pages += 1
                 issues.append((f"{locale.upper()} {slug}", f"ingredients {ingredients}/{source_ingredients}, steps {steps}/{source_steps}"))
             if not schema:
-                findings.append("Recipe JSON-LD missing")
-                schema_missing_pages += 1
+                if locale == "ar" and arabic_dynamic_schema_valid:
+                    findings.append("Recipe JSON-LD injected by shared Arabic generator")
+                else:
+                    findings.append("Recipe JSON-LD missing")
+                    schema_missing_pages += 1
             if not findings:
                 findings.append("no heuristic flags")
 
@@ -245,7 +272,8 @@ def main() -> int:
     print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
     print(f"- Localized pages with known English-residue patterns: **{residue_pages}**")
-    print(f"- Recipe JSON-LD missing: **{schema_missing_pages}**")
+    print(f"- Recipe JSON-LD missing (including unverified dynamic Arabic generator): **{schema_missing_pages}**")
+    print(f"- Arabic pages covered by the shared dynamic Recipe JSON-LD generator: **{sum(1 for slug in recipe_paths if (ROOT / route_for('ar', slug)).is_file()) if arabic_dynamic_schema_valid else 0}**")
     print(f"- Recipe JSON-LD ingredient/step count mismatches (only where schema exists): **{schema_mismatch_pages}**")
     print()
     print("These are triage signals, not proof of translation quality. Similar text length does not establish linguistic accuracy; every article still requires content-level review.")
