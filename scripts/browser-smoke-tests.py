@@ -23,7 +23,6 @@ ROUTES = [
     ("/recipes/apple-cinnamon-crumble-bars.html", "en", "ltr", "recipe"),
     ("/ar/article/apple-cinnamon-crumble-bars.html", "ar", "rtl", "recipe"),
     ("/fr/article/apple-cinnamon-crumble-bars.html", "fr", "ltr", "recipe"),
-    ("/fr/article/blueberry-muffins.html", "fr", "ltr", "recipe"),
     ("/es/article/apple-cinnamon-crumble-bars.html", "es", "ltr", "recipe"),
     ("/ru/article/apple-cinnamon-crumble-bars.html", "ru", "ltr", "recipe"),
     ("/fr/article/blueberry-muffins.html", "en", "ltr", "duplicate"),
