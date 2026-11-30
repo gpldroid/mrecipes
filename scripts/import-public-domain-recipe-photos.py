@@ -59,7 +59,7 @@ PHOTO_MAP = {
     "garlic-butter-pasta": "pasta-arrabbiata.webp",
     "ground-beef-tacos": "quesadilla.webp",
     "homemade-margherita-pizza": "herbs-pizza.webp",
-    "juicy-baked-chicken-breast": "pan-seared-chicken.webp",
+    "juicy-baked-chicken-breast": "lemon-and-oregano-chicken-traybake.webp",
     "lemon-garlic-shrimp-pasta": "pasta-navy-style.webp",
     "lemon-herb-lentil-salad": "lenten-lentil-curry.webp",
     "marry-me-chicken": "chicken-pasta-casserole.webp",
@@ -77,6 +77,11 @@ PHOTO_MAP = {
 }
 
 def main():
+    # Every recipe slug must resolve to a distinct fallback photograph. Exact-slug
+    # matches are naturally unique; this protects the curated fallback map.
+    if len(set(PHOTO_MAP.values())) != len(PHOTO_MAP):
+        duplicates = sorted({name for name in PHOTO_MAP.values() if list(PHOTO_MAP.values()).count(name) > 1})
+        raise SystemExit(f"Duplicate recipe photo assignments are not allowed: {duplicates}")
     DEST.mkdir(parents=True, exist_ok=True)
     for slug, source_name in PHOTO_MAP.items():
         target = DEST / f"{slug}.webp"
