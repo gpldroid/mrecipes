@@ -5161,8 +5161,8 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "0457c27e9db8d0bb000d49ffcd71003bb4a317bd",
-      "reason": "Verify deployed SEO metadata through the public custom-domain edge, avoiding a GitHub Pages origin Host/SNI probe that returned 404."
+      "expectedGitBlobSha": "c2a780edca88bfb075783c4a0dd67b36c3093b88",
+      "reason": "Keep the public-edge live SEO metadata gate valid YAML so the post-deploy route probe and exhaustive sitemap audit can execute."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
