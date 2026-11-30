@@ -527,7 +527,7 @@ jobs:
           # GitHub Pages and edge caches can take time to publish a new artifact.
           # Do not crawl all routes until representative pages expose this build's SEO head.
           # Verify metadata through the public custom-domain edge used by visitors and crawlers.
-Parallel requests keep each retry bounded.
+          # Parallel requests keep each retry bounded.
           edge_ready=false
           edge_dir="$(mktemp -d)"
           trap 'rm -rf "$edge_dir"' EXIT
