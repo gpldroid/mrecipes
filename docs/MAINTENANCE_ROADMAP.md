@@ -187,3 +187,11 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - PR #73 already implements locale-aware robots/canonical/hreflang/sitemap behavior. Do not reintroduce blanket noindex rules for all non-English routes.
 - SEO preflight and Pages deploy succeeded on run #958, but the post-deploy live-domain SEO propagation check failed. Re-verify live metadata and sitemap after propagation.
 - Outstanding: generate a fresh per-page locale/slug backlog, complete missing and incomplete translations, editorially approve pages individually, and only then allow indexing.
+
+
+## 2026-11-30 — Corrected locale-by-locale audit
+
+- The per-page audit now checks disk presence before calling an absent sitemap route a missing translation. Existing routes outside the sitemap are tracked separately.
+- Current PR #79 diagnostic: 4 missing files (`marry-me-chickpeas` in AR/FR/ES/RU); 26 existing Arabic pages outside sitemap; 78 confirmed FR/ES/RU English duplicates; 62 short-body flags; 28 English-residue flags; 26 missing Arabic Recipe JSON-LD records; zero ingredient/step count mismatches among records that exist.
+- Short-body and English-residue findings overlap on 6 locale/recipe pairs. The 26 missing JSON-LD records belong to the same 26 Arabic pages outside the sitemap.
+- Complete the four missing translations and the 26 existing Arabic stubs before revisiting sitemap eligibility. Keep English duplicates quarantined until actually translated.
