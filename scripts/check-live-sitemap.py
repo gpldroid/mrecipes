@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
-from seo_locale_policy import is_untranslated_duplicate
+from seo_locale_policy import compute_locale_status_map
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -317,10 +317,11 @@ def main() -> int:
     duplicate_paths: set[str] = set()
     if args.manifest_file:
         manifest_data = json.loads(Path(args.manifest_file).read_text(encoding="utf-8"))
+        source_status = compute_locale_status_map(ROOT)
         for page in manifest_data.get("pages", []):
-            source_path = ROOT / page.get("path", "")
-            if page.get("publicPath") and is_untranslated_duplicate(source_path, ROOT):
-                duplicate_paths.add(page["publicPath"])
+            public_path = page.get("publicPath")
+            if public_path and source_status.get(public_path) in {"stub", "duplicate"}:
+                duplicate_paths.add(public_path)
         print(f"Locale-aware duplicate policy loaded: {len(duplicate_paths)} noindex route(s).", flush=True)
     failures: list[tuple[str, str]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
