@@ -5161,8 +5161,8 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "441ab27d37c917fec94765535979d7bae570952f",
-      "reason": "Import and synchronize unique shared recipe photography, refresh canonical content hashes before the photo commit, and wait for live SEO metadata propagation before the exhaustive crawl."
+      "expectedGitBlobSha": "22642fc2917dee606a42b9ca5accf234a7336462",
+      "reason": "Synchronize and validate the public content manifest after shared recipe-photo updates, use per-run cache keys for the live SEO crawl, and wait for new SEO metadata to propagate."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
@@ -5217,8 +5217,8 @@
       "reason": "Route the homepage through the same shared Hugo document renderer as all other page families."
     },
     "scripts/validate-hugo-design.py": {
-      "expectedGitBlobSha": "de0fe6f126ad3f2c23f7c06e304637f942c2b6b0",
-      "reason": "Inject the unified visual stylesheet into final Hugo output on all managed routes and verify exact coverage plus required responsive, RTL, dark-theme and accessibility rules."
+      "expectedGitBlobSha": "cff6826cd46cb212a7a89d9bc313489336a5d224",
+      "reason": "Validate the Dark & Gold stylesheet independently from the base Hugo redesign stylesheet, including recipe-card focus, image overlay and title rules."
     },
     "assets/js/components/header.js": {
       "expectedGitBlobSha": "8495fb8f83d04d9f84744ddbeff66c2b5834ddcb",
