@@ -10,6 +10,7 @@ import argparse
 import html
 import re
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +42,56 @@ def recipe_slug(href: str) -> str | None:
     return None
 
 
-def extract_items(ul: str, image_root: Path) -> list[dict[str, str]] | None:
+class FirstMainImage(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.main_depth = 0
+        self.image = ""
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        values = {key.lower(): (value or "") for key, value in attrs}
+        if tag.lower() == "main":
+            self.main_depth += 1
+        elif tag.lower() == "img" and self.main_depth and not self.image:
+            self.image = values.get("src", "").strip()
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "main" and self.main_depth:
+            self.main_depth -= 1
+
+
+def resolve_image(slug: str, href: str, image_root: Path, root: Path) -> str | None:
+    local_image = image_root / f"{slug}.webp"
+    if local_image.is_file():
+        return f"/assets/images/recipes/{slug}.webp"
+
+    href_path = unquote(urlsplit(html.unescape(href)).path)
+    candidates = [root / "recipes" / f"{slug}.html"]
+    if href_path:
+        candidates.append(root / href_path.lstrip("/"))
+    for page in candidates:
+        if not page.is_file():
+            continue
+        parser = FirstMainImage()
+        parser.feed(page.read_text(encoding="utf-8"))
+        src = parser.image
+        if not src:
+            continue
+        parsed = urlsplit(src)
+        if parsed.scheme or parsed.netloc:
+            return src
+        if parsed.path.startswith("/"):
+            return parsed.path + (f"?{parsed.query}" if parsed.query else "") + (f"#{parsed.fragment}" if parsed.fragment else "")
+        resolved = (page.parent / parsed.path).resolve()
+        try:
+            relative = resolved.relative_to(root.resolve()).as_posix()
+        except ValueError:
+            continue
+        return "/" + relative + (f"?{parsed.query}" if parsed.query else "") + (f"#{parsed.fragment}" if parsed.fragment else "")
+    return None
+
+
+def extract_items(ul: str, image_root: Path, root: Path) -> list[dict[str, str]] | None:
     items: list[dict[str, str]] = []
     for li in LI_RE.finditer(ul):
         anchor = A_RE.search(li.group(1))
@@ -53,15 +103,10 @@ def extract_items(ul: str, image_root: Path) -> list[dict[str, str]] | None:
         href = html.unescape(href_match.group(2).strip())
         title = html.unescape(TAG_RE.sub("", anchor.group(2))).strip()
         slug = recipe_slug(href)
-        if not slug or not title or not (image_root / f"{slug}.webp").is_file():
+        image = resolve_image(slug, href, image_root, root) if slug and title else None
+        if not image:
             return None
-        items.append(
-            {
-                "href": href,
-                "title": title,
-                "image": f"/assets/images/recipes/{slug}.webp",
-            }
-        )
+        items.append({"href": href, "title": title, "image": image})
     return items or None
 
 
@@ -83,7 +128,7 @@ def render_cards(items: list[dict[str, str]]) -> str:
     return '<div class="related-recipes-grid" role="list">' + "".join(cards) + "</div>"
 
 
-def transform_html(raw: str, image_root: Path = IMAGE_ROOT) -> tuple[str, int, int, int]:
+def transform_html(raw: str, image_root: Path = IMAGE_ROOT, root: Path = ROOT) -> tuple[str, int, int, int]:
     sections_changed = 0
     cards_created = 0
     sections_skipped = 0
@@ -96,7 +141,7 @@ def transform_html(raw: str, image_root: Path = IMAGE_ROOT) -> tuple[str, int, i
         ul_match = UL_RE.search(inner)
         if not ul_match:
             return match.group(0)
-        items = extract_items(ul_match.group(0), image_root)
+        items = extract_items(ul_match.group(0), image_root, root)
         if not items:
             sections_skipped += 1
             return match.group(0)
