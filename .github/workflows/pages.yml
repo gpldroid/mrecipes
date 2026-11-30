@@ -205,7 +205,9 @@ jobs:
               else:
                   if 'noindex' in robot_tokens or 'nofollow' in robot_tokens or 'index' not in robot_tokens or 'follow' not in robot_tokens:
                       errors.append(f'{label}: indexable page robots must allow index,follow')
-                  expected_self_canonical='https://mrecipes.online'+('/' if page.as_posix()=='index.html' else '/'+page.as_posix())
+                  rel=page.as_posix()
+                  expected_path='/' if rel=='index.html' else ('/'+rel[:-10].strip('/')+'/' if rel.endswith('/index.html') else '/'+rel)
+                  expected_self_canonical='https://mrecipes.online'+expected_path
                   if p.canon != [expected_self_canonical]:
                       errors.append(f'{label}: indexable page must self-canonicalize to {expected_self_canonical}')
               if len(p.canon)!=1 or not p.canon[0].startswith('https://mrecipes.online/'): errors.append(f'{label}: invalid canonical')
