@@ -5153,24 +5153,24 @@
   ],
   "allowedChanges": {
     "CHANGELOG.md": {
-      "expectedGitBlobSha": "bd5af5348c14c8bceb10b468b149683ab49800ed",
-      "reason": "Record Arabic dynamic-schema audit correction, Russian cooking-time parsing fix, and regression tests."
+      "expectedGitBlobSha": "ec4151847c5c43215d9156e24d87db5e62557bed",
+      "reason": "Record the corrected TLS SNI/Host handling in the post-deployment GitHub Pages origin probe."
     },
     ".github/workflows/hugo-preview.yml": {
       "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "f429e9011654fdab1749cdc9ed29ef8012e4ae88",
-      "reason": "Run multilingual audit and Recipe schema regression tests once each before publishing the audit report."
+      "expectedGitBlobSha": "addedc4178e90960ee22fe108b39ea45a9054421",
+      "reason": "Run multilingual and schema regression tests once each; pin origin requests to GitHub Pages while preserving mrecipes.online as TLS SNI and HTTP Host; retain the separate edge and full sitemap checks."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "7e8341faa4a221093a6fadb359276c8fcca0c175",
-      "reason": "Correct the active Hugo production version and distinguish current toolchain state from historical upgrade notes."
+      "expectedGitBlobSha": "453150f71cbe9fae97a2fa8608273f4aab867c6d",
+      "reason": "Correct active Hugo toolchain version and record the diagnosed GitHub Pages origin probe failure and fix."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
