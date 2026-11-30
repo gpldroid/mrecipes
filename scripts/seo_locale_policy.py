@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Classify localized recipe routes by actual translated content, not locale prefix."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from difflib import SequenceMatcher
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
+
+LOCALES = {"ar", "fr", "es", "ru"}
+DUPLICATE_SIMILARITY = 0.90
+MIN_RECIPE_TEXT = 500
+MIN_RECIPE_HEADINGS = 2
+
+
+class MainContent(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.main_depth = 0
+        self.ignored_depth = 0
+        self.h2_count = 0
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        tag = tag.lower()
+        if tag == "main":
+            self.main_depth += 1
+            return
+        if not self.main_depth:
+            return
+        if tag in {"script", "style", "noscript"}:
+            self.ignored_depth += 1
+        elif not self.ignored_depth and tag == "h2":
+            self.h2_count += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if not self.main_depth:
+            return
+        if tag in {"script", "style", "noscript"} and self.ignored_depth:
+            self.ignored_depth -= 1
+        elif tag == "main":
+            self.main_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.main_depth and not self.ignored_depth:
+            self.parts.append(data)
+
+    @property
+    def text(self) -> str:
+        return " ".join(" ".join(self.parts).split())
+
+
+def normalized_text(value: str) -> str:
+    value = unescape(value).casefold()
+    return " ".join(re.sub(r"[^\w]+", " ", value, flags=re.UNICODE).split())
+
+
+def content_profile(path: Path) -> tuple[str, int, bool]:
+    if not path.is_file():
+        return "", 0, False
+    raw = path.read_text(encoding="utf-8")
+    parser = MainContent()
+    parser.feed(raw)
+    parser.close()
+    text = normalized_text(parser.text)
+    has_recipe_schema = bool(re.search(
+        r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?["']@type["']\s*:\s*["']Recipe["']""",
+        raw,
+        re.I | re.S,
+    ))
+    return text, parser.h2_count, has_recipe_schema
+
+
+def is_untranslated_duplicate(page: Path, root: Path) -> bool:
+    """True for incomplete localized stubs or locale pages substantially copied from EN."""
+    try:
+        relative = page.resolve().relative_to(root.resolve())
+    except (OSError, ValueError):
+        return False
+    parts = relative.parts
+    if len(parts) != 3 or parts[0] not in LOCALES or parts[1] != "article" or not parts[2].endswith(".html"):
+        return False
+
+    locale, slug = parts[0], parts[2]
+    localized_text, h2_count, has_recipe_schema = content_profile(page)
+    complete = len(localized_text) >= MIN_RECIPE_TEXT and (h2_count >= MIN_RECIPE_HEADINGS or has_recipe_schema)
+    if not complete:
+        return True
+
+    if locale in {"fr", "es", "ru"}:
+        english_page = root / "recipes" / slug
+        english_text, _, _ = content_profile(english_page)
+        if english_text:
+            similarity = SequenceMatcher(None, localized_text, english_text, autojunk=False).ratio()
+            if similarity >= DUPLICATE_SIMILARITY:
+                return True
+    return False
+
+
+def self_test() -> None:
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "recipes").mkdir()
+        for locale in ("ar", "fr", "es", "ru"):
+            (root / locale / "article").mkdir(parents=True)
+
+        english_text = " ".join(["A complete English recipe with ingredients, preparation, cooking instructions and serving tips."] * 12)
+        english = f'<main><h1>Recipe</h1><h2>Ingredients</h2><h2>Method</h2><p>{english_text}</p></main><script type="application/ld+json">{{"@type":"Recipe"}}</script>'
+        (root / "recipes" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
+        (root / "fr" / "article" / "blueberry-muffins.html").write_text(english, encoding="utf-8")
+        assert is_untranslated_duplicate(root / "fr" / "article" / "blueberry-muffins.html", root)
+
+        french_text = " ".join(["Une recette française complète avec ingrédients, préparation, cuisson et conseils de service."] * 12)
+        french = f'<main><h1>Recette</h1><h2>Ingrédients</h2><h2>Préparation</h2><p>{french_text}</p></main><script type="application/ld+json">{{"@type":"Recipe"}}</script>'
+        (root / "fr" / "article" / "translated.html").write_text(french, encoding="utf-8")
+        (root / "recipes" / "translated.html").write_text(english, encoding="utf-8")
+        assert not is_untranslated_duplicate(root / "fr" / "article" / "translated.html", root)
+
+        stub = '<main><h1>وصفة عربية</h1><p>اكتشف الوصفة بالعربية مع المقادير والخطوات والنصائح.</p></main>'
+        (root / "ar" / "article" / "stub.html").write_text(stub, encoding="utf-8")
+        assert is_untranslated_duplicate(root / "ar" / "article" / "stub.html", root)
+
+    print("Locale-aware SEO policy self-test passed: translated pages index; stubs and English duplicates are excluded.")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return 0
+    print("Use this module through the Hugo SEO builder and metadata validators.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
