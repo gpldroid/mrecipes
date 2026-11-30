@@ -78,6 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 scripts/seo_locale_policy.py --self-test
           python3 scripts/seo-build-v2.py
           python3 scripts/seo-description-fix.py
           python3 scripts/seo-geo-keywords.py
@@ -492,7 +493,7 @@ jobs:
           for attempt in $(seq 1 30); do
             token="${GITHUB_SHA}-${GITHUB_RUN_ID}-${attempt}"
             recipe="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/recipes/chicken-broccoli-mash.html" || true)"
-            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/fr/article/apple-cinnamon-crumble-bars.html" || true)"
+            duplicate="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/fr/article/blueberry-muffins.html" || true)"
             legal="$(curl --fail --silent --show-error --location --max-time 20 --header "Cache-Control: no-cache, no-store, max-age=0" --get --data-urlencode "__mrecipes_warmup=${token}" "${base}/pages/about.html" || true)"
             if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$recipe" \
