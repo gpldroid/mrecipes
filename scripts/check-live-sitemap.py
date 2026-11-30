@@ -273,6 +273,7 @@ def self_test() -> None:
     duplicate_paths = {"/fr/article/blueberry-muffins.html"}
     duplicate_routes = route_paths | duplicate_paths | {"/recipes/blueberry-muffins.html", "/fr/article/apple-cinnamon-crumble-bars.html"}
     duplicate_html = valid_html.replace('content="index,follow"', 'content="noindex,follow"', 1).replace('href="https://mrecipes.online/"', 'href="https://mrecipes.online/recipes/blueberry-muffins.html"', 1)
+    duplicate_html = re.sub(r'<link\\b[^>]*rel=["\\']alternate["\\'][^>]*>', "", duplicate_html, flags=re.I)
     assert audit_live_html(duplicate_html, "https://mrecipes.online/fr/article/blueberry-muffins.html", "mrecipes.online", duplicate_routes, duplicate_paths) is None
     translated_html = valid_html.replace('href="https://mrecipes.online/"', 'href="https://mrecipes.online/fr/article/apple-cinnamon-crumble-bars.html"', 1)
     assert audit_live_html(translated_html, "https://mrecipes.online/fr/article/apple-cinnamon-crumble-bars.html", "mrecipes.online", duplicate_routes, duplicate_paths) is None
