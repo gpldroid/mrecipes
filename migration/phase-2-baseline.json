@@ -5225,7 +5225,7 @@
       "reason": "Keep cookie-consent and preference interactions while using Hugo-rendered footer markup instead of rebuilding the shared footer in JavaScript."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "b805a8f75b6dfca0102e4e58ea58672720d77566",
+      "expectedGitBlobSha": "7b530224e0bf4efc1894e6f84b82071686eca025",
       "reason": "Exercise translated, duplicate and incomplete locale routes using the same frozen SEO status map as the build; verify correct language, canonical, robots, hreflang and Recipe schema."
     },
     "scripts/validate-hugo-architecture.py": {
