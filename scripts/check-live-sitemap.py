@@ -212,7 +212,6 @@ def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool =
                     "Accept-Language": "en-US,en;q=0.9",
                     "Cache-Control": "no-cache, no-store, max-age=0",
                     "Pragma": "no-cache",
-                    "X-MRecipes-Audit-Run": cache_buster or "live",
                 },
             )
             with urllib.request.urlopen(request, timeout=20) as response:
