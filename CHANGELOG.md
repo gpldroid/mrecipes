@@ -372,3 +372,17 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Validation
 - Regression tests cover a fully translated French page, an English duplicate, and an incomplete Arabic stub.
 - Full Hugo artifact and live 281-route SEO validation must pass on the new PR before this correction is considered released.
+
+
+## [2026-11-30] — Align branding and enrich recipe cards
+
+### Fixed
+- Unified the header and footer on the same light MRecipes logo asset so the wordmark colors match on the shared dark background, including the legacy component fallback.
+- Ensured recipe cards always expose a category, title, and description; added localized safe description fallbacks to the Hugo card partial.
+- Added category and description metadata to generated related-recipe cards, sourced from each target page's visible-language description and Recipe JSON-LD category. Cards are left as links if trustworthy metadata is unavailable.
+- Added descriptions and explicit category labels to sidebar recipe cards.
+- Refined Dark & Gold card depth, 3D hover, shadows, icon emphasis, focus states, and reduced-motion behavior.
+
+### Validation
+- The related-card transformer self-test now checks category and description output as well as image and title.
+- Full Hugo, browser, and Pages checks are required before merge.
