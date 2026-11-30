@@ -186,3 +186,11 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - The responsive-image workflow validates source and derivative content hashes so the same photo cannot silently appear under different recipe slugs.
 - Related-recipe link lists are transformed during the Hugo build into localized image cards. Card titles and destinations remain language-specific while image paths remain shared by recipe slug.
 - The Dark & Gold stylesheet owns the related-recipe and embedded related-post card layouts, 3D hover treatment, focus state, and mobile grid behavior.
+
+
+## 2026-11-30 — Brand, cards, depth and icon polish
+
+- Header and footer now reference the same `mrecipes-logo-light.svg` asset, avoiding different wordmark colors on dark surfaces. The JavaScript fallback components use the same asset.
+- Recipe cards have a consistent information hierarchy: category badge, title, and summary. Sidebar cards now include the summary and an explicit category badge.
+- Related recipe cards are generated only when the target page supplies both its localized meta description and Recipe JSON-LD category; otherwise the original links remain intact instead of displaying invented metadata.
+- Dark & Gold card styling uses restrained perspective, layered shadows, gold edge lighting, consistent icon treatment, keyboard focus, and reduced-motion/touch safeguards.
