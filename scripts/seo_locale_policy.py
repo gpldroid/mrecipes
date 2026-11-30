@@ -102,14 +102,49 @@ def locale_recipe_status(page: Path, root: Path) -> str:
     return "translated"
 
 
-def is_untranslated_duplicate(page: Path, root: Path) -> bool:
+def compute_locale_status_map(root: Path) -> dict[str, str]:
+    statuses: dict[str, str] = {}
+    for locale in sorted(LOCALES):
+        article_dir = root / locale / "article"
+        if not article_dir.is_dir():
+            continue
+        for page in sorted(article_dir.glob("*.html")):
+            public_path = "/" + page.relative_to(root).as_posix()
+            statuses[public_path] = locale_recipe_status(page, root)
+    return statuses
+
+
+def load_locale_status_map(root: Path) -> dict[str, str]:
+    status_file = root / ".seo-locale-status.json"
+    if status_file.is_file():
+        try:
+            payload = json.loads(status_file.read_text(encoding="utf-8"))
+            if isinstance(payload, dict) and all(value in {"translated", "duplicate", "stub"} for value in payload.values()):
+                return {str(key): str(value) for key, value in payload.items()}
+        except (OSError, ValueError, TypeError):
+            pass
+    return compute_locale_status_map(root)
+
+
+def status_for_path(path: str, root: Path, statuses: dict[str, str] | None = None) -> str:
+    public_path = "/" + path.lstrip("/")
+    if statuses is not None and public_path in statuses:
+        return statuses[public_path]
+    return locale_recipe_status(root / public_path.lstrip("/"), root)
+
+
+def is_untranslated_duplicate(page: Path, root: Path, statuses: dict[str, str] | None = None) -> bool:
     """True for incomplete localized stubs or locale pages substantially copied from EN."""
-    return locale_recipe_status(page, root) in {"stub", "duplicate"}
+    public_path = "/" + page.resolve().relative_to(root.resolve()).as_posix()
+    status = statuses.get(public_path) if statuses is not None else None
+    return (status or locale_recipe_status(page, root)) in {"stub", "duplicate"}
 
 
-def is_english_duplicate(page: Path, root: Path) -> bool:
+def is_english_duplicate(page: Path, root: Path, statuses: dict[str, str] | None = None) -> bool:
     """True only when the localized page is complete but substantially English-identical."""
-    return locale_recipe_status(page, root) == "duplicate"
+    public_path = "/" + page.resolve().relative_to(root.resolve()).as_posix()
+    status = statuses.get(public_path) if statuses is not None else None
+    return (status or locale_recipe_status(page, root)) == "duplicate"
 
 def self_test() -> None:
     from tempfile import TemporaryDirectory
