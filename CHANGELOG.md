@@ -398,3 +398,16 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### Verified diagnostic
 - The corrected PR #79 audit found 4 truly missing locale files (the `marry-me-chickpeas` slug in all four translated locales), 26 existing Arabic pages outside the sitemap, and 78 FR/ES/RU English duplicates correctly quarantined.
 - It flagged 62 short bodies, 28 English-residue cases, and 26 missing Arabic Recipe JSON-LD records; short-body and residue groups overlap on 6 locale/recipe pairs. No ingredient/step count mismatches remain when comparing records that actually contain Recipe JSON-LD.
+
+
+## [2026-11-30] — Align MRecipes branding and polish recipe cards
+
+### Fixed
+- Unified the header and footer on the same `mrecipes-logo-light.svg` wordmark so the logo colors match across the dark site shell, including legacy JavaScript header/footer components.
+- Ensured Hugo recipe cards always show a category, title, and description, with safe localized fallback copy when recipe data has no description.
+- Added an explicit category badge and short description to sidebar recipe cards.
+- Refined Dark & Gold 3D card depth, layered box shadows, category badges, navigation/search/social icon emphasis, focus states, and reduced-motion/touch behavior.
+- Bumped the Dark & Gold stylesheet cache key to ensure the new visual rules are loaded.
+
+### Validation
+- Phase 2 baseline, SEO preflight, full Hugo build, Playwright regression, and post-deployment checks must pass before production merge.
