@@ -4,7 +4,7 @@
 - Added the shared Dark & Gold visual layer across all five locales, including responsive recipe cards, CSS 3D depth, refined navigation/buttons/category chips, accessible share links, and reduced-motion handling.
 - Refined recipe cards inside listing and embedded page sections; fixed image dimensions to reduce layout shift.
 - Added a build-time photo synchronization pass: 38 distinct public-domain WebP photos, 26 previously image-less Arabic recipe stubs repaired, and 73 recipe locale routes normalized to the same hero image and image metadata.
-- Related-recipe link lists are now converted during the Hugo build into responsive photo cards; card titles and destinations remain page-localized while each recipe reuses its canonical photo across all five languages.
+- Related-recipe link lists are now converted during the Hugo build into responsive photo cards, and existing embedded related-post cards receive the same Dark & Gold treatment; titles and destinations remain page-localized while each recipe reuses its canonical photo across all five languages.
 - Responsive WebP/AVIF generation now processes canonical source photos only and audits source plus derivative file hashes to catch repeated photography across different recipe slugs.
 - Added a strict image audit covering 241 locale routes / 49 recipe slugs. It verifies one shared image per recipe across available locales and rejects reuse of a hero image across different recipes or byte-identical imported photographs.
 - Added a cache-busted live SEO propagation gate before the exhaustive production crawl, while retaining the strict robots, canonical, hreflang and description checks.
