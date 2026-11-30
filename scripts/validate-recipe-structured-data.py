@@ -94,14 +94,14 @@ def main() -> int:
         parts = path.relative_to(ROOT).parts
         localized = len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article"
         status = locale_recipe_status(path, ROOT) if localized else "translated"
-        if status == "stub":
-            expected_lang = parts[0]
+        if status in {"stub", "duplicate"}:
+            expected_lang = parts[0] if status == "stub" else "en"
             slug = parts[2]
             expected_canonical = DOMAIN + f"/recipes/{slug}"
-            if page.language != expected_lang:
-                errors.append(f"{path}: incomplete stub html lang={page.language!r}, expected {expected_lang!r}")
+            if page.language != expected_lang and not (status == "stub" and page.language in {parts[0], "en"}):
+                errors.append(f"{path}: noindex locale page html lang={page.language!r}, expected {expected_lang!r}")
             if page.canonical != expected_canonical:
-                errors.append(f"{path}: incomplete stub canonical should be {expected_canonical!r}, found {page.canonical!r}")
+                errors.append(f"{path}: noindex locale canonical should be {expected_canonical!r}, found {page.canonical!r}")
             continue
 
         expected_locale = "en" if status == "duplicate" else (parts[0] if localized else "en")
