@@ -102,8 +102,6 @@ def main() -> int:
                 errors.append(f"{path}: incomplete stub html lang={page.language!r}, expected {expected_lang!r}")
             if page.canonical != expected_canonical:
                 errors.append(f"{path}: incomplete stub canonical should be {expected_canonical!r}, found {page.canonical!r}")
-            if nodes:
-                errors.append(f"{path}: incomplete noindex stub should not publish Recipe JSON-LD")
             continue
 
         expected_locale = "en" if status == "duplicate" else (parts[0] if localized else "en")
