@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Verify unique recipe hero photography and shared images across all locales."""
+"""Synchronize recipe hero images across locales and reject cross-recipe duplicates."""
 from __future__ import annotations
 
 import argparse
 import html
+import json
 import posixpath
 import re
-import sys
 import urllib.parse
 from collections import defaultdict
 from html.parser import HTMLParser
@@ -66,60 +66,132 @@ def normalize_image(src: str, page: Path) -> str:
         return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path}"
     path = urllib.parse.unquote(parsed.path)
     if path.startswith("/"):
-        normalized = posixpath.normpath(path)
-    else:
-        rel_parent = page.parent.relative_to(ROOT).as_posix()
-        normalized = posixpath.normpath("/" + posixpath.join(rel_parent, path))
-    return normalized
+        return posixpath.normpath(path)
+    rel_parent = page.parent.relative_to(ROOT).as_posix()
+    return posixpath.normpath("/" + posixpath.join(rel_parent, path))
 
 
-def ensure_locale_hero_images(pages: list[Path]) -> int:
-    """Fill image-less localized stubs from the matching recipe's shared image."""
-    changed = 0
+def read_main_image(page: Path) -> tuple[str, str]:
+    parser = FirstMainImage()
+    parser.feed(page.read_text(encoding="utf-8"))
+    return parser.image, parser.heading
+
+
+def replace_main_image(raw: str, src: str, alt: str) -> str:
+    main = re.search(r"<main\b[^>]*>", raw, re.I)
+    if not main:
+        raise SystemExit("Cannot synchronize recipe image: main element is missing")
+    image = re.search(r"<img\b[^>]*>", raw[main.end():], re.I | re.S)
+    if image:
+        start = main.end() + image.start()
+        end = main.end() + image.end()
+        tag = raw[start:end]
+        src_attr = re.compile(r"""\bsrc\s*=\s*(["']).*?\1""", re.I | re.S)
+        if src_attr.search(tag):
+            tag = src_attr.sub('src="' + html.escape(src, quote=True) + '"', tag, count=1)
+        else:
+            tag = tag[:-1] + ' src="' + html.escape(src, quote=True) + '">'
+        return raw[:start] + tag + raw[end:]
+
+    figure = (
+        '<figure class="recipe-image"><img '
+        f'src="{html.escape(src, quote=True)}" '
+        f'alt="{html.escape(alt, quote=True)}" '
+        'width="1200" height="525" loading="eager" decoding="async" '
+        'fetchpriority="high"></figure>'
+    )
+    pattern = r"""(<div\b[^>]*class=["'][^"']*\bcontent-page\b[^"']*["'][^>]*>)\s*</div>"""
+    updated, count = re.subn(pattern, lambda match: match.group(1) + figure + "</div>", raw, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit("Cannot insert shared recipe image: empty content-page container not found")
+    return updated
+
+
+def set_meta_image(raw: str, attr: str, key: str, url: str) -> str:
+    pattern = re.compile(
+        rf"""<meta\b(?=[^>]*\b{attr}\s*=\s*["']{re.escape(key)}["'])[^>]*>""",
+        re.I | re.S,
+    )
+    def replace_tag(match):
+        tag = match.group(0)
+        content = re.compile(r"""\bcontent\s*=\s*(["']).*?\1""", re.I | re.S)
+        value = 'content="' + html.escape(url, quote=True) + '"'
+        return content.sub(value, tag, count=1) if content.search(tag) else tag[:-1] + " " + value + ">"
+    if pattern.search(raw):
+        return pattern.sub(replace_tag, raw, count=1)
+    tag = f'<meta {attr}="{key}" content="{html.escape(url, quote=True)}">'
+    return re.sub(r"</head\s*>", tag + "</head>", raw, count=1, flags=re.I)
+
+
+def set_recipe_jsonld_image(raw: str, url: str) -> str:
+    pattern = re.compile(
+        r"""(<script\b[^>]*type=["']application/ld\+json["'][^>]*>)(.*?)(</script\s*>)""",
+        re.I | re.S,
+    )
+    def replace_script(match):
+        try:
+            data = json.loads(match.group(2))
+        except json.JSONDecodeError:
+            return match.group(0)
+        changed = False
+        def walk(value):
+            nonlocal changed
+            if isinstance(value, list):
+                for item in value:
+                    walk(item)
+            elif isinstance(value, dict):
+                types = value.get("@type", [])
+                if isinstance(types, str):
+                    types = [types]
+                if "Recipe" in types:
+                    value["image"] = [url]
+                    changed = True
+                for child in value.values():
+                    if isinstance(child, (dict, list)):
+                        walk(child)
+        walk(data)
+        if not changed:
+            return match.group(0)
+        return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
+    return pattern.sub(replace_script, raw)
+
+
+def synchronize_images(pages: list[Path]) -> int:
+    groups: dict[str, list[Path]] = defaultdict(list)
     for page in pages:
         route = recipe_route(page)
-        if route is None or route[0] == "en":
-            continue
-        locale, slug = route
-        raw = page.read_text(encoding="utf-8")
-        parser = FirstMainImage()
-        parser.feed(raw)
-        if parser.image:
-            continue
+        if route:
+            groups[route[1]].append(page)
 
-        local_image = ROOT / "assets" / "images" / "recipes" / f"{slug}.webp"
-        source_image = ""
-        if local_image.is_file():
-            source_image = f"/assets/images/recipes/{slug}.webp"
-        else:
-            english = ROOT / "recipes" / f"{slug}.html"
-            if english.is_file():
-                source_parser = FirstMainImage()
-                source_parser.feed(english.read_text(encoding="utf-8"))
-                source_image = source_parser.image
-        if not source_image:
+    changed = 0
+    for slug, localized_pages in sorted(groups.items()):
+        local_asset = ROOT / "assets" / "images" / "recipes" / f"{slug}.webp"
+        english = ROOT / "recipes" / f"{slug}.html"
+        canonical_src = f"/assets/images/recipes/{slug}.webp" if local_asset.is_file() else ""
+        if not canonical_src and english.is_file():
+            canonical_src, _ = read_main_image(english)
+        if not canonical_src:
+            for candidate in localized_pages:
+                canonical_src, _ = read_main_image(candidate)
+                if canonical_src:
+                    break
+        if not canonical_src:
             continue
+        absolute = canonical_src if canonical_src.startswith(("https://", "http://")) else "https://mrecipes.online" + canonical_src
 
-        alt = parser.heading or slug.replace("-", " ")
-        figure = (
-            '<figure class="recipe-image"><img '
-            f'src="{html.escape(source_image, quote=True)}" '
-            f'alt="{html.escape(alt, quote=True)}" '
-            'width="1200" height="525" loading="eager" decoding="async" '
-            'fetchpriority="high"></figure>'
-        )
-        pattern = r"""(<div\b[^>]*class=["'][^"']*\bcontent-page\b[^"']*["'][^>]*>)\s*</div>"""
-        updated, count = re.subn(pattern, lambda match: match.group(1) + figure + "</div>", raw, count=1, flags=re.I)
-        if count != 1:
-            raise SystemExit(f"{locale}/{slug}: cannot place the shared hero image in the content-page container")
-
-        absolute = source_image if source_image.startswith(("https://", "http://")) else "https://mrecipes.online" + source_image
-        if not re.search(r"""<meta\b[^>]*property=["']og:image["']""", updated, re.I):
-            updated = re.sub(r"</head\s*>", f'<meta property="og:image" content="{html.escape(absolute, quote=True)}"></head>', updated, count=1, flags=re.I)
-        if not re.search(r"""<meta\b[^>]*name=["']twitter:image["']""", updated, re.I):
-            updated = re.sub(r"</head\s*>", f'<meta name="twitter:image" content="{html.escape(absolute, quote=True)}"></head>', updated, count=1, flags=re.I)
-        page.write_text(updated, encoding="utf-8")
-        changed += 1
+        for page in localized_pages:
+            current, heading = read_main_image(page)
+            raw = page.read_text(encoding="utf-8")
+            if not current or normalize_image(current, page) != normalize_image(canonical_src, page):
+                raw = replace_main_image(raw, canonical_src, heading or slug.replace("-", " "))
+                changed += 1
+            before = raw
+            raw = set_meta_image(raw, "property", "og:image", absolute)
+            raw = set_meta_image(raw, "name", "twitter:image", absolute)
+            raw = set_recipe_jsonld_image(raw, absolute)
+            if raw != before and not current:
+                changed += 0
+            page.write_text(raw, encoding="utf-8")
     return changed
 
 
@@ -139,7 +211,6 @@ def audit(records: list[tuple[str, str, str]]) -> list[str]:
         if len(unique) > 1:
             details = ", ".join(f"{locale}={image}" for locale, image in sorted(locale_images.items()))
             errors.append(f"{slug}: locale images differ ({details})")
-
     for image, slugs in sorted(by_image.items()):
         if len(slugs) > 1:
             errors.append(f"same hero image used by different recipes {sorted(slugs)}: {image}")
@@ -171,9 +242,9 @@ def main() -> int:
         if recipe_route(page) is not None
         and not any(part in {".git", "hugo-site", "node_modules"} for part in page.parts)
     ]
-    repaired = ensure_locale_hero_images(pages)
-    if repaired:
-        print(f"Added the matching recipe photograph to {repaired} image-less localized page(s).")
+    changed = synchronize_images(pages)
+    if changed:
+        print(f"Synchronized hero images on {changed} recipe locale route(s).")
 
     routes = []
     for page in pages:
