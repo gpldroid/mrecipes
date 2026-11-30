@@ -5161,7 +5161,7 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "b6fc5d209cd7fa13354de730f1b8c9095563bf5d",
+      "expectedGitBlobSha": "83c057c1497bcfdf583716ac67a9d0046c266289",
       "reason": "Run locale-policy self-tests, use a confirmed English-duplicate French route for readiness, and issue no-query no-cache requests to avoid CDN 403 responses."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
