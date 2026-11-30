@@ -5161,8 +5161,8 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "60f78a6e7bbe5c7c3c9c0c634848a9dfec93c869",
-      "reason": "Run page classification regression tests and publish the full read-only multilingual audit as a retained CI artifact; preserve latest TLS-safe Pages origin verification."
+      "expectedGitBlobSha": "f429e9011654fdab1749cdc9ed29ef8012e4ae88",
+      "reason": "Run multilingual audit and Recipe schema regression tests once each before publishing the audit report."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
@@ -5289,8 +5289,8 @@
       "reason": "Validate Recipe schema against frozen locale status; skip noindex stubs/duplicates and treat optional time fields as warnings."
     },
     "scripts/enhance-recipe-schema.py": {
-      "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
-      "reason": "Use frozen locale status and generate missing localized Recipe JSON-LD from visible ingredients, steps, images and available metadata."
+      "expectedGitBlobSha": "b1b80e7768391f56f5b7ec4d8d4752903a791ef6",
+      "reason": "Recognize the visible Russian recipe-meta label Готовка when extracting cookTime and totalTime without inventing values."
     },
     "scripts/build-hugo-taxonomy-inventory.py": {
       "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
@@ -5309,12 +5309,16 @@
       "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
     },
     "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
-      "reason": "Classify missing and outside-sitemap localized files correctly and count absent Recipe JSON-LD separately from ingredient/step mismatches."
+      "expectedGitBlobSha": "60309085f07e7cb2953a0fb17a75f35cc70958a",
+      "reason": "Recognize the validated shared Arabic runtime Recipe JSON-LD generator so dynamic schema is not misreported as missing."
     },
     "scripts/test_audit_i18n_content.py": {
-      "expectedGitBlobSha": "8cb839977b2a87f801e8c97a07676da85aca348e",
-      "reason": "Regression tests for missing, outside-sitemap, and correctly quarantined localized pages."
+      "expectedGitBlobSha": "48afc1be42774a8ac65f0bd89e0d61e9ddfaa2cf",
+      "reason": "Regression tests for valid and incomplete Arabic dynamic Recipe JSON-LD generator detection."
+    },
+    "scripts/test_recipe_schema_enrichment.py": {
+      "expectedGitBlobSha": "d9ba5943af885d507f66a5cac2382372bb8a85bc",
+      "reason": "Regression test for Russian prep, cook, total time, yield, ingredients, and instruction extraction."
     }
   }
 }
