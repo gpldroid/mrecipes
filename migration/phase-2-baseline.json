@@ -5173,8 +5173,8 @@
       "reason": "Document multilingual indexing, generated Recipe schema and the unified validation pipeline."
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "a55497f57df32641758bad27be5a61d0cbf4d3a1",
-      "reason": "Preserve content-derived html lang/dir for noindex English duplicates and incomplete stubs while retaining exact source body/main evidence and page-family layouts."
+      "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
+      "reason": "Keep route locale for unique recipe data records while emitting source-content html lang/dir for noindex English duplicates and incomplete stubs; retain exact source body/main evidence."
     },
     "README.md": {
       "expectedGitBlobSha": "3062d7c1aaa595fec122715cb0f79631147ff175",
