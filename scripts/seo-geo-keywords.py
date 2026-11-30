@@ -5,7 +5,7 @@ from html import escape
 from html.parser import HTMLParser
 import json
 import re
-from seo_locale_policy import is_english_duplicate
+from seo_locale_policy import is_english_duplicate, locale_recipe_status
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {"en", "ar", "fr", "es", "ru"}
@@ -162,6 +162,8 @@ def main():
     landing_count = 0
     for page in pages:
         relative = page.relative_to(ROOT)
+        if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and locale_recipe_status(page, ROOT) == "stub":
+            continue
         locale = locale_for(relative)
         html = page.read_text(encoding="utf-8")
         parser = PageParser()
@@ -194,6 +196,8 @@ def main():
     locale_counts = {code: 0 for code in sorted(LOCALES)}
     for page in pages:
         relative = page.relative_to(ROOT)
+        if len(relative.parts) == 3 and relative.parts[0] in {"ar", "fr", "es", "ru"} and locale_recipe_status(page, ROOT) == "stub":
+            continue
         locale = locale_for(relative)
         check = PageParser()
         rendered = page.read_text(encoding="utf-8")
