@@ -163,6 +163,7 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
           import sys, xml.etree.ElementTree as ET
+          sys.path.insert(0, "scripts")
           from seo_locale_policy import load_locale_status_map, status_for_path
           root=Path('.'); errors=[]; html_files=sorted(p for p in root.rglob('*.html') if not any(part in {'.git','hugo-site','node_modules'} for part in p.parts) and p.name!='googledd5a51d8de510678.html')
           locale_status_map=load_locale_status_map(root)
@@ -171,6 +172,11 @@ jobs:
               if len(parts)==3 and parts[0] in {'ar','fr','es','ru'} and parts[1]=='article':
                   return status_for_path('/'+page.as_posix(),root,locale_status_map)
               return 'translated'
+          def page_url_path(page):
+              rel=page.as_posix()
+              if rel=='index.html': return '/'
+              if rel.endswith('/index.html'): return '/'+rel[:-10].strip('/')+'/'
+              return '/'+rel
           class P(HTMLParser):
               def __init__(self):
                   super().__init__(convert_charrefs=True); self.title=''; self.on=False; self.buf=[]; self.meta={}; self.canon=[]; self.links=[]; self.schema=False
@@ -228,11 +234,6 @@ jobs:
               if len(urls)!=len(set(urls)): errors.append('sitemap: duplicate URLs')
               # Require every eligible HTML page to be represented in the sitemap, and
               # reject sitemap entries that do not map to a real HTML page.
-              def page_url_path(page):
-                  rel=page.as_posix()
-                  if rel=='index.html': return '/'
-                  if rel.endswith('/index.html'): return '/'+rel[:-10].strip('/')+'/'
-                  return '/'+rel
               expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and recipe_locale_status(p) not in {'stub','duplicate'}}
               actual=set(urls)
               for missing in sorted(expected-actual): errors.append(f'sitemap: missing eligible HTML page {missing}')
