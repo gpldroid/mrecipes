@@ -20,6 +20,9 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
+from seo_locale_policy import is_untranslated_duplicate
+
+ROOT = Path(__file__).resolve().parents[1]
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -144,7 +147,7 @@ class SEOHTMLParser(HTMLParser):
             self.title_parts.append(data)
 
 
-def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[str]) -> str | None:
+def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[str], duplicate_paths: set[str] | None = None) -> str | None:
     parser = SEOHTMLParser()
     parser.feed(html)
     parser.close()
@@ -167,7 +170,7 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
         return f"invalid or unresolved canonical URL: {parser.canonicals[0]}"
 
     robots = {token.strip() for token in parser.robots[0].split(",") if token.strip()}
-    duplicate_locale_recipe = page_path.startswith(("/fr/article/", "/es/article/", "/ru/article/"))
+    duplicate_locale_recipe = page_path in (duplicate_paths or set())
     if duplicate_locale_recipe:
         slug = page_path.rsplit("/", 1)[-1]
         expected_canonical = f"/recipes/{slug}"
@@ -193,7 +196,7 @@ def audit_live_html(html: str, url: str, expected_host: str, route_paths: set[st
     return None
 
 
-def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, cache_buster: str = "") -> tuple[str, str | None]:
+def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool = False, route_paths: set[str] | None = None, duplicate_paths: set[str] | None = None, cache_buster: str = "") -> tuple[str, str | None]:
     last_error = "unknown failure"
     for attempt in range(attempts):
         try:
@@ -229,7 +232,7 @@ def check_url(url: str, expected_host: str, attempts: int = 3, seo_audit: bool =
             if b"<html" not in sample and b"<!doctype html" not in sample:
                 raise RuntimeError("response does not begin with an HTML document")
             if seo_audit:
-                audit_error = audit_live_html(body.decode("utf-8", errors="replace"), url, expected_host, route_paths or set())
+                audit_error = audit_live_html(body.decode("utf-8", errors="replace"), url, expected_host, route_paths or set(), duplicate_paths or set())
                 if audit_error:
                     raise RuntimeError(f"SEO audit: {audit_error}")
             return url, None
@@ -306,9 +309,17 @@ def main() -> int:
         urls = sorted(set(manifest_routes))
         print(f"Manifest route inventory verified: {len(urls)} Hugo-managed routes; sitemap subset: {len(sitemap_urls)} URLs.", flush=True)
     route_paths = {urllib.parse.urlsplit(url).path for url in urls}
+    duplicate_paths: set[str] = set()
+    if args.manifest_file:
+        manifest_data = json.loads(Path(args.manifest_file).read_text(encoding="utf-8"))
+        for page in manifest_data.get("pages", []):
+            source_path = ROOT / page.get("path", "")
+            if page.get("publicPath") and is_untranslated_duplicate(source_path, ROOT):
+                duplicate_paths.add(page["publicPath"])
+        print(f"Locale-aware duplicate policy loaded: {len(duplicate_paths)} noindex route(s).", flush=True)
     failures: list[tuple[str, str]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, args.cache_buster) for url in urls]
+        futures = [pool.submit(check_url, url, host, 3, args.seo_audit, route_paths, duplicate_paths, args.cache_buster) for url in urls]
         for future in as_completed(futures):
             url, error = future.result()
             if error:
