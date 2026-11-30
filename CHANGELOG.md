@@ -4,13 +4,16 @@
 - Added the shared Dark & Gold visual layer across all five locales, including responsive recipe cards, CSS 3D depth, refined navigation/buttons/category chips, accessible share links, and reduced-motion handling.
 - Refined recipe cards inside listing and embedded page sections; fixed image dimensions to reduce layout shift.
 - Added a build-time photo synchronization pass: 38 distinct public-domain WebP photos, 26 previously image-less Arabic recipe stubs repaired, and 73 recipe locale routes normalized to the same hero image and image metadata.
+- Related-recipe link lists are now converted during the Hugo build into responsive photo cards; card titles and destinations remain page-localized while each recipe reuses its canonical photo across all five languages.
+- Responsive WebP/AVIF generation now processes canonical source photos only and audits source plus derivative file hashes to catch repeated photography across different recipe slugs.
 - Added a strict image audit covering 241 locale routes / 49 recipe slugs. It verifies one shared image per recipe across available locales and rejects reuse of a hero image across different recipes or byte-identical imported photographs.
 - Added a cache-busted live SEO propagation gate before the exhaustive production crawl, while retaining the strict robots, canonical, hreflang and description checks.
 
 ### Validation
-- SEO preflight, Hugo preview validation, and the Phase 2 architecture baseline pass on the current implementation branch.
-- The image audit passed with 241 routes, 49 recipe slugs and 49 distinct hero images.
-- Final Hugo artifact validation, browser regression, and the post-deploy 281/281 live SEO crawl remain required before merge and production release.
+- SEO preflight, Hugo preview validation, final Hugo metadata parity, and browser regression pass in CI; GitHub Pages deployment succeeds.
+- The recipe hero audit passes across 241 locale routes / 49 recipe slugs, with one shared hero image per recipe across available locales.
+- The custom-domain live check is not yet accepted as complete: the automated runner received HTTP 403 on the public-route probe, so the exhaustive live metadata crawl remains blocked pending edge-access verification.
+- Responsive derivative regeneration and byte-hash uniqueness validation are run by the image workflow after the canonical-source update.
 
 ## [2026-11-29] — Unify the homepage with the Hugo production renderer
 
