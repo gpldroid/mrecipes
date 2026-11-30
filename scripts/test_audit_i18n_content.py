@@ -9,6 +9,7 @@ from pathlib import Path
 
 MODULE = runpy.run_path(str(Path(__file__).with_name("audit-i18n-content.py")), run_name="audit_i18n_content_tests")
 classify = MODULE["classify_unlisted_page"]
+has_dynamic_schema = MODULE["has_dynamic_arabic_recipe_schema"]
 
 
 class UnlistedPageClassificationTests(unittest.TestCase):
@@ -23,6 +24,20 @@ class UnlistedPageClassificationTests(unittest.TestCase):
         path = self.root / (f"recipes/{slug}.html" if locale == "en" else f"{locale}/article/{slug}.html")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
+
+
+    def test_arabic_dynamic_schema_generator_is_recognized(self) -> None:
+        generator = self.root / "assets/js/ar-recipes.js"
+        generator.parent.mkdir(parents=True, exist_ok=True)
+        fragments = MODULE["ARABIC_SCHEMA_REQUIRED_FRAGMENTS"]
+        generator.write_text("\\n".join(fragments), encoding="utf-8")
+        self.assertTrue(has_dynamic_schema(self.root))
+
+    def test_incomplete_arabic_dynamic_schema_generator_is_not_accepted(self) -> None:
+        generator = self.root / "assets/js/ar-recipes.js"
+        generator.parent.mkdir(parents=True, exist_ok=True)
+        generator.write_text("'@type':'Recipe'\\n'name':r.title", encoding="utf-8")
+        self.assertFalse(has_dynamic_schema(self.root))
 
     def test_absent_file_is_missing(self) -> None:
         self.assertEqual(classify("ar", "missing", self.root), (None, "missing", ""))
