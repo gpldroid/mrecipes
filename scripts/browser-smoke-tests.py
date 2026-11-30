@@ -63,7 +63,7 @@ def main() -> int:
                     green: getComputedStyle(document.documentElement).getPropertyValue('--mr-green').trim(),
                     paper: getComputedStyle(document.documentElement).getPropertyValue('--mr-paper').trim()
                 })""")
-                if design_tokens["green"] != "#214c3b" or design_tokens["paper"] != "#f7f5ef":
+                if design_tokens["green"] != "#e94343" or design_tokens["paper"] != "#fff9f7":
                     fail(f"{path}: unified design tokens are not active: {design_tokens}")
                 if kind == "home" and path == "/":
                     page.wait_for_selector(".hero-panel", state="visible")
@@ -76,7 +76,7 @@ def main() -> int:
                         grid_tracks = page.locator(".recipe-grid").evaluate("node => getComputedStyle(node).gridTemplateColumns")
                         fail(f"{path}: desktop recipe grid should have three columns, found {columns}; viewport={viewport_width}; tracks={grid_tracks}")
                     footer_color = page.locator(".site-footer").evaluate("(node) => getComputedStyle(node).backgroundColor")
-                    if footer_color != "rgb(24, 59, 46)":
+                    if footer_color != "rgb(41, 47, 61)":
                         fail(f"{path}: unified footer surface is not active: {footer_color}")
                 expected_page_type = {"home": "home", "recipe": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")

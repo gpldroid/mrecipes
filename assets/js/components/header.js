@@ -245,6 +245,29 @@ recipesTrigger.addEventListener('click', () => {
 recipesMenu.addEventListener('click', event => { if (event.target.closest('.recipes-mega-menu a')) closeRecipesMenu(); });
 document.addEventListener('click', event => { if (!recipesMenu.contains(event.target)) closeRecipesMenu(); });
 
+const themeToggle = root.querySelector('[data-theme-toggle]');
+if (themeToggle) {
+  const themeLabel = localeKey === 'ar' ? 'التبديل بين المظهرين' :
+    localeKey === 'fr' ? 'Changer de thème' :
+    localeKey === 'es' ? 'Cambiar tema' :
+    localeKey === 'ru' ? 'Сменить тему' : 'Toggle color theme';
+  const syncThemeControl = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeToggle.setAttribute('aria-label', themeLabel);
+    themeToggle.title = dark
+      ? (localeKey === 'ar' ? 'التبديل إلى المظهر الفاتح' : 'Switch to light mode')
+      : (localeKey === 'ar' ? 'التبديل إلى المظهر الداكن' : 'Switch to dark mode');
+  };
+  syncThemeControl();
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('mrecipes-theme', next); } catch (error) {}
+    syncThemeControl();
+  });
+}
+
 const languageMenu = root.querySelector('.language-menu');
 const languageTrigger = root.querySelector('.language-trigger');
 const languageOptions = root.querySelector('.language-options');
