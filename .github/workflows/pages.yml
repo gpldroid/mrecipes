@@ -450,7 +450,7 @@ jobs:
             "/ar/recipes.html"
             "/video-recipes.html"
             "/video-search.html"
-            "/fr/article/apple-cinnamon-crumble-bars.html"
+            "/fr/article/blueberry-muffins.html"
             "/robots.txt"
             "/sitemap.xml"
             "/assets/css/main.css"
@@ -497,7 +497,7 @@ jobs:
             if grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="description"[^>]+content=".{50,160}"' <<<"$recipe" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="noindex,follow"' <<<"$duplicate" \
-              && grep -Fq 'href="https://mrecipes.online/recipes/apple-cinnamon-crumble-bars.html"' <<<"$duplicate" \
+              && grep -Fq 'href="https://mrecipes.online/recipes/blueberry-muffins.html"' <<<"$duplicate" \
               && grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow' <<<"$legal"; then
               ready=true
               echo "Live SEO head propagation verified on representative recipe, duplicate-locale and legal routes (attempt $attempt)."
