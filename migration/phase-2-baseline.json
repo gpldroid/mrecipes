@@ -5398,7 +5398,7 @@
     },
     "index.html": {
       "expectedGitBlobSha": "109fe5f9e527564ca2ce5d048b5584b6d8b2ce63",
-      "reason": "Remove the homepage sidebar markup for Latest Posts and category recommendations; preserve the canonical homepage route and main content."
+      "reason": "Remove homepage sidebar markup for Latest Posts and category recommendations; update the approved route map and canonical content manifest to the exact new homepage blob and byte size while preserving the canonical homepage route and main content."
     }
   }
 }
