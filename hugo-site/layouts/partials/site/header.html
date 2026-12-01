@@ -82,10 +82,10 @@
           </div>
         </div>
       </nav>
-      <form class="header-search" action="{{ $recipes }}" role="search">
+      <form class="header-search" action="{{ $recipes }}" method="get" role="search">
         <label class="visually-hidden" for="header-search-input">{{ $t.search }}</label>
         <input id="header-search-input" name="search" type="search" placeholder="{{ $t.placeholder }}" autocomplete="off">
-        <button type="submit" aria-label="{{ $t.search }}">⌕</button>
+        <button type="submit" aria-label="{{ $t.search }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
       </form>
     </div>
   </header>
