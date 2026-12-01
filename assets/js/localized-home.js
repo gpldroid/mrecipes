@@ -79,5 +79,35 @@
     fragment.appendChild(card);
   });
   grid.replaceChildren(fragment);
+
+  // Resolve every card thumbnail from its own published article. Localized
+  // articles use both /recipehub/ and /recipes/ asset directories; guessing
+  // one directory caused broken thumbnails across FR/ES/RU homepages.
+  grid.querySelectorAll('.recipe-card').forEach(card => {
+    const link = card.querySelector('.recipe-image');
+    const img = link?.querySelector('img');
+    if (!link || !img) return;
+    img.addEventListener('error', () => {
+      if (img.dataset.imageFallbackDone === 'true') return;
+      img.dataset.imageFallbackDone = 'true';
+      img.removeAttribute('src');
+      img.alt = title;
+      const fallback = document.createElement('span');
+      fallback.className = 'latest-slider-image-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.textContent = '🍽️';
+      link.replaceChildren(fallback);
+    }, { once: true });
+    fetch(link.href, { credentials: 'same-origin' })
+      .then(response => response.ok ? response.text() : '')
+      .then(html => {
+        if (!html || !img.isConnected) return;
+        const article = new DOMParser().parseFromString(html, 'text/html');
+        const source = article.querySelector('.content-page img, article .recipe-image img, article img');
+        const src = source?.getAttribute('src') || source?.getAttribute('data-src');
+        if (src) img.src = new URL(src, link.href).href;
+      })
+      .catch(() => {});
+  });
   document.dispatchEvent(new CustomEvent('mrecipes:localized-home-ready'));
 })();
