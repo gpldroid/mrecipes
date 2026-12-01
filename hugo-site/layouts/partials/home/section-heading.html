@@ -1,0 +1,11 @@
+{{- $title := .title | default "" -}}
+{{- $description := .description | default "" -}}
+{{- $link := .link | default "" -}}
+{{- $link_label := .link_label | default "" -}}
+<header class="section-heading">
+  <div>
+    <h2>{{ $title }}</h2>
+    {{- with $description }}<p>{{ . }}</p>{{ end -}}
+  </div>
+  {{- if and $link $link_label }}<a class="button button-secondary" href="{{ $link }}">{{ $link_label }}</a>{{ end -}}
+</header>
