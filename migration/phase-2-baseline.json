@@ -5158,7 +5158,7 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/generate-responsive-images.yml": {
-      "expectedGitBlobSha": "3d7ddd42f008b2f4ed51f4adabf338212e15eba8",
+      "expectedGitBlobSha": "5ad0d00ec0051fbb840d4b50f549ac56ed879ee1",
       "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
@@ -5168,7 +5168,7 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "8941a982a9336a9d86026bb1ce27b2287320187c",
+      "expectedGitBlobSha": "95a05ffb3ce53e43c63ca6f670677ea7b5a34976",
       "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
