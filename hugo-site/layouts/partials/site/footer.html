@@ -11,18 +11,7 @@
   "ru" (dict "desc" "Надёжные рецепты, ежедневное вдохновение и вкусные идеи для вашего стола." "explore" "Обзор" "info" "Информация" "all" "Все рецепты" "home" "Главная" "about" "О нас" "contact" "Контакты" "privacy" "Конфиденциальность" "terms" "Условия использования" "disclaimer" "Отказ от ответственности" "cookie" "Настройки файлов cookie" "rights" "Все права защищены." "managed" "Контент подготовлен и поддерживается" "siteFooter" "Подвал сайта" "categories" "Категории рецептов" "breakfast" "Завтрак" "lunch" "Обед" "dinner" "Ужин" "snacks" "Закуски" "soups" "Супы" "salads" "Салаты" "pasta" "Паста" "desserts" "Десерты" "vegetarian" "Вегетарианское" "plantBased" "Растительное питание" "chicken" "Курица" "baking" "Выпечка")
 -}}
 {{- $t := index $copy $lang | default (index $copy "en") -}}
-{{- $categories := slice (dict "label" $t.breakfast "term" "breakfast") (dict "label" $t.lunch "term" "lunch") (dict "label" $t.dinner "term" "dinner") (dict "label" $t.snacks "term" "snack") (dict "label" $t.soups "term" "soup") (dict "label" $t.salads "term" "salad") (dict "label" $t.pasta "term" "pasta") (dict "label" $t.desserts "term" "dessert") (dict "label" $t.vegetarian "term" "vegetarian") (dict "label" $t.plantBased "term" "plant-based") (dict "label" $t.chicken "term" "chicken") (dict "label" $t.baking "term" "baking") -}}
 <div data-site-footer>
-  <section class="footer-category-section" aria-labelledby="footer-category-title">
-    <div class="footer-category-inner">
-      <h2 id="footer-category-title">{{ $t.categories }}</h2>
-      <nav class="footer-category-links" aria-label="{{ $t.categories }}">
-        {{- range $item := $categories }}
-          <a href="{{ printf "%s?search=%s" $recipes (urlquery $item.term) }}">{{ $item.label }}</a>
-        {{- end }}
-      </nav>
-    </div>
-  </section>
   <footer class="site-footer" aria-label="{{ $t.siteFooter }}">
     <div class="footer-grid">
       <div class="footer-brand">
