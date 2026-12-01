@@ -4609,8 +4609,8 @@
       "publicPath": "/",
       "locale": "en",
       "contentType": "homepage",
-      "bytes": 33703,
-      "gitBlobSha": "ad9e7e98cfcd425a0ffcb66e68773049c2217feb",
+      "bytes": 33245,
+      "gitBlobSha": "109fe5f9e527564ca2ce5d048b5584b6d8b2ce63",
       "targetHugoPermalink": "/",
       "migrationStatus": "preserve-existing-route"
     },
