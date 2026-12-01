@@ -14,7 +14,7 @@
   {{- $records := index $.Site.Data.recipes $locale -}}
   {{- if $records }}
   <section class="container native-preview-group" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
-    <h2>{{ $locale | upper }} recipes</h2>
+    {{ partial "home/section-heading.html" (dict "title" (printf "%s recipes" ($locale | upper))) }}
     {{ partial "recipes/grid.html" (dict "records" $records "locale" $locale) }}
   </section>
   {{- end }}
