@@ -55,3 +55,24 @@ No permalink changes are included in Phase 2.
 ## Distinguishing repository files from public routes
 
 The 575 records in the Phase 2 route map cover all tracked HTML paths. They include duplicated root/static snapshot copies and Hugo layout HTML. The 282 public source routes are separately listed in `migration/content-manifest.json`; their source files remain at the root public-site paths. Hugo manages 281 pages and preserves the Google verification HTML as static content.
+
+## Reproducible inventory updates
+
+The approved route contract and public content manifest are regenerated together:
+
+```bash
+# Verify the committed inventory matches the working tree
+python3 scripts/update-content-inventory.py --check
+
+# After an intentional HTML content edit, refresh hashes and document why
+python3 scripts/update-content-inventory.py --write --reason "Describe the approved content correction"
+
+# Run all route/baseline checks before opening a pull request
+python3 scripts/validate-phase-2-baseline.py
+python3 scripts/validate-content-manifest.py
+python3 scripts/validate-route-seo.py
+```
+
+The updater refreshes byte counts and Git blob hashes in the route map and public manifest. It records controlled HTML edits in `phase-2-baseline.json:allowedChanges` with the exact Git blob SHA, reason, and update date. It refuses route additions/removals, non-HTML baseline edits, and permalink changes. Those require a separately reviewed migration change.
+
+Pull requests run read-only validation and SEO preflight. The GitHub Pages workflow is production-only and runs on pushes to `main` or manual dispatch; it does not build/deploy from pull request events.

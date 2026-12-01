@@ -3,8 +3,6 @@ name: Deploy MRecipes to GitHub Pages
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Validate canonical public content manifest against untouched checkout
         run: python3 scripts/validate-content-manifest.py
       - name: Generate browser YouTube API configuration
@@ -120,7 +118,7 @@ jobs:
           sed -n '/## Summary/,$p' /tmp/i18n-content-audit.md
           cat /tmp/i18n-content-audit.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload page-level multilingual audit report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mrecipes-page-level-i18n-audit
           path: /tmp/i18n-content-audit.md
@@ -283,7 +281,7 @@ jobs:
       - name: Build source-faithful recipe taxonomy inventory
         run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Upload source-faithful taxonomy inventory for review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mrecipes-taxonomy-inventory
           path: hugo-site/generated-data/taxonomy-inventory.json
@@ -450,11 +448,11 @@ jobs:
           fi
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         with:
           enablement: true
       - name: Upload Hugo site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
   deploy:
@@ -467,7 +465,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   live-domain-smoke:
     name: Verify custom domain after deployment
@@ -477,7 +475,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Check public routes and critical assets
         shell: bash
         run: |
