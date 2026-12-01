@@ -5225,8 +5225,8 @@
       "reason": "Reconcile the approved shared footer and brand updates merged through PR #89, including current CSS-aligned footer rendering."
     },
     "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "840d28c2e62a541859155862b6c4bd70c499befb",
-      "reason": "Add a browser assertion that the localized related-recipe section renders accessible image cards in the responsive grid."
+      "expectedGitBlobSha": "4e0c138c799484d2432733b8b2863217f3f46ef1",
+      "reason": "Wait for localized recipe thumbnail resolution before asserting the rendered image state; preserve the real image and alt checks."
     },
     "scripts/validate-hugo-architecture.py": {
       "expectedGitBlobSha": "0f3f2d06eec5d145f983f7ce962fed3c849dde96",
@@ -5389,8 +5389,8 @@
       "reason": "Refactor the CI-only noindex recipe section preview to use the shared section-heading and recipe-grid partials; production source HTML and route inventory remain unchanged."
     },
     "assets/js/localized-home.js": {
-      "expectedGitBlobSha": "e3930b1ec98618016210e5e84b5bfac6f87f2d2e",
-      "reason": "Reconcile the current localized homepage integration blob already present on main; retain the immutable original baseline and validate this exact current version."
+      "expectedGitBlobSha": "cd30c7ed16935bc96b42685aced72ed0f3fa488d",
+      "reason": "Resolve localized recipe-card thumbnails before inserting image elements, preventing invalid src-less images and exposing an explicit image-ready state for browser tests."
     }
   }
 }
