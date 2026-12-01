@@ -5161,8 +5161,8 @@
       "reason": "Upgrade isolated Hugo preview build to stable v0.170.1 to keep preview and production build engines aligned."
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "8ff9ae6a7fa6a751b7f322a1de61f2ed70b4d644",
-      "reason": "Approved Pages smoke-test adjustment: preserve mrecipes.online HTTP/sitemap checks while removing edge-cache-dependent SEO assertions; Hugo artifact SEO validation remains mandatory."
+      "expectedGitBlobSha": "5c306c60f5c83fed6a2da05942f0f1c605ca5465",
+      "reason": "Add the validated image accessibility and intrinsic-dimension pass after responsive image generation and before Hugo static synchronization."
     },
     "docs/HUGO_IMPLEMENTATION_STATUS.md": {
       "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
