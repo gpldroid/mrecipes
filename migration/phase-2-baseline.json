@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "repository": "gpldroid/mrecipes",
   "baselineCommit": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
   "baselineTreeSha": "77e4a5b3d81c6f121120922f106db42d06a42d00",
@@ -5152,103 +5152,33 @@
     }
   ],
   "allowedChanges": {
-    "CHANGELOG.md": {
-      "expectedGitBlobSha": "23c311f9ee64970b9202b07ac8e5a58efcadb6d4",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+    ".github/workflows/gemini-recipe-image.yml": {
+      "expectedGitBlobSha": "e7c2098b43419d436bdddfc786ffe31631de8098",
+      "reason": "Approved CI and inventory hardening changes in PR #99.",
+      "updatedAt": "2026-12-01"
+    },
+    ".github/workflows/generate-responsive-images.yml": {
+      "expectedGitBlobSha": "3d7ddd42f008b2f4ed51f4adabf338212e15eba8",
+      "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "0d328fe61fbc771452c9f682db0c9ca566c8b98a",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "expectedGitBlobSha": "a0dcf0a59353251b35c524e95b674a7ebe6e1fdc",
+      "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "5c306c60f5c83fed6a2da05942f0f1c605ca5465",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "expectedGitBlobSha": "8941a982a9336a9d86026bb1ce27b2287320187c",
+      "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
-    "docs/HUGO_IMPLEMENTATION_STATUS.md": {
-      "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+    ".github/workflows/seo-audit.yml": {
+      "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
+      "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
-    "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "4b163ee2f14e0c687706152aa0df9700838338fe",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "README.md": {
-      "expectedGitBlobSha": "3062d7c1aaa595fec122715cb0f79631147ff175",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "hugo-site/README.md": {
-      "expectedGitBlobSha": "4b2fda21e80db9a417d7c4ee511db6a18d02f311",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "hugo-site/hugo.toml": {
-      "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "docs/PROJECT_ARCHITECTURE.md": {
-      "expectedGitBlobSha": "7c85e3f72bc06d4159b31ed1370ddb38489135f9",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "hugo-site/layouts/partials/recipes/detail.html": {
-      "expectedGitBlobSha": "a117960e351bfc535d3fa53cdae0d4e20e31632e",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/check-live-sitemap.py": {
-      "expectedGitBlobSha": "32efc64aa790a8cc1468e9ed75badf9d4e232895",
-      "reason": "Use a stable source-derived locale map for production crawling, enforce self-canonicals, and avoid query-string cache busting."
-    },
-    "scripts/validate-hugo-head-metadata.py": {
-      "expectedGitBlobSha": "d417b44308a892eb991329ae89fe5c8c4192a71a",
-      "reason": "Validate Hugo robots and canonical metadata against the frozen locale classification."
-    },
-    "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/validate-hugo-design.py": {
-      "expectedGitBlobSha": "a21957f0efb4f91b210adf4d1238f545705df6a7",
-      "reason": "Require the Dark & Gold stylesheet to include related-recipe and embedded related-post card styles."
-    },
-    "assets/js/components/header.js": {
-      "expectedGitBlobSha": "e87a75855f688419ba2e3a3667d451c472ea5357",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "assets/js/components/footer.js": {
-      "expectedGitBlobSha": "1b31d11fb2c955efbc7dea5c4b058492fdeeb276",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "4e0c138c799484d2432733b8b2863217f3f46ef1",
-      "reason": "Wait for localized recipe thumbnail resolution before asserting the rendered image state; preserve the real image and alt checks."
-    },
-    "scripts/validate-hugo-architecture.py": {
-      "expectedGitBlobSha": "0f3f2d06eec5d145f983f7ce962fed3c849dde96",
-      "reason": "Enforce the single Hugo production architecture: shared document renderer, localized shell, design assets, Recipe JSON-LD and six dedicated page-family layouts."
-    },
-    "assets/images/mrecipes-logo.svg": {
-      "expectedGitBlobSha": "f39e1f48b7cb6a911b07c0c01f97db204063dd7c",
+    "assets/css/main.css": {
+      "expectedGitBlobSha": "da07d6c0513d2ff3b72b2bd8c924d1d326d81952",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
@@ -5257,104 +5187,8 @@
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
-    "hugo-site/static/assets/images/mrecipes-logo.svg": {
+    "assets/images/mrecipes-logo.svg": {
       "expectedGitBlobSha": "f39e1f48b7cb6a911b07c0c01f97db204063dd7c",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "hugo-site/static/assets/images/mrecipes-favicon.svg": {
-      "expectedGitBlobSha": "89dfcd4fef1bfb04bf31803a7c940ce14e5602f6",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "sitemap.xml": {
-      "expectedGitBlobSha": "5171462a27a3d0a823e8dcca52a882cc6aa58a90",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    ".github/workflows/seo-audit.yml": {
-      "expectedGitBlobSha": "896286039af043e5b6b28ce5b4c102ec5ae6d165",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/import-public-domain-recipe-photos.py": {
-      "expectedGitBlobSha": "176ef01bb9e0ed459f9c445af3d4dbd7eb10d12d",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "hugo-site/layouts/partials/recipes/card.html": {
-      "expectedGitBlobSha": "c523949ecc0b06aacfaea853dd6a9d202015122c",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "migration/content-manifest.json": {
-      "expectedGitBlobSha": "fb62a01aefeb13a2cd1eb891b0e89e1a24e07dab",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "assets/images/recipes/juicy-baked-chicken-breast.webp": {
-      "expectedGitBlobSha": "51745c033257477b03eaf327447a32a144a77abe",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "assets/images/recipes/marry-me-chicken.webp": {
-      "expectedGitBlobSha": "522f9c961887ae6239d040661d0f2443d2ab93b7",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/seo-geo-keywords.py": {
-      "expectedGitBlobSha": "8776b1b6ed74097d91d80e57085d770590cbe860",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/validate-i18n.py": {
-      "expectedGitBlobSha": "9b4e824bcf78bb09bb45e543afe2dd8c55f730f1",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/validate-recipe-structured-data.py": {
-      "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/enhance-recipe-schema.py": {
-      "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/build-hugo-taxonomy-inventory.py": {
-      "expectedGitBlobSha": "fb871704068197506deee9e4a7d746d8e4b67e90",
-      "reason": "Keep the source-faithful taxonomy inventory complete across all 241 normalized recipe routes in the five locales."
-    },
-    "docs/i18n-full-content-audit.md": {
-      "expectedGitBlobSha": "30aba9845dce8e02140953aecac38790b0a7c288",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "docs/TRANSLATION_INDEXING_MATRIX.md": {
-      "expectedGitBlobSha": "fa9d4d2d9fbe5de0fb44d99a87e8a3e03a50aa10",
-      "reason": "Update the matrix with the corrected page-level per-locale audit, true missing files, outside-sitemap Arabic stubs, and overlapping triage flags."
-    },
-    "docs/TRANSLATION_INDEXING_POLICY.md": {
-      "expectedGitBlobSha": "5dc7a54d401f3aeb7ca4673bb077a369f33e37d7",
-      "reason": "Add page-level multilingual indexing eligibility and editorial completion policy."
-    },
-    "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/test_audit_i18n_content.py": {
-      "expectedGitBlobSha": "8cb839977b2a87f801e8c97a07676da85aca348e",
-      "reason": "Regression tests for missing, outside-sitemap, and correctly quarantined localized pages."
-    },
-    ".github/workflows/generate-responsive-images.yml": {
-      "expectedGitBlobSha": "9860bcc1cd0a554e7fc094ae9c1e760157e480fb",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
-    },
-    "scripts/generate-responsive-images.mjs": {
-      "expectedGitBlobSha": "222c220b40f7630183608bdba69e7bed61bfab79",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
@@ -5388,6 +5222,11 @@
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
+    "assets/images/recipes/juicy-baked-chicken-breast.webp": {
+      "expectedGitBlobSha": "51745c033257477b03eaf327447a32a144a77abe",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
     "assets/images/recipes/marry-me-chicken-1200.avif": {
       "expectedGitBlobSha": "5b4401694de55b529f3ee724bee7914ec706afa8",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
@@ -5418,13 +5257,68 @@
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
-    "assets/css/main.css": {
-      "expectedGitBlobSha": "da07d6c0513d2ff3b72b2bd8c924d1d326d81952",
+    "assets/images/recipes/marry-me-chicken.webp": {
+      "expectedGitBlobSha": "522f9c961887ae6239d040661d0f2443d2ab93b7",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "assets/js/components/footer.js": {
+      "expectedGitBlobSha": "1b31d11fb2c955efbc7dea5c4b058492fdeeb276",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "assets/js/components/header.js": {
+      "expectedGitBlobSha": "e87a75855f688419ba2e3a3667d451c472ea5357",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "assets/js/localized-home.js": {
+      "expectedGitBlobSha": "26dd3bb70dd04cbf34b93b7ab736e1da557287ba",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
     "assets/js/main.js": {
       "expectedGitBlobSha": "e241c137f201f2585202b3673a153406e8516c05",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "assets/js/recipe-enhancements.js": {
+      "expectedGitBlobSha": "68c3b177f0679082017c3cf4ee20cafd2ea9b8b2",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "CHANGELOG.md": {
+      "expectedGitBlobSha": "23c311f9ee64970b9202b07ac8e5a58efcadb6d4",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "docs/HUGO_IMPLEMENTATION_STATUS.md": {
+      "expectedGitBlobSha": "b1db6dcb1f84f1866c29d1e0acea135f1d08cd07",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "docs/i18n-full-content-audit.md": {
+      "expectedGitBlobSha": "30aba9845dce8e02140953aecac38790b0a7c288",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "docs/MAINTENANCE_ROADMAP.md": {
+      "expectedGitBlobSha": "4b163ee2f14e0c687706152aa0df9700838338fe",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "docs/PROJECT_ARCHITECTURE.md": {
+      "expectedGitBlobSha": "7c85e3f72bc06d4159b31ed1370ddb38489135f9",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "hugo-site/hugo.toml": {
+      "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "hugo-site/layouts/index.html": {
+      "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
@@ -5438,18 +5332,93 @@
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
-    "assets/js/localized-home.js": {
-      "expectedGitBlobSha": "26dd3bb70dd04cbf34b93b7ab736e1da557287ba",
+    "hugo-site/layouts/partials/recipes/card.html": {
+      "expectedGitBlobSha": "c523949ecc0b06aacfaea853dd6a9d202015122c",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
-    "assets/js/recipe-enhancements.js": {
-      "expectedGitBlobSha": "68c3b177f0679082017c3cf4ee20cafd2ea9b8b2",
+    "hugo-site/layouts/partials/recipes/detail.html": {
+      "expectedGitBlobSha": "a117960e351bfc535d3fa53cdae0d4e20e31632e",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "hugo-site/migrate_html_to_hugo.py": {
+      "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "hugo-site/README.md": {
+      "expectedGitBlobSha": "4b2fda21e80db9a417d7c4ee511db6a18d02f311",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "hugo-site/static/assets/images/mrecipes-favicon.svg": {
+      "expectedGitBlobSha": "89dfcd4fef1bfb04bf31803a7c940ce14e5602f6",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "hugo-site/static/assets/images/mrecipes-logo.svg": {
+      "expectedGitBlobSha": "f39e1f48b7cb6a911b07c0c01f97db204063dd7c",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
     "index.html": {
       "expectedGitBlobSha": "109fe5f9e527564ca2ce5d048b5584b6d8b2ce63",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "migration/content-manifest.json": {
+      "expectedGitBlobSha": "fb62a01aefeb13a2cd1eb891b0e89e1a24e07dab",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "README.md": {
+      "expectedGitBlobSha": "3062d7c1aaa595fec122715cb0f79631147ff175",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/audit-i18n-content.py": {
+      "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/enhance-recipe-schema.py": {
+      "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/generate-responsive-images.mjs": {
+      "expectedGitBlobSha": "222c220b40f7630183608bdba69e7bed61bfab79",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/import-public-domain-recipe-photos.py": {
+      "expectedGitBlobSha": "176ef01bb9e0ed459f9c445af3d4dbd7eb10d12d",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/seo-build-v2.py": {
+      "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/seo-geo-keywords.py": {
+      "expectedGitBlobSha": "8776b1b6ed74097d91d80e57085d770590cbe860",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/validate-i18n.py": {
+      "expectedGitBlobSha": "9b4e824bcf78bb09bb45e543afe2dd8c55f730f1",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "scripts/validate-recipe-structured-data.py": {
+      "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
+      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
+      "updatedAt": "2026-12-01"
+    },
+    "sitemap.xml": {
+      "expectedGitBlobSha": "5171462a27a3d0a823e8dcca52a882cc6aa58a90",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     }
