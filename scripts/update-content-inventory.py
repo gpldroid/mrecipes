@@ -66,7 +66,6 @@ def build(reason):
             page = pages_by_path[path]
             page["sizeBytes"] = source.stat().st_size
             page["blobSha"] = current
-    baseline["generatedAt"] = date.today().isoformat()
     return {
         ROUTE: dump(route),
         CONTENT: dump(content),
@@ -90,6 +89,9 @@ def main():
                 return 1
             print("Route map, content manifest and Phase 2 baseline are synchronized.")
             return 0
+        baseline_data = json.loads(generated[BASELINE])
+        baseline_data["generatedAt"] = date.today().isoformat()
+        generated[BASELINE] = dump(baseline_data)
         for path, text in generated.items():
             path.write_text(text, encoding="utf-8")
         print("Updated: " + ", ".join(stale or ["no changes"]))
