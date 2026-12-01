@@ -75,7 +75,7 @@
     card.className = 'recipe-card';
     card.dataset.recipeCard = '';
     card.dataset.tags = `${title} ${category} ${excerpt}`.toLowerCase();
-    card.innerHTML = `<a class="recipe-image" href="${base}${slug}.html" aria-label="${title}"><img src="/assets/images/recipes/${slug}.webp" alt="${title}" loading="lazy" decoding="async"></a><div class="recipe-content"><div class="recipe-meta"><span>${category}</span></div><h3><a href="${base}${slug}.html">${title}</a></h3><p>${excerpt}</p></div>`;
+    card.innerHTML = `<a class="recipe-image" href="${base}${slug}.html" aria-label="${title}"><img data-article-image="true" alt="${title}" loading="lazy" decoding="async"></a><div class="recipe-content"><div class="recipe-meta"><span>${category}</span></div><h3><a href="${base}${slug}.html">${title}</a></h3><p>${excerpt}</p></div>`;
     fragment.appendChild(card);
   });
   grid.replaceChildren(fragment);
@@ -105,9 +105,24 @@
         const article = new DOMParser().parseFromString(html, 'text/html');
         const source = article.querySelector('.content-page img, article .recipe-image img, article img');
         const src = source?.getAttribute('src') || source?.getAttribute('data-src');
-        if (src) img.src = new URL(src, link.href).href;
+        if (src) {
+          img.src = new URL(src, link.href).href;
+          return;
+        }
+        const fallback = document.createElement('span');
+        fallback.className = 'latest-slider-image-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = '🍽️';
+        link.replaceChildren(fallback);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!img.isConnected) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'latest-slider-image-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = '🍽️';
+        link.replaceChildren(fallback);
+      });
   });
   document.dispatchEvent(new CustomEvent('mrecipes:localized-home-ready'));
 })();
