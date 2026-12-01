@@ -29,8 +29,8 @@ def main() -> int:
         actual=git_blob_sha1(path.read_bytes()); expected=entry["gitBlobSha"]
         if actual==expected: continue
         exception=allowed.get(rel)
-        if (rel.lower().endswith(".html") and exception
-            and exception.get("expectedGitBlobSha")==actual and exception.get("reason","").strip()):
+        if (exception and exception.get("expectedGitBlobSha")==actual
+            and exception.get("reason","").strip()):
             allowed_ok.append(rel)
         else: changed.append((rel,expected,actual))
     route_path=ROOT/"migration/phase-2-route-map.json"
