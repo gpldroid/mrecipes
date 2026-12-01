@@ -5168,7 +5168,7 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "95a05ffb3ce53e43c63ca6f670677ea7b5a34976",
+      "expectedGitBlobSha": "a5bcd8e93bd3821d49f54edc06619df5702ca353",
       "reason": "Approved CI and inventory hardening changes in PR #99.",
       "updatedAt": "2026-12-01"
     },
