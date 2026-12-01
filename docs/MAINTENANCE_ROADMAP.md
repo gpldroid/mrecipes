@@ -220,3 +220,12 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - [ ] Re-run live SEO metadata parity and route checks after the first production release; do not treat a successful build as proof of visual or indexing correctness.
 
 **Important:** This foundation styles the current Hugo-rendered source bodies. It does not claim that all existing editorial HTML has already been converted into reusable Hugo partials. That conversion remains a separate, gated content-model task.
+
+### Modular Hugo partials — first pilot batch
+
+- [x] Add shared page hero, recipe facts, recipe grid, and homepage section-heading partials.
+- [x] Refactor the native recipe detail preview to compose reusable page/recipe partials.
+- [x] Refactor both native recipe-preview archive templates to use the shared recipe grid and section heading.
+- [ ] Build and inspect the isolated Hugo preview for EN/AR/FR/ES/RU before expanding the component system.
+- [ ] Implement the homepage as locale-aware section partials in a noindex preview, then verify content, links, images, and source-body parity.
+- [ ] Apply the same staged approach to taxonomy, static/editorial, and video page families.
