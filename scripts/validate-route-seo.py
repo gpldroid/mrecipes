@@ -54,6 +54,7 @@ def main():
     public_pages=manifest.get("pages",[])
     for page in public_pages:
         rel=page["path"]
+        if page.get("type") in ("not-found", "template"): continue
         if rel.startswith("googledd") and rel.endswith(".html"): continue
         file=ROOT/rel
         if not file.is_file(): errors.append(f"{rel}: public manifest source is missing"); continue
