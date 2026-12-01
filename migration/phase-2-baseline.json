@@ -5377,8 +5377,8 @@
       "reason": "Reconcile the current approved shared design stylesheet blob already present on main; retain the immutable original baseline and validate this exact current version."
     },
     "assets/js/main.js": {
-      "expectedGitBlobSha": "e255fa939e066e905aaba01b9529d18b312b67d4",
-      "reason": "Reconcile the current approved shared JavaScript integration blob already present on main; retain the immutable original baseline and validate this exact current version."
+      "expectedGitBlobSha": "e241c137f201f2585202b3673a153406e8516c05",
+      "reason": "Remove the dynamically generated homepage sidebar sections (Latest Posts and categories) as requested; keep the remaining homepage rendering and navigation intact."
     },
     "hugo-site/layouts/native-recipe-preview/list.html": {
       "expectedGitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
@@ -5391,6 +5391,14 @@
     "assets/js/localized-home.js": {
       "expectedGitBlobSha": "26dd3bb70dd04cbf34b93b7ab736e1da557287ba",
       "reason": "Insert localized recipe thumbnails without awaiting lazy-load events, so offscreen images cannot block browser smoke-test readiness; retain error fallback and accessible image metadata."
+    },
+    "assets/js/recipe-enhancements.js": {
+      "expectedGitBlobSha": "68c3b177f0679082017c3cf4ee20cafd2ea9b8b2",
+      "reason": "Disable injected related-recipe/category recommendation sections; retain a safe no-op for older pages that still reference this script."
+    },
+    "index.html": {
+      "expectedGitBlobSha": "109fe5f9e527564ca2ce5d048b5584b6d8b2ce63",
+      "reason": "Remove the homepage sidebar markup for Latest Posts and category recommendations; preserve the canonical homepage route and main content."
     }
   }
 }
