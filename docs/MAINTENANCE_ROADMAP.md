@@ -206,3 +206,17 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - Related-recipe link lists are transformed during the Hugo build into localized image cards. Card titles and destinations remain language-specific while image paths remain shared by recipe slug.
 - The Dark & Gold stylesheet owns related-recipe and embedded related-post card layouts, 3D hover treatment, focus states, and mobile grid behavior.
 - Production acceptance still requires a successful custom-domain live metadata crawl. The latest deployment returned HTTP 200 for 14 representative routes; a direct GitHub Pages origin probe returned HTTP 404, so the workflow now verifies the public edge metadata directly.
+
+
+## Hugo modular page redesign — 2026-12-01
+
+- [x] Establish the shared dark culinary editorial design layer in `assets/css/hugo-page-system.css`.
+- [x] Load the shared page composition layer from the Hugo document head for all managed routes.
+- [x] Define the target section order and Hugo partial boundaries for home, recipe index/taxonomy, recipe detail, editorial, and video page families in `docs/HUGO_PAGE_DESIGN_SYSTEM.md`.
+- [ ] Run the canonical Pages PR workflow and review Hugo build, SEO preflight, browser regression, and artifact validation before merging the visual foundation.
+- [ ] Capture desktop/mobile visual comparisons for all five locales, including Arabic RTL and long headings.
+- [ ] Begin actual content decomposition with one isolated English homepage preview; retain source-body parity and route/metadata/JSON-LD checks.
+- [ ] Expand the partial-based implementation to localized homepages, indexes, recipe detail, static/editorial, and video pages in small verified batches.
+- [ ] Re-run live SEO metadata parity and route checks after the first production release; do not treat a successful build as proof of visual or indexing correctness.
+
+**Important:** This foundation styles the current Hugo-rendered source bodies. It does not claim that all existing editorial HTML has already been converted into reusable Hugo partials. That conversion remains a separate, gated content-model task.
