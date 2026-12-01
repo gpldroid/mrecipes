@@ -451,7 +451,7 @@
   const removeTasteBrowseSection = () => {
     const article = document.querySelector('main article.content-page, .content-page');
     if (!article) return;
-    const normalize = value => (value || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+    const normalize = value => (value || '').replace(/\s+/g, ' ').trim().toLowerCase();
     const description = 'explore recipes by the kind of meal you are craving';
     const candidates = [...article.querySelectorAll('section, aside, div')]
       .filter(element => {
