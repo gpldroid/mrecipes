@@ -5389,8 +5389,8 @@
       "reason": "Refactor the CI-only noindex recipe section preview to use the shared section-heading and recipe-grid partials; production source HTML and route inventory remain unchanged."
     },
     "assets/js/localized-home.js": {
-      "expectedGitBlobSha": "cd30c7ed16935bc96b42685aced72ed0f3fa488d",
-      "reason": "Resolve localized recipe-card thumbnails before inserting image elements, preventing invalid src-less images and exposing an explicit image-ready state for browser tests."
+      "expectedGitBlobSha": "26dd3bb70dd04cbf34b93b7ab736e1da557287ba",
+      "reason": "Insert localized recipe thumbnails without awaiting lazy-load events, so offscreen images cannot block browser smoke-test readiness; retain error fallback and accessible image metadata."
     }
   }
 }
