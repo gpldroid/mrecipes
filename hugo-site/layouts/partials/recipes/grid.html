@@ -1,0 +1,10 @@
+{{- $records := .records -}}
+{{- $locale := .locale | default "en" -}}
+{{- $base := .base_path | default "/__hugo-native" -}}
+<div class="recipe-grid" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
+  {{- range $slug, $recipe := $records -}}
+    {{- $previewURL := printf "%s/%s/%s/" $base $locale $slug -}}
+    {{- $previewRecipe := merge $recipe (dict "preview_url" $previewURL) -}}
+    {{- partial "recipes/card.html" $previewRecipe -}}
+  {{- end -}}
+</div>

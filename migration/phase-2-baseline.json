@@ -5169,8 +5169,8 @@
       "reason": "Carry forward the current verified Hugo implementation state and outstanding production metadata acceptance gate."
     },
     "docs/MAINTENANCE_ROADMAP.md": {
-      "expectedGitBlobSha": "9a0a3d4d9d37573b5fb49c67247a77435327c7be",
-      "reason": "Document the public-edge SEO verification flow and the latest live deployment probe results."
+      "expectedGitBlobSha": "4b163ee2f14e0c687706152aa0df9700838338fe",
+      "reason": "Append the 2026-12-01 Hugo modular-page redesign status and first reusable-partial pilot checklist; preserve the original baseline hash and validate this exact documented roadmap revision."
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5193,8 +5193,8 @@
       "reason": "Intentional architecture documentation update: replace obsolete compatibility-renderer descriptions with the verified native Hugo production architecture."
     },
     "hugo-site/layouts/partials/recipes/detail.html": {
-      "expectedGitBlobSha": "fb6138ef88cbc6efb5805c31fbac4c8567a6fd61",
-      "reason": "Intentional safe refactor: compose the CI-only native recipe detail preview from reusable ingredient, instruction, nutrition and attribution partials; public editorial HTML remains untouched."
+      "expectedGitBlobSha": "a117960e351bfc535d3fa53cdae0d4e20e31632e",
+      "reason": "Refactor the CI-only native recipe preview detail into reusable page-hero and recipe-facts partials while retaining the existing ingredients, instructions, nutrition, attribution, and JSON-LD components; public editorial HTML remains untouched."
     },
     "scripts/seo-build-v2.py": {
       "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
@@ -5379,6 +5379,14 @@
     "assets/js/main.js": {
       "expectedGitBlobSha": "70ea558991417155296f2d0cc1681205da1090bf",
       "reason": "Reconcile the approved shared JavaScript integration changes merged through PR #89."
+    },
+    "hugo-site/layouts/native-recipe-preview/list.html": {
+      "expectedGitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
+      "reason": "Refactor the CI-only noindex recipe archive preview to use the shared section-heading and recipe-grid partials; production source HTML and route inventory remain unchanged."
+    },
+    "hugo-site/layouts/native-recipe-preview/section.html": {
+      "expectedGitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
+      "reason": "Refactor the CI-only noindex recipe section preview to use the shared section-heading and recipe-grid partials; production source HTML and route inventory remain unchanged."
     }
   }
 }

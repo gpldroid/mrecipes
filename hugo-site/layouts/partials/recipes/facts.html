@@ -1,0 +1,8 @@
+{{- $recipe := .recipe -}}
+{{- $labels := .labels -}}
+<div class="recipe-meta" aria-label="{{ $labels.language }}: {{ $recipe.locale }}">
+  {{- with $recipe.prepTime }}<span>{{ $labels.prep }}: {{ . }}</span>{{ end -}}
+  {{- with $recipe.cookTime }}<span>{{ $labels.cook }}: {{ . }}</span>{{ end -}}
+  {{- with $recipe.totalTime }}<span>{{ $labels.total }}: {{ . }}</span>{{ end -}}
+  {{- with $recipe.recipeYield }}<span>{{ $labels.serves }}: {{ . }}</span>{{ end -}}
+</div>

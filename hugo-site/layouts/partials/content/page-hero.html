@@ -1,0 +1,10 @@
+{{- $title := .title | default "" -}}
+{{- $eyebrow := .eyebrow | default "" -}}
+{{- $description := .description | default "" -}}
+<section class="page-hero">
+  <div class="container">
+    {{- with $eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end -}}
+    <h1>{{ $title }}</h1>
+    {{- with $description }}<p>{{ . }}</p>{{ end -}}
+  </div>
+</section>
