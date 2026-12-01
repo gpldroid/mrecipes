@@ -26,7 +26,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 24\n          package-manager-cache: false
+          node-version: 24
+          package-manager-cache: false
 
       - name: Install image tooling
         run: npm install --no-save --package-lock=false sharp
