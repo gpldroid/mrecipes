@@ -9,6 +9,7 @@
 -}}
 {{- $text := index $labels $recipe.locale | default (index $labels "en") -}}
 {{ partial "content/page-hero.html" (dict "title" $recipe.name "eyebrow" ($recipe.recipeCategory | default "Recipe") "description" $recipe.description) }}
+<div class="container">{{ partial "recipes/facts.html" (dict "recipe" $recipe "labels" $text) }}</div>
 <article class="container content-page">
   {{- with $image }}
   <figure class="recipe-image" style="aspect-ratio:16/7;border-radius:22px;margin:0 0 28px;overflow:hidden">
