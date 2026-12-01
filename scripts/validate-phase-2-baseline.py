@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/"migration/phase-2-baseline.json"
 
 def git_blob_sha1(data: bytes) -> str:
-    return hashlib.sha1(f"blob {len(data)}\\0".encode("ascii")+data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode("ascii")+data).hexdigest()
 
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
