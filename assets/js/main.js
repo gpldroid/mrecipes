@@ -175,6 +175,57 @@
   };
   removeArticleCategoryExplorer();
 
+  // Remove the legacy category sidebar rendered outside the article body.
+  // Older cached scripts may still inject this block after the page has loaded,
+  // so observe the article layout until any late insertion is removed.
+  const removeArticleCategorySidebar = () => {
+    const labels = new Set([
+      'explore categories',
+      'browse by taste',
+      'استكشف التصنيفات',
+      'تصفح حسب الذوق',
+      'explorer les catégories',
+      'explorar categorías',
+      'categorías',
+      'категории рецептов'
+    ]);
+    document.querySelectorAll('.recipe-article-sidebar, aside[aria-label], h2, h3, h4').forEach(element => {
+      const label = (element.matches('h2, h3, h4')
+        ? element.textContent
+        : element.getAttribute('aria-label') || ''
+      ).replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!element.matches('.recipe-article-sidebar, aside[aria-label], h2, h3, h4')) return;
+      if (!element.matches('.recipe-article-sidebar') && !labels.has(label)) return;
+
+      const sidebar = element.matches('.recipe-article-sidebar')
+        ? element
+        : element.matches('aside[aria-label]')
+          ? element
+          : element.closest('.recipe-article-sidebar, aside, .category-explorer, .explore-categories');
+      if (!sidebar) return;
+
+      const layout = sidebar.closest('.recipe-article-layout');
+      if (layout) {
+        const article = layout.querySelector('article.content-page');
+        if (article && layout.parentNode) layout.parentNode.insertBefore(article, layout);
+        layout.remove();
+      } else {
+        sidebar.remove();
+      }
+    });
+
+    document.querySelectorAll('.recipe-article-layout').forEach(layout => {
+      if (layout.querySelector('.recipe-article-sidebar')) return;
+      const article = layout.querySelector('article.content-page');
+      if (article && layout.parentNode) layout.parentNode.insertBefore(article, layout);
+      layout.remove();
+    });
+  };
+  removeArticleCategorySidebar();
+  const articleSidebarObserver = new MutationObserver(() => removeArticleCategorySidebar());
+  articleSidebarObserver.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('pagehide', () => articleSidebarObserver.disconnect(), { once: true });
+
   const PAGE_SIZE = 8;
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
   const locale = ['ar', 'es', 'fr', 'ru'].find(code => path === `/${code}` || path.startsWith(`/${code}/`)) || 'en';
