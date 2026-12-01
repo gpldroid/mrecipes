@@ -63,18 +63,6 @@ def local_recipe_image(src: str, page: Path) -> Path | None:
     return candidate if candidate.is_file() else None
 
 
-def descriptive_alt(attrs: dict[str, str], src: str) -> str:
-    """Use authored accessible text when present; otherwise derive a readable image label."""
-    for key in ("title", "aria-label"):
-        value = attrs.get(key, "").strip()
-        if value:
-            return value
-    filename = Path(unquote(urlsplit(src).path)).stem
-    filename = re.sub(r"(?:-(?:card|featured|step)(?:-\d+)?)$", "", filename, flags=re.I)
-    label = re.sub(r"[-_]+", " ", filename).strip()
-    return re.sub(r"\s+", " ", label).capitalize()
-
-
 def derivative_path(source: Path, role: str, width: int | None = None) -> Path:
     suffix = f"-{role}" if width is None else f"-{role}-{width}"
     return source.with_name(source.stem + suffix + (".jpg" if width is None else ".webp"))
@@ -153,19 +141,6 @@ def transform_page(page: Path) -> tuple[int, int]:
         source = local_recipe_image(src, page)
         role = choose_role(html, match.start(), image_counts)
         priority = attrs.get("fetchpriority", "").lower() == "high" or role == "featured"
-
-        # Keep intentionally empty alt text (decorative images), but never leave
-        # meaningful content images without an accessible label.
-        if "alt" not in attrs:
-            tag = add_attr(tag, "alt", descriptive_alt(attrs, src))
-            attrs["alt"] = descriptive_alt(attrs, src)
-
-        # Explicit intrinsic dimensions prevent layout shifts before image decode.
-        fallback_width, fallback_height = ROLES[role]["fallback"]
-        if "width" not in attrs:
-            tag = add_attr(tag, "width", str(fallback_width))
-        if "height" not in attrs:
-            tag = add_attr(tag, "height", str(fallback_height))
         if "loading" not in attrs or priority:
             tag = add_attr(tag, "loading", "eager" if priority else "lazy")
             if not priority:
