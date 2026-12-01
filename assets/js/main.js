@@ -167,7 +167,7 @@
     if (!articleBody) return;
     articleBody.querySelectorAll('h2, h3, h4').forEach(heading => {
       const label = (heading.textContent || '').replace(/\s+/g, ' ').trim();
-      if (!/^explore\s+(more\s+)?categories?$/i.test(label)) return;
+      if (!/^explore\s+(more\s+)?categor(?:y|ies)$/i.test(label)) return;
       const block = heading.closest('.explore-categories, .category-explorer, [data-explore-categories], section');
       if (block && articleBody.contains(block)) block.remove();
       else heading.parentElement?.remove();
