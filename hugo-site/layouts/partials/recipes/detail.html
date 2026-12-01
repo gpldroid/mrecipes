@@ -8,19 +8,7 @@
   "ru" (dict "ingredients" "Ингредиенты" "instructions" "Пошаговое приготовление" "nutrition" "Пищевая ценность" "prep" "Подготовка" "cook" "Приготовление" "total" "Общее время" "serves" "Порции" "language" "Язык")
 -}}
 {{- $text := index $labels $recipe.locale | default (index $labels "en") -}}
-<section class="page-hero">
-  <div class="container">
-    <span class="eyebrow">{{ $recipe.recipeCategory | default "Recipe" }}</span>
-    <h1>{{ $recipe.name }}</h1>
-    {{- with $recipe.description }}<p>{{ . }}</p>{{ end -}}
-    <div class="recipe-meta">
-      {{- with $recipe.prepTime }}<span>{{ $text.prep }}: {{ . }}</span>{{ end -}}
-      {{- with $recipe.cookTime }}<span>{{ $text.cook }}: {{ . }}</span>{{ end -}}
-      {{- with $recipe.totalTime }}<span>{{ $text.total }}: {{ . }}</span>{{ end -}}
-      {{- with $recipe.recipeYield }}<span>{{ $text.serves }}: {{ . }}</span>{{ end -}}
-    </div>
-  </div>
-</section>
+{{ partial "content/page-hero.html" (dict "title" $recipe.name "eyebrow" ($recipe.recipeCategory | default "Recipe") "description" $recipe.description) }}
 <article class="container content-page">
   {{- with $image }}
   <figure class="recipe-image" style="aspect-ratio:16/7;border-radius:22px;margin:0 0 28px;overflow:hidden">
