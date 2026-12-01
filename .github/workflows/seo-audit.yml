@@ -26,7 +26,8 @@ jobs:
         run: |
           python3 scripts/update-content-inventory.py --check
           python3 scripts/validate-content-manifest.py
-          python3 scripts/validate-phase-2-baseline.py\n      # Audit the same generated metadata state used by the production Pages build.
+          python3 scripts/validate-phase-2-baseline.py
+      # Audit the same generated metadata state used by the production Pages build.
       - name: Build SEO metadata and validate locale inventory
         run: |
           python scripts/seo_locale_policy.py --self-test
