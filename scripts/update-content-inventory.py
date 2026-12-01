@@ -49,15 +49,18 @@ def build(reason):
         current = blob(path)
         original = baseline_entries.get(path, {}).get("gitBlobSha")
         if original and current != original:
-            if not path.lower().endswith(".html"):
-                raise ValueError(f"Non-HTML baseline change is not auto-allowlisted: {path}")
-            if not reason:
-                raise ValueError(f"{path} changed; --reason is required to document content updates")
-            allowed[path] = {
-                "expectedGitBlobSha": current,
-                "reason": reason,
-                "updatedAt": date.today().isoformat()
-            }
+            existing = allowed.get(path, {})
+            if (existing.get("expectedGitBlobSha") == current
+                and existing.get("reason", "").strip()):
+                pass
+            elif path.lower().endswith(".html") and reason:
+                allowed[path] = {
+                    "expectedGitBlobSha": current,
+                    "reason": reason,
+                    "updatedAt": date.today().isoformat()
+                }
+            else:
+                raise ValueError(f"{path} changed; add an exact, reasoned allowedChanges entry or rerun --write --reason for an approved HTML edit")
         elif path in allowed and original and current == original:
             del allowed[path]
         record["bytes"] = source.stat().st_size
