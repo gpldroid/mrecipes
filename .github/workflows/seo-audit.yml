@@ -22,7 +22,11 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.x"
-      - name: Verify route and content inventory synchronization\n        run: |\n          python3 scripts/update-content-inventory.py --check\n          python3 scripts/validate-content-manifest.py\n          python3 scripts/validate-phase-2-baseline.py\n      # Audit the same generated metadata state used by the production Pages build.
+      - name: Verify route and content inventory synchronization
+        run: |
+          python3 scripts/update-content-inventory.py --check
+          python3 scripts/validate-content-manifest.py
+          python3 scripts/validate-phase-2-baseline.py\n      # Audit the same generated metadata state used by the production Pages build.
       - name: Build SEO metadata and validate locale inventory
         run: |
           python scripts/seo_locale_policy.py --self-test
@@ -33,6 +37,10 @@ jobs:
           python scripts/validate-recipe-structured-data.py
           python scripts/validate-i18n.py
           python scripts/apply-author-attribution.py
+      - name: Run route, canonical, hreflang and sitemap checks
+        run: |
+          python3 scripts/validate-route-seo.py --self-test
+          python3 scripts/validate-route-seo.py
       - name: Run static SEO audit
         run: python scripts/seo_audit.py
       - name: Test production SEO and Hugo audit validators
