@@ -99,20 +99,15 @@
       img.decoding = 'async';
       img.width = 1200;
       img.height = 900;
-      const loaded = new Promise(resolve => {
-        img.addEventListener('load', resolve, { once: true });
-        img.addEventListener('error', resolve, { once: true });
-      });
-      img.src = new URL(src, link.href).href;
-      link.replaceChildren(img);
-      await loaded;
-      if (!img.naturalWidth) {
+      img.addEventListener('error', () => {
         const fallback = document.createElement('span');
         fallback.className = 'latest-slider-image-fallback';
         fallback.setAttribute('aria-hidden', 'true');
         fallback.textContent = '🍽️';
         link.replaceChildren(fallback);
-      }
+      }, { once: true });
+      img.src = new URL(src, link.href).href;
+      link.replaceChildren(img);
     } catch {
       // Keep the accessible food-icon placeholder when a thumbnail is unavailable.
     }
