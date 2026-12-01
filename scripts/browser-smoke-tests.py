@@ -60,6 +60,11 @@ def main() -> int:
                 response = page.goto(BASE_URL + path, wait_until="load", timeout=30000)
                 if response is None or response.status != 200:
                     fail(f"{path}: HTTP status {None if response is None else response.status}")
+                if kind == "home" and path in {"/fr/", "/es/", "/ru/"}:
+                    page.wait_for_function(
+                        "() => document.querySelector('.recipe-grid[data-supabase-recipes]')?.dataset.imagesReady === 'true'",
+                        timeout=30000,
+                    )
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
                 if page.locator("[data-site-footer] .footer-social a").count() != 3:
