@@ -98,3 +98,15 @@ The current production implementation deliberately preserves original editorial 
 - Preserve the five-language route inventory and the current content-hash gate until each migrated route has an explicit replacement parity check.
 - Run the canonical Pages workflow and inspect its Hugo build, SEO preflight, browser regression, and deployment artifact checks before merge.
 - Review desktop and mobile screenshots for EN/AR/FR/ES/RU, including long Arabic headings, RTL card order, image crops, keyboard focus, and reduced-motion behavior.
+
+## First reusable-partial implementation — 2026-12-01
+
+The first component batch is now wired into the isolated, noindex Hugo recipe-preview surface:
+
+- `layouts/partials/content/page-hero.html`: shared localized page-title/intro structure.
+- `layouts/partials/recipes/facts.html`: reusable recipe timing and yield facts.
+- `layouts/partials/recipes/grid.html`: one responsive recipe-card grid used by both preview archive templates.
+- `layouts/partials/home/section-heading.html`: reusable section heading used by the preview archive groups and ready for homepage sections.
+- `layouts/partials/recipes/detail.html`: now composes the hero, facts, ingredients, instructions, nutrition, and attribution partials.
+
+This is a safe pilot against the parallel noindex Hugo preview. It does not yet replace the 281 production source-body fragments or change production homepage markup. The production content-hash gate remains authoritative; homepage decomposition is the next separate preview task and must compare the full source HTML before rollout.
