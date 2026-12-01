@@ -91,7 +91,7 @@
       if (img.dataset.imageFallbackDone === 'true') return;
       img.dataset.imageFallbackDone = 'true';
       img.removeAttribute('src');
-      img.alt = title;
+      img.alt = img.alt || link.getAttribute('aria-label') || 'Recipe image';
       const fallback = document.createElement('span');
       fallback.className = 'latest-slider-image-fallback';
       fallback.setAttribute('aria-hidden', 'true');
