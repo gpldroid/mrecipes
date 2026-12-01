@@ -5261,8 +5261,8 @@
       "reason": "Use unique curated public-domain recipe-photo mappings and fail the build if a fallback mapping or downloaded photo bytes are duplicated."
     },
     "hugo-site/layouts/partials/recipes/card.html": {
-      "expectedGitBlobSha": "4320af870d383cccd5c8a117be044c5fe1f264dd",
-      "reason": "Reconcile the approved Hugo recipe-card markup updates merged through PR #89."
+      "expectedGitBlobSha": "c523949ecc0b06aacfaea853dd6a9d202015122c",
+      "reason": "Pass the active Hugo locale into recipe cards and provide localized title, category, and description fallbacks."
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "81da4b79c1144e6b7b749c642cf9673b27a066ca",
