@@ -75,9 +75,54 @@
     card.className = 'recipe-card';
     card.dataset.recipeCard = '';
     card.dataset.tags = `${title} ${category} ${excerpt}`.toLowerCase();
-    card.innerHTML = `<a class="recipe-image" href="${base}${slug}.html" aria-label="${title}"><img src="/assets/images/recipes/${slug}.webp" alt="${title}" loading="lazy" decoding="async"></a><div class="recipe-content"><div class="recipe-meta"><span>${category}</span></div><h3><a href="${base}${slug}.html">${title}</a></h3><p>${excerpt}</p></div>`;
+    card.innerHTML = `<a class="recipe-image" href="${base}${slug}.html" aria-label="${title}"><img data-article-image="true" alt="${title}" loading="lazy" decoding="async"></a><div class="recipe-content"><div class="recipe-meta"><span>${category}</span></div><h3><a href="${base}${slug}.html">${title}</a></h3><p>${excerpt}</p></div>`;
     fragment.appendChild(card);
   });
   grid.replaceChildren(fragment);
+
+  // Resolve every card thumbnail from its own published article. Localized
+  // articles use both /recipehub/ and /recipes/ asset directories; guessing
+  // one directory caused broken thumbnails across FR/ES/RU homepages.
+  grid.querySelectorAll('.recipe-card').forEach(card => {
+    const link = card.querySelector('.recipe-image');
+    const img = link?.querySelector('img');
+    if (!link || !img) return;
+    img.addEventListener('error', () => {
+      if (img.dataset.imageFallbackDone === 'true') return;
+      img.dataset.imageFallbackDone = 'true';
+      img.removeAttribute('src');
+      img.alt = img.alt || link.getAttribute('aria-label') || 'Recipe image';
+      const fallback = document.createElement('span');
+      fallback.className = 'latest-slider-image-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.textContent = '🍽️';
+      link.replaceChildren(fallback);
+    }, { once: true });
+    fetch(link.href, { credentials: 'same-origin' })
+      .then(response => response.ok ? response.text() : '')
+      .then(html => {
+        if (!html || !img.isConnected) return;
+        const article = new DOMParser().parseFromString(html, 'text/html');
+        const source = article.querySelector('.content-page img, article .recipe-image img, article img');
+        const src = source?.getAttribute('src') || source?.getAttribute('data-src');
+        if (src) {
+          img.src = new URL(src, link.href).href;
+          return;
+        }
+        const fallback = document.createElement('span');
+        fallback.className = 'latest-slider-image-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = '🍽️';
+        link.replaceChildren(fallback);
+      })
+      .catch(() => {
+        if (!img.isConnected) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'latest-slider-image-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = '🍽️';
+        link.replaceChildren(fallback);
+      });
+  });
   document.dispatchEvent(new CustomEvent('mrecipes:localized-home-ready'));
 })();

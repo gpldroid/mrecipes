@@ -2466,3 +2466,42 @@ input, textarea, select {
   .recipes-trigger, .language-trigger, .menu-toggle, .header-search button,
   .latest-slider-controls button, .pagination button { transition: none !important; transform: none !important; }
 }
+
+
+/* Homepage card content must remain visible on narrow screens in every locale.
+   Keep thumbnail, title and excerpt as one readable card composition. */
+@media (max-width: 760px) {
+  #main-content .recipe-grid > .recipe-card,
+  #main-content .latest-slider-track .recipe-card {
+    min-width: 0;
+    height: auto;
+    overflow: hidden;
+  }
+  #main-content .recipe-grid > .recipe-card .recipe-content,
+  #main-content .latest-slider-track .recipe-card .recipe-content {
+    display: flex !important;
+    visibility: visible !important;
+    min-width: 0;
+    padding: .85rem;
+  }
+  #main-content .recipe-grid > .recipe-card .recipe-content h3,
+  #main-content .latest-slider-track .recipe-card .recipe-content h3,
+  #main-content .recipe-grid > .recipe-card .recipe-content p,
+  #main-content .latest-slider-track .recipe-card .recipe-content p {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #main-content .recipe-grid > .recipe-card .recipe-image img,
+  #main-content .latest-slider-track .recipe-card .recipe-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
