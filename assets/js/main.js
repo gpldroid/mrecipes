@@ -193,7 +193,7 @@
       const label = (element.matches('h2, h3, h4')
         ? element.textContent
         : element.getAttribute('aria-label') || ''
-      ).replace(/\\s+/g, ' ').trim().toLowerCase();
+      ).replace(/\s+/g, ' ').trim().toLowerCase();
       if (!element.matches('.recipe-article-sidebar, aside[aria-label], h2, h3, h4')) return;
       if (!element.matches('.recipe-article-sidebar') && !labels.has(label)) return;
 
