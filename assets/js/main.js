@@ -160,6 +160,21 @@
     document.head.appendChild(imageSyncScript);
   }
 
+  // Remove the redundant category-explorer block from recipe article bodies.
+  // It was inserted between editorial sections and caused visual overlap on mobile.
+  const removeArticleCategoryExplorer = () => {
+    const articleBody = document.querySelector('.content-page');
+    if (!articleBody) return;
+    articleBody.querySelectorAll('h2, h3, h4').forEach(heading => {
+      const label = (heading.textContent || '').replace(/\\s+/g, ' ').trim();
+      if (!/^explore\\s+(more\\s+)?categories?$/i.test(label)) return;
+      const block = heading.closest('.explore-categories, .category-explorer, [data-explore-categories], section');
+      if (block && articleBody.contains(block)) block.remove();
+      else heading.parentElement?.remove();
+    });
+  };
+  removeArticleCategoryExplorer();
+
   const PAGE_SIZE = 8;
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
   const locale = ['ar', 'es', 'fr', 'ru'].find(code => path === `/${code}` || path.startsWith(`/${code}/`)) || 'en';
