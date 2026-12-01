@@ -133,6 +133,11 @@ jobs:
           python3 -m venv /tmp/mrecipes-image-venv
           /tmp/mrecipes-image-venv/bin/pip install --disable-pip-version-check Pillow
           /tmp/mrecipes-image-venv/bin/python scripts/optimize-responsive-images.py
+      - name: Improve image accessibility and layout stability
+        run: |
+          set -euo pipefail
+          python3 scripts/enhance-image-accessibility.py --self-test
+          python3 scripts/enhance-image-accessibility.py
       - name: Validate shared and video-search JavaScript syntax
         shell: bash
         run: |
