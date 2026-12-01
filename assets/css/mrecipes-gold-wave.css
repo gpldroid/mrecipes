@@ -117,3 +117,74 @@ a:hover { color:#fff0a8; }
  .recipe-card,.recipe-image img,.header-search { transition:none!important; }
  .recipe-card:hover,.recipe-card:hover .recipe-image img { transform:none!important; }
 }
+
+
+/* Mobile recipe-card text visibility: keep titles and summaries readable. */
+@media(max-width:760px) {
+  .recipe-card .recipe-content,
+  .related-recipe-card .recipe-content,
+  .related-post-card .recipe-content {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    min-width:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  .recipe-card .recipe-content h3,
+  .recipe-card .recipe-content h3 a,
+  .related-recipe-card .recipe-content h3,
+  .related-recipe-card .recipe-content h3 a,
+  .related-post-card .recipe-content h3,
+  .related-post-card .recipe-content h3 a {
+    display:-webkit-box!important;
+    width:100%!important;
+    min-height:0!important;
+    max-height:2.8em!important;
+    overflow:hidden!important;
+    -webkit-box-orient:vertical!important;
+    -webkit-line-clamp:2!important;
+    visibility:visible!important;
+    opacity:1!important;
+    color:#f5edda!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+  }
+  .recipe-card .recipe-content>p:not(.recipe-meta),
+  .related-recipe-card .recipe-content>p,
+  .related-post-card .recipe-content>p {
+    display:-webkit-box!important;
+    width:100%!important;
+    min-height:0!important;
+    max-height:3.2em!important;
+    margin:.2rem 0 0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    -webkit-box-orient:vertical!important;
+    -webkit-line-clamp:2!important;
+    visibility:visible!important;
+    opacity:1!important;
+    color:#cfc4ae!important;
+    font-size:.8rem!important;
+    line-height:1.6!important;
+  }
+}
+@media(max-width:380px) {
+  .recipe-card .recipe-content h3,
+  .recipe-card .recipe-content h3 a,
+  .related-recipe-card .recipe-content h3,
+  .related-recipe-card .recipe-content h3 a,
+  .related-post-card .recipe-content h3,
+  .related-post-card .recipe-content h3 a {
+    font-size:.94rem!important;
+  }
+  .recipe-card .recipe-content>p:not(.recipe-meta),
+  .related-recipe-card .recipe-content>p,
+  .related-post-card .recipe-content>p {
+    font-size:.76rem!important;
+  }
+}
