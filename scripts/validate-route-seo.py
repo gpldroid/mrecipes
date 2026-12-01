@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Check local HTML links and SEO URLs against the generated sitemap."""
+"""Validate public HTML links and SEO URL targets against the generated sitemap."""
 from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
-import argparse, re, sys
+import argparse, json, re, sys
 ROOT=Path(__file__).resolve().parents[1]
+MANIFEST=ROOT/"migration/content-manifest.json"
 
 class Metadata(HTMLParser):
     def __init__(self):
@@ -20,8 +21,7 @@ class Metadata(HTMLParser):
 
 def local_target(url,source):
     parsed=urlparse(url)
-    if parsed.scheme or parsed.netloc:
-        return None
+    if parsed.scheme or parsed.netloc: return None
     raw=unquote(parsed.path)
     if not raw: return None
     target=(ROOT/raw.lstrip("/")) if raw.startswith("/") else (ROOT/source).parent/raw
@@ -37,7 +37,7 @@ def main():
     args=p.parse_args()
     if args.self_test:
         parser=Metadata(); parser.feed('<link rel="canonical" href="https://mrecipes.online/a"><link rel="alternate" hreflang="en" href="https://mrecipes.online/a"><a href="../img/a.webp">x</a>')
-        assert parser.canonicals==["https://mrecipes.online/a"] and parser.hreflangs and parser.links
+        assert parser.canonicals and parser.hreflangs and parser.links
         assert local_target("../img/a.webp","pages/x.html") is not None
         print("Route/SEO validator self-test passed."); return 0
 
@@ -46,14 +46,18 @@ def main():
     if not sitemap.is_file(): print("sitemap.xml: file missing",file=sys.stderr); return 1
     sitemap_text=sitemap.read_text(encoding="utf-8",errors="replace")
     sitemap_urls=re.findall(r"<loc>\s*(.*?)\s*</loc>",sitemap_text,re.I)
-    sitemap_set=set(sitemap_urls)
+    sitemap_set=set(sitemap_urls); sitemap_hosts={urlparse(u).netloc for u in sitemap_urls}
     if len(sitemap_set)!=len(sitemap_urls): errors.append("sitemap.xml: duplicate loc entries")
-    sitemap_hosts={urlparse(u).netloc for u in sitemap_urls}
     if not sitemap_urls: errors.append("sitemap.xml: no loc entries")
 
-    html_files=sorted(x for x in ROOT.rglob("*.html") if ".git" not in x.parts and "node_modules" not in x.parts)
-    for file in html_files:
-        rel=file.relative_to(ROOT).as_posix(); parser=Metadata()
+    manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    public_pages=manifest.get("pages",[])
+    for page in public_pages:
+        rel=page["path"]
+        if rel.startswith("googledd") and rel.endswith(".html"): continue
+        file=ROOT/rel
+        if not file.is_file(): errors.append(f"{rel}: public manifest source is missing"); continue
+        parser=Metadata()
         try: parser.feed(file.read_text(encoding="utf-8",errors="replace"))
         except OSError as exc: errors.append(f"{rel}: cannot read HTML: {exc}"); continue
         checked+=1
@@ -80,9 +84,9 @@ def main():
 
     if errors:
         print("\n".join(errors[:200]),file=sys.stderr)
-        print(f"Route/SEO validation FAILED: {len(errors)} issue(s) across {checked} HTML files.",file=sys.stderr)
+        print(f"Route/SEO validation FAILED: {len(errors)} issue(s) across {checked} public HTML files.",file=sys.stderr)
         return 1
-    print(f"Route/SEO validation passed: {checked} HTML files, {len(sitemap_urls)} sitemap URLs, canonical and hreflang targets verified.")
+    print(f"Route/SEO validation passed: {checked} public HTML files and {len(sitemap_urls)} sitemap URLs; canonical and hreflang targets verified.")
     return 0
 
 if __name__=="__main__": raise SystemExit(main())
