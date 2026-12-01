@@ -109,7 +109,7 @@ a:hover { color:#fff0a8; }
  .recipe-content h3 { min-height:0; font-size:.96rem!important; }
  .recipe-content>p:not(.recipe-meta) { min-height:0; -webkit-line-clamp:2; font-size:.77rem!important; }
 }
-@media(max-width:380px) {
+@media(max-width:430px) {
  .home-primary .recipe-grid,.recipe-grid { grid-template-columns:minmax(0,1fr)!important; }
  .header-search:focus-within { flex-basis:150px; width:150px; }
 }
