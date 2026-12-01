@@ -15,12 +15,7 @@
   {{- if $records }}
   <section class="container native-preview-group" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
     <h2>{{ $locale | upper }} recipes</h2>
-    <div class="recipe-grid">
-      {{- range $slug, $recipe := $records }}
-        {{- $previewRecipe := merge $recipe (dict "preview_url" (printf "/__hugo-native/%s/%s/" $locale $slug)) -}}
-        {{- partial "recipes/card.html" $previewRecipe -}}
-      {{- end }}
-    </div>
+    {{ partial "recipes/grid.html" (dict "records" $records "locale" $locale) }}
   </section>
   {{- end }}
 {{- end }}
