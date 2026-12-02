@@ -26,3 +26,10 @@ All work for this migration is isolated to `feat/native-hugo-content-migration`.
 The current generator creates Hugo Markdown content files, but the body portion is still mostly copied HTML. This is Hugo-managed content, not yet a complete conversion to semantic Markdown/Hugo components. The existing normalized recipe data is a useful extraction layer; it does not prove that all editorial sections have been converted.
 
 The route map currently preserves the old public path for each managed page. The redirect contract therefore starts with an empty redirect list; this is intentional, not a missing migration task.
+
+## Editorial conversion audit — first execution slice
+
+- Added `scripts/audit-editorial-conversion.py` as a read-only inventory of the 281 managed public pages.
+- The audit records per-page headings, semantic element counts, image alt coverage, internal/external links, tables, embeds, forms, custom elements, inline styles, and complex HTML that needs a Hugo partial or shortcode.
+- The Pages workflow runs the audit self-test, generates `hugo-site/.editorial-conversion-audit.json`, and uploads it as the `mrecipes-editorial-conversion-audit` artifact.
+- This is a safety gate before converting editorial bodies. It does not rewrite source HTML or switch public routes to Markdown. The next conversion slice must use the audit to select low-risk pages and build a source-to-rendered parity check before expanding to recipe pages.
