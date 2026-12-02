@@ -6,6 +6,9 @@
 {{- else if eq $layout "recipe-template" -}}
   {{- $body = partial "site/recipe-template.html" $page -}}
 {{- end -}}
+{{- if $page.Params.contact_form_from_data -}}
+  {{- $body = replace $body "<!-- HUGO-CONTACT-FORM -->" (partial "site/contact-form.html" $page) -}}
+{{- end -}}
 {{- with .recipe_index_cards_html -}}
   {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" (strings.TrimSpace .) -}}
 {{- end -}}
