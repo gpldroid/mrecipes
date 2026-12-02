@@ -281,6 +281,17 @@ jobs:
         run: python3 scripts/sync-site-to-hugo.py
       - name: Generate Hugo page inventory and normalized recipe data
         run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Audit editorial HTML before native content conversion
+        run: |
+          python3 scripts/audit-editorial-conversion.py --self-test
+          python3 scripts/audit-editorial-conversion.py
+      - name: Upload editorial conversion audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-editorial-conversion-audit
+          path: hugo-site/.editorial-conversion-audit.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate the unified Hugo production architecture
         run: python3 scripts/validate-hugo-architecture.py
       - name: Build source-faithful recipe taxonomy inventory
