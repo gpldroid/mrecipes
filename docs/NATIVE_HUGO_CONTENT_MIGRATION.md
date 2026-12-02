@@ -12,20 +12,27 @@ All work for this migration is isolated to `feat/native-hugo-content-migration`.
 - Redirect sources must not collide with routes that remain live, and redirect chains/loops are rejected.
 - `scripts/validate-legacy-urls.py` checks all 281 approved routes and the redirect contract. A dedicated GitHub Actions workflow runs it for pull requests and branch pushes.
 
-## Native-content migration sequence
+## Native-content migration sequence and status
 
-1. **Inventory and route contract** — freeze the 281-route inventory and make URL preservation/redirect requirements executable.
-2. **Content-model extraction** — move recipe fields, localized text, image references, author/date metadata, and structured data into Hugo front matter and data files with provenance.
-3. **Editorial body conversion** — convert safe semantic structures (headings, paragraphs, lists, links, quotes, tables) into Markdown. Keep genuinely interactive or complex HTML components as explicit Hugo partials/shortcodes, not opaque page-sized HTML fragments.
-4. **Template rendering** — render each page family from Hugo layouts and reusable partials. Remove duplicated document shells from page content.
-5. **Parity and accessibility** — compare visible text, image/link destinations, canonical/hreflang, JSON-LD, RTL/LTR, keyboard behavior, and mobile layouts against the source pages.
-6. **Cutover gate** — only after every route passes parity and production smoke tests may the legacy HTML source be retired. That cutover requires separate approval.
+1. **Inventory and route contract — complete.** All 281 public routes are frozen in the route map; legacy URL and redirect validation passes.
+2. **Content-model extraction — complete.** All 241 recipe records are normalized with provenance: 213 Schema.org-derived and 38 Arabic renderer supplements.
+3. **Editorial body conversion — substantially complete.** 236 pages use semantic Markdown; all 241 recipe routes have native Hugo bodies (215 Markdown plus 26 data-backed recipe partials). Thirteen specialized page surfaces retain source HTML intentionally while their interactive behavior is preserved.
+4. **Template rendering — complete for the managed route inventory.** All 281 routes render through Hugo layouts. Recipe details, all six recipe index grids, and all five homepage recipe rails use shared native data/partials. Contact forms, video embeds, and specialized homepage sections remain explicit source-preserved HTML within Hugo-managed pages.
+5. **Parity and structural accessibility — automated gates pass.** Text/route/content parity, recipe JSON-LD/data checks, all recipe card URLs, 281-route language/direction/main-landmark checks, and image-alt checks pass with zero structural accessibility warnings. Manual keyboard, screen-reader, contrast, responsive-device, and media-caption testing remains a pre-cutover task.
+6. **Cutover gate — pending.** Production smoke tests and explicit approval are still required before merging to `main`, changing deployment, or retiring legacy source HTML.
 
 ## Current baseline and known limitation
 
-The current generator creates Hugo Markdown content files, but the body portion is still mostly copied HTML. This is Hugo-managed content, not yet a complete conversion to semantic Markdown/Hugo components. The existing normalized recipe data is a useful extraction layer; it does not prove that all editorial sections have been converted.
+- **Routes:** 281 managed public routes; the route map retains the existing public paths and the redirect list is intentionally empty.
+- **Recipe data:** 241/241 complete; no recipe-data warnings.
+- **Markdown:** 215 recipe bodies plus 21 localized information/legal/contact pages = 236 Markdown pages.
+- **Native data partials:** 26 compact Arabic recipe pages render ingredients, instructions, nutrition, attribution, image, and timing/serving facts from normalized Hugo data.
+- **Data-driven grids:** six recipe indexes and five homepage recipe rails render all locale recipe cards from Hugo data. Existing search and pagination hooks remain in place; Arabic legacy recipe data scripts are removed from these surfaces.
+- **Specialized source-preserved segments:** five homepage sections outside the recipe rails, four contact forms, two video pages, the recipe authoring template, and the 404 page. They remain intact because flattening them would risk interaction, embed, or layout regressions.
+- **Build quality:** the latest Hugo preview emits no deprecation or missing-layout warnings. The 281-route structural accessibility audit reports zero hard failures and zero warnings.
+- **Execution boundary:** all changes remain on `feat/native-hugo-content-migration`; no merge to `main` or production deployment has occurred.
 
-The route map currently preserves the old public path for each managed page. The redirect contract therefore starts with an empty redirect list; this is intentional, not a missing migration task.
+The dated sections below are the chronological execution log and may describe earlier intermediate snapshots. The current state is summarized above.
 
 ## Editorial conversion audit — first execution slice
 
