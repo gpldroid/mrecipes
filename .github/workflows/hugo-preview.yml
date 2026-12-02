@@ -161,8 +161,10 @@ jobs:
                   mismatches.append((page["url"], "content hash differs"))
           if mismatches:
               raise SystemExit(f"HTML parity failures: {mismatches[:20]}")
+          markdown_pages = sum(1 for page in report["pages"] if page.get("body_format") == "markdown")
           print(
-              f"Verified {report['page_count']} routes byte-for-byte; "
+              f"Verified {report['page_count']} routes: source HTML parity for legacy bodies, "
+              f"semantic content parity for {markdown_pages} Markdown canary page(s); "
               f"recipe data available for {report['recipe_count']}/{report['recipe_route_count']} routes."
           )
           print(
