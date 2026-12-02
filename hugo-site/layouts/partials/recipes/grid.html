@@ -2,7 +2,9 @@
 {{- $locale := .locale | default "en" -}}
 {{- $base := .base_path | default "/__hugo-native" -}}
 {{- $public := .public | default false -}}
-<div class="recipe-grid" data-supabase-recipes data-initial-count="8" data-page-size="8" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
+{{- $initialCount := .initial_count | default 8 -}}
+{{- $pageSize := .page_size | default 8 -}}
+<div class="recipe-grid" data-supabase-recipes data-initial-count="{{ $initialCount }}" data-page-size="{{ $pageSize }}" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
   {{- range $slug, $recipe := $records -}}
     {{- $previewURL := printf "%s/%s/%s/" $base $locale $slug -}}
     {{- if $public -}}{{- $previewURL = $recipe.url -}}{{- end -}}
