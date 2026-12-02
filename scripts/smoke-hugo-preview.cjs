@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
+const fs = require("node:fs");
 const { chromium } = require("playwright");
 
 const BASE = "http://127.0.0.1:4173";
@@ -107,24 +108,32 @@ async function main() {
   await waitForServer();
   const browser = await chromium.launch({ headless: true });
   try {
+    const routeMap = JSON.parse(fs.readFileSync("migration/phase-2-route-map.json", "utf8"));
     const locales = [
-      { path: "/", count: 49 },
-      { path: "/ar/", count: 48 },
-      { path: "/fr/", count: 48 },
-      { path: "/es/", count: 48 },
-      { path: "/ru/", count: 48 },
-    ];
+      { path: "/", locale: "en" },
+      { path: "/ar/", locale: "ar" },
+      { path: "/fr/", locale: "fr" },
+      { path: "/es/", locale: "es" },
+      { path: "/ru/", locale: "ru" },
+    ].map(item => {
+      const routeCount = routeMap.routes.filter(route => route.contentType === "recipe-detail" && route.locale === item.locale).length;
+      const dataDir = "hugo-site/generated-data/recipes/" + item.locale;
+      const dataCount = fs.readdirSync(dataDir).filter(name => name.endsWith(".json")).length;
+      assert.equal(dataCount, routeCount, item.locale + ": normalized data count must match recipe route inventory");
+      return { ...item, count: dataCount };
+    });
+    assert.equal(locales.reduce((sum, item) => sum + item.count, 0), 241, "all locale recipe data must total 241");
     for (const locale of locales) {
       await testGrid(browser, locale.path, locale.count, 3, 3, false);
     }
     const indexes = [
-      { path: "/recipes/", count: 49 },
-      { path: "/recipes.html", count: 49 },
-      { path: "/ar/recipes.html", count: 48 },
-      { path: "/fr/recipes.html", count: 48 },
-      { path: "/es/recipes.html", count: 48 },
-      { path: "/ru/recipes.html", count: 48 },
-    ];
+      { path: "/recipes/", locale: "en" },
+      { path: "/recipes.html", locale: "en" },
+      { path: "/ar/recipes.html", locale: "ar" },
+      { path: "/fr/recipes.html", locale: "fr" },
+      { path: "/es/recipes.html", locale: "es" },
+      { path: "/ru/recipes.html", locale: "ru" },
+    ].map(item => ({ ...item, count: locales.find(locale => locale.locale === item.locale).count }));
     for (const index of indexes) {
       await testGrid(browser, index.path, index.count, 8, 8, true);
     }
