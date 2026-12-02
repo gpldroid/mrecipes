@@ -1,0 +1,28 @@
+# MRecipes — Native Hugo content migration
+
+## Execution boundary
+
+All work for this migration is isolated to `feat/native-hugo-content-migration`. The production branch and GitHub Pages deployment are not changed by this work. No source HTML page is deleted as part of the migration branch preparation.
+
+## URL preservation contract
+
+- The approved route map in `migration/phase-2-route-map.json` is the source of truth for legacy public URLs.
+- A route whose `publicPath` equals `targetHugoPermalink` remains at exactly the same URL; no redirect is required.
+- If a future content-model change intentionally changes a URL, add a `from` → `to` entry to `migration/redirects.json`.
+- Redirect sources must not collide with routes that remain live, and redirect chains/loops are rejected.
+- `scripts/validate-legacy-urls.py` checks all 281 approved routes and the redirect contract. A dedicated GitHub Actions workflow runs it for pull requests and branch pushes.
+
+## Native-content migration sequence
+
+1. **Inventory and route contract** — freeze the 281-route inventory and make URL preservation/redirect requirements executable.
+2. **Content-model extraction** — move recipe fields, localized text, image references, author/date metadata, and structured data into Hugo front matter and data files with provenance.
+3. **Editorial body conversion** — convert safe semantic structures (headings, paragraphs, lists, links, quotes, tables) into Markdown. Keep genuinely interactive or complex HTML components as explicit Hugo partials/shortcodes, not opaque page-sized HTML fragments.
+4. **Template rendering** — render each page family from Hugo layouts and reusable partials. Remove duplicated document shells from page content.
+5. **Parity and accessibility** — compare visible text, image/link destinations, canonical/hreflang, JSON-LD, RTL/LTR, keyboard behavior, and mobile layouts against the source pages.
+6. **Cutover gate** — only after every route passes parity and production smoke tests may the legacy HTML source be retired. That cutover requires separate approval.
+
+## Current baseline and known limitation
+
+The current generator creates Hugo Markdown content files, but the body portion is still mostly copied HTML. This is Hugo-managed content, not yet a complete conversion to semantic Markdown/Hugo components. The existing normalized recipe data is a useful extraction layer; it does not prove that all editorial sections have been converted.
+
+The route map currently preserves the old public path for each managed page. The redirect contract therefore starts with an empty redirect list; this is intentional, not a missing migration task.
