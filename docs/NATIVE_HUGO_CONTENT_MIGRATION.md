@@ -187,3 +187,13 @@ The dated sections below are the chronological execution log and may describe ea
 - The migration script now extracts exactly one source form on each of the four routes and inserts a Hugo component marker. It fails closed if a form is missing or duplicated.
 - CI checks all four route records and rendered form controls, mailto destination, status region, and required field IDs. Playwright continues to verify that the form blocks an empty submission.
 - The remaining specialized source-preserved page bodies/sections are now seven: five homepage editorial sections outside the native recipe rails and two video pages with embed/search behavior. The contact forms, recipe template, and 404 page now use native Hugo partials/layouts.
+
+
+## Native localized homepage hero components — 2026-12-02
+
+- Extracted the five homepage hero sections (English, Arabic, French, Spanish, Russian) into a shared Hugo partial with locale-specific copy and destinations. The English hero retains its visual-art structure; the four localized heroes retain their existing page-hero presentation.
+- The migration script now requires exactly one hero section on every homepage and replaces it with a Hugo component marker. The shared render partial inserts the localized component while preserving the existing homepage grid and slider hooks.
+- CI verifies that all five homepages use the native hero component and normalizes the component wrapper when checking the source-to-rendered page fragments around the native recipe grid.
+- Hugo preview passed on commit `d92e3d873da2582c20955b13bfce9a25b5b15c82`: all 281 routes built; 236 Markdown pages passed semantic parity; 241/241 recipe records remained complete with zero source warnings; 215 recipe bodies use Markdown and 26 use the data-backed recipe partial.
+- Playwright passed across five homepages, six recipe indexes, four contact forms, two video pages, five recipe detail locales, the 404 page, and the editorial recipe template. Native preview-link validation confirmed all 241 recipe cards point to their matching generated recipe pages.
+- The only two page bodies still retained as source HTML are the video collection and YouTube search pages. They remain under the native Hugo video layout because their 23 embedded player instances and YouTube search/player JavaScript are interactive behavior, not static editorial copy. Their embed inventory and browser behavior are covered by the preview smoke tests.
