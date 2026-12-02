@@ -128,3 +128,12 @@ The route map currently preserves the old public path for each managed page. The
 - Hugo preview passed on commit `97ef22bb1995d96d5910a05c3c2797f32fb17acf`: 281 routes built, 236 pages passed semantic Markdown parity (215 recipe articles plus 21 information/legal pages), all 241 recipe routes remained complete, and there were zero recipe-data warnings.
 - The remaining 19 non-recipe routes are intentionally source-preserved because they are page-family or interaction surfaces: five homepages, four contact forms, six recipe indexes, the recipe authoring template, two video pages, and the 404 page. The editorial audit reports 11 pages with forms and one page containing 23 iframe embeds; those need dedicated Hugo components/partials and interaction tests, not blind Markdown conversion.
 - All 281 public routes continue to render through Hugo layouts. The remaining work is native component migration for these specialized pages, followed by complete link/accessibility/mobile checks and a final production-cutover review.
+
+
+## Full Hugo preview structural accessibility gate — 2026-12-02
+
+- Added `scripts/audit-hugo-preview-accessibility.py` to the Hugo preview workflow and published its JSON report as a CI artifact. The audit covers every generated route and checks language/direction, one main landmark, image alternative text within main content, and reports iframe titles, form-control labels, interactive names, heading counts, and duplicate IDs.
+- The final audit passed on commit `b82454947b49bc19052d53cef2a4cca91ff548ae`: 281 routes, 380 content images, 23 iframes, and 304 form controls; zero hard failures and zero warnings.
+- The same commit passed Hugo preview validation and the legacy URL contract. The build verified 281 routes, 236 Markdown pages, all 241 recipe data records, all recipe body modes, and no recipe-data warnings.
+- This is a structural accessibility gate, not a complete WCAG conformance certification. Color contrast, keyboard-only operation, screen-reader reading order, form submission behavior, and video captions still require browser/manual testing before production cutover.
+- Current branch comparison: `feat/native-hugo-content-migration` is 96 commits ahead of `main` and 0 behind. All changes remain isolated on the migration branch; no merge or production deployment has occurred.
