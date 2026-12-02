@@ -99,3 +99,12 @@ The route map currently preserves the old public path for each managed page. The
 - Hugo preview passed on commit `449c99d200a0ef692b449483f1b42ee20843fabe`: 281 routes built; 11 Markdown pages passed semantic parity; 241/241 recipe records were complete; 213 records came from Schema.org and 38 used Arabic renderer data; zero recipe-data warnings; all 241 native recipe preview cards linked to their matching pages.
 - Legacy URL contract passed on commit `36527e8be2176c594a0a6d3d50421d9d01519a43`; it validates the same migration branch's legacy route/redirect inventory. The latest Hugo preview is the authoritative content-build check for commit `449c99d200a0ef692b449483f1b42ee20843fabe`.
 - The 231 other recipe bodies and remaining editorial pages still use preserved source HTML within Hugo-managed pages. They are not silently rewritten. The next batch should use the route-level editorial audit, add any required tag/attribute handlers, and prove rendered text/media/link parity before expanding conversion.
+
+
+## Structurally eligible recipe Markdown batch — 2026-12-02
+
+- Extended the structural matrix with a per-recipe article-tag inventory and a strict Markdown eligibility flag. The matrix identified 122 of 241 recipe routes whose article bodies use only the converter's supported semantic tags; 119 routes remain blocked pending explicit handling of their additional markup.
+- The migration now promotes all 122 eligible routes into the Markdown conversion batch. Conversion is performed inside the Hugo-managed page body, with the semantic article wrapper retained. The remaining 119 recipe pages keep their original HTML body; no unsupported markup is stripped or guessed.
+- Hugo preview passed on commit `cb845410e449de8992c9b5e39a40807b1d831546`: 281 routes built, 123 pages passed semantic Markdown parity (122 recipe pages plus About), 241/241 recipe records remained complete, and there were zero source-data warnings. All native recipe preview card destinations also passed.
+- Legacy URL contract passed on the same commit. Public routes, the production branch, and deployment remain unchanged.
+- Remaining recipe-body work is now clearly scoped to 119 blocked routes. The next step is to report their exact unsupported tag inventory, add safe semantic conversion for common wrappers/inline elements, and keep complex or interactive structures on their original HTML until a dedicated Hugo partial is implemented.
