@@ -273,6 +273,8 @@ jobs:
                               mismatches.append((page["url"], "recipe grid insertion marker was not rendered"))
                           if locale == "ar" and "ar-recipes.js" in rendered:
                               mismatches.append((page["url"], "obsolete Arabic recipe data script still loaded on index"))
+                          if locale in {"fr", "es", "ru"} and "localized-home.js" in rendered:
+                              mismatches.append((page["url"], "obsolete localized recipe data script still loaded on grid page"))
                           normalize_url = lambda value: re.sub(r"^https?://[^/]+", "", html_lib.unescape(value)).split("#", 1)[0].split("?", 1)[0]
                           expected_urls = {normalize_url(value) for value in expected_urls}
                           actual_urls = {
