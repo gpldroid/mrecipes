@@ -102,7 +102,7 @@ jobs:
           markdown_recipe_canaries = 0
           def normalize_visible(value):
               value = html_lib.unescape(value).replace("’", "'").replace("‘", "'")
-              value = re.sub(r"\\s+([,.;:!?])", r"\\1", value)
+              value = re.sub(r"\s+([,.;:!?])", r"\1", value)
               return " ".join(value.split())
           localized = {
               "en": ("Ingredients", "Step-by-step instructions"),
@@ -134,7 +134,7 @@ jobs:
                   for phrase in recipe_data.get("editorialMarkdownExpectedPhrases", []):
                       if normalize_visible(phrase) not in rendered_text:
                           preview_failures.append((item["url"], f"recipe Markdown phrase missing: {phrase[:90]}"))
-                  image_match = re.search(r"!\\[[^]]*\\]\\(([^)]+)\\)", markdown)
+                  image_match = re.search(r"!\[[^]]*\]\(([^)]+)\)", markdown)
                   if image_match and html_lib.unescape(image_match.group(1)) not in html_lib.unescape(html):
                       preview_failures.append((item["url"], "recipe Markdown image destination missing"))
           if markdown_recipe_canaries != 5:
