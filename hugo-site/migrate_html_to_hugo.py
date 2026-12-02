@@ -899,7 +899,7 @@ for item in recipe_pages:
 
 report = {
     "format": 3,
-    "mode": "Normalized Recipe data plus a strict /pages/about.html Markdown canary; other editorial HTML bodies remain source-faithful",
+    "mode": "Native Hugo recipe bodies: structurally eligible articles as Markdown and empty legacy shells from normalized recipe data partials; other editorial bodies remain source-faithful",
     "page_count": len(pages),
     "native_layout_page_count": sum(1 for page in pages if page.get("native_layout")),
     "recipe_route_count": recipe_route_count,
@@ -910,6 +910,7 @@ report = {
     "data_file_count": sum(1 for _ in DATA.rglob("*.json")),
     "native_preview_count": len(native_preview_entries),
     "recipe_markdown_body_count": sum(1 for item in recipe_pages if item.get("editorial_markdown_sha256")),
+    "recipe_data_body_count": sum(1 for page in pages if page.get("recipe_body_from_data")),
     "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
@@ -921,7 +922,9 @@ report = {
 REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(
     f"Prepared {len(pages)} Hugo pages; normalized {recipe_count}/{recipe_route_count} "
-    f"recipe routes ({schema_count} Schema.org records, {fallback_count} Arabic JS supplements)."
+    f"recipe routes ({schema_count} Schema.org records, {fallback_count} Arabic JS supplements); "
+    f"recipe bodies: {report['recipe_markdown_body_count']} Markdown + "
+    f"{report['recipe_data_body_count']} native data partials."
 )
 if recipe_warnings:
     print(f"Recipe data warnings: {len(recipe_warnings)} (see .migration-report.json)")
