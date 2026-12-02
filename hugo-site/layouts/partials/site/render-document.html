@@ -1,6 +1,9 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- with .recipe_index_cards_html -}}
+  {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" . -}}
+{{- end -}}
 {{- with .recipe_body_html -}}
   {{- $body = replaceRE `<div class="container content-page">\s*</div>` . $body -}}
 {{- end -}}
