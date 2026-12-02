@@ -20,7 +20,7 @@ ROUTE_MAP = ROOT / "migration" / "phase-2-route-map.json"
 OUTPUT = ROOT / "hugo-site" / ".recipe-structure-matrix.json"
 LOCALES = ("en", "ar", "fr", "es", "ru")
 STANDARD_RECIPE_KEYS = {"recipeingredient", "recipeinstructions", "recipecategory", "recipecuisine", "recipeyield"}
-MARKDOWN_ARTICLE_TAGS = {"article", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+MARKDOWN_ARTICLE_TAGS = {"article", "div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
 
 
 def norm(value: str) -> str:
@@ -152,7 +152,18 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
     parser = PageParser()
     parser.feed(raw_html)
     article_match = re.search(r"<article\b[^>]*>(.*?)</article\s*>", raw_html, re.I | re.S)
-    article_tags = sorted({tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", article_match.group(1))}) if article_match else []
+    if not article_match:
+        article_match = re.search(
+            r"""<div\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</div\s*>""",
+            raw_html, re.I | re.S,
+        )
+        if article_match:
+            article_body = article_match.group(2)
+        else:
+            article_body = ""
+    else:
+        article_body = article_match.group(1)
+    article_tags = sorted({tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", article_body)})
     markdown_unsupported_tags = sorted(set(article_tags) - MARKDOWN_ARTICLE_TAGS)
     recipe = next((found for doc in parser.jsonld if (found := find_recipe(doc))), None)
     features: list[str] = []
@@ -212,7 +223,7 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
         "status": "pass",
         "markdownArticleTags": article_tags,
         "markdownUnsupportedTags": markdown_unsupported_tags,
-        "markdownCandidate": bool(article_match) and not markdown_unsupported_tags,
+        "markdownCandidate": bool(article_match) and bool(article_body.strip()) and not markdown_unsupported_tags,
     }
 
 
