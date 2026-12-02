@@ -477,10 +477,10 @@ def convert_recipe_article_to_markdown(raw):
             raise SystemExit("Recipe Markdown canary: image without src")
         image_url = html_lib.unescape(src.group(2)).strip()
         image_alt = html_lib.unescape(alt.group(2)).strip() if alt else ""
-        caption_match = re.search(r"<figcaption\\b[^>]*>(.*?)</figcaption\\s*>", figure, re.I | re.S)
+        caption_match = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption\s*>", figure, re.I | re.S)
         caption = simple_inline_markdown(caption_match.group(1)) if caption_match else ""
-        caption_md = f"\\n\\n*{caption}*" if caption else ""
-        return f"\\n\\n![{image_alt}]({image_url}){caption_md}\\n\\n"
+        caption_md = f"\n\n*{caption}*" if caption else ""
+        return f"\n\n![{image_alt}]({image_url}){caption_md}\n\n"
 
     value = re.sub(r"<figure\b[^>]*>(.*?)</figure\s*>", image_block, fragment, flags=re.I | re.S)
 
