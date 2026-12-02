@@ -106,6 +106,7 @@ jobs:
           test -s hugo-preview/fr/index.html
           test -s hugo-preview/es/index.html
           test -s hugo-preview/ru/index.html
+          test -s hugo-preview/404.html
           test -s hugo-preview/sitemap.xml
           test -s hugo-preview/robots.txt
           test -d hugo-preview/assets
@@ -115,6 +116,12 @@ jobs:
           import hashlib, json, html as html_lib, re
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
+          not_found = next(page for page in report["pages"] if page["url"] == "/404.html")
+          assert not_found["native_layout"] == "native-not-found", not_found
+          assert not_found["page_type"] == "not-found", not_found
+          not_found_html = Path("hugo-preview/404.html").read_text(encoding="utf-8")
+          for marker in ('id="main-content"', "That page isn't on the plate.", 'href="/recipes.html"', "HUGO-SHELL-HEADER-START", "HUGO-SHELL-FOOTER-START"):
+              assert marker in not_found_html, marker
           assert report["page_count"] == 281, report["page_count"]
           assert report["native_layout_page_count"] == report["page_count"], (report["native_layout_page_count"], report["page_count"])
           assert report["recipe_route_count"] == 241, report["recipe_route_count"]
