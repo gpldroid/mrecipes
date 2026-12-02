@@ -472,6 +472,7 @@ def convert_recipe_article_to_markdown(raw):
         )
         if not container or not container.group(2).strip():
             raise SystemExit("Recipe Markdown conversion: non-empty .content-page container not found")
+        match = container
         fragment = container.group(2)
     tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
     allowed = {"div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
