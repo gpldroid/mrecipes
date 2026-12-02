@@ -1,1 +1,4 @@
-{{ partial "site/render-document.html" (dict "page" . "layout" "recipe-index") }}
+{{- $locale := .Params.language | default "en" -}}
+{{- $records := index hugo.Data.recipes $locale -}}
+{{- $grid := partial "recipes/grid.html" (dict "records" $records "locale" $locale "public" true) -}}
+{{ partial "site/render-document.html" (dict "page" . "layout" "recipe-index" "recipe_index_cards_html" $grid) }}
