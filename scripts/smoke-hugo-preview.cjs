@@ -150,10 +150,15 @@ async function main() {
       await page.close();
     }
     const { page: notFoundPage, pageErrors: notFoundErrors } = await openPage(browser, "/404.html");
-    assert.match(await notFoundPage.locator("main").innerText(), /not found|page not found|غير موجود|introuvable|no encontrada|не найдена/i);
+    assert.match(await notFoundPage.locator("main").innerText(), /not found|page not found|missing from the menu|isn't on the plate|غير موجود|introuvable|no encontrada|не найдена/i);
     assert.deepEqual(notFoundErrors, [], "/404.html: browser runtime errors");
     await notFoundPage.close();
-    console.log("Playwright Hugo preview smoke passed: 5 homepages, 6 recipe indexes, 4 contact forms, 2 video pages, 5 recipe detail locales, and 404.");
+    const { page: templatePage, pageErrors: templateErrors } = await openPage(browser, "/recipes/recipe-template.html");
+    assert.match(await templatePage.locator("main").innerText(), /RECIPE TITLE/);
+    assert.equal(await templatePage.locator('meta[name="robots"]').getAttribute("content"), "noindex,follow");
+    assert.deepEqual(templateErrors, [], "/recipes/recipe-template.html: browser runtime errors");
+    await templatePage.close();
+    console.log("Playwright Hugo preview smoke passed: 5 homepages, 6 recipe indexes, 4 contact forms, 2 video pages, 5 recipe detail locales, 404, and editorial recipe template.");
   } finally {
     await browser.close();
     server.kill("SIGTERM");
