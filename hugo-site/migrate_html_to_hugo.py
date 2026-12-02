@@ -801,6 +801,13 @@ for source in sorted(STATIC.rglob("*.html")):
                     content_body,
                     flags=re.I | re.S,
                 )
+            if html_language in {"fr", "es", "ru"}:
+                content_body = re.sub(
+                    r"""<script\b[^>]*src=["'][^"']*localized-home\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
+                    "",
+                    content_body,
+                    flags=re.I | re.S,
+                )
         direction = "rtl" if html_language == "ar" else "ltr"
         html_open_tag = html_open.group(0)
         lang_pattern = re.compile(r"""\blang=["'][^"']*["']""", re.I)
