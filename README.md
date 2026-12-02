@@ -9,7 +9,7 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 - Hosting: GitHub Pages, deployed by `.github/workflows/pages.yml`.
 - Domain: `mrecipes.online`, configured by the root `CNAME` file.
 - Alternate project URL: `https://gpldroid.github.io/mrecipes/` is supported by a deploy-artifact compatibility pass. A runtime base-path bootstrap selects `/mrecipes/` on the GitHub Pages host and `/` on `mrecipes.online`; source canonical URLs, CNAME, sitemap, and original content files remain unchanged.
-- Rendering/build: Hugo renders all 281 managed routes through native layouts. In the migration branch, 10 recipe bodies plus the English About page are converted to semantic Markdown and checked for rendered-content parity; the other 231 recipe bodies and remaining editorial pages retain their source HTML inside Hugo-managed content until their conversion batch passes. Hugo owns the document shell and normalized recipe structured data. CSS and browser JavaScript remain shared static assets. There is no Node-based production build.
+- Rendering/build: Hugo renders all 281 managed routes through native layouts. In the migration branch, 122 recipe bodies plus the English About page are converted to semantic Markdown and checked for rendered-content parity; the other 119 recipe bodies and remaining editorial pages retain their source HTML inside Hugo-managed content until their conversion batch passes. Hugo owns the document shell and normalized recipe structured data. CSS and browser JavaScript remain shared static assets. There is no Node-based production build.
 - Languages: English (default), Arabic (RTL), French, Spanish, and Russian.
 - English recipes: `recipes/<slug>.html`; localized recipes: `<locale>/article/<slug>.html`.
 - English homepage/index: `index.html`, `recipes.html`; localized home/index pages live under each locale directory.
@@ -21,7 +21,7 @@ A multilingual, mobile-first recipe website published on GitHub Pages at **https
 
 ## Hugo migration status
 
-The staged migration plan, route-preservation rules, audit results, and current conversion batch are tracked in [docs/NATIVE_HUGO_CONTENT_MIGRATION.md](docs/NATIVE_HUGO_CONTENT_MIGRATION.md). The active work branch is `feat/native-hugo-content-migration`; its preview validates 281 managed routes and 241 normalized recipe records. Ten recipe article bodies are in the first semantic Markdown batch. Remaining editorial bodies are deliberately preserved until their individual conversion and parity checks are complete. Do not merge the migration branch into `main` or change production deployment without separate owner approval.
+The staged migration plan, route-preservation rules, audit results, and current conversion batch are tracked in [docs/NATIVE_HUGO_CONTENT_MIGRATION.md](docs/NATIVE_HUGO_CONTENT_MIGRATION.md). The active work branch is `feat/native-hugo-content-migration`; its preview validates 281 managed routes and 241 normalized recipe records. 122 recipe article bodies are in the current semantic Markdown batch; 119 recipe bodies remain blocked by additional markup pending explicit conversion rules. Remaining editorial bodies are deliberately preserved until their individual conversion and parity checks are complete. Do not merge the migration branch into `main` or change production deployment without separate owner approval.
 
 ## Repository structure
 
