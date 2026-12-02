@@ -137,3 +137,13 @@ The route map currently preserves the old public path for each managed page. The
 - The same commit passed Hugo preview validation and the legacy URL contract. The build verified 281 routes, 236 Markdown pages, all 241 recipe data records, all recipe body modes, and no recipe-data warnings.
 - This is a structural accessibility gate, not a complete WCAG conformance certification. Color contrast, keyboard-only operation, screen-reader reading order, form submission behavior, and video captions still require browser/manual testing before production cutover.
 - Current branch comparison: `feat/native-hugo-content-migration` is 96 commits ahead of `main` and 0 behind. All changes remain isolated on the migration branch; no merge or production deployment has occurred.
+
+
+## Native Hugo recipe indexes and homepage rails — 2026-12-02
+
+- Replaced the recipe-card grids on all six recipe index routes (`/recipes/`, `/recipes.html`, and the four localized `/{locale}/recipes.html` routes) with the normalized `hugo.Data.recipes` collection and shared Hugo card/grid partials.
+- Replaced the recipe rails on all five localized homepages with the same native data source. Homepage rails show three cards per batch; recipe index pages show eight. Existing search controls, pagination behavior, CSS classes, and main.js interactions remain in place through `data-supabase-recipes`, `data-recipe-card`, and `data-tags` hooks.
+- Removed the legacy `ar-recipes.js` content loader from the five Arabic recipe/home index surfaces after their cards became Hugo-rendered. The 26 Arabic detail pages also no longer load that legacy renderer.
+- CI now verifies all six index routes and five homepage rails against the locale JSON inventory: card counts must match each locale's recipe records, and every normalized recipe URL must appear in the rendered grid. The public preview index inventory remains 241 cards.
+- Hugo preview passed on commit `c08e262732819a9b9585d789c628eadb3f570ebf`: 281 routes, 241/241 normalized recipe routes, 215 Markdown recipe bodies plus 26 data-backed detail partials, 236 Markdown pages total, and zero recipe-data warnings. Structural accessibility audit: 281 routes, zero hard failures, zero warnings. Hugo emitted no deprecation or missing-layout warnings.
+- The remaining specialized source HTML is limited to the five homepage sections outside the native recipe rails, four contact forms, two video pages with embed/search behavior, the recipe authoring template, and the 404 page. These require dedicated partials or intentional raw-HTML blocks to preserve behavior; they are not discarded or flattened.
