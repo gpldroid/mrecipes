@@ -119,3 +119,12 @@ The route map currently preserves the old public path for each managed page. The
 - Final recipe-body preview passed on commit `5ea2c6127fbefd71327e4f937e072e06f32d4ed1`: 281 Hugo pages built; 215 recipe Markdown bodies plus 26 data-backed Hugo partials cover all 241 recipe routes; 216 Markdown pages passed semantic parity including About; 241/241 recipe data records are complete; 213 records are Schema.org-derived and 38 use Arabic renderer data; zero recipe-data warnings.
 - Legacy URL contract passed on the same migration branch. No production route cutover, merge to `main`, or deployment was performed.
 - Remaining content work is now limited to the non-recipe editorial pages. The editorial audit identifies 29 further low-risk Markdown candidates and 11 pages with forms/embedded behavior that require dedicated handling. Convert the low-risk set next; retain complex pages until their interactive behavior is represented by Hugo components and tested.
+
+
+## Non-recipe editorial Markdown batch — 2026-12-02
+
+- Converted the 20 localized About, Disclaimer, Privacy Policy, and Terms pages to semantic Markdown. Added the simple Arabic Contact information page as a twenty-first non-recipe Markdown conversion; the other contact pages contain interactive forms and remain source-preserved.
+- The conversion is restricted to the audited `.content-page` containers. Document shell, hero sections, shared header/footer, canonical metadata, and locale direction remain in Hugo page metadata/shell. The converter's tag allowlist and rendered phrase checks fail closed if an unexpected structure appears.
+- Hugo preview passed on commit `97ef22bb1995d96d5910a05c3c2797f32fb17acf`: 281 routes built, 236 pages passed semantic Markdown parity (215 recipe articles plus 21 information/legal pages), all 241 recipe routes remained complete, and there were zero recipe-data warnings.
+- The remaining 19 non-recipe routes are intentionally source-preserved because they are page-family or interaction surfaces: five homepages, four contact forms, six recipe indexes, the recipe authoring template, two video pages, and the 404 page. The editorial audit reports 11 pages with forms and one page containing 23 iframe embeds; those need dedicated Hugo components/partials and interaction tests, not blind Markdown conversion.
+- All 281 public routes continue to render through Hugo layouts. The remaining work is native component migration for these specialized pages, followed by complete link/accessibility/mobile checks and a final production-cutover review.
