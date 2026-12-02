@@ -718,6 +718,7 @@ for source in sorted(STATIC.rglob("*.html")):
     content_body = raw
     native_fields = ""
     page_evidence = {}
+    recipe_body_from_data = False
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -734,6 +735,9 @@ for source in sorted(STATIC.rglob("*.html")):
                 flags=re.I | re.S,
             )
         content_body = body_match.group(1)
+        if native_recipe and re.search(r'<div class="container content-page">\\s*</div>', content_body, re.I):
+            recipe_body_from_data = True
+            page_evidence["recipe_body_from_data"] = True
         if native_recipe:
             layout, page_type = "native-recipe", "recipe"
         elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
