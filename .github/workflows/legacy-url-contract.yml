@@ -1,0 +1,20 @@
+name: MRecipes legacy URL contract
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-legacy-url-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Validate legacy routes and explicit redirects
+        run: python3 scripts/validate-legacy-urls.py
