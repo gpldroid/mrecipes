@@ -126,6 +126,13 @@ jobs:
           template_html = Path("hugo-preview/recipes/recipe-template.html").read_text(encoding="utf-8")
           for marker in ("Recipe Template", "RECIPE TITLE", "Ingredients", "Instructions", "noindex,follow", "HUGO-SHELL-HEADER-START", "HUGO-SHELL-FOOTER-START"):
               assert marker in template_html, marker
+          contact_pages = [page for page in report["pages"] if page.get("contact_form_from_data")]
+          assert len(contact_pages) == 4, len(contact_pages)
+          for contact_page in contact_pages:
+              contact_output = Path("hugo-preview") / contact_page["url"].lstrip("/")
+              contact_html = contact_output.read_text(encoding="utf-8")
+              for marker in ('data-contact-form', 'action="mailto:info@larache.xyz"', 'id="contact-name"', 'id="contact-email"', 'id="contact-topic"', 'id="contact-message"', 'data-contact-status'):
+                  assert marker in contact_html, (contact_page["url"], marker)
           not_found_html = Path("hugo-preview/404.html").read_text(encoding="utf-8")
           for marker in ('id="main-content"', "That page isn't on the plate.", 'href="/recipes.html"', "HUGO-SHELL-HEADER-START", "HUGO-SHELL-FOOTER-START"):
               assert marker in not_found_html, marker
