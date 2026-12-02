@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - migration/hugo-parallel
+      - feat/native-hugo-content-migration
     paths:
       - "hugo-site/**"
       - ".github/workflows/hugo-preview.yml"
