@@ -1,6 +1,6 @@
 baseURL = "https://mrecipes.online/"
 title = "MRecipes"
-languageCode = "en"
+locale = "en"
 defaultContentLanguage = "en"
 contentDir = "generated-content"
 dataDir = "generated-data"
