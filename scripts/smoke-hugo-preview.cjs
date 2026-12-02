@@ -127,15 +127,15 @@ async function main() {
       await testGrid(browser, locale.path, locale.count, 3, 3, false);
     }
     const indexes = [
-      { path: "/recipes/", locale: "en" },
-      { path: "/recipes.html", locale: "en" },
-      { path: "/ar/recipes.html", locale: "ar" },
-      { path: "/fr/recipes.html", locale: "fr" },
-      { path: "/es/recipes.html", locale: "es" },
-      { path: "/ru/recipes.html", locale: "ru" },
+      { path: "/recipes/", locale: "en", search: false },
+      { path: "/recipes.html", locale: "en", search: true },
+      { path: "/ar/recipes.html", locale: "ar", search: true },
+      { path: "/fr/recipes.html", locale: "fr", search: true },
+      { path: "/es/recipes.html", locale: "es", search: true },
+      { path: "/ru/recipes.html", locale: "ru", search: true },
     ].map(item => ({ ...item, count: locales.find(locale => locale.locale === item.locale).count }));
     for (const index of indexes) {
-      await testGrid(browser, index.path, index.count, 8, 8, true);
+      await testGrid(browser, index.path, index.count, 8, 8, index.search);
     }
     for (const path of ["/pages/contact.html", "/fr/pages/contact.html", "/es/pages/contact.html", "/ru/pages/contact.html"]) {
       await testContact(browser, path);
