@@ -6,6 +6,7 @@ It does not modify source HTML, recipe JSON, or public URLs.
 """
 from __future__ import annotations
 
+import ast
 import json
 import re
 import unicodedata
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTE_MAP = ROOT / "migration" / "phase-2-route-map.json"
 OUTPUT = ROOT / "hugo-site" / ".recipe-structure-matrix.json"
 LOCALES = ("en", "ar", "fr", "es", "ru")
+STANDARD_RECIPE_KEYS = {"recipeingredient", "recipeinstructions", "recipecategory", "recipecuisine", "recipeyield"}
 
 
 def norm(value: str) -> str:
@@ -115,6 +117,26 @@ class PageParser(HTMLParser):
             self.heading.append(data)
 
 
+def arabic_fallback_slugs() -> set[str]:
+    source = ROOT / "hugo-site/static/assets/js/ar-recipes.js"
+    if not source.is_file():
+        return set()
+    match = re.search(r"const\\s+R\\s*=\\s*\\[(.*?)\\n\\];\\s*const\\s+recipes", source.read_text(encoding="utf-8"), re.S)
+    if not match:
+        return set()
+    slugs = set()
+    for line in match.group(1).splitlines():
+        line = line.strip().rstrip(",")
+        if line:
+            row = ast.literal_eval(line)
+            if isinstance(row, list) and len(row) == 6:
+                slugs.add(str(row[0]))
+    return slugs
+
+
+AR_FALLBACK_SLUGS = arabic_fallback_slugs()
+
+
 def inspect(route: dict[str, Any]) -> dict[str, Any]:
     source = ROOT / route["sourcePath"]
     if not source.is_file():
@@ -141,13 +163,15 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
         features.append("form")
     if parser.details_count:
         features.append("details-summary")
+    slug = Path(route.get("sourcePath", "")).stem
     if recipe is None:
-        features.append("missing-recipe-jsonld")
+        features.append("arabic-js-fallback" if route.get("locale") == "ar" and slug in AR_FALLBACK_SLUGS else "missing-recipe-jsonld")
     else:
+        has_fallback = route.get("locale") == "ar" and slug in AR_FALLBACK_SLUGS
         if not recipe.get("recipeIngredient"):
-            features.append("missing-schema-ingredients")
+            features.append("arabic-js-supplement" if has_fallback else "missing-schema-ingredients")
         if not recipe.get("recipeInstructions"):
-            features.append("missing-schema-instructions")
+            features.append("arabic-js-supplement" if has_fallback else "missing-schema-instructions")
         if recipe.get("video"):
             features.append("schema-video")
         if recipe.get("nutrition"):
@@ -157,12 +181,10 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
         if isinstance(recipe.get("image"), list) and len(recipe["image"]) > 1:
             features.append("multiple-schema-images")
         keys = set(recipe)
-        if any(re.match(r"^recipe(?!Ingredient$|Instructions$)", k, re.I) for k in keys):
+        if any(k.lower().startswith("recipe") and k.lower() not in STANDARD_RECIPE_KEYS for k in keys):
             features.append("alternate-recipe-properties")
     if parser.image_missing_alt:
         features.append("missing-image-alt")
-    if parser.tags.get("script", 0) > len(parser.jsonld):
-        features.append("inline-or-external-script")
     if not features:
         features.append("standard-recipe")
     return {
