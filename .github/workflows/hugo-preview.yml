@@ -177,7 +177,7 @@ jobs:
           if preview_failures:
               raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
           index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
-          assert index_html.count('<article class="recipe-card">') == 241, "Native recipe card inventory mismatch"
+          assert index_html.count('<article class="recipe-card" data-recipe-card') == 241, "Native recipe card inventory mismatch"
           mismatches = []
           import re
           def restore_shared_shell_placeholders(fragment):
