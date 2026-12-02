@@ -338,9 +338,29 @@ jobs:
                           expected_text = re.sub(r"\s+([,.;:!?])", r"\1", expected_text)
                           if " ".join(expected_text.split()) not in visible_text:
                               mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
-                  elif page.get("contact_form_from_data") or page.get("page_type") in {"not-found", "recipe-template"}:
+                  elif page["url"] in {"/404.html", "/recipes/recipe-template.html", "/pages/contact.html", "/fr/pages/contact.html", "/es/pages/contact.html", "/ru/pages/contact.html"}:
                       if not main:
-                          mismatches.append((page["url"], "native component main landmark missing"))
+                          mismatches.append((page["url"], "specialized native page main landmark missing"))
+                      elif page["url"] == "/404.html":
+                          if "That page isn't on the plate." not in main.group(0) or 'href="/recipes.html"' not in main.group(0):
+                              mismatches.append((page["url"], "404 content or recipe recovery links changed"))
+                      elif page["url"] == "/recipes/recipe-template.html":
+                          for phrase in ["RECIPE TITLE", "Ingredients", "Instructions", "Chef's tips"]:
+                              if phrase not in main.group(0):
+                                  mismatches.append((page["url"], f"recipe authoring template placeholder missing: {phrase}"))
+                      else:
+                          form = re.search(r'<form\\b[^>]*data-contact-form[^>]*>', main.group(0), re.I)
+                          if not form:
+                              mismatches.append((page["url"], "contact form missing"))
+                          else:
+                              form_tag = form.group(0)
+                              if 'action="mailto:info@larache.xyz"' not in form_tag or 'method="post"' not in form_tag:
+                                  mismatches.append((page["url"], "contact form destination or method changed"))
+                              required_fields = re.findall(r'<(?:input|select|textarea)\\b[^>]*\\brequired(?:\\s|>|=)', main.group(0), re.I)
+                              if len(required_fields) != 4:
+                                  mismatches.append((page["url"], f"expected four required contact fields, found {len(required_fields)}"))
+                              if 'data-contact-status' not in main.group(0):
+                                  mismatches.append((page["url"], "contact form status region missing"))
                   elif page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
