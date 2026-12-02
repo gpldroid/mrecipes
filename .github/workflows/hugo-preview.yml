@@ -128,6 +128,13 @@ jobs:
               assert marker in template_html, marker
           contact_pages = [page for page in report["pages"] if page.get("contact_form_from_data")]
           assert len(contact_pages) == 4, len(contact_pages)
+          home_hero_pages = [page for page in report["pages"] if page.get("home_hero_from_data")]
+          assert len(home_hero_pages) == 5, len(home_hero_pages)
+          for home_page in home_hero_pages:
+              home_output = Path("hugo-preview") / home_page["url"].lstrip("/") / "index.html"
+              home_html = home_output.read_text(encoding="utf-8")
+              assert "HUGO-HOME-HERO-START" in home_html and "HUGO-HOME-HERO-END" in home_html, home_page["url"]
+              assert "<!-- HUGO-HOME-HERO -->" not in home_html, home_page["url"]
           for contact_page in contact_pages:
               contact_output = Path("hugo-preview") / contact_page["url"].lstrip("/")
               contact_html = contact_output.read_text(encoding="utf-8")
@@ -264,6 +271,11 @@ jobs:
                                   mismatches.append((page["url"], "native recipe grid closing tag missing"))
                               else:
                                   prefix = main.group(0)[:grid.start()]
+                                  prefix = re.sub(
+                                      r"<!-- HUGO-HOME-HERO-START -->.*?<!-- HUGO-HOME-HERO-END -->",
+                                      "<!-- HUGO-HOME-HERO -->",
+                                      prefix, count=1, flags=re.I | re.S
+                                  )
                                   suffix = main.group(0)[grid_end:]
                                   if hashlib.sha256(prefix.encode("utf-8")).hexdigest() != page.get("grid_prefix_sha256"):
                                       mismatches.append((page["url"], "page content before native recipe grid changed"))
