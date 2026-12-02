@@ -11,6 +11,7 @@ on:
       - "scripts/build-hugo-taxonomy-inventory.py"
       - "scripts/audit-recipe-canaries.py"
       - "scripts/audit-recipe-structure-matrix.py"
+      - "scripts/audit-expanded-recipe-canaries.py"
   push:
     branches:
       - migration/hugo-parallel
@@ -48,6 +49,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           include-hidden-files: true
+      - name: Validate FAQ, alternate Schema.org, and Arabic fallback canaries
+        run: python3 scripts/audit-expanded-recipe-canaries.py
       - name: Preflight one recipe in all five languages
         run: python3 scripts/audit-recipe-canaries.py
       - name: Extract structured recipe data and migrate pages
