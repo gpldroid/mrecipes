@@ -20,6 +20,7 @@ ROUTE_MAP = ROOT / "migration" / "phase-2-route-map.json"
 OUTPUT = ROOT / "hugo-site" / ".recipe-structure-matrix.json"
 LOCALES = ("en", "ar", "fr", "es", "ru")
 STANDARD_RECIPE_KEYS = {"recipeingredient", "recipeinstructions", "recipecategory", "recipecuisine", "recipeyield"}
+MARKDOWN_ARTICLE_TAGS = {"article", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
 
 
 def norm(value: str) -> str:
@@ -147,8 +148,12 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
             "features": ["missing-source"],
             "status": "missing",
         }
+    raw_html = source.read_text(encoding="utf-8")
     parser = PageParser()
-    parser.feed(source.read_text(encoding="utf-8"))
+    parser.feed(raw_html)
+    article_match = re.search(r"<article\b[^>]*>(.*?)</article\s*>", raw_html, re.I | re.S)
+    article_tags = sorted({tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", article_match.group(1))}) if article_match else []
+    markdown_unsupported_tags = sorted(set(article_tags) - MARKDOWN_ARTICLE_TAGS)
     recipe = next((found for doc in parser.jsonld if (found := find_recipe(doc))), None)
     features: list[str] = []
     if parser.iframe_sources or parser.video_sources or (recipe and recipe.get("video")):
@@ -205,6 +210,9 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
         "hasRecipeJsonLd": recipe is not None,
         "recipeJsonLdKeys": sorted(recipe.keys()) if recipe else [],
         "status": "pass",
+        "markdownArticleTags": article_tags,
+        "markdownUnsupportedTags": markdown_unsupported_tags,
+        "markdownCandidate": bool(article_match) and not markdown_unsupported_tags,
     }
 
 
@@ -244,6 +252,8 @@ def main() -> int:
         "inspectedCount": report["inspectedCount"],
         "missingSourceCount": report["missingSourceCount"],
         "featureCounts": report["featureCounts"],
+        "markdownCandidateCount": sum(bool(row.get("markdownCandidate")) for row in rows),
+        "markdownBlockedCount": sum(not row.get("markdownCandidate", False) for row in rows),
         "representativeCandidates": report["representativeCandidates"],
     }, ensure_ascii=False, indent=2))
     if len(routes) != 241 or len(rows) != len(routes) or report["missingSourceCount"]:
