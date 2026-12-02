@@ -461,12 +461,12 @@ def convert_about_page_body(body):
 
 def replace_recipe_grid_with_marker(body):
     """Replace the complete server-rendered recipe grid container with a Hugo insertion marker."""
-    openings = list(re.finditer(r"<div\\b(?=[^>]*\\bdata-supabase-recipes\\b)[^>]*>", body, re.I | re.S))
+    openings = list(re.finditer(r"<div\b(?=[^>]*\bdata-supabase-recipes\b)[^>]*>", body, re.I | re.S))
     if len(openings) != 1:
         raise SystemExit(f"Recipe index migration expected one data-supabase-recipes grid, found {len(openings)}")
     opening = openings[0]
     depth = 1
-    token_pattern = re.compile(r"</?div\\b[^>]*>", re.I | re.S)
+    token_pattern = re.compile(r"</?div\b[^>]*>", re.I | re.S)
     for token in token_pattern.finditer(body, opening.end()):
         tag = token.group(0)
         if tag.startswith("</"):
@@ -776,7 +776,7 @@ for source in sorted(STATIC.rglob("*.html")):
             layout, page_type = "native-recipe", "recipe"
         elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
             layout, page_type = "native-home", "home"
-        elif re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
+        elif route == "/recipes/" or re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
             layout, page_type = "native-recipe-index", "recipe-index"
         elif route in ("/video-recipes.html", "/video-search.html"):
             layout, page_type = "native-video", "video"
@@ -784,17 +784,17 @@ for source in sorted(STATIC.rglob("*.html")):
             layout, page_type = "native-static", "static"
         else:
             layout, page_type = "native-document", "document"
+        html_language = parser.lang if parser.lang in LOCALES else locale
         if page_type == "recipe-index":
             content_body = replace_recipe_grid_with_marker(content_body)
             recipe_index_from_data = True
             if html_language == "ar":
                 content_body = re.sub(
-                    r"""<script\\b[^>]*src=["'][^"']*ar-recipes\\.js(?:\\?[^"']*)?["'][^>]*>\\s*</script\\s*>""",
+                    r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
                     "",
                     content_body,
                     flags=re.I | re.S,
                 )
-        html_language = parser.lang if parser.lang in LOCALES else locale
         direction = "rtl" if html_language == "ar" else "ltr"
         html_open_tag = html_open.group(0)
         lang_pattern = re.compile(r"""\blang=["'][^"']*["']""", re.I)
@@ -809,8 +809,10 @@ for source in sorted(STATIC.rglob("*.html")):
             html_open_tag = html_open_tag[:-1] + f' dir="{direction}">'
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
+            f"language: {yaml_quote(html_language)}\n"
             f"page_type: {yaml_quote(page_type)}\n"
             f"recipe_body_from_data: {str(recipe_body_from_data).lower()}\n"
+            f"recipe_index_from_data: {str(recipe_index_from_data).lower()}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
