@@ -66,7 +66,7 @@ async function testGrid(browser, path, expectedCount, initialCount, pageSize, te
     const firstTitle = (await grid.locator("h3").first().innerText()).trim();
     await input.fill(firstTitle);
     await form.evaluate(element => element.requestSubmit());
-    await page.waitForFunction(() => document.querySelectorAll("[data-recipe-card]:visible").length > 0);
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("[data-recipe-card]")).some(card => !card.hidden));
     const searchVisible = await grid.locator("[data-recipe-card]:visible").count();
     assert(searchVisible >= 1, path + ": search returned no matching card");
     assert(await page.locator("[data-search-status]").innerText(), path + ": search status missing");
