@@ -9,6 +9,7 @@
   "ru" (dict "ingredients" "Ингредиенты" "instructions" "Пошаговое приготовление" "nutrition" "Пищевая ценность" "prep" "Подготовка" "cook" "Приготовление" "total" "Общее время" "serves" "Порции" "language" "Язык")
 -}}
 {{- $text := index $labels $recipe.locale | default (index $labels "en") -}}
+<div class="container">{{ partial "recipes/facts.html" (dict "recipe" $recipe "labels" $text) }}</div>
 <article class="container content-page">
   {{- with $image }}
   <figure class="recipe-image" style="aspect-ratio:16/7;border-radius:22px;margin:0 0 28px;overflow:hidden">
