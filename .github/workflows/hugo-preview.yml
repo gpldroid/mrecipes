@@ -187,7 +187,28 @@ jobs:
               if page.get("native_layout", "").startswith("native-"):
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
-                  if page.get("body_format") == "markdown":
+                  if page.get("recipe_body_from_data"):
+                      if not main:
+                          mismatches.append((page["url"], "data-backed recipe main element missing"))
+                      else:
+                          recipe_path = Path("hugo-site/generated-data/recipes") / f"{page['recipe_key']}.json"
+                          recipe_data = json.loads(recipe_path.read_text(encoding="utf-8"))
+                          article = re.search(r'<article class="container content-page">.*?</article>', main.group(0), re.I | re.S)
+                          if not article:
+                              mismatches.append((page["url"], "native data-backed recipe article missing"))
+                          if 'id="ingredients-heading"' not in main.group(0) or 'id="instructions-heading"' not in main.group(0):
+                              mismatches.append((page["url"], "native data-backed recipe section headings missing"))
+                          visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", main.group(0)))
+                          visible_text = " ".join(visible_text.replace("’", "'").split())
+                          for ingredient in recipe_data.get("recipeIngredient", []):
+                              expected = " ".join(html_lib.unescape(str(ingredient)).replace("’", "'").split())
+                              if expected and expected not in visible_text:
+                                  mismatches.append((page["url"], f"native ingredient missing: {expected[:80]}"))
+                          for step in recipe_data.get("recipeInstructions", []):
+                              expected = " ".join(html_lib.unescape(str(step.get("text", ""))).replace("’", "'").split())
+                              if expected and expected not in visible_text:
+                                  mismatches.append((page["url"], f"native instruction missing: {expected[:80]}"))
+                  elif page.get("body_format") == "markdown":
                       visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", rendered))
                       visible_text = visible_text.replace("’", "'").replace("‘", "'")
                       visible_text = re.sub(r"\s+([,.;:!?])", r"\1", visible_text)
