@@ -876,7 +876,7 @@ for source in sorted(STATIC.rglob("*.html")):
             marker_position = main_html.index(grid_marker)
             grid_prefix = main_html[:marker_position]
             if home_hero_from_data:
-                grid_prefix = re.sub(r"\\s*<!-- HUGO-HOME-HERO -->\\s*", "<!-- HUGO-HOME-HERO -->", grid_prefix, count=1)
+                grid_prefix = re.sub(r"\s*<!-- HUGO-HOME-HERO -->\s*", "<!-- HUGO-HOME-HERO -->", grid_prefix, count=1)
             page_evidence["grid_prefix_sha256"] = hashlib.sha256(grid_prefix.encode("utf-8")).hexdigest()
             page_evidence["grid_suffix_sha256"] = hashlib.sha256(main_html[marker_position + len(grid_marker):].encode("utf-8")).hexdigest()
     body_format = "html"
