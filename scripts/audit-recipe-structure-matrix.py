@@ -237,11 +237,27 @@ def main() -> int:
         for feature, items in sorted(by_feature.items())
         if feature not in {"standard-recipe"}
     }
+    blocked_tag_counts: Counter[str] = Counter(
+        tag for row in rows if not row.get("markdownCandidate")
+        for tag in row.get("markdownUnsupportedTags", [])
+    )
+    blocked_examples = [
+        {
+            "locale": row["locale"],
+            "sourcePath": row["sourcePath"],
+            "unsupportedTags": row.get("markdownUnsupportedTags", []),
+        }
+        for row in rows if not row.get("markdownCandidate")
+    ][:20]
     report = {
         "recipeRouteCount": len(routes),
         "inspectedCount": len(rows),
         "missingSourceCount": sum(row["status"] == "missing" for row in rows),
         "featureCounts": dict(sorted(counts.items())),
+        "markdownCandidateCount": sum(bool(row.get("markdownCandidate")) for row in rows),
+        "markdownBlockedCount": sum(not row.get("markdownCandidate", False) for row in rows),
+        "markdownBlockedTagCounts": dict(sorted(blocked_tag_counts.items())),
+        "markdownBlockedExamples": blocked_examples,
         "representativeCandidates": representatives,
         "routes": rows,
     }
@@ -252,8 +268,10 @@ def main() -> int:
         "inspectedCount": report["inspectedCount"],
         "missingSourceCount": report["missingSourceCount"],
         "featureCounts": report["featureCounts"],
-        "markdownCandidateCount": sum(bool(row.get("markdownCandidate")) for row in rows),
-        "markdownBlockedCount": sum(not row.get("markdownCandidate", False) for row in rows),
+        "markdownCandidateCount": report["markdownCandidateCount"],
+        "markdownBlockedCount": report["markdownBlockedCount"],
+        "markdownBlockedTagCounts": report["markdownBlockedTagCounts"],
+        "markdownBlockedExamples": report["markdownBlockedExamples"],
         "representativeCandidates": report["representativeCandidates"],
     }, ensure_ascii=False, indent=2))
     if len(routes) != 241 or len(rows) != len(routes) or report["missingSourceCount"]:
