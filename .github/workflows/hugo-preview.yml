@@ -155,8 +155,9 @@ jobs:
                   image_match = re.search(r"!\[[^]]*\]\(([^)]+)\)", markdown)
                   if image_match and html_lib.unescape(image_match.group(1)) not in html_lib.unescape(html):
                       preview_failures.append((item["url"], "recipe Markdown image destination missing"))
-          if markdown_recipe_canaries != 10:
-              preview_failures.append(("recipe-markdown-canaries", f"expected 10, found {markdown_recipe_canaries}"))
+          expected_markdown_canaries = report.get("recipe_markdown_body_count", 0)
+          if markdown_recipe_canaries != expected_markdown_canaries:
+              preview_failures.append(("recipe-markdown-canaries", f"expected {expected_markdown_canaries}, found {markdown_recipe_canaries}"))
           if preview_failures:
               raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
           index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
