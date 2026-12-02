@@ -179,3 +179,11 @@ The dated sections below are the chronological execution log and may describe ea
 - Added migration-report and preview-output assertions for the route, page type, noindex directive, editorial headings, and shared shell markers.
 - Extended the Playwright smoke suite to exercise the native recipe template and the custom 404 wording.
 - The remaining specialized source-preserved page bodies/sections are now 11: five homepage editorial sections outside the native recipe rails, four localized contact forms, and two video pages with embed/search behavior. The recipe template and 404 route now use dedicated Hugo layouts/partials.
+
+
+## Native localized contact-form component — 2026-12-02
+
+- Replaced the duplicated English, French, Spanish, and Russian contact-form HTML blocks with one Hugo partial and locale dictionaries. The four pages retain their original field IDs/names, required constraints, input lengths, mailto action, submit semantics, status region, and surrounding translated guidance.
+- The migration script now extracts exactly one source form on each of the four routes and inserts a Hugo component marker. It fails closed if a form is missing or duplicated.
+- CI checks all four route records and rendered form controls, mailto destination, status region, and required field IDs. Playwright continues to verify that the form blocks an empty submission.
+- The remaining specialized source-preserved page bodies/sections are now seven: five homepage editorial sections outside the native recipe rails and two video pages with embed/search behavior. The contact forms, recipe template, and 404 page now use native Hugo partials/layouts.
