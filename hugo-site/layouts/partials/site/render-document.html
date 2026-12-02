@@ -2,7 +2,13 @@
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
 {{- if eq ($page.Params.body_format | default "html") "markdown" -}}
-  {{- $body = printf "%s<div class=\"container content-page\">%s</div>%s" $page.Params.markdown_prefix_html $page.Content $page.Params.markdown_suffix_html -}}
+  {{- $wrapperOpen := "<div class=\"container content-page\">" -}}
+  {{- $wrapperClose := "</div>" -}}
+  {{- if eq $page.Params.page_type "recipe" -}}
+    {{- $wrapperOpen = "<article class=\"container content-page\">" -}}
+    {{- $wrapperClose = "</article>" -}}
+  {{- end -}}
+  {{- $body = printf "%s%s%s%s%s" $page.Params.markdown_prefix_html $wrapperOpen $page.Content $wrapperClose $page.Params.markdown_suffix_html -}}
 {{- end -}}
 {{- $header := printf "<!-- HUGO-SHELL-HEADER-START -->%s<!-- HUGO-SHELL-HEADER-END -->" (partial "site/header.html" $page) -}}
 {{- $footer := printf "<!-- HUGO-SHELL-FOOTER-START -->%s<!-- HUGO-SHELL-FOOTER-END -->" (partial "site/footer.html" $page) -}}
