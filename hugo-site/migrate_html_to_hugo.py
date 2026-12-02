@@ -811,7 +811,7 @@ for source in sorted(STATIC.rglob("*.html")):
                 )
         if route in {"/pages/contact.html", "/fr/pages/contact.html", "/es/pages/contact.html", "/ru/pages/contact.html"}:
             contact_forms = list(re.finditer(
-                r"""<form\\b(?=[^>]*\\bdata-contact-form)[^>]*>.*?</form\\s*>""",
+                r"""<form\b(?=[^>]*\bdata-contact-form)[^>]*>.*?</form\s*>""",
                 content_body, re.I | re.S
             ))
             if len(contact_forms) != 1:
@@ -837,6 +837,7 @@ for source in sorted(STATIC.rglob("*.html")):
             f"recipe_body_from_data: {str(recipe_body_from_data).lower()}\n"
             f"recipe_index_from_data: {str(recipe_index_from_data).lower()}\n"
             f"recipe_home_grid_from_data: {str(recipe_home_grid_from_data).lower()}\n"
+            f"contact_form_from_data: {str(contact_form_from_data).lower()}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
