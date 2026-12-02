@@ -99,6 +99,11 @@ jobs:
           assert report["native_preview_count"] == 241, report["native_preview_count"]
           assert len(report["native_preview_entries"]) == 241, len(report["native_preview_entries"])
           preview_failures = []
+          markdown_recipe_canaries = 0
+          def normalize_visible(value):
+              value = html_lib.unescape(value).replace("’", "'").replace("‘", "'")
+              value = re.sub(r"\\s+([,.;:!?])", r"\\1", value)
+              return " ".join(value.split())
           localized = {
               "en": ("Ingredients", "Step-by-step instructions"),
               "ar": ("المكونات", "طريقة التحضير"),
@@ -116,6 +121,24 @@ jobs:
               for marker in markers:
                   if marker not in html:
                       preview_failures.append((item["url"], f"missing marker: {marker}"))
+              data_path = Path("hugo-site") / item["data_file"]
+              recipe_data = json.loads(data_path.read_text(encoding="utf-8"))
+              markdown = recipe_data.get("editorialMarkdown")
+              if markdown:
+                  markdown_recipe_canaries += 1
+                  digest = hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+                  if digest != recipe_data.get("editorialMarkdownSha256"):
+                      preview_failures.append((item["url"], "recipe Markdown fingerprint mismatch"))
+                  rendered_text = re.sub(r"<[^>]+>", " ", html)
+                  rendered_text = normalize_visible(rendered_text)
+                  for phrase in recipe_data.get("editorialMarkdownExpectedPhrases", []):
+                      if normalize_visible(phrase) not in rendered_text:
+                          preview_failures.append((item["url"], f"recipe Markdown phrase missing: {phrase[:90]}"))
+                  image_match = re.search(r"!\\[[^]]*\\]\\(([^)]+)\\)", markdown)
+                  if image_match and html_lib.unescape(image_match.group(1)) not in html_lib.unescape(html):
+                      preview_failures.append((item["url"], "recipe Markdown image destination missing"))
+          if markdown_recipe_canaries != 5:
+              preview_failures.append(("recipe-markdown-canaries", f"expected 5, found {markdown_recipe_canaries}"))
           if preview_failures:
               raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
           index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
