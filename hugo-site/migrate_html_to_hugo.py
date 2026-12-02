@@ -424,6 +424,31 @@ def convert_about_page_body(body):
     markdown, phrases = convert_simple_editorial_fragment(match.group(2))
     return body[:match.start()], markdown, body[match.end():], phrases
 
+
+def test_simple_editorial_converter():
+    fixture = (
+        '<section><div class="container content-page">'
+        '<h2>Our approach</h2><p>Use <strong>clear</strong> steps and visit '
+        '<a href="/pages/contact.html">Contact</a>.</p></div></section>'
+    )
+    prefix, markdown, suffix, phrases = convert_about_page_body(fixture)
+    assert prefix == '<section>', prefix
+    assert suffix == '</section>', suffix
+    assert "## Our approach" in markdown, markdown
+    assert "**clear**" in markdown, markdown
+    assert "[Contact](/pages/contact.html)" in markdown, markdown
+    assert phrases == ["Our approach", "Use clear steps and visit Contact."], phrases
+    try:
+        convert_simple_editorial_fragment("<p>Safe</p><iframe></iframe>")
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("Unsupported interactive HTML must be rejected")
+    print("Native Hugo Markdown canary self-test passed.")
+
+
+test_simple_editorial_converter()
+
 if not STATIC.is_dir():
     raise SystemExit("Missing preserved Hugo static snapshot.")
 CONTENT.mkdir(parents=True, exist_ok=True)
