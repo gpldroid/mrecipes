@@ -356,13 +356,13 @@ jobs:
                   if page.get("body_format") == "markdown":
                       visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", rendered))
                       visible_text = visible_text.replace("’", "'").replace("‘", "'")
-                      visible_text = re.sub(r"\\s+([,.;:!?])", r"\\1", visible_text)
+                      visible_text = re.sub(r"\s+([,.;:!?])", r"\1", visible_text)
                       visible_text = " ".join(visible_text.split())
                       if not page.get("markdown_sha256"):
                           mismatches.append((page["url"], "Markdown source fingerprint missing"))
                       for phrase in page.get("markdown_expected_phrases", []):
                           expected_text = phrase.replace("’", "'").replace("‘", "'")
-                          expected_text = re.sub(r"\\s+([,.;:!?])", r"\\1", expected_text)
+                          expected_text = re.sub(r"\s+([,.;:!?])", r"\1", expected_text)
                           if " ".join(expected_text.split()) not in visible_text:
                               mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
                   elif page.get("main_sha256"):
