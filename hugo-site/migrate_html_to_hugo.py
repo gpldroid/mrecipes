@@ -41,6 +41,7 @@ EDITORIAL_MARKDOWN_CANARIES = {
     for locale in LOCALES
     for slug in ("about", "disclaimer", "privacy-policy", "terms")
 }
+EDITORIAL_MARKDOWN_CANARIES.add("ar/pages/contact.html")
 # The structural matrix is generated immediately before this script in CI.
 # Promote every recipe article whose body uses only the converter's tested semantic tags.
 MARKDOWN_MATRIX = ROOT / ".recipe-structure-matrix.json"
