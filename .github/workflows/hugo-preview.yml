@@ -349,14 +349,14 @@ jobs:
                               if phrase not in main.group(0):
                                   mismatches.append((page["url"], f"recipe authoring template placeholder missing: {phrase}"))
                       else:
-                          form = re.search(r'<form\\b[^>]*data-contact-form[^>]*>', main.group(0), re.I)
+                          form = re.search(r'<form\b[^>]*data-contact-form[^>]*>', main.group(0), re.I)
                           if not form:
                               mismatches.append((page["url"], "contact form missing"))
                           else:
                               form_tag = form.group(0)
                               if 'action="mailto:info@larache.xyz"' not in form_tag or 'method="post"' not in form_tag:
                                   mismatches.append((page["url"], "contact form destination or method changed"))
-                              required_fields = re.findall(r'<(?:input|select|textarea)\\b[^>]*\\brequired(?:\\s|>|=)', main.group(0), re.I)
+                              required_fields = re.findall(r'<(?:input|select|textarea)\b[^>]*\brequired(?:\s|>|=)', main.group(0), re.I)
                               if len(required_fields) != 4:
                                   mismatches.append((page["url"], f"expected four required contact fields, found {len(required_fields)}"))
                               if 'data-contact-status' not in main.group(0):
