@@ -113,6 +113,7 @@ jobs:
               assert data["recipeIngredient"], recipe
               assert data["recipeInstructions"], recipe
           assert report["native_preview_count"] == 241, report["native_preview_count"]
+          assert report["recipe_markdown_body_count"] + report["recipe_data_body_count"] == report["recipe_route_count"], "Every recipe route must have a native Markdown or data-backed body"
           assert len(report["native_preview_entries"]) == 241, len(report["native_preview_entries"])
           preview_failures = []
           markdown_recipe_canaries = 0
@@ -242,6 +243,10 @@ jobs:
               f"Verified {report['page_count']} routes: source HTML parity for legacy bodies, "
               f"semantic content parity for {markdown_pages} Markdown canary page(s); "
               f"recipe data available for {report['recipe_count']}/{report['recipe_route_count']} routes."
+          )
+          print(
+              f"Native recipe bodies: {report['recipe_markdown_body_count']} Markdown + "
+              f"{report['recipe_data_body_count']} data-backed Hugo partials."
           )
           print(
               f"Schema.org records: {report['schema_recipe_count']}; "
