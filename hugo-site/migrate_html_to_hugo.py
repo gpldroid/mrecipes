@@ -460,7 +460,7 @@ def convert_about_page_body(body):
 
 
 def convert_recipe_article_to_markdown(raw):
-    """Convert a strictly allowlisted recipe article body for five preview-only canaries."""
+    """Convert the article fragment while preserving its surrounding page hero and main shell."""
     article_pattern = re.compile(r"<article\b[^>]*>(.*?)</article\s*>", re.I | re.S)
     match = article_pattern.search(raw)
     if match:
@@ -540,7 +540,7 @@ def convert_recipe_article_to_markdown(raw):
     value = html_lib.unescape(value)
     lines = [re.sub(r"[ \t]+", " ", line).strip() for line in value.splitlines()]
     markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
-    return markdown, phrases
+    return raw[:match.start()], markdown, raw[match.end():], phrases
 
 
 def test_recipe_editorial_converter():
@@ -552,7 +552,8 @@ def test_recipe_editorial_converter():
         '<h2>Method</h2><ol><li>Mix and bake.</li></ol>'
         '<p>Read <a href="/tips.html">tips</a>.</p></article>'
     )
-    markdown, phrases = convert_recipe_article_to_markdown(fixture)
+    prefix, markdown, suffix, phrases = convert_recipe_article_to_markdown(fixture)
+    assert prefix == "" and suffix == "", (prefix, suffix)
     assert "![Apple cake](/cake.webp)" in markdown, markdown
     assert "*Fresh **apple** cake*" in markdown, markdown
     assert "**care**" in markdown, markdown
@@ -807,7 +808,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
         })
     elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
-        content_body, markdown_expected_phrases = convert_recipe_article_to_markdown(raw)
+        markdown_prefix, content_body, markdown_suffix, markdown_expected_phrases = convert_recipe_article_to_markdown(content_body)
         body_format = "markdown"
         page_evidence.update({
             "body_sha256": "",
