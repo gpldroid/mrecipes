@@ -36,6 +36,15 @@ RECIPE_MARKDOWN_CANARIES = {
     "recipes/garlic-butter-pasta.html",
     "fr/article/chocolate-chip-cookies.html",
 }
+# The structural matrix is generated immediately before this script in CI.
+# Promote every recipe article whose body uses only the converter's tested semantic tags.
+MARKDOWN_MATRIX = ROOT / ".recipe-structure-matrix.json"
+if MARKDOWN_MATRIX.is_file():
+    matrix = json.loads(MARKDOWN_MATRIX.read_text(encoding="utf-8"))
+    RECIPE_MARKDOWN_CANARIES.update(
+        row["sourcePath"] for row in matrix.get("routes", [])
+        if row.get("markdownCandidate") and row.get("sourcePath")
+    )
 # These two localized pages intentionally lack Recipe JSON-LD. Their visible
 # ingredient and instruction lists are the authoritative recovery source.
 HTML_ONLY_RECIPE_RECOVERY = {
@@ -883,6 +892,7 @@ report = {
     "arabic_js_source_records": len(arabic_data),
     "data_file_count": sum(1 for _ in DATA.rglob("*.json")),
     "native_preview_count": len(native_preview_entries),
+    "recipe_markdown_body_count": sum(1 for item in recipe_pages if item.get("editorial_markdown_sha256")),
     "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
