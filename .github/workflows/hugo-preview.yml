@@ -127,6 +127,7 @@ jobs:
               assert data["recipeIngredient"], recipe
               assert data["recipeInstructions"], recipe
           assert report["native_preview_count"] == 241, report["native_preview_count"]
+          assert report["recipe_index_count"] == 6, report["recipe_index_count"]
           assert report["recipe_markdown_body_count"] + report["recipe_data_body_count"] == report["recipe_route_count"], "Every recipe route must have a native Markdown or data-backed body"
           assert len(report["native_preview_entries"]) == 241, len(report["native_preview_entries"])
           preview_failures = []
@@ -202,7 +203,33 @@ jobs:
               if page.get("native_layout", "").startswith("native-"):
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
-                  if page.get("recipe_body_from_data"):
+                  if page.get("recipe_index_from_data"):
+                      if not main:
+                          mismatches.append((page["url"], "native recipe index main element missing"))
+                      else:
+                          locale = page["language"]
+                          recipe_dir = Path("hugo-site/generated-data/recipes") / locale
+                          recipe_files = sorted(recipe_dir.glob("*.json"))
+                          expected_urls = set()
+                          for recipe_file in recipe_files:
+                              recipe_data = json.loads(recipe_file.read_text(encoding="utf-8"))
+                              if recipe_data.get("url"):
+                                  expected_urls.add(recipe_data["url"])
+                          grid = re.search(r'<div class="recipe-grid"[^>]*data-supabase-recipes[^>]*>.*?</div>', main.group(0), re.I | re.S)
+                          card_count = len(re.findall(r'<article\\b[^>]*\\bdata-recipe-card\\b', main.group(0), re.I))
+                          if not grid:
+                              mismatches.append((page["url"], "native recipe grid missing"))
+                          if card_count != len(recipe_files):
+                              mismatches.append((page["url"], f"expected {len(recipe_files)} native recipe cards, found {card_count}"))
+                          if "<!-- HUGO-RECIPE-GRID -->" in rendered:
+                              mismatches.append((page["url"], "recipe grid insertion marker was not rendered"))
+                          if locale == "ar" and "ar-recipes.js" in rendered:
+                              mismatches.append((page["url"], "obsolete Arabic recipe data script still loaded on index"))
+                          actual_urls = set(html_lib.unescape(url) for url in re.findall(r'<a\\b[^>]*\\bhref=["\\']([^"\\']+)["\\']', grid.group(0), re.I)) if grid else set()
+                          missing_urls = sorted(expected_urls - actual_urls)
+                          if missing_urls:
+                              mismatches.append((page["url"], f"{len(missing_urls)} recipe card URLs missing from native grid"))
+                  elif page.get("recipe_body_from_data"):
                       if not main:
                           mismatches.append((page["url"], "data-backed recipe main element missing"))
                       else:
