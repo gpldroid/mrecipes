@@ -30,6 +30,12 @@ RECIPE_MARKDOWN_CANARIES = {
     else "recipes/apple-cinnamon-crumble-bars.html"
     for locale in LOCALES
 }
+# These two localized pages intentionally lack Recipe JSON-LD. Their visible
+# ingredient and instruction lists are the authoritative recovery source.
+HTML_ONLY_RECIPE_RECOVERY = {
+    "es/article/creamy-garlic-parmesan-chicken.html",
+    "ru/article/creamy-garlic-parmesan-chicken.html",
+}
 RECIPE_FIELDS = (
     "name", "description", "image", "author", "datePublished", "dateModified",
     "prepTime", "cookTime", "totalTime", "recipeYield", "recipeCategory",
@@ -614,6 +620,22 @@ for source in sorted(STATIC.rglob("*.html")):
                 (recipe_source + "+html") if recipe_source
                 else "html-content"
             )
+        if rel in HTML_ONLY_RECIPE_RECOVERY:
+            required_visible = {"recipeIngredient", "recipeInstructions"}
+            if not required_visible.issubset(visible_fallback):
+                raise SystemExit(
+                    f"HTML-only recovery source is incomplete for {rel}: "
+                    f"found {sorted(visible_fallback)}"
+                )
+            if not {"recipeIngredient", "recipeInstructions"}.issubset(fallback_fields):
+                raise SystemExit(
+                    f"HTML-only recovery did not populate both required fields for {rel}: "
+                    f"{sorted(fallback_fields)}"
+                )
+            if recipe_source != "html-content":
+                raise SystemExit(
+                    f"Expected HTML-only provenance for {rel}, got {recipe_source}"
+                )
 
     recipe_key = None
     if is_recipe:
