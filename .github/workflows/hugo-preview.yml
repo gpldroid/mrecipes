@@ -216,7 +216,7 @@ jobs:
                               if recipe_data.get("url"):
                                   expected_urls.add(recipe_data["url"])
                           grid = re.search(r'<div class="recipe-grid"[^>]*data-supabase-recipes[^>]*>.*?</div>', main.group(0), re.I | re.S)
-                          card_count = len(re.findall(r'<article\\b[^>]*\\bdata-recipe-card\\b', main.group(0), re.I))
+                          card_count = len(re.findall(r'<article\b[^>]*\bdata-recipe-card\b', main.group(0), re.I))
                           if not grid:
                               mismatches.append((page["url"], "native recipe grid missing"))
                           if card_count != len(recipe_files):
@@ -225,7 +225,10 @@ jobs:
                               mismatches.append((page["url"], "recipe grid insertion marker was not rendered"))
                           if locale == "ar" and "ar-recipes.js" in rendered:
                               mismatches.append((page["url"], "obsolete Arabic recipe data script still loaded on index"))
-                          actual_urls = set(html_lib.unescape(url) for url in re.findall(r'<a\\b[^>]*\\bhref=["\\']([^"\\']+)["\\']', grid.group(0), re.I)) if grid else set()
+                          actual_urls = set()
+                          if grid:
+                              for href_match in re.finditer(r"""<a\b[^>]*\bhref=(['"])(.*?)\1""", grid.group(0), re.I | re.S):
+                                  actual_urls.add(html_lib.unescape(href_match.group(2)))
                           missing_urls = sorted(expected_urls - actual_urls)
                           if missing_urls:
                               mismatches.append((page["url"], f"{len(missing_urls)} recipe card URLs missing from native grid"))
