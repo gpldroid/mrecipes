@@ -79,3 +79,13 @@ The route map currently preserves the old public path for each managed page. The
 - The existing extraction pipeline already restores missing ingredient/instruction fields from visible HTML where Schema.org omits them, and normalizes known localized property aliases. The full preview validates every generated record has a name, non-empty ingredients, and non-empty instructions.
 - Verification passed on commit `cff6aada84bfb12c83635cb146289d57ef9f3c87`: 281 Hugo pages built, all 241 recipe routes normalized, all 241 records include required recipe data, all 281 legacy routes retained parity, and the expanded structure/FAQ/alternate-property/Arabic fallback canaries passed. No recipe-data warnings were emitted.
 - This closes the structured recipe-data recovery gate for the current snapshot. It does not authorize public route cutover or deployment; editorial HTML bodies remain source-faithful except the already-approved isolated Markdown canary.
+
+
+## Expanded recipe Markdown conversion canaries — 2026-12-02
+
+- Expanded the isolated native recipe preview from five to ten Markdown body canaries. The set now covers the shared apple-cinnamon recipe in all five locales, plus English chocolate-chip cookies, classic pancakes, overnight oats, garlic-butter pasta, and French chocolate-chip cookies.
+- Added semantic `figcaption` support to the strict recipe converter. Figure captions are retained as italic Markdown immediately after the image; inline emphasis inside captions is preserved. Unsupported article tags still fail closed.
+- Updated preview assertions so localized ingredient/method headings are required for data-rendered recipes, while Markdown-converted pages are checked against their own source-derived visible phrases. This accepts legitimate localized source headings such as French “Préparation” without weakening the content parity checks.
+- Hugo preview passed on commit `28764431ea16c97e49f8de2deaaa99ea0fb0b900`: ten Markdown recipe previews passed fingerprint, text, image, and structured-data checks; all 281 public legacy routes retained content parity; all 241 recipe records remained complete.
+- Legacy URL contract passed on the same commit. These remain isolated preview conversions only; public recipe routes, production deployment, and `main` are unchanged.
+- Next migration work: expand the Markdown conversion batch using the editorial audit's low-risk candidates, add source/rendered parity coverage for each newly admitted structure, then convert remaining recipe bodies in controlled batches. Do not convert pages with unsupported structures until a dedicated representation and parity test exists.
