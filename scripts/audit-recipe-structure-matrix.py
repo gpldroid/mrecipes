@@ -121,7 +121,7 @@ def arabic_fallback_slugs() -> set[str]:
     source = ROOT / "hugo-site/static/assets/js/ar-recipes.js"
     if not source.is_file():
         return set()
-    match = re.search(r"const\\s+R\\s*=\\s*\\[(.*?)\\n\\];\\s*const\\s+recipes", source.read_text(encoding="utf-8"), re.S)
+    match = re.search(r"const\s+R\s*=\s*\[(.*?)\n\];\s*const\s+recipes", source.read_text(encoding="utf-8"), re.S)
     if not match:
         return set()
     slugs = set()
