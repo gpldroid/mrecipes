@@ -774,6 +774,15 @@ for source in sorted(STATIC.rglob("*.html")):
             "markdown_expected_phrases": markdown_expected_phrases,
             "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
         })
+    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
+        content_body, markdown_expected_phrases = convert_recipe_article_to_markdown(raw)
+        body_format = "markdown"
+        page_evidence.update({
+            "body_sha256": "",
+            "body_format": body_format,
+            "markdown_expected_phrases": markdown_expected_phrases,
+            "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+        })
     front_matter = (
         "---\n"
         f"title: {yaml_quote(title)}\n"
