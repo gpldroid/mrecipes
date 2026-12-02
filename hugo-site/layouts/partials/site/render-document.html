@@ -1,6 +1,9 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- with .recipe_body_html -}}
+  {{- $body = replaceRE `<div class="container content-page">\\s*</div>` . $body -}}
+{{- end -}}
 {{- if eq ($page.Params.body_format | default "html") "markdown" -}}
   {{- $wrapperOpen := "<div class=\"container content-page\">" -}}
   {{- $wrapperClose := "</div>" -}}
