@@ -25,6 +25,7 @@ on:
       - "scripts/audit-recipe-canaries.py"
       - "scripts/audit-recipe-structure-matrix.py"
       - "scripts/audit-expanded-recipe-canaries.py"
+      - "scripts/audit-editorial-conversion.py"
 
 permissions:
   contents: read
