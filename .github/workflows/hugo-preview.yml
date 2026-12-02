@@ -14,6 +14,7 @@ on:
       - "scripts/audit-expanded-recipe-canaries.py"
       - "scripts/audit-editorial-conversion.py"
       - "scripts/audit-hugo-preview-accessibility.py"
+      - "scripts/smoke-hugo-preview.cjs"
   push:
     branches:
       - migration/hugo-parallel
@@ -28,6 +29,7 @@ on:
       - "scripts/audit-expanded-recipe-canaries.py"
       - "scripts/audit-editorial-conversion.py"
       - "scripts/audit-hugo-preview-accessibility.py"
+      - "scripts/smoke-hugo-preview.cjs"
 
 permissions:
   contents: read
@@ -86,6 +88,12 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           include-hidden-files: true
+      - name: Install Chromium for browser smoke tests
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run Hugo preview browser smoke tests
+        run: node scripts/smoke-hugo-preview.cjs
       - name: Validate native Hugo preview card destinations
         run: python3 scripts/validate-hugo-preview-links.py --site-dir hugo-preview
       - name: Verify routes, recipe data recovery, and byte preservation
