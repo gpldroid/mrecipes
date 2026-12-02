@@ -49,3 +49,11 @@ The route map currently preserves the old public path for each managed page. The
 - Audit inventory: 281 managed pages across EN (61), AR (55), ES (55), FR (55), and RU (55); zero images missing alt text.
 - The structural heuristic marked 270 pages as potential low-risk Markdown candidates. This is a triage signal, not automatic approval for conversion. The audit also found 11 pages with forms, one page containing 23 embedded frames, and 164 pages using inline styles; those patterns require dedicated handling and visual parity review.
 - The only public editorial body converted so far is `/pages/about.html`. The 240 other recipe pages and remaining public pages have not been switched to Markdown.
+
+## Five-language recipe canary preflight
+
+- Added `scripts/audit-recipe-canaries.py`, a read-only gate for the shared `apple-cinnamon-crumble-bars` recipe in EN, AR, FR, ES, and RU.
+- The gate checks localized section headings, visible ingredient/instruction list parity against Schema.org Recipe JSON-LD, canonical URL retention, image presence, language/direction attributes, and unsupported complex elements inside the recipe article.
+- All five locale checks passed. Each version contains 11 ingredients, 5 instruction steps, 6 editorial section headings, one article image, and one article link. Paragraph counts: EN 8; AR/FR/ES/RU 9. Arabic is RTL; the other four are LTR.
+- The gate is part of the Hugo preview workflow. Full preview validation also passed on commit `ce561dfd66ed70bf562a79dd801d500a2226a1d0`: all 281 routes retained parity, all 241 recipe records were extracted (213 Schema.org records and 38 Arabic JS supplements), and there were zero recipe-data warnings.
+- This is a preflight, not yet the Markdown conversion of recipe bodies. Public recipe pages and their source HTML remain unchanged. The next implementation slice is a sequence-preserving editorial block model for these five samples, keeping ingredient/instruction blocks structured and converting only safe editorial blocks to Markdown.
