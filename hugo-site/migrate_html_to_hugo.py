@@ -748,6 +748,7 @@ for source in sorted(STATIC.rglob("*.html")):
     page_evidence = {}
     recipe_body_from_data = False
     recipe_index_from_data = False
+    recipe_home_grid_from_data = False
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -785,9 +786,10 @@ for source in sorted(STATIC.rglob("*.html")):
         else:
             layout, page_type = "native-document", "document"
         html_language = parser.lang if parser.lang in LOCALES else locale
-        if page_type == "recipe-index":
+        if page_type in {"recipe-index", "home"}:
             content_body = replace_recipe_grid_with_marker(content_body)
-            recipe_index_from_data = True
+            recipe_index_from_data = page_type == "recipe-index"
+            recipe_home_grid_from_data = page_type == "home"
             if html_language == "ar":
                 content_body = re.sub(
                     r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
@@ -812,6 +814,7 @@ for source in sorted(STATIC.rglob("*.html")):
             f"page_type: {yaml_quote(page_type)}\n"
             f"recipe_body_from_data: {str(recipe_body_from_data).lower()}\n"
             f"recipe_index_from_data: {str(recipe_index_from_data).lower()}\n"
+            f"recipe_home_grid_from_data: {str(recipe_home_grid_from_data).lower()}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
@@ -823,8 +826,9 @@ for source in sorted(STATIC.rglob("*.html")):
             "page_type": page_type,
             "recipe_body_from_data": recipe_body_from_data,
             "recipe_index_from_data": recipe_index_from_data,
-            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not recipe_index_from_data else "",
-            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not recipe_index_from_data else "",
+            "recipe_home_grid_from_data": recipe_home_grid_from_data,
+            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not (recipe_index_from_data or recipe_home_grid_from_data) else "",
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "canonical": parser.canonical,
         }
     body_format = "html"
@@ -953,6 +957,7 @@ report = {
     "recipe_markdown_body_count": sum(1 for item in recipe_pages if item.get("editorial_markdown_sha256")),
     "recipe_data_body_count": sum(1 for page in pages if page.get("recipe_body_from_data")),
     "recipe_index_count": sum(1 for page in pages if page.get("recipe_index_from_data")),
+    "recipe_home_grid_count": sum(1 for page in pages if page.get("recipe_home_grid_from_data")),
     "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
