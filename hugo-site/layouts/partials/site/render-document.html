@@ -1,6 +1,9 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- if eq $layout "not-found" -}}
+  {{- $body = partial "site/not-found.html" $page -}}
+{{- end -}}
 {{- with .recipe_index_cards_html -}}
   {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" (strings.TrimSpace .) -}}
 {{- end -}}
