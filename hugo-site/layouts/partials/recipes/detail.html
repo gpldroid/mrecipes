@@ -11,13 +11,17 @@
 {{ partial "content/page-hero.html" (dict "title" $recipe.name "eyebrow" ($recipe.recipeCategory | default "Recipe") "description" $recipe.description) }}
 <div class="container">{{ partial "recipes/facts.html" (dict "recipe" $recipe "labels" $text) }}</div>
 <article class="container content-page">
-  {{- with $image }}
-  <figure class="recipe-image" style="aspect-ratio:16/7;border-radius:22px;margin:0 0 28px;overflow:hidden">
-    <img src="{{ . }}" alt="{{ $recipe.name }}" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
-  </figure>
+  {{- if $recipe.editorialMarkdown }}
+    {{ $recipe.editorialMarkdown | markdownify }}
+  {{- else }}
+    {{- with $image }}
+    <figure class="recipe-image" style="aspect-ratio:16/7;border-radius:22px;margin:0 0 28px;overflow:hidden">
+      <img src="{{ . }}" alt="{{ $recipe.name }}" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
+    </figure>
+    {{- end }}
+    {{ partial "recipes/sections/ingredients.html" (dict "recipe" $recipe "labels" $text) }}
+    {{ partial "recipes/sections/instructions.html" (dict "recipe" $recipe "labels" $text) }}
+    {{ partial "recipes/sections/nutrition.html" (dict "recipe" $recipe "labels" $text) }}
+    {{ partial "recipes/sections/attribution.html" (dict "recipe" $recipe "labels" $text "page" $) }}
   {{- end }}
-  {{ partial "recipes/sections/ingredients.html" (dict "recipe" $recipe "labels" $text) }}
-  {{ partial "recipes/sections/instructions.html" (dict "recipe" $recipe "labels" $text) }}
-  {{ partial "recipes/sections/nutrition.html" (dict "recipe" $recipe "labels" $text) }}
-  {{ partial "recipes/sections/attribution.html" (dict "recipe" $recipe "labels" $text "page" $) }}
 </article>
