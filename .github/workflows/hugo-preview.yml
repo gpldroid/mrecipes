@@ -69,7 +69,7 @@ jobs:
           test -s hugo-preview/recipes/chocolate-chip-cookies.html
           test -s hugo-preview/ar/article/chocolate-chip-cookies.html
           python3 - <<'PY'
-          import hashlib, json, html
+          import hashlib, json, html as html_lib
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
           assert report["page_count"] == 281, report["page_count"]
@@ -141,7 +141,7 @@ jobs:
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
                   if page.get("body_format") == "markdown":
-                      visible_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", rendered)).split())
+                      visible_text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", rendered)).split())
                       if not page.get("markdown_sha256"):
                           mismatches.append((page["url"], "Markdown source fingerprint missing"))
                       for phrase in page.get("markdown_expected_phrases", []):
