@@ -705,7 +705,7 @@ for source in sorted(STATIC.rglob("*.html")):
                     recipe_source, fallback_fields, normalized_jsonld_keys
                 )
                 if rel in RECIPE_MARKDOWN_CANARIES:
-                    editorial_markdown, editorial_phrases = convert_recipe_article_to_markdown(raw)
+                    _, editorial_markdown, _, editorial_phrases = convert_recipe_article_to_markdown(raw)
                     normalized["editorialMarkdown"] = editorial_markdown
                     normalized["editorialMarkdownSha256"] = hashlib.sha256(
                         editorial_markdown.encode("utf-8")
