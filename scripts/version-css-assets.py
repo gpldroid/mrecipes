@@ -10,7 +10,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {".git", "hugo-site", "node_modules", "public", "hugo-preview"}
-LINK_RE = re.compile(r'(<link\\b[^>]*?\\bhref\\s*=\\s*)(["\\'])([^"\\']+)(\\2)', re.I)
+LINK_RE = re.compile(r"""(<link\b[^>]*?\bhref\s*=\s*)(["'])([^"']+)(\2)""", re.I)
 
 
 def versioned_href(href: str) -> str:
