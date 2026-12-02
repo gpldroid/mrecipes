@@ -362,60 +362,60 @@ def simple_inline_markdown(fragment):
     """Convert the deliberately small inline HTML subset used by the about-page canary."""
     def link(match):
         attrs, label = match.group(1), match.group(2)
-        href = re.search(r"""\\bhref\\s*=\\s*(['"])(.*?)\\1""", attrs, re.I | re.S)
+        href = re.search(r"""\bhref\s*=\s*(['"])(.*?)\1""", attrs, re.I | re.S)
         text = re.sub(r"<[^>]+>", "", label)
         text = html_lib.unescape(text).strip()
         return f"[{text}]({href.group(2)})" if href else text
 
-    value = re.sub(r"<a\\b([^>]*)>(.*?)</a\\s*>", link, fragment, flags=re.I | re.S)
-    value = re.sub(r"<(strong|b)\\b[^>]*>(.*?)</\\1\\s*>", r"**\\2**", value, flags=re.I | re.S)
-    value = re.sub(r"<(em|i)\\b[^>]*>(.*?)</\\1\\s*>", r"*\\2*", value, flags=re.I | re.S)
-    value = re.sub(r"<br\\s*/?>", "\\n", value, flags=re.I)
+    value = re.sub(r"<a\b([^>]*)>(.*?)</a\s*>", link, fragment, flags=re.I | re.S)
+    value = re.sub(r"<(strong|b)\b[^>]*>(.*?)</\1\s*>", r"**\2**", value, flags=re.I | re.S)
+    value = re.sub(r"<(em|i)\b[^>]*>(.*?)</\1\s*>", r"*\2*", value, flags=re.I | re.S)
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
     value = re.sub(r"<[^>]+>", "", value)
     return html_lib.unescape(value).strip()
 
 
 def convert_simple_editorial_fragment(fragment):
     """Convert safe semantic blocks to Markdown; reject anything not in the canary allowlist."""
-    tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\\w:-]*)\\b", fragment)}
+    tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
     allowed = {"h2", "h3", "p", "a", "strong", "b", "em", "i", "br"}
     unsupported = sorted(tags - allowed)
     if unsupported:
         raise SystemExit(f"Refusing Markdown conversion; unsupported editorial tags: {unsupported}")
 
     phrases = []
-    for match in re.finditer(r"<(h2|h3|p)\\b[^>]*>(.*?)</\\1\\s*>", fragment, re.I | re.S):
+    for match in re.finditer(r"<(h2|h3|p)\b[^>]*>(.*?)</\1\s*>", fragment, re.I | re.S):
         phrase = re.sub(r"<[^>]+>", "", match.group(2))
         phrase = " ".join(html_lib.unescape(phrase).split())
         if phrase:
             phrases.append(phrase)
 
     value = re.sub(
-        r"<h2\\b[^>]*>(.*?)</h2\\s*>",
-        lambda m: "\\n\\n## " + simple_inline_markdown(m.group(1)) + "\\n\\n",
+        r"<h2\b[^>]*>(.*?)</h2\s*>",
+        lambda m: "\n\n## " + simple_inline_markdown(m.group(1)) + "\n\n",
         fragment, flags=re.I | re.S
     )
     value = re.sub(
-        r"<h3\\b[^>]*>(.*?)</h3\\s*>",
-        lambda m: "\\n\\n### " + simple_inline_markdown(m.group(1)) + "\\n\\n",
+        r"<h3\b[^>]*>(.*?)</h3\s*>",
+        lambda m: "\n\n### " + simple_inline_markdown(m.group(1)) + "\n\n",
         value, flags=re.I | re.S
     )
     value = re.sub(
-        r"<p\\b[^>]*>(.*?)</p\\s*>",
-        lambda m: "\\n\\n" + simple_inline_markdown(m.group(1)) + "\\n\\n",
+        r"<p\b[^>]*>(.*?)</p\s*>",
+        lambda m: "\n\n" + simple_inline_markdown(m.group(1)) + "\n\n",
         value, flags=re.I | re.S
     )
     value = re.sub(r"<[^>]+>", "", value)
     value = html_lib.unescape(value)
-    lines = [re.sub(r"[ \\t]+", " ", line).strip() for line in value.splitlines()]
-    markdown = re.sub(r"\\n{3,}", "\\n\\n", "\\n".join(lines)).strip() + "\\n"
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in value.splitlines()]
+    markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
     return markdown, phrases
 
 
 def convert_about_page_body(body):
     """Canary conversion for /pages/about.html; all other routes remain source-faithful."""
     pattern = re.compile(
-        r"""<div\\b(?=[^>]*\\bclass\\s*=\\s*(['"])[^'"]*\\bcontent-page\\b[^'"]*\\1)[^>]*>(.*?)</div\\s*>""",
+        r"""<div\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</div\s*>""",
         re.I | re.S,
     )
     match = pattern.search(body)
@@ -423,7 +423,6 @@ def convert_about_page_body(body):
         raise SystemExit("About-page Markdown canary: .content-page container not found")
     markdown, phrases = convert_simple_editorial_fragment(match.group(2))
     return body[:match.start()], markdown, body[match.end():], phrases
-
 
 if not STATIC.is_dir():
     raise SystemExit("Missing preserved Hugo static snapshot.")
@@ -611,9 +610,9 @@ for source in sorted(STATIC.rglob("*.html")):
         f"og_image: {yaml_quote(parser.og_image)}\n"
         f"recipe_source: {yaml_quote(recipe_source or '')}\n"
         f"recipe_key: {yaml_quote(recipe_key or '')}\n"
-        f"body_format: {yaml_quote(body_format)}\\n"
-        f"markdown_prefix_html: {yaml_quote(markdown_prefix)}\\n"
-        f"markdown_suffix_html: {yaml_quote(markdown_suffix)}\\n"
+        f"body_format: {yaml_quote(body_format)}\n"
+        f"markdown_prefix_html: {yaml_quote(markdown_prefix)}\n"
+        f"markdown_suffix_html: {yaml_quote(markdown_suffix)}\n"
         f"{native_fields}"
         f"layout: {yaml_quote(layout)}\n"
         'outputs: ["HTML"]\n'
