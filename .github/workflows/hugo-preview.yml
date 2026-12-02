@@ -219,16 +219,20 @@ jobs:
                           card_count = len(re.findall(r'<article\b[^>]*\bdata-recipe-card\b', main.group(0), re.I))
                           if not grid:
                               mismatches.append((page["url"], "native recipe grid missing"))
+                          if len(expected_urls) != len(recipe_files):
+                              mismatches.append((page["url"], f"{len(recipe_files) - len(expected_urls)} recipe records missing public URLs"))
                           if card_count != len(recipe_files):
                               mismatches.append((page["url"], f"expected {len(recipe_files)} native recipe cards, found {card_count}"))
                           if "<!-- HUGO-RECIPE-GRID -->" in rendered:
                               mismatches.append((page["url"], "recipe grid insertion marker was not rendered"))
                           if locale == "ar" and "ar-recipes.js" in rendered:
                               mismatches.append((page["url"], "obsolete Arabic recipe data script still loaded on index"))
-                          actual_urls = set()
-                          if grid:
-                              for href_match in re.finditer(r"""<a\b[^>]*\bhref=(['"])(.*?)\1""", grid.group(0), re.I | re.S):
-                                  actual_urls.add(html_lib.unescape(href_match.group(2)))
+                          normalize_url = lambda value: re.sub(r"^https?://[^/]+", "", html_lib.unescape(value)).split("#", 1)[0].split("?", 1)[0]
+                          expected_urls = {normalize_url(value) for value in expected_urls}
+                          actual_urls = {
+                              normalize_url(match.group(2))
+                              for match in re.finditer(r"""<a\b[^>]*\bhref=(['"])(.*?)\1""", main.group(0), re.I | re.S)
+                          }
                           missing_urls = sorted(expected_urls - actual_urls)
                           if missing_urls:
                               mismatches.append((page["url"], f"{len(missing_urls)} recipe card URLs missing from native grid"))
