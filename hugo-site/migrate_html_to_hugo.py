@@ -749,6 +749,7 @@ for source in sorted(STATIC.rglob("*.html")):
     recipe_body_from_data = False
     recipe_index_from_data = False
     recipe_home_grid_from_data = False
+    contact_form_from_data = False
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -808,6 +809,16 @@ for source in sorted(STATIC.rglob("*.html")):
                     content_body,
                     flags=re.I | re.S,
                 )
+        if route in {"/pages/contact.html", "/fr/pages/contact.html", "/es/pages/contact.html", "/ru/pages/contact.html"}:
+            contact_forms = list(re.finditer(
+                r"""<form\\b(?=[^>]*\\bdata-contact-form)[^>]*>.*?</form\\s*>""",
+                content_body, re.I | re.S
+            ))
+            if len(contact_forms) != 1:
+                raise SystemExit(f"Expected exactly one contact form in {route}, found {len(contact_forms)}")
+            contact_form = contact_forms[0]
+            content_body = content_body[:contact_form.start()] + "<!-- HUGO-CONTACT-FORM -->" + content_body[contact_form.end():]
+            contact_form_from_data = True
         direction = "rtl" if html_language == "ar" else "ltr"
         html_open_tag = html_open.group(0)
         lang_pattern = re.compile(r"""\blang=["'][^"']*["']""", re.I)
@@ -838,6 +849,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "recipe_body_from_data": recipe_body_from_data,
             "recipe_index_from_data": recipe_index_from_data,
             "recipe_home_grid_from_data": recipe_home_grid_from_data,
+            "contact_form_from_data": contact_form_from_data,
             "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "canonical": parser.canonical,
