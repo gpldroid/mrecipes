@@ -5411,11 +5411,6 @@
       "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
-    },
-    "sitemap.xml": {
-      "expectedGitBlobSha": "5171462a27a3d0a823e8dcca52a882cc6aa58a90",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
     }
   },
   "generatedFiles": [
