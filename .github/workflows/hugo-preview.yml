@@ -10,6 +10,7 @@ on:
       - "scripts/validate-content-manifest.py"
       - "scripts/build-hugo-taxonomy-inventory.py"
       - "scripts/audit-recipe-canaries.py"
+      - "scripts/audit-recipe-structure-matrix.py"
   push:
     branches:
       - migration/hugo-parallel
@@ -36,6 +37,16 @@ jobs:
           extended: false
       - name: Validate canonical public content manifest
         run: python3 scripts/validate-content-manifest.py
+      - name: Audit structural variants across all recipe routes
+        run: python3 scripts/audit-recipe-structure-matrix.py
+      - name: Upload recipe structural matrix
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-recipe-structure-matrix
+          path: hugo-site/.recipe-structure-matrix.json
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
       - name: Preflight one recipe in all five languages
         run: python3 scripts/audit-recipe-canaries.py
       - name: Extract structured recipe data and migrate pages
