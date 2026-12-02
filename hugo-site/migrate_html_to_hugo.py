@@ -779,6 +779,8 @@ for source in sorted(STATIC.rglob("*.html")):
             layout, page_type = "native-home", "home"
         elif route == "/recipes/" or re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
             layout, page_type = "native-recipe-index", "recipe-index"
+        elif route == "/404.html":
+            layout, page_type = "native-not-found", "not-found"
         elif route in ("/video-recipes.html", "/video-search.html"):
             layout, page_type = "native-video", "video"
         elif re.match(r"^/(?:pages/|(?:ar|fr|es|ru)/pages/)", route):
