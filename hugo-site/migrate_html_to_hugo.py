@@ -36,6 +36,11 @@ RECIPE_MARKDOWN_CANARIES = {
     "recipes/garlic-butter-pasta.html",
     "fr/article/chocolate-chip-cookies.html",
 }
+EDITORIAL_MARKDOWN_CANARIES = {
+    f"{locale}/pages/{slug}.html" if locale != "en" else f"pages/{slug}.html"
+    for locale in LOCALES
+    for slug in ("about", "disclaimer", "privacy-policy", "terms")
+}
 # The structural matrix is generated immediately before this script in CI.
 # Promote every recipe article whose body uses only the converter's tested semantic tags.
 MARKDOWN_MATRIX = ROOT / ".recipe-structure-matrix.json"
@@ -441,7 +446,7 @@ def convert_simple_editorial_fragment(fragment):
 
 
 def convert_about_page_body(body):
-    """Canary conversion for /pages/about.html; all other routes remain source-faithful."""
+    """Convert a low-risk localized information/legal page content container to Markdown."""
     pattern = re.compile(
         r"""<div\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</div\s*>""",
         re.I | re.S,
@@ -790,7 +795,7 @@ for source in sorted(STATIC.rglob("*.html")):
     markdown_prefix = ""
     markdown_suffix = ""
     markdown_expected_phrases = []
-    if rel == "pages/about.html":
+    if rel in EDITORIAL_MARKDOWN_CANARIES:
         markdown_prefix, content_body, markdown_suffix, markdown_expected_phrases = convert_about_page_body(content_body)
         body_format = "markdown"
         page_evidence.update({
