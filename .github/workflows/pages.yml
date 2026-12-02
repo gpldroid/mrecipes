@@ -398,7 +398,8 @@ jobs:
                       mismatches.append((item["url"], f"missing {marker}"))
           if mismatches:
               raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
-          print("Hugo production artifact verified: 281/281 managed routes rendered with native Hugo layouts and exact source body/main hashes; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
+          markdown_pages = sum(1 for page in report["pages"] if page.get("body_format") == "markdown")
+          print(f"Hugo production artifact verified: 281/281 managed routes rendered with native Hugo layouts; source HTML parity and {markdown_pages} Markdown canary page(s) checked; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
           PY
       - name: Test dual-host GitHub Pages project-path compatibility
         run: python3 scripts/apply-github-pages-project-path.py --self-test
