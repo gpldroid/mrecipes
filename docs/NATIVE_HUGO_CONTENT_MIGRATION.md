@@ -33,3 +33,11 @@ The route map currently preserves the old public path for each managed page. The
 - The audit records per-page headings, semantic element counts, image alt coverage, internal/external links, tables, embeds, forms, custom elements, inline styles, and complex HTML that needs a Hugo partial or shortcode.
 - The Pages workflow runs the audit self-test, generates `hugo-site/.editorial-conversion-audit.json`, and uploads it as the `mrecipes-editorial-conversion-audit` artifact.
 - This is a safety gate before converting editorial bodies. It does not rewrite source HTML or switch public routes to Markdown. The next conversion slice must use the audit to select low-risk pages and build a source-to-rendered parity check before expanding to recipe pages.
+
+## First native Markdown canary
+
+- Converted the editorial body of `/pages/about.html` from HTML to semantic Markdown (headings, paragraphs, emphasis, and an internal link).
+- The original page hero, document head, shared header/footer placeholders, scripts, and canonical URL remain in the Hugo page metadata/shell; the content-page wrapper is retained by the shared renderer.
+- Added a strict allowlist: if the canary fragment contains an unsupported tag or interactive element, the generator stops instead of silently dropping it.
+- The build parity check verifies the migrated page's expected headings and paragraphs are present in the rendered output. All other public routes continue using the existing source-faithful HTML path until their own conversion rules and parity checks are ready.
+- The generator runs a self-test for Markdown conversion, link preservation, and rejection of unsupported HTML before processing the site.
