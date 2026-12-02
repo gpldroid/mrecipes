@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Migrate the preserved MRecipes HTML snapshot into Hugo content.
 
-The original HTML body is kept byte-for-byte. Recipe data is read first from
-Schema.org JSON-LD and, for Arabic routes, supplemented from the existing
+Source HTML bodies remain byte-faithful by default. The first strictly
+allowlisted Markdown canary is /pages/about.html; recipe data is read first
+from Schema.org JSON-LD and, for Arabic routes, supplemented from the existing
 ar-recipes.js source data used by the live pages.
 """
 from __future__ import annotations
@@ -715,7 +716,7 @@ for item in recipe_pages:
 
 report = {
     "format": 3,
-    "mode": "Schema.org Recipe data supplemented from the existing Arabic renderer data; original HTML bodies byte-preserved",
+    "mode": "Normalized Recipe data plus a strict /pages/about.html Markdown canary; other editorial HTML bodies remain source-faithful",
     "page_count": len(pages),
     "native_layout_page_count": sum(1 for page in pages if page.get("native_layout")),
     "recipe_route_count": recipe_route_count,
