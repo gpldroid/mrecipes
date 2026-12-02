@@ -19,6 +19,7 @@ class AccessibilityParser(HTMLParser):
         self.lang = ""
         self.direction = ""
         self.main_count = 0
+        self.main_depth = 0
         self.h1_count = 0
         self.image_count = 0
         self.images_missing_alt = 0
@@ -47,9 +48,10 @@ class AccessibilityParser(HTMLParser):
                 self.duplicate_ids.append(a["id"])
         if tag == "main":
             self.main_count += 1
+            self.main_depth += 1
         elif tag == "h1":
             self.h1_count += 1
-        elif tag == "img":
+        elif tag == "img" and self.main_depth:
             self.image_count += 1
             if not (a.get("alt") or "").strip() and a.get("aria-hidden") != "true":
                 self.images_missing_alt += 1
@@ -89,6 +91,8 @@ class AccessibilityParser(HTMLParser):
                 item["text"] += " " + data.strip()
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "main" and self.main_depth:
+            self.main_depth -= 1
         if tag in {"a", "button"} and self.interactive:
             item = self.interactive.pop()
             if not item["has_name"] and not item["text"].strip():
