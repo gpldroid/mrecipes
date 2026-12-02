@@ -23,6 +23,7 @@ on:
       - "migration/phase-2-route-map.json"
       - "scripts/audit-recipe-canaries.py"
       - "scripts/audit-recipe-structure-matrix.py"
+      - "scripts/audit-expanded-recipe-canaries.py"
 
 permissions:
   contents: read
