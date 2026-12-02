@@ -67,7 +67,7 @@ class AccessibilityParser(HTMLParser):
             if tag == "input" and (a.get("type") or "").lower() in {"hidden", "submit", "button", "reset"}:
                 if (a.get("type") or "").lower() in {"submit", "button", "reset"} and not (a.get("value") or a.get("aria-label") or a.get("title")):
                     self.form_controls_missing_label += 1
-                continue
+                return
             self.form_control_count += 1
             if not (a.get("aria-label") or a.get("aria-labelledby") or a.get("title") or (a.get("id") and a["id"] in self.labels_for)):
                 self.form_controls_missing_label += 1
