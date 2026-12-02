@@ -46,6 +46,7 @@ jobs:
           path: hugo-site/.editorial-conversion-audit.json
           if-no-files-found: error
           retention-days: 14
+          include-hidden-files: true
       - name: Build source-faithful recipe taxonomy inventory
         run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Build isolated Hugo output
