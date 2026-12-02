@@ -89,3 +89,13 @@ The route map currently preserves the old public path for each managed page. The
 - Hugo preview passed on commit `28764431ea16c97e49f8de2deaaa99ea0fb0b900`: ten Markdown recipe previews passed fingerprint, text, image, and structured-data checks; all 281 public legacy routes retained content parity; all 241 recipe records remained complete.
 - Legacy URL contract passed on the same commit. These remain isolated preview conversions only; public recipe routes, production deployment, and `main` are unchanged.
 - Next migration work: expand the Markdown conversion batch using the editorial audit's low-risk candidates, add source/rendered parity coverage for each newly admitted structure, then convert remaining recipe bodies in controlled batches. Do not convert pages with unsupported structures until a dedicated representation and parity test exists.
+
+
+## First recipe-body Markdown batch — 2026-12-02
+
+- The ten recipe Markdown canaries are now used as the actual page bodies in the isolated Hugo route build, not only as data in the noindex recipe preview. The shared renderer preserves the semantic `<article class="container content-page">` wrapper for Markdown recipe pages.
+- The converted batch comprises apple-cinnamon-crumble-bars in EN/AR/FR/ES/RU, plus English chocolate-chip-cookies, classic-pancakes, overnight-oats, garlic-butter-pasta, and French chocolate-chip-cookies. The English About page remains the separate eleventh Markdown page.
+- Source-derived headings, paragraphs, list items, image destinations, inline emphasis, links, and figure captions are retained and checked against the rendered Hugo output. Each recipe Markdown payload also retains a SHA-256 fingerprint in normalized recipe data.
+- Hugo preview passed on commit `449c99d200a0ef692b449483f1b42ee20843fabe`: 281 routes built; 11 Markdown pages passed semantic parity; 241/241 recipe records were complete; 213 records came from Schema.org and 38 used Arabic renderer data; zero recipe-data warnings; all 241 native recipe preview cards linked to their matching pages.
+- Legacy URL contract passed on commit `36527e8be2176c594a0a6d3d50421d9d01519a43`; it validates the same migration branch's legacy route/redirect inventory. The latest Hugo preview is the authoritative content-build check for commit `449c99d200a0ef692b449483f1b42ee20843fabe`.
+- The 231 other recipe bodies and remaining editorial pages still use preserved source HTML within Hugo-managed pages. They are not silently rewritten. The next batch should use the route-level editorial audit, add any required tag/attribute handlers, and prove rendered text/media/link parity before expanding conversion.
