@@ -831,6 +831,14 @@ for source in sorted(STATIC.rglob("*.html")):
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "canonical": parser.canonical,
         }
+        if recipe_index_from_data or recipe_home_grid_from_data:
+            grid_marker = "<!-- HUGO-RECIPE-GRID -->"
+            if not main_match or grid_marker not in main_match.group(0):
+                raise SystemExit(f"Recipe grid marker missing from main landmark: {route}")
+            main_html = main_match.group(0)
+            marker_position = main_html.index(grid_marker)
+            page_evidence["grid_prefix_sha256"] = hashlib.sha256(main_html[:marker_position].encode("utf-8")).hexdigest()
+            page_evidence["grid_suffix_sha256"] = hashlib.sha256(main_html[marker_position + len(grid_marker):].encode("utf-8")).hexdigest()
     body_format = "html"
     markdown_prefix = ""
     markdown_suffix = ""
