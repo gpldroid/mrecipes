@@ -29,6 +29,12 @@ RECIPE_MARKDOWN_CANARIES = {
     f"{locale}/article/apple-cinnamon-crumble-bars.html" if locale != "en"
     else "recipes/apple-cinnamon-crumble-bars.html"
     for locale in LOCALES
+} | {
+    "recipes/chocolate-chip-cookies.html",
+    "recipes/classic-pancakes.html",
+    "recipes/overnight-oats.html",
+    "recipes/garlic-butter-pasta.html",
+    "fr/article/chocolate-chip-cookies.html",
 }
 # These two localized pages intentionally lack Recipe JSON-LD. Their visible
 # ingredient and instruction lists are the authoritative recovery source.
@@ -448,7 +454,7 @@ def convert_recipe_article_to_markdown(raw):
         raise SystemExit("Recipe Markdown canary: .content-page article not found")
     fragment = match.group(2)
     tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
-    allowed = {"figure", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+    allowed = {"figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
     unsupported = sorted(tags - allowed)
     if unsupported:
         raise SystemExit(f"Refusing recipe Markdown conversion; unsupported article tags: {unsupported}")
@@ -471,7 +477,10 @@ def convert_recipe_article_to_markdown(raw):
             raise SystemExit("Recipe Markdown canary: image without src")
         image_url = html_lib.unescape(src.group(2)).strip()
         image_alt = html_lib.unescape(alt.group(2)).strip() if alt else ""
-        return f"\n\n![{image_alt}]({image_url})\n\n"
+        caption_match = re.search(r"<figcaption\\b[^>]*>(.*?)</figcaption\\s*>", figure, re.I | re.S)
+        caption = simple_inline_markdown(caption_match.group(1)) if caption_match else ""
+        caption_md = f"\\n\\n*{caption}*" if caption else ""
+        return f"\\n\\n![{image_alt}]({image_url}){caption_md}\\n\\n"
 
     value = re.sub(r"<figure\b[^>]*>(.*?)</figure\s*>", image_block, fragment, flags=re.I | re.S)
 
@@ -516,7 +525,7 @@ def convert_recipe_article_to_markdown(raw):
 def test_recipe_editorial_converter():
     fixture = (
         '<article class="container content-page">'
-        '<figure><img src="/cake.webp" alt="Apple cake"></figure>'
+        '<figure><img src="/cake.webp" alt="Apple cake"><figcaption>Fresh <strong>apple</strong> cake</figcaption></figure>'
         '<p>Intro with <strong>care</strong>.</p><h2>Ingredients</h2>'
         '<p>Measure first.</p><ul><li>2 apples</li></ul>'
         '<h2>Method</h2><ol><li>Mix and bake.</li></ol>'
@@ -524,6 +533,7 @@ def test_recipe_editorial_converter():
     )
     markdown, phrases = convert_recipe_article_to_markdown(fixture)
     assert "![Apple cake](/cake.webp)" in markdown, markdown
+    assert "*Fresh **apple** cake*" in markdown, markdown
     assert "**care**" in markdown, markdown
     assert "- 2 apples" in markdown, markdown
     assert "1. Mix and bake." in markdown, markdown
