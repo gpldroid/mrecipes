@@ -395,6 +395,7 @@ def simple_inline_markdown(fragment):
         return f"[{text}]({href.group(2)})" if href else text
 
     value = re.sub(r"<a\b([^>]*)>(.*?)</a\s*>", link, fragment, flags=re.I | re.S)
+    value = re.sub(r"<code\b[^>]*>(.*?)</code\s*>", lambda m: chr(96) + html_lib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() + chr(96), value, flags=re.I | re.S)
     value = re.sub(r"<(strong|b)\b[^>]*>(.*?)</\1\s*>", r"**\2**", value, flags=re.I | re.S)
     value = re.sub(r"<(em|i)\b[^>]*>(.*?)</\1\s*>", r"*\2*", value, flags=re.I | re.S)
     value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
@@ -454,16 +455,20 @@ def convert_about_page_body(body):
 
 def convert_recipe_article_to_markdown(raw):
     """Convert a strictly allowlisted recipe article body for five preview-only canaries."""
-    article_pattern = re.compile(
-        r"""<article\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</article\s*>""",
-        re.I | re.S,
-    )
+    article_pattern = re.compile(r"<article\b[^>]*>(.*?)</article\s*>", re.I | re.S)
     match = article_pattern.search(raw)
-    if not match:
-        raise SystemExit("Recipe Markdown canary: .content-page article not found")
-    fragment = match.group(2)
+    if match:
+        fragment = match.group(1)
+    else:
+        container = re.search(
+            r"""<div\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</div\s*>""",
+            raw, re.I | re.S,
+        )
+        if not container or not container.group(2).strip():
+            raise SystemExit("Recipe Markdown conversion: non-empty .content-page container not found")
+        fragment = container.group(2)
     tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
-    allowed = {"figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+    allowed = {"div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
     unsupported = sorted(tags - allowed)
     if unsupported:
         raise SystemExit(f"Refusing recipe Markdown conversion; unsupported article tags: {unsupported}")
@@ -522,6 +527,7 @@ def convert_recipe_article_to_markdown(raw):
         value, flags=re.I | re.S
     )
     value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    value = re.sub(r"</?(?:div|section|span)\b[^>]*>", "", value, flags=re.I)
     leftovers = sorted({tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", value)})
     if leftovers:
         raise SystemExit(f"Recipe Markdown conversion left unsupported markup: {leftovers}")
