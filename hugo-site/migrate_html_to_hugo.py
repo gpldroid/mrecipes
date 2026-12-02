@@ -737,6 +737,12 @@ for source in sorted(STATIC.rglob("*.html")):
         content_body = body_match.group(1)
         if native_recipe and re.search(r'<div class="container content-page">\s*</div>', content_body, re.I):
             recipe_body_from_data = True
+            content_body = re.sub(
+                r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
+                "",
+                content_body,
+                flags=re.I | re.S,
+            )
         if native_recipe:
             layout, page_type = "native-recipe", "recipe"
         elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
