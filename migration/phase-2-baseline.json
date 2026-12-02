@@ -5131,11 +5131,6 @@
       "gitBlobSha": "87df80b89846e129a9642192b56ce6ea3f06a773"
     },
     {
-      "path": "sitemap.xml",
-      "bytes": 16485,
-      "gitBlobSha": "3726f05c9d26c1e3885912da42ca217d6e9ad6f2"
-    },
-    {
       "path": "supabase/schema.sql",
       "bytes": 3235,
       "gitBlobSha": "1a9a85604cf7b5c88546a18d5c233e75f8be0ef5"
@@ -5168,9 +5163,9 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a5bcd8e93bd3821d49f54edc06619df5702ca353",
-      "reason": "Approved CI and inventory hardening changes in PR #99.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "5cd38229f88070d543398fe7ad83e9ede990be78",
+      "reason": "Approved production build sequencing: version CSS assets before syncing the prepared site into Hugo so the versioned references enter the Hugo source snapshot. Verified by successful Pages build and production deployment run 46779765644.",
+      "updatedAt": "2026-12-02"
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
@@ -5416,11 +5411,13 @@
       "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
-    },
-    "sitemap.xml": {
-      "expectedGitBlobSha": "5171462a27a3d0a823e8dcca52a882cc6aa58a90",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
     }
-  }
+  },
+  "generatedFiles": [
+    {
+      "path": "sitemap.xml",
+      "validator": "scripts/validate-route-seo.py",
+      "reason": "SEO build regenerates lastmod from the build date; validate sitemap structure, URL targets and route coverage semantically instead of pinning a date-dependent Git blob."
+    }
+  ]
 }
