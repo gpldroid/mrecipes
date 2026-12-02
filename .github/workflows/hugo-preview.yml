@@ -51,6 +51,15 @@ jobs:
         run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+      - name: Upload Markdown canary debug output
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-markdown-canary-debug
+          path: |
+            hugo-site/generated-content/pages/about.html.md
+            hugo-preview/pages/about.html
+          if-no-files-found: error
+          retention-days: 3
       - name: Validate native Hugo preview card destinations
         run: python3 scripts/validate-hugo-preview-links.py --site-dir hugo-preview
       - name: Verify routes, recipe data recovery, and byte preservation
