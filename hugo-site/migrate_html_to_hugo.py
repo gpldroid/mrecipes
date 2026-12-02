@@ -750,6 +750,7 @@ for source in sorted(STATIC.rglob("*.html")):
     recipe_index_from_data = False
     recipe_home_grid_from_data = False
     contact_form_from_data = False
+    home_hero_from_data = False
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -795,6 +796,16 @@ for source in sorted(STATIC.rglob("*.html")):
             content_body = replace_recipe_grid_with_marker(content_body)
             recipe_index_from_data = page_type == "recipe-index"
             recipe_home_grid_from_data = page_type == "home"
+            if page_type == "home":
+                hero_sections = list(re.finditer(
+                    r"""<section\b(?=[^>]*\bclass=["'][^"']*\b(?:hero|page-hero)\b[^"']*["'])[^>]*>.*?</section\s*>""",
+                    content_body, re.I | re.S
+                ))
+                if len(hero_sections) != 1:
+                    raise SystemExit(f"Expected one homepage hero section in {route}, found {len(hero_sections)}")
+                hero = hero_sections[0]
+                content_body = content_body[:hero.start()] + "<!-- HUGO-HOME-HERO -->" + content_body[hero.end():]
+                home_hero_from_data = True
             if html_language == "ar":
                 content_body = re.sub(
                     r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
@@ -838,6 +849,7 @@ for source in sorted(STATIC.rglob("*.html")):
             f"recipe_index_from_data: {str(recipe_index_from_data).lower()}\n"
             f"recipe_home_grid_from_data: {str(recipe_home_grid_from_data).lower()}\n"
             f"contact_form_from_data: {str(contact_form_from_data).lower()}\n"
+            f"home_hero_from_data: {str(home_hero_from_data).lower()}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
@@ -851,6 +863,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "recipe_index_from_data": recipe_index_from_data,
             "recipe_home_grid_from_data": recipe_home_grid_from_data,
             "contact_form_from_data": contact_form_from_data,
+            "home_hero_from_data": home_hero_from_data,
             "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "canonical": parser.canonical,
