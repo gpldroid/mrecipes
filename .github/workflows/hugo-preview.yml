@@ -196,6 +196,8 @@ jobs:
                           article = re.search(r'<article class="container content-page">.*?</article>', main.group(0), re.I | re.S)
                           if not article:
                               mismatches.append((page["url"], "native data-backed recipe article missing"))
+                          if "ar-recipes.js" in rendered:
+                              mismatches.append((page["url"], "obsolete Arabic client recipe renderer still loaded"))
                           if 'id="ingredients-heading"' not in main.group(0) or 'id="instructions-heading"' not in main.group(0):
                               mismatches.append((page["url"], "native data-backed recipe section headings missing"))
                           visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", main.group(0)))
