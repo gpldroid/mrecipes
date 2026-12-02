@@ -163,3 +163,11 @@ The dated sections below are the chronological execution log and may describe ea
 - Added SHA-256 fingerprints for the exact main-content fragments before and after each replaced recipe grid. CI extracts the rendered grid with balanced HTML tag handling and verifies both surrounding fragments remain byte-identical to the source. It also checks each grid's card count and all locale recipe URLs.
 - Hugo preview passed on commit `a6dbbbb5493ec04bc1883eb6536213783f504cc7`: 281 routes, 241/241 recipe records, all 6 recipe indexes and 5 homepage rails validated against their locale data, 236 Markdown pages, zero recipe-data warnings, zero Hugo deprecation/layout warnings, and zero accessibility structural failures/warnings.
 - The remaining 13 specialized page surfaces are intentionally isolated for their own migration: homepage sections outside the recipe rails, four contact forms, two video pages, the recipe template, and the 404 page. Their current source HTML remains intact inside Hugo-managed pages while component-level migration is prepared.
+
+
+## Native Hugo not-found route — 2026-12-02
+
+- Migrated `/404.html` from a source-preserved body to a dedicated `native-not-found` Hugo layout and `site/not-found.html` partial.
+- The not-found component now uses the shared Hugo header/footer shell and existing responsive CSS/JavaScript assets. The page keeps its `noindex` metadata and the original home/recipe recovery destinations.
+- Added CI assertions for the exact public 404 output, native layout assignment, main landmark, recovery links, and shared shell markers.
+- The remaining specialized source-preserved surfaces are now 12: homepage sections outside the native recipe rails, four interactive contact forms, two video pages with embed/search behavior, and the editorial recipe template. These will be migrated through dedicated components with their behavior and content parity tested; no interactive behavior is to be flattened into Markdown.
