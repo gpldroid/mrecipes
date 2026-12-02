@@ -41,3 +41,11 @@ The route map currently preserves the old public path for each managed page. The
 - Added a strict allowlist: if the canary fragment contains an unsupported tag or interactive element, the generator stops instead of silently dropping it.
 - The build parity check verifies the migrated page's expected headings and paragraphs are present in the rendered output. All other public routes continue using the existing source-faithful HTML path until their own conversion rules and parity checks are ready.
 - The generator runs a self-test for Markdown conversion, link preservation, and rejection of unsupported HTML before processing the site.
+
+## Canary validation result
+
+- Isolated Hugo preview workflow passed on commit `dde1a301b5e0f403462272b919b2b8886e1c3c0e`: route inventory, recipe-data extraction, editorial audit, Hugo build, preview-card links, and route/content parity all completed successfully.
+- Legacy URL contract workflow also passed for the same commit.
+- Audit inventory: 281 managed pages across EN (61), AR (55), ES (55), FR (55), and RU (55); zero images missing alt text.
+- The structural heuristic marked 270 pages as potential low-risk Markdown candidates. This is a triage signal, not automatic approval for conversion. The audit also found 11 pages with forms, one page containing 23 embedded frames, and 164 pages using inline styles; those patterns require dedicated handling and visual parity review.
+- The only public editorial body converted so far is `/pages/about.html`. The 240 other recipe pages and remaining public pages have not been switched to Markdown.
