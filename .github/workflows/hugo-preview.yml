@@ -9,6 +9,7 @@ on:
       - "migration/phase-2-route-map.json"
       - "scripts/validate-content-manifest.py"
       - "scripts/build-hugo-taxonomy-inventory.py"
+      - "scripts/audit-recipe-canaries.py"
   push:
     branches:
       - migration/hugo-parallel
@@ -17,6 +18,8 @@ on:
       - "hugo-site/**"
       - ".github/workflows/hugo-preview.yml"
       - "migration/content-manifest.json"
+      - "migration/phase-2-route-map.json"
+      - "scripts/audit-recipe-canaries.py"
 
 permissions:
   contents: read
@@ -33,6 +36,8 @@ jobs:
           extended: false
       - name: Validate canonical public content manifest
         run: python3 scripts/validate-content-manifest.py
+      - name: Preflight one recipe in all five languages
+        run: python3 scripts/audit-recipe-canaries.py
       - name: Extract structured recipe data and migrate pages
         run: python3 hugo-site/migrate_html_to_hugo.py
       - name: Audit editorial HTML before native content conversion
