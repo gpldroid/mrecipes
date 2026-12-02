@@ -272,7 +272,12 @@ jobs:
                               else:
                                   prefix = main.group(0)[:grid.start()]
                                   prefix = re.sub(
-                                      r"<!-- HUGO-HOME-HERO-START -->.*?<!-- HUGO-HOME-HERO-END -->",
+                                      r"\s*<!-- HUGO-HOME-HERO-START -->.*?<!-- HUGO-HOME-HERO-END -->\s*",
+                                      "<!-- HUGO-HOME-HERO -->",
+                                      prefix, count=1, flags=re.I | re.S
+                                  )
+                                  prefix = re.sub(
+                                      r"\s*<!-- HUGO-HOME-HERO -->\s*",
                                       "<!-- HUGO-HOME-HERO -->",
                                       prefix, count=1, flags=re.I | re.S
                                   )
