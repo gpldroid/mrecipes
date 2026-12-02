@@ -317,7 +317,7 @@ jobs:
           test -s public/sitemap.xml
           test -s public/robots.txt
           python3 - <<'PY'
-          import hashlib, json
+          import hashlib, json, html
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text(encoding="utf-8"))
           assert report["page_count"] == 281, report["page_count"]
@@ -352,7 +352,14 @@ jobs:
               if page.get("native_layout", "").startswith("native-"):
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
-                  if page.get("main_sha256"):
+                  if page.get("body_format") == "markdown":
+                      visible_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", rendered)).split())
+                      if not page.get("markdown_sha256"):
+                          mismatches.append((page["url"], "Markdown source fingerprint missing"))
+                      for phrase in page.get("markdown_expected_phrases", []):
+                          if " ".join(phrase.split()) not in visible_text:
+                              mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
+                  elif page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
                       elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
