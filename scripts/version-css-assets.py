@@ -1,28 +1,32 @@
 #!/usr/bin/env python3
-"""Give every local stylesheet a content-derived URL so browsers/CDNs cannot reuse stale CSS."""
+"""Give local stylesheets content-derived URLs without damaging URL parameters."""
 from __future__ import annotations
 
 import hashlib
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {".git", "hugo-site", "node_modules", "public", "hugo-preview"}
-LINK_RE = re.compile(r'(<link\b[^>]*?\bhref\s*=\s*)(["\'])([^"\']+)(\2)', re.I)
+LINK_RE = re.compile(r'(<link\\b[^>]*?\\bhref\\s*=\\s*)(["\\'])([^"\\']+)(\\2)', re.I)
 
 
 def versioned_href(href: str) -> str:
     parsed = urlsplit(href)
-    path = parsed.path
-    if not path.lower().endswith(".css") or path.startswith(("http://", "https://", "//")):
+    # Only rewrite same-site paths. urlsplit stores protocol-relative hosts in netloc.
+    if parsed.scheme or parsed.netloc or not parsed.path.lower().endswith(".css"):
         return href
-    asset = (ROOT / path.lstrip("/")).resolve()
+
+    asset = (ROOT / unquote(parsed.path).lstrip("/")).resolve()
     if ROOT not in asset.parents or not asset.is_file():
         return href
+
     digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:16]
-    return f"{path}?v={digest}"
+    query = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True) if key != "v"]
+    query.append(("v", digest))
+    return urlunsplit(("", "", parsed.path, urlencode(query), parsed.fragment))
 
 
 def rewrite_file(path: Path) -> int:
@@ -43,11 +47,25 @@ def rewrite_file(path: Path) -> int:
 
 
 def self_test() -> None:
+    css = ROOT / "assets/css/main.css"
+    if not css.is_file():
+        raise AssertionError(f"Expected stylesheet missing: {css}")
+    digest = hashlib.sha256(css.read_bytes()).hexdigest()[:16]
+    base = "/assets/css/main.css"
+    expected = f"{base}?v={digest}"
+    assert versioned_href(base) == expected
+    assert versioned_href(base + "?theme=dark#top") == f"{base}?theme=dark&v={digest}#top"
+    assert versioned_href(base + "?v=old&theme=dark") == f"{base}?theme=dark&v={digest}"
+    assert versioned_href("https://cdn.example.test/main.css") == "https://cdn.example.test/main.css"
+    assert versioned_href("//cdn.example.test/main.css") == "//cdn.example.test/main.css"
+    assert versioned_href("/assets/css/not-present.css") == "/assets/css/not-present.css"
     sample = '<link rel="stylesheet" href="/assets/css/main.css?v=old">'
-    expected = versioned_href("/assets/css/main.css")
-    assert expected.startswith("/assets/css/main.css?v=")
-    assert LINK_RE.sub(lambda m: m.group(1) + m.group(2) + versioned_href(m.group(3)) + m.group(2), sample).find(expected) >= 0
-    print("CSS content-versioning self-test passed.")
+    rewritten = LINK_RE.sub(
+        lambda match: match.group(1) + match.group(2) + versioned_href(match.group(3)) + match.group(2),
+        sample,
+    )
+    assert expected in rewritten
+    print("CSS content-versioning self-test passed (hashes, query strings, fragments, external URLs, missing files).")
 
 
 def main() -> None:
@@ -55,8 +73,8 @@ def main() -> None:
         self_test()
         return
     html_files = [
-        p for p in ROOT.rglob("*.html")
-        if not any(part in EXCLUDED for part in p.relative_to(ROOT).parts)
+        path for path in ROOT.rglob("*.html")
+        if not any(part in EXCLUDED for part in path.relative_to(ROOT).parts)
     ]
     partial = ROOT / "hugo-site/layouts/partials/site/design-assets.html"
     targets = html_files + ([partial] if partial.is_file() else [])
