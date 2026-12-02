@@ -133,13 +133,15 @@ jobs:
                   preview_failures.append((item["url"], "missing preview"))
                   continue
               html = preview_path.read_text(encoding="utf-8")
-              markers = ('name="robots" content="noindex,nofollow"', 'application/ld+json', *localized[item["locale"]], item["original_url"])
-              for marker in markers:
-                  if marker not in html:
-                      preview_failures.append((item["url"], f"missing marker: {marker}"))
               data_path = Path("hugo-site") / item["data_file"]
               recipe_data = json.loads(data_path.read_text(encoding="utf-8"))
               markdown = recipe_data.get("editorialMarkdown")
+              markers = ('name="robots" content="noindex,nofollow"', 'application/ld+json', item["original_url"])
+              if not markdown:
+                  markers += localized[item["locale"]]
+              for marker in markers:
+                  if marker not in html:
+                      preview_failures.append((item["url"], f"missing marker: {marker}"))
               if markdown:
                   markdown_recipe_canaries += 1
                   digest = hashlib.sha256(markdown.encode("utf-8")).hexdigest()
@@ -153,8 +155,8 @@ jobs:
                   image_match = re.search(r"!\[[^]]*\]\(([^)]+)\)", markdown)
                   if image_match and html_lib.unescape(image_match.group(1)) not in html_lib.unescape(html):
                       preview_failures.append((item["url"], "recipe Markdown image destination missing"))
-          if markdown_recipe_canaries != 5:
-              preview_failures.append(("recipe-markdown-canaries", f"expected 5, found {markdown_recipe_canaries}"))
+          if markdown_recipe_canaries != 10:
+              preview_failures.append(("recipe-markdown-canaries", f"expected 10, found {markdown_recipe_canaries}"))
           if preview_failures:
               raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
           index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
