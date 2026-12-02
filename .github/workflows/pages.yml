@@ -124,6 +124,7 @@ jobs:
           path: /tmp/i18n-content-audit.md
           if-no-files-found: error
           retention-days: 14
+          include-hidden-files: true
       - name: Generate responsive WebP images and JPEG fallbacks
         shell: bash
         run: |
