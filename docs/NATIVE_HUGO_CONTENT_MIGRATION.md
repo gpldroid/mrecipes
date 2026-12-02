@@ -108,3 +108,14 @@ The route map currently preserves the old public path for each managed page. The
 - Hugo preview passed on commit `cb845410e449de8992c9b5e39a40807b1d831546`: 281 routes built, 123 pages passed semantic Markdown parity (122 recipe pages plus About), 241/241 recipe records remained complete, and there were zero source-data warnings. All native recipe preview card destinations also passed.
 - Legacy URL contract passed on the same commit. Public routes, the production branch, and deployment remain unchanged.
 - Remaining recipe-body work is now clearly scoped to 119 blocked routes. The next step is to report their exact unsupported tag inventory, add safe semantic conversion for common wrappers/inline elements, and keep complex or interactive structures on their original HTML until a dedicated Hugo partial is implemented.
+
+
+## Complete native rendering of all recipe bodies — 2026-12-02
+
+- Expanded the recipe structure audit to distinguish safe semantic wrappers from genuinely empty legacy recipe shells. The final inventory is 215 recipe routes with non-empty, supported editorial bodies and 26 compact Arabic routes whose original `.content-page` container was empty and whose recipe content was previously injected by `ar-recipes.js`.
+- Converted all 215 supported article bodies to Markdown. The 26 empty-shell pages now render from normalized recipe data through the new `layouts/partials/recipes/body.html` partial, including recipe image, timing/serving facts, ingredients, instructions, nutrition, and attribution. The original page hero and document shell remain in place.
+- The 26 generated pages no longer load `ar-recipes.js`; a CI assertion verifies this, and a source-to-rendered check compares every normalized ingredient and instruction against the native Hugo output.
+- The migration report now records the two native recipe body modes and CI fails if their total is not exactly the complete recipe-route inventory.
+- Final recipe-body preview passed on commit `5ea2c6127fbefd71327e4f937e072e06f32d4ed1`: 281 Hugo pages built; 215 recipe Markdown bodies plus 26 data-backed Hugo partials cover all 241 recipe routes; 216 Markdown pages passed semantic parity including About; 241/241 recipe data records are complete; 213 records are Schema.org-derived and 38 use Arabic renderer data; zero recipe-data warnings.
+- Legacy URL contract passed on the same migration branch. No production route cutover, merge to `main`, or deployment was performed.
+- Remaining content work is now limited to the non-recipe editorial pages. The editorial audit identifies 29 further low-risk Markdown candidates and 11 pages with forms/embedded behavior that require dedicated handling. Convert the low-risk set next; retain complex pages until their interactive behavior is represented by Hugo components and tested.
