@@ -74,7 +74,7 @@ jobs:
           test -s hugo-preview/recipes/chocolate-chip-cookies.html
           test -s hugo-preview/ar/article/chocolate-chip-cookies.html
           python3 - <<'PY'
-          import hashlib, json, html as html_lib
+          import hashlib, json, html as html_lib, re
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
           assert report["page_count"] == 281, report["page_count"]
