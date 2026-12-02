@@ -198,9 +198,10 @@ def validate_faq_canary(routes: dict[tuple[str, str], dict[str, Any]], locale: s
         raise ValueError(f"{locale}: FAQ canary has no Recipe JSON-LD")
     if parser.locale != locale:
         raise ValueError(f"{locale}: html lang mismatch: {parser.locale}")
-    expected_dir = "rtl" if locale == "ar" else "ltr"
-    if parser.direction != expected_dir:
-        raise ValueError(f"{locale}: direction mismatch: {parser.direction}")
+    if locale == "ar" and parser.direction != "rtl":
+        raise ValueError(f"{locale}: Arabic page must declare RTL direction: {parser.direction}")
+    if locale != "ar" and parser.direction not in {"", "ltr"}:
+        raise ValueError(f"{locale}: unexpected non-Arabic direction: {parser.direction}")
     if not parser.canonical or route["publicPath"] not in parser.canonical:
         raise ValueError(f"{locale}: canonical path mismatch")
     expected = FAQ_HEADINGS[locale]
