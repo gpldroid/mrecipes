@@ -155,6 +155,13 @@ def summarize(pages: list[dict[str, Any]]) -> dict[str, Any]:
     complex = Counter()
     for page in pages:
         complex.update(page["complexElements"])
+    non_recipe_candidates = [
+        page for page in pages
+        if page["contentType"] != "recipe-detail" and page["lowRiskMarkdownCandidate"]
+    ]
+    non_recipe_candidate_tags: Counter[str] = Counter()
+    for page in non_recipe_candidates:
+        non_recipe_candidate_tags.update(page["tagCounts"])
     return {
         "pageCount": len(pages),
         "localeCounts": dict(sorted(locales.items())),
@@ -165,6 +172,9 @@ def summarize(pages: list[dict[str, Any]]) -> dict[str, Any]:
         "pagesWithInlineStyles": sum(page["inlineStyleCount"] > 0 for page in pages),
         "imagesMissingAlt": sum(page["imagesMissingAlt"] for page in pages),
         "complexElementCounts": dict(sorted(complex.items())),
+        "nonRecipeMarkdownCandidateCount": len(non_recipe_candidates),
+        "nonRecipeMarkdownCandidateRoutes": [page["sourcePath"] for page in non_recipe_candidates],
+        "nonRecipeCandidateTagCounts": dict(sorted(non_recipe_candidate_tags.items())),
     }
 
 
