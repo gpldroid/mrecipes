@@ -809,7 +809,6 @@ for source in sorted(STATIC.rglob("*.html")):
             html_open_tag = html_open_tag[:-1] + f' dir="{direction}">'
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
-            f"language: {yaml_quote(html_language)}\n"
             f"page_type: {yaml_quote(page_type)}\n"
             f"recipe_body_from_data: {str(recipe_body_from_data).lower()}\n"
             f"recipe_index_from_data: {str(recipe_index_from_data).lower()}\n"
