@@ -46,7 +46,12 @@ def main() -> None:
             fail(f"Duplicate redirect source: {source}")
         redirect_map[source] = target
 
-    routes = route_map.get("routes", [])
+    # The route map also records the preserved Hugo static mirror. Validate only
+    # the canonical root-site inventory, not duplicate mirror entries.
+    routes = [
+        route for route in route_map.get("routes", [])
+        if not route.get("sourcePath", "").startswith(("hugo-site/", "."))
+    ]
     legacy_paths: set[str] = set()
     for route in routes:
         old_path = normalized_path(route.get("publicPath"))
@@ -72,8 +77,8 @@ def main() -> None:
         if current == source:
             fail(f"Redirect loop detected from {source}")
 
-    if len(routes) != 281:
-        fail(f"Expected 281 approved public routes, found {len(routes)}")
+    if len(routes) != 282:
+        fail(f"Expected 282 root public HTML routes (281 Hugo-managed plus one verification file), found {len(routes)}")
 
     changed = sum(
         1 for route in routes
