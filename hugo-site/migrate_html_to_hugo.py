@@ -25,6 +25,11 @@ DATA = ROOT / "generated-data" / "recipes"
 REPORT = ROOT / ".migration-report.json"
 VERIFICATION = {"googledd5a51d8de510678.html"}
 LOCALES = {"en", "ar", "fr", "es", "ru"}
+RECIPE_MARKDOWN_CANARIES = {
+    f"{locale}/article/apple-cinnamon-crumble-bars.html" if locale != "en"
+    else "recipes/apple-cinnamon-crumble-bars.html"
+    for locale in LOCALES
+}
 RECIPE_FIELDS = (
     "name", "description", "image", "author", "datePublished", "dateModified",
     "prepTime", "cookTime", "totalTime", "recipeYield", "recipeCategory",
@@ -426,6 +431,108 @@ def convert_about_page_body(body):
     return body[:match.start()], markdown, body[match.end():], phrases
 
 
+def convert_recipe_article_to_markdown(raw):
+    """Convert a strictly allowlisted recipe article body for five preview-only canaries."""
+    article_pattern = re.compile(
+        r"""<article\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</article\s*>""",
+        re.I | re.S,
+    )
+    match = article_pattern.search(raw)
+    if not match:
+        raise SystemExit("Recipe Markdown canary: .content-page article not found")
+    fragment = match.group(2)
+    tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
+    allowed = {"figure", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+    unsupported = sorted(tags - allowed)
+    if unsupported:
+        raise SystemExit(f"Refusing recipe Markdown conversion; unsupported article tags: {unsupported}")
+
+    phrases = []
+    for block in re.finditer(r"<(h2|h3|p|li)\b[^>]*>(.*?)</\1\s*>", fragment, re.I | re.S):
+        phrase = re.sub(r"<[^>]+>", "", block.group(2))
+        phrase = " ".join(html_lib.unescape(phrase).split())
+        if phrase:
+            phrases.append(phrase)
+
+    def image_block(image_match):
+        figure = image_match.group(1)
+        img = re.search(r"<img\b([^>]*)>", figure, re.I | re.S)
+        if not img:
+            raise SystemExit("Recipe Markdown canary: figure without an image")
+        src = re.search(r"""\bsrc\s*=\s*(['"])(.*?)\1""", img.group(1), re.I | re.S)
+        alt = re.search(r"""\balt\s*=\s*(['"])(.*?)\1""", img.group(1), re.I | re.S)
+        if not src:
+            raise SystemExit("Recipe Markdown canary: image without src")
+        image_url = html_lib.unescape(src.group(2)).strip()
+        image_alt = html_lib.unescape(alt.group(2)).strip() if alt else ""
+        return f"\n\n![{image_alt}]({image_url})\n\n"
+
+    value = re.sub(r"<figure\b[^>]*>(.*?)</figure\s*>", image_block, fragment, flags=re.I | re.S)
+
+    def list_block(list_match):
+        tag, inner = list_match.group(1).lower(), list_match.group(2)
+        items = re.findall(r"<li\b[^>]*>(.*?)</li\s*>", inner, re.I | re.S)
+        residue = re.sub(r"<li\b[^>]*>.*?</li\s*>", "", inner, flags=re.I | re.S)
+        if not items or re.sub(r"</?(?:ul|ol)\b[^>]*>", "", residue, flags=re.I | re.S).strip():
+            raise SystemExit("Recipe Markdown canary: malformed or unsupported list structure")
+        rendered = []
+        for index, item in enumerate(items, 1):
+            text = simple_inline_markdown(item)
+            rendered.append(f"{index}. {text}" if tag == "ol" else f"- {text}")
+        return "\n\n" + "\n".join(rendered) + "\n\n"
+
+    value = re.sub(r"<(ul|ol)\b[^>]*>(.*?)</\1\s*>", list_block, value, flags=re.I | re.S)
+    value = re.sub(
+        r"<h2\b[^>]*>(.*?)</h2\s*>",
+        lambda m: "\n\n## " + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(
+        r"<h3\b[^>]*>(.*?)</h3\s*>",
+        lambda m: "\n\n### " + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(
+        r"<p\b[^>]*>(.*?)</p\s*>",
+        lambda m: "\n\n" + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    leftovers = sorted({tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", value)})
+    if leftovers:
+        raise SystemExit(f"Recipe Markdown conversion left unsupported markup: {leftovers}")
+    value = html_lib.unescape(value)
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in value.splitlines()]
+    markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
+    return markdown, phrases
+
+
+def test_recipe_editorial_converter():
+    fixture = (
+        '<article class="container content-page">'
+        '<figure><img src="/cake.webp" alt="Apple cake"></figure>'
+        '<p>Intro with <strong>care</strong>.</p><h2>Ingredients</h2>'
+        '<p>Measure first.</p><ul><li>2 apples</li></ul>'
+        '<h2>Method</h2><ol><li>Mix and bake.</li></ol>'
+        '<p>Read <a href="/tips.html">tips</a>.</p></article>'
+    )
+    markdown, phrases = convert_recipe_article_to_markdown(fixture)
+    assert "![Apple cake](/cake.webp)" in markdown, markdown
+    assert "**care**" in markdown, markdown
+    assert "- 2 apples" in markdown, markdown
+    assert "1. Mix and bake." in markdown, markdown
+    assert "[tips](/tips.html)" in markdown, markdown
+    assert "Measure first." in phrases and "Mix and bake." in phrases, phrases
+    try:
+        convert_recipe_article_to_markdown(
+            '<article class="content-page"><p>Video</p><iframe src="/x"></iframe></article>'
+        )
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("Recipe converter must reject unsupported embedded HTML")
+
+
 def test_simple_editorial_converter():
     fixture = (
         '<section><div class="container content-page">'
@@ -542,6 +649,15 @@ for source in sorted(STATIC.rglob("*.html")):
                     recipe, locale, slug, route, parser.canonical,
                     recipe_source, fallback_fields, normalized_jsonld_keys
                 )
+                if rel in RECIPE_MARKDOWN_CANARIES:
+                    editorial_markdown, editorial_phrases = convert_recipe_article_to_markdown(raw)
+                    normalized["editorialMarkdown"] = editorial_markdown
+                    normalized["editorialMarkdownSha256"] = hashlib.sha256(
+                        editorial_markdown.encode("utf-8")
+                    ).hexdigest()
+                    normalized["editorialMarkdownExpectedPhrases"] = editorial_phrases
+                    record["editorial_markdown_sha256"] = normalized["editorialMarkdownSha256"]
+                    record["editorial_markdown_phrase_count"] = len(editorial_phrases)
                 data_file = DATA / locale / f"{slug}.json"
                 data_file.parent.mkdir(parents=True, exist_ok=True)
                 data_file.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
