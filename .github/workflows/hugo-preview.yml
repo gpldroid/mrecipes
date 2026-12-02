@@ -27,6 +27,7 @@ on:
       - "scripts/audit-recipe-structure-matrix.py"
       - "scripts/audit-expanded-recipe-canaries.py"
       - "scripts/audit-editorial-conversion.py"
+      - "scripts/audit-hugo-preview-accessibility.py"
 
 permissions:
   contents: read
