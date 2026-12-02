@@ -1,0 +1,22 @@
+{{- $recipe := .recipe -}}
+{{- $page := .page -}}
+{{- $image := partial "recipes/image-url.html" $recipe -}}
+{{- $labels := dict
+  "en" (dict "ingredients" "Ingredients" "instructions" "Step-by-step instructions" "nutrition" "Nutrition" "prep" "Prep" "cook" "Cook" "total" "Total" "serves" "Serves" "language" "Language")
+  "ar" (dict "ingredients" "المكونات" "instructions" "طريقة التحضير" "nutrition" "القيم الغذائية" "prep" "التحضير" "cook" "الطهي" "total" "الوقت الإجمالي" "serves" "الكمية" "language" "اللغة")
+  "fr" (dict "ingredients" "Ingrédients" "instructions" "Instructions étape par étape" "nutrition" "Nutrition" "prep" "Préparation" "cook" "Cuisson" "total" "Durée totale" "serves" "Portions" "language" "Langue")
+  "es" (dict "ingredients" "Ingredientes" "instructions" "Instrucciones paso a paso" "nutrition" "Nutrición" "prep" "Preparación" "cook" "Cocción" "total" "Tiempo total" "serves" "Porciones" "language" "Idioma")
+  "ru" (dict "ingredients" "Ингредиенты" "instructions" "Пошаговое приготовление" "nutrition" "Пищевая ценность" "prep" "Подготовка" "cook" "Приготовление" "total" "Общее время" "serves" "Порции" "language" "Язык")
+-}}
+{{- $text := index $labels $recipe.locale | default (index $labels "en") -}}
+<article class="container content-page">
+  {{- with $image }}
+  <figure class="recipe-image" style="aspect-ratio:16/7;border-radius:22px;margin:0 0 28px;overflow:hidden">
+    <img src="{{ . }}" alt="{{ $recipe.name }}" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover">
+  </figure>
+  {{- end }}
+  {{ partial "recipes/sections/ingredients.html" (dict "recipe" $recipe "labels" $text) }}
+  {{ partial "recipes/sections/instructions.html" (dict "recipe" $recipe "labels" $text) }}
+  {{ partial "recipes/sections/nutrition.html" (dict "recipe" $recipe "labels" $text) }}
+  {{ partial "recipes/sections/attribution.html" (dict "recipe" $recipe "labels" $text "page" $page) }}
+</article>
