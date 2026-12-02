@@ -171,3 +171,11 @@ The dated sections below are the chronological execution log and may describe ea
 - The not-found component now uses the shared Hugo header/footer shell and existing responsive CSS/JavaScript assets. The page keeps its `noindex` metadata and the original home/recipe recovery destinations.
 - Added CI assertions for the exact public 404 output, native layout assignment, main landmark, recovery links, and shared shell markers.
 - The remaining specialized source-preserved surfaces are now 12: homepage sections outside the native recipe rails, four interactive contact forms, two video pages with embed/search behavior, and the editorial recipe template. These will be migrated through dedicated components with their behavior and content parity tested; no interactive behavior is to be flattened into Markdown.
+
+
+## Native Hugo editorial recipe starter — 2026-12-02
+
+- Migrated `/recipes/recipe-template.html` to a dedicated `native-recipe-template` layout and reusable site partial. The template keeps its noindex/follow metadata, editorial placeholders, measured-ingredient and step placeholders, attribution link, and shared header/footer assets.
+- Added migration-report and preview-output assertions for the route, page type, noindex directive, editorial headings, and shared shell markers.
+- Extended the Playwright smoke suite to exercise the native recipe template and the custom 404 wording.
+- The remaining specialized source-preserved page bodies/sections are now 11: five homepage editorial sections outside the native recipe rails, four localized contact forms, and two video pages with embed/search behavior. The recipe template and 404 route now use dedicated Hugo layouts/partials.
