@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "policy": "Preserve every approved legacy public path as the Hugo permalink. Add an explicit redirect only when a route is intentionally changed; never silently drop a legacy URL.",
+  "redirects": []
+}
