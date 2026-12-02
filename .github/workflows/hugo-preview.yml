@@ -13,6 +13,7 @@ on:
       - "scripts/audit-recipe-structure-matrix.py"
       - "scripts/audit-expanded-recipe-canaries.py"
       - "scripts/audit-editorial-conversion.py"
+      - "scripts/audit-hugo-preview-accessibility.py"
   push:
     branches:
       - migration/hugo-parallel
@@ -74,6 +75,16 @@ jobs:
         run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+      - name: Audit Hugo preview accessibility structure
+        run: python3 scripts/audit-hugo-preview-accessibility.py
+      - name: Upload Hugo accessibility audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-hugo-accessibility-audit
+          path: hugo-site/.hugo-accessibility-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
       - name: Validate native Hugo preview card destinations
         run: python3 scripts/validate-hugo-preview-links.py --site-dir hugo-preview
       - name: Verify routes, recipe data recovery, and byte preservation
