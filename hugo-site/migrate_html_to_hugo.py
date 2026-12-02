@@ -825,7 +825,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "recipe_body_from_data": recipe_body_from_data,
             "recipe_index_from_data": recipe_index_from_data,
             "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not recipe_index_from_data else "",
-            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not recipe_index_from_data else "",
             "canonical": parser.canonical,
         }
     body_format = "html"
