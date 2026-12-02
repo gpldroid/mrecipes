@@ -326,6 +326,9 @@ jobs:
                           expected_text = re.sub(r"\s+([,.;:!?])", r"\1", expected_text)
                           if " ".join(expected_text.split()) not in visible_text:
                               mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
+                  elif page.get("contact_form_from_data") or page.get("page_type") in {"not-found", "recipe-template"}:
+                      if not main:
+                          mismatches.append((page["url"], "native component main landmark missing"))
                   elif page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
