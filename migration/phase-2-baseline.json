@@ -5319,28 +5319,28 @@
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/native-recipe-preview/list.html": {
       "expectedGitBlobSha": "df7f15ffcde1285ede746a3a861a14544111bcc7",
-      "reason": "Native Hugo preview index copy updated to render localized recipe-preview collections while retaining the noindex review-only boundary.",
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/native-recipe-preview/section.html": {
-      "expectedGitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "df7f15ffcde1285ede746a3a861a14544111bcc7",
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/card.html": {
-      "expectedGitBlobSha": "c523949ecc0b06aacfaea853dd6a9d202015122c",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "9c60317ba97cc9052d10b34dc99eae77702e0d6c",
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/detail.html": {
-      "expectedGitBlobSha": "a117960e351bfc535d3fa53cdae0d4e20e31632e",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "f9a652bd18056a863c5a7251aca4f6572718b6bb",
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
@@ -5364,8 +5364,8 @@
     },
     "index.html": {
       "expectedGitBlobSha": "109fe5f9e527564ca2ce5d048b5584b6d8b2ce63",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
     },
     "migration/content-manifest.json": {
       "expectedGitBlobSha": "fb62a01aefeb13a2cd1eb891b0e89e1a24e07dab",
@@ -5421,6 +5421,16 @@
       "expectedGitBlobSha": "5171462a27a3d0a823e8dcca52a882cc6aa58a90",
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
+    },
+    "hugo-site/layouts/partials/recipes/data.html": {
+      "expectedGitBlobSha": "5dbb1ad1b1ed40d7f149ea5efb463d8c9f517960",
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
+    },
+    "hugo-site/layouts/partials/recipes/lookup.html": {
+      "expectedGitBlobSha": "b191c1c243887958bccf97094c61d99cd555e4f1",
+      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
+      "updatedAt": "2026-12-03"
     }
   }
 }
