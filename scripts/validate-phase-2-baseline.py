@@ -21,8 +21,25 @@ def main() -> int:
     args=parser.parse_args()
     manifest=json.loads(args.manifest.read_text(encoding="utf-8"))
     entries=manifest.get("trackedFiles",[]); allowed=manifest.get("allowedChanges",{})
+    generated_files=manifest.get("generatedFiles",[])
+    tracked_paths={entry["path"] for entry in entries}
+    generated_paths=set(); generated_missing=[]; route_errors=[]
+    for artifact in generated_files:
+        rel=artifact["path"] if isinstance(artifact,dict) else artifact
+        if rel in generated_paths:
+            route_errors.append(f"duplicate generatedFiles entry: {rel}")
+            continue
+        generated_paths.add(rel)
+        if rel in tracked_paths:
+            route_errors.append(f"{rel} cannot be both immutable and generated")
+        if not (ROOT/rel).is_file():
+            generated_missing.append(rel)
+        if isinstance(artifact,dict) and artifact.get("validator"):
+            validator=ROOT/artifact["validator"]
+            if not validator.is_file():
+                route_errors.append(f"{rel}: generated-file validator missing: {artifact['validator']}")
     if not entries: print("ERROR: empty baseline manifest",file=sys.stderr); return 2
-    missing=[]; changed=[]; allowed_ok=[]; route_errors=[]
+    missing=[]; changed=[]; allowed_ok=[]
     for entry in entries:
         rel=entry["path"]; path=ROOT/rel
         if not path.is_file(): missing.append(rel); continue
@@ -47,6 +64,7 @@ def main() -> int:
     else: route_errors.append("route map missing")
     stale_allow=[p for p in allowed if p not in {e["path"] for e in entries}]
     if stale_allow: route_errors.append("allowedChanges references unknown paths: "+", ".join(stale_allow[:10]))
+    missing.extend(generated_missing)
     if missing or changed or route_errors:
         print(f"Phase 2 baseline FAILED: {len(missing)} missing, {len(changed)} unexpected changes, {len(route_errors)} route errors.")
         for p in missing[:40]: print("MISSING",p)
@@ -54,7 +72,8 @@ def main() -> int:
         for e in route_errors: print("ROUTE",e)
         return 1
     if not args.quiet:
-        print(f"Phase 2 baseline PASS: {len(entries)-len(allowed_ok)} unchanged; {len(allowed_ok)} documented HTML edits; {len(entries)} files checked.")
+        print(f"Phase 2 baseline PASS: {len(entries)-len(allowed_ok)} immutable files unchanged; {len(allowed_ok)} documented changes; {len(entries)} files checked.")
+        print(f"Generated artifacts PASS: {len(generated_paths)} files exist and are delegated to their semantic validators.")
         print(f"Route map PASS: {len(mapped_paths)} HTML paths covered; no permalink changes.")
     return 0
 if __name__=="__main__": raise SystemExit(main())
