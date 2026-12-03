@@ -1699,8 +1699,8 @@
       "publicPath": "/hugo-site/layouts/native-recipe-preview/list.html",
       "locale": "en",
       "contentType": "other-html",
-      "bytes": 1501,
-      "gitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
+      "bytes": 1499,
+      "gitBlobSha": "df7f15ffcde1285ede746a3a861a14544111bcc7",
       "targetHugoPermalink": "/hugo-site/layouts/native-recipe-preview/list.html",
       "migrationStatus": "preserve-existing-route"
     },
