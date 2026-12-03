@@ -5163,14 +5163,14 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "a0dcf0a59353251b35c524e95b674a7ebe6e1fdc",
-      "reason": "Approved CI and inventory hardening changes in PR #99.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "410a4e76d6e374285c76d2af5faddd1818326d95",
+      "reason": "Approved Hugo migration CI: add native template, recipe data recovery, route parity, accessibility and browser regression gates.",
+      "updatedAt": "2026-12-03"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a5bcd8e93bd3821d49f54edc06619df5702ca353",
-      "reason": "Approved CI and inventory hardening changes in PR #99.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "48dc511b88260558277a88c3259f8ef7f082e823",
+      "reason": "Approved Hugo production migration: build and validate the native Hugo artifact before GitHub Pages deployment.",
+      "updatedAt": "2026-12-03"
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
@@ -5313,9 +5313,9 @@
       "updatedAt": "2026-12-01"
     },
     "hugo-site/hugo.toml": {
-      "expectedGitBlobSha": "862a796436b19424af6259e768f146bd9db62f9b",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "44210914bca91300a2af4b2e00b2d576033e81dc",
+      "reason": "Approved Hugo migration: configure native multilingual Hugo output and preserved legacy permalinks.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
@@ -5343,9 +5343,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "8b9d67caa2de95c26d33e84435a1d56dbfaee9d1",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "0db16cdf6cc746e5b04f24f48c2274318c60b98e",
+      "reason": "Approved Hugo migration: normalize source recipe data and emit native Hugo page records while retaining source route parity.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/README.md": {
       "expectedGitBlobSha": "4b2fda21e80db9a417d7c4ee511db6a18d02f311",
@@ -5373,9 +5373,9 @@
       "updatedAt": "2026-12-01"
     },
     "README.md": {
-      "expectedGitBlobSha": "3062d7c1aaa595fec122715cb0f79631147ff175",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "6e6ec5067a5d8f4428f20843f72dc40abf245d42",
+      "reason": "Approved project documentation update describing the native Hugo migration, validation status and protected deployment sequence.",
+      "updatedAt": "2026-12-03"
     },
     "scripts/audit-i18n-content.py": {
       "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
@@ -5418,9 +5418,9 @@
       "updatedAt": "2026-12-01"
     },
     "sitemap.xml": {
-      "expectedGitBlobSha": "5171462a27a3d0a823e8dcca52a882cc6aa58a90",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "03188a48381c93e2c4680b04d6391864ec013e56",
+      "reason": "Approved generated sitemap synchronization for the migrated public route inventory.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/data.html": {
       "expectedGitBlobSha": "5dbb1ad1b1ed40d7f149ea5efb463d8c9f517960",
