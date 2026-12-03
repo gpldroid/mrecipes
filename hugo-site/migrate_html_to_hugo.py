@@ -680,14 +680,14 @@ for source in sorted(STATIC.rglob("*.html")):
                     f"HTML-only recovery source is incomplete for {rel}: "
                     f"found {sorted(visible_fallback)}"
                 )
-            if not {"recipeIngredient", "recipeInstructions"}.issubset(fallback_fields):
+            # The visible source HTML must contain both authoritative sections,
+            # but the normalized record may already contain either field from a
+            # complete structured-data source. Validate the final merged record,
+            # not only fields newly copied from HTML.
+            if not recipe or any(not recipe.get(field) for field in required_visible):
                 raise SystemExit(
-                    f"HTML-only recovery did not populate both required fields for {rel}: "
-                    f"{sorted(fallback_fields)}"
-                )
-            if recipe_source != "html-content":
-                raise SystemExit(
-                    f"Expected HTML-only provenance for {rel}, got {recipe_source}"
+                    f"Recipe recovery did not produce both required fields for {rel}: "
+                    f"{sorted(field for field in required_visible if not (recipe or {}).get(field))}"
                 )
 
     recipe_key = None
