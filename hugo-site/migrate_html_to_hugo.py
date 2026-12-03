@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Migrate the preserved MRecipes HTML snapshot into Hugo content.
 
-The original HTML body is kept byte-for-byte. Recipe data is read first from
-Schema.org JSON-LD and, for Arabic routes, supplemented from the existing
+Source HTML bodies remain byte-faithful by default. The first strictly
+allowlisted Markdown canary is /pages/about.html; recipe data is read first
+from Schema.org JSON-LD and, for Arabic routes, supplemented from the existing
 ar-recipes.js source data used by the live pages.
 """
 from __future__ import annotations
 
 import ast
 import hashlib
+import html as html_lib
 import json
 import re
 import shutil
@@ -23,6 +25,38 @@ DATA = ROOT / "generated-data" / "recipes"
 REPORT = ROOT / ".migration-report.json"
 VERIFICATION = {"googledd5a51d8de510678.html"}
 LOCALES = {"en", "ar", "fr", "es", "ru"}
+RECIPE_MARKDOWN_CANARIES = {
+    f"{locale}/article/apple-cinnamon-crumble-bars.html" if locale != "en"
+    else "recipes/apple-cinnamon-crumble-bars.html"
+    for locale in LOCALES
+} | {
+    "recipes/chocolate-chip-cookies.html",
+    "recipes/classic-pancakes.html",
+    "recipes/overnight-oats.html",
+    "recipes/garlic-butter-pasta.html",
+    "fr/article/chocolate-chip-cookies.html",
+}
+EDITORIAL_MARKDOWN_CANARIES = {
+    f"{locale}/pages/{slug}.html" if locale != "en" else f"pages/{slug}.html"
+    for locale in LOCALES
+    for slug in ("about", "disclaimer", "privacy-policy", "terms")
+}
+EDITORIAL_MARKDOWN_CANARIES.add("ar/pages/contact.html")
+# The structural matrix is generated immediately before this script in CI.
+# Promote every recipe article whose body uses only the converter's tested semantic tags.
+MARKDOWN_MATRIX = ROOT / ".recipe-structure-matrix.json"
+if MARKDOWN_MATRIX.is_file():
+    matrix = json.loads(MARKDOWN_MATRIX.read_text(encoding="utf-8"))
+    RECIPE_MARKDOWN_CANARIES.update(
+        row["sourcePath"] for row in matrix.get("routes", [])
+        if row.get("markdownCandidate") and row.get("sourcePath")
+    )
+# These two localized pages intentionally lack Recipe JSON-LD. Their visible
+# ingredient and instruction lists are the authoritative recovery source.
+HTML_ONLY_RECIPE_RECOVERY = {
+    "es/article/creamy-garlic-parmesan-chicken.html",
+    "ru/article/creamy-garlic-parmesan-chicken.html",
+}
 RECIPE_FIELDS = (
     "name", "description", "image", "author", "datePublished", "dateModified",
     "prepTime", "cookTime", "totalTime", "recipeYield", "recipeCategory",
@@ -357,6 +391,231 @@ def yaml_quote(value):
     return json.dumps(value, ensure_ascii=False)
 
 
+def simple_inline_markdown(fragment):
+    """Convert the deliberately small inline HTML subset used by the about-page canary."""
+    def link(match):
+        attrs, label = match.group(1), match.group(2)
+        href = re.search(r"""\bhref\s*=\s*(['"])(.*?)\1""", attrs, re.I | re.S)
+        text = re.sub(r"<[^>]+>", "", label)
+        text = html_lib.unescape(text).strip()
+        return f"[{text}]({href.group(2)})" if href else text
+
+    value = re.sub(r"<a\b([^>]*)>(.*?)</a\s*>", link, fragment, flags=re.I | re.S)
+    value = re.sub(r"<code\b[^>]*>(.*?)</code\s*>", lambda m: chr(96) + html_lib.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() + chr(96), value, flags=re.I | re.S)
+    value = re.sub(r"<(strong|b)\b[^>]*>(.*?)</\1\s*>", r"**\2**", value, flags=re.I | re.S)
+    value = re.sub(r"<(em|i)\b[^>]*>(.*?)</\1\s*>", r"*\2*", value, flags=re.I | re.S)
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    value = re.sub(r"<[^>]+>", "", value)
+    return html_lib.unescape(value).strip()
+
+
+def convert_simple_editorial_fragment(fragment):
+    """Convert safe semantic blocks to Markdown; reject anything not in the canary allowlist."""
+    tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
+    allowed = {"h2", "h3", "p", "a", "strong", "b", "em", "i", "br"}
+    unsupported = sorted(tags - allowed)
+    if unsupported:
+        raise SystemExit(f"Refusing Markdown conversion; unsupported editorial tags: {unsupported}")
+
+    phrases = []
+    for match in re.finditer(r"<(h2|h3|p)\b[^>]*>(.*?)</\1\s*>", fragment, re.I | re.S):
+        phrase = re.sub(r"<[^>]+>", "", match.group(2))
+        phrase = " ".join(html_lib.unescape(phrase).split())
+        if phrase:
+            phrases.append(phrase)
+
+    value = re.sub(
+        r"<h2\b[^>]*>(.*?)</h2\s*>",
+        lambda m: "\n\n## " + simple_inline_markdown(m.group(1)) + "\n\n",
+        fragment, flags=re.I | re.S
+    )
+    value = re.sub(
+        r"<h3\b[^>]*>(.*?)</h3\s*>",
+        lambda m: "\n\n### " + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(
+        r"<p\b[^>]*>(.*?)</p\s*>",
+        lambda m: "\n\n" + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(r"<[^>]+>", "", value)
+    value = html_lib.unescape(value)
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in value.splitlines()]
+    markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
+    return markdown, phrases
+
+
+def convert_about_page_body(body):
+    """Convert a low-risk localized information/legal page content container to Markdown."""
+    pattern = re.compile(
+        r"""<div\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</div\s*>""",
+        re.I | re.S,
+    )
+    match = pattern.search(body)
+    if not match:
+        raise SystemExit("About-page Markdown canary: .content-page container not found")
+    markdown, phrases = convert_simple_editorial_fragment(match.group(2))
+    return body[:match.start()], markdown, body[match.end():], phrases
+
+
+def replace_recipe_grid_with_marker(body):
+    """Replace the complete server-rendered recipe grid container with a Hugo insertion marker."""
+    openings = list(re.finditer(r"<div\b(?=[^>]*\bdata-supabase-recipes\b)[^>]*>", body, re.I | re.S))
+    if len(openings) != 1:
+        raise SystemExit(f"Recipe index migration expected one data-supabase-recipes grid, found {len(openings)}")
+    opening = openings[0]
+    depth = 1
+    token_pattern = re.compile(r"</?div\b[^>]*>", re.I | re.S)
+    for token in token_pattern.finditer(body, opening.end()):
+        tag = token.group(0)
+        if tag.startswith("</"):
+            depth -= 1
+        elif not tag.rstrip().endswith("/>"):
+            depth += 1
+        if depth == 0:
+            end = token.end()
+            return body[:opening.start()] + "<!-- HUGO-RECIPE-GRID -->" + body[end:]
+    raise SystemExit("Recipe index migration could not find the closing grid container")
+
+
+def convert_recipe_article_to_markdown(raw):
+    """Convert the article fragment while preserving its surrounding page hero and main shell."""
+    article_pattern = re.compile(r"<article\b[^>]*>(.*?)</article\s*>", re.I | re.S)
+    match = article_pattern.search(raw)
+    if match:
+        fragment = match.group(1)
+    else:
+        container = re.search(
+            r"""<div\b(?=[^>]*\bclass\s*=\s*(['"])[^'"]*\bcontent-page\b[^'"]*\1)[^>]*>(.*?)</div\s*>""",
+            raw, re.I | re.S,
+        )
+        if not container or not container.group(2).strip():
+            raise SystemExit("Recipe Markdown conversion: non-empty .content-page container not found")
+        match = container
+        fragment = container.group(2)
+    tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
+    allowed = {"div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+    unsupported = sorted(tags - allowed)
+    if unsupported:
+        raise SystemExit(f"Refusing recipe Markdown conversion; unsupported article tags: {unsupported}")
+
+    phrases = []
+    for block in re.finditer(r"<(h2|h3|p|li)\b[^>]*>(.*?)</\1\s*>", fragment, re.I | re.S):
+        phrase = re.sub(r"<[^>]+>", "", block.group(2))
+        phrase = " ".join(html_lib.unescape(phrase).split())
+        if phrase:
+            phrases.append(phrase)
+
+    def image_block(image_match):
+        figure = image_match.group(1)
+        img = re.search(r"<img\b([^>]*)>", figure, re.I | re.S)
+        if not img:
+            raise SystemExit("Recipe Markdown canary: figure without an image")
+        src = re.search(r"""\bsrc\s*=\s*(['"])(.*?)\1""", img.group(1), re.I | re.S)
+        alt = re.search(r"""\balt\s*=\s*(['"])(.*?)\1""", img.group(1), re.I | re.S)
+        if not src:
+            raise SystemExit("Recipe Markdown canary: image without src")
+        image_url = html_lib.unescape(src.group(2)).strip()
+        image_alt = html_lib.unescape(alt.group(2)).strip() if alt else ""
+        caption_match = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption\s*>", figure, re.I | re.S)
+        caption = simple_inline_markdown(caption_match.group(1)) if caption_match else ""
+        caption_md = f"\n\n*{caption}*" if caption else ""
+        return f"\n\n![{image_alt}]({image_url}){caption_md}\n\n"
+
+    value = re.sub(r"<figure\b[^>]*>(.*?)</figure\s*>", image_block, fragment, flags=re.I | re.S)
+
+    def list_block(list_match):
+        tag, inner = list_match.group(1).lower(), list_match.group(2)
+        items = re.findall(r"<li\b[^>]*>(.*?)</li\s*>", inner, re.I | re.S)
+        residue = re.sub(r"<li\b[^>]*>.*?</li\s*>", "", inner, flags=re.I | re.S)
+        if not items or re.sub(r"</?(?:ul|ol)\b[^>]*>", "", residue, flags=re.I | re.S).strip():
+            raise SystemExit("Recipe Markdown canary: malformed or unsupported list structure")
+        rendered = []
+        for index, item in enumerate(items, 1):
+            text = simple_inline_markdown(item)
+            rendered.append(f"{index}. {text}" if tag == "ol" else f"- {text}")
+        return "\n\n" + "\n".join(rendered) + "\n\n"
+
+    value = re.sub(r"<(ul|ol)\b[^>]*>(.*?)</\1\s*>", list_block, value, flags=re.I | re.S)
+    value = re.sub(
+        r"<h2\b[^>]*>(.*?)</h2\s*>",
+        lambda m: "\n\n## " + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(
+        r"<h3\b[^>]*>(.*?)</h3\s*>",
+        lambda m: "\n\n### " + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(
+        r"<p\b[^>]*>(.*?)</p\s*>",
+        lambda m: "\n\n" + simple_inline_markdown(m.group(1)) + "\n\n",
+        value, flags=re.I | re.S
+    )
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    value = re.sub(r"</?(?:div|section|span)\b[^>]*>", "", value, flags=re.I)
+    leftovers = sorted({tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", value)})
+    if leftovers:
+        raise SystemExit(f"Recipe Markdown conversion left unsupported markup: {leftovers}")
+    value = html_lib.unescape(value)
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in value.splitlines()]
+    markdown = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
+    return raw[:match.start()], markdown, raw[match.end():], phrases
+
+
+def test_recipe_editorial_converter():
+    fixture = (
+        '<article class="container content-page">'
+        '<figure><img src="/cake.webp" alt="Apple cake"><figcaption>Fresh <strong>apple</strong> cake</figcaption></figure>'
+        '<p>Intro with <strong>care</strong>.</p><h2>Ingredients</h2>'
+        '<p>Measure first.</p><ul><li>2 apples</li></ul>'
+        '<h2>Method</h2><ol><li>Mix and bake.</li></ol>'
+        '<p>Read <a href="/tips.html">tips</a>.</p></article>'
+    )
+    prefix, markdown, suffix, phrases = convert_recipe_article_to_markdown(fixture)
+    assert prefix == "" and suffix == "", (prefix, suffix)
+    assert "![Apple cake](/cake.webp)" in markdown, markdown
+    assert "*Fresh **apple** cake*" in markdown, markdown
+    assert "**care**" in markdown, markdown
+    assert "- 2 apples" in markdown, markdown
+    assert "1. Mix and bake." in markdown, markdown
+    assert "[tips](/tips.html)" in markdown, markdown
+    assert "Measure first." in phrases and "Mix and bake." in phrases, phrases
+    try:
+        convert_recipe_article_to_markdown(
+            '<article class="content-page"><p>Video</p><iframe src="/x"></iframe></article>'
+        )
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("Recipe converter must reject unsupported embedded HTML")
+
+
+def test_simple_editorial_converter():
+    fixture = (
+        '<section><div class="container content-page">'
+        '<h2>Our approach</h2><p>Use <strong>clear</strong> steps and visit '
+        '<a href="/pages/contact.html">Contact</a>.</p></div></section>'
+    )
+    prefix, markdown, suffix, phrases = convert_about_page_body(fixture)
+    assert prefix == '<section>', prefix
+    assert suffix == '</section>', suffix
+    assert "## Our approach" in markdown, markdown
+    assert "**clear**" in markdown, markdown
+    assert "[Contact](/pages/contact.html)" in markdown, markdown
+    assert phrases == ["Our approach", "Use clear steps and visit Contact."], phrases
+    try:
+        convert_simple_editorial_fragment("<p>Safe</p><iframe></iframe>")
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("Unsupported interactive HTML must be rejected")
+    print("Native Hugo Markdown canary self-test passed.")
+
+
+test_simple_editorial_converter()
+
 if not STATIC.is_dir():
     raise SystemExit("Missing preserved Hugo static snapshot.")
 CONTENT.mkdir(parents=True, exist_ok=True)
@@ -414,6 +673,22 @@ for source in sorted(STATIC.rglob("*.html")):
                 (recipe_source + "+html") if recipe_source
                 else "html-content"
             )
+        if rel in HTML_ONLY_RECIPE_RECOVERY:
+            required_visible = {"recipeIngredient", "recipeInstructions"}
+            if not required_visible.issubset(visible_fallback):
+                raise SystemExit(
+                    f"HTML-only recovery source is incomplete for {rel}: "
+                    f"found {sorted(visible_fallback)}"
+                )
+            if not {"recipeIngredient", "recipeInstructions"}.issubset(fallback_fields):
+                raise SystemExit(
+                    f"HTML-only recovery did not populate both required fields for {rel}: "
+                    f"{sorted(fallback_fields)}"
+                )
+            if recipe_source != "html-content":
+                raise SystemExit(
+                    f"Expected HTML-only provenance for {rel}, got {recipe_source}"
+                )
 
     recipe_key = None
     if is_recipe:
@@ -449,6 +724,15 @@ for source in sorted(STATIC.rglob("*.html")):
                     recipe, locale, slug, route, parser.canonical,
                     recipe_source, fallback_fields, normalized_jsonld_keys
                 )
+                if rel in RECIPE_MARKDOWN_CANARIES:
+                    _, editorial_markdown, _, editorial_phrases = convert_recipe_article_to_markdown(raw)
+                    normalized["editorialMarkdown"] = editorial_markdown
+                    normalized["editorialMarkdownSha256"] = hashlib.sha256(
+                        editorial_markdown.encode("utf-8")
+                    ).hexdigest()
+                    normalized["editorialMarkdownExpectedPhrases"] = editorial_phrases
+                    record["editorial_markdown_sha256"] = normalized["editorialMarkdownSha256"]
+                    record["editorial_markdown_phrase_count"] = len(editorial_phrases)
                 data_file = DATA / locale / f"{slug}.json"
                 data_file.parent.mkdir(parents=True, exist_ok=True)
                 data_file.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -462,6 +746,11 @@ for source in sorted(STATIC.rglob("*.html")):
     content_body = raw
     native_fields = ""
     page_evidence = {}
+    recipe_body_from_data = False
+    recipe_index_from_data = False
+    recipe_home_grid_from_data = False
+    contact_form_from_data = False
+    home_hero_from_data = False
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -478,12 +767,24 @@ for source in sorted(STATIC.rglob("*.html")):
                 flags=re.I | re.S,
             )
         content_body = body_match.group(1)
+        if native_recipe and re.search(r'<div class="container content-page">\s*</div>', content_body, re.I):
+            recipe_body_from_data = True
+            content_body = re.sub(
+                r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
+                "",
+                content_body,
+                flags=re.I | re.S,
+            )
         if native_recipe:
             layout, page_type = "native-recipe", "recipe"
         elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
             layout, page_type = "native-home", "home"
-        elif re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
+        elif route == "/recipes/" or re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
             layout, page_type = "native-recipe-index", "recipe-index"
+        elif route == "/404.html":
+            layout, page_type = "native-not-found", "not-found"
+        elif route == "/recipes/recipe-template.html":
+            layout, page_type = "native-recipe-template", "recipe-template"
         elif route in ("/video-recipes.html", "/video-search.html"):
             layout, page_type = "native-video", "video"
         elif re.match(r"^/(?:pages/|(?:ar|fr|es|ru)/pages/)", route):
@@ -491,6 +792,44 @@ for source in sorted(STATIC.rglob("*.html")):
         else:
             layout, page_type = "native-document", "document"
         html_language = parser.lang if parser.lang in LOCALES else locale
+        if page_type in {"recipe-index", "home"}:
+            content_body = replace_recipe_grid_with_marker(content_body)
+            recipe_index_from_data = page_type == "recipe-index"
+            recipe_home_grid_from_data = page_type == "home"
+            if page_type == "home":
+                hero_sections = list(re.finditer(
+                    r"""<section\b(?=[^>]*\bclass=["'][^"']*\b(?:hero|page-hero)\b[^"']*["'])[^>]*>.*?</section\s*>""",
+                    content_body, re.I | re.S
+                ))
+                if len(hero_sections) != 1:
+                    raise SystemExit(f"Expected one homepage hero section in {route}, found {len(hero_sections)}")
+                hero = hero_sections[0]
+                content_body = content_body[:hero.start()] + "<!-- HUGO-HOME-HERO -->" + content_body[hero.end():]
+                home_hero_from_data = True
+            if html_language == "ar":
+                content_body = re.sub(
+                    r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
+                    "",
+                    content_body,
+                    flags=re.I | re.S,
+                )
+            if html_language in {"fr", "es", "ru"}:
+                content_body = re.sub(
+                    r"""<script\b[^>]*src=["'][^"']*localized-home\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
+                    "",
+                    content_body,
+                    flags=re.I | re.S,
+                )
+        if route in {"/pages/contact.html", "/fr/pages/contact.html", "/es/pages/contact.html", "/ru/pages/contact.html"}:
+            contact_forms = list(re.finditer(
+                r"""<form\b(?=[^>]*\bdata-contact-form)[^>]*>.*?</form\s*>""",
+                content_body, re.I | re.S
+            ))
+            if len(contact_forms) != 1:
+                raise SystemExit(f"Expected exactly one contact form in {route}, found {len(contact_forms)}")
+            contact_form = contact_forms[0]
+            content_body = content_body[:contact_form.start()] + "<!-- HUGO-CONTACT-FORM -->" + content_body[contact_form.end():]
+            contact_form_from_data = True
         direction = "rtl" if html_language == "ar" else "ltr"
         html_open_tag = html_open.group(0)
         lang_pattern = re.compile(r"""\blang=["'][^"']*["']""", re.I)
@@ -506,6 +845,11 @@ for source in sorted(STATIC.rglob("*.html")):
         native_fields = (
             f"direction: {yaml_quote(direction)}\n"
             f"page_type: {yaml_quote(page_type)}\n"
+            f"recipe_body_from_data: {str(recipe_body_from_data).lower()}\n"
+            f"recipe_index_from_data: {str(recipe_index_from_data).lower()}\n"
+            f"recipe_home_grid_from_data: {str(recipe_home_grid_from_data).lower()}\n"
+            f"contact_form_from_data: {str(contact_form_from_data).lower()}\n"
+            f"home_hero_from_data: {str(home_hero_from_data).lower()}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
@@ -515,10 +859,49 @@ for source in sorted(STATIC.rglob("*.html")):
         page_evidence = {
             "native_layout": layout,
             "page_type": page_type,
-            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match else "",
-            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+            "recipe_body_from_data": recipe_body_from_data,
+            "recipe_index_from_data": recipe_index_from_data,
+            "recipe_home_grid_from_data": recipe_home_grid_from_data,
+            "contact_form_from_data": contact_form_from_data,
+            "home_hero_from_data": home_hero_from_data,
+            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not (recipe_index_from_data or recipe_home_grid_from_data) else "",
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
             "canonical": parser.canonical,
         }
+        if recipe_index_from_data or recipe_home_grid_from_data:
+            grid_marker = "<!-- HUGO-RECIPE-GRID -->"
+            if not main_match or grid_marker not in main_match.group(0):
+                raise SystemExit(f"Recipe grid marker missing from main landmark: {route}")
+            main_html = main_match.group(0)
+            marker_position = main_html.index(grid_marker)
+            grid_prefix = main_html[:marker_position]
+            if home_hero_from_data:
+                grid_prefix = re.sub(r"\s*<!-- HUGO-HOME-HERO -->\s*", "<!-- HUGO-HOME-HERO -->", grid_prefix, count=1)
+            page_evidence["grid_prefix_sha256"] = hashlib.sha256(grid_prefix.encode("utf-8")).hexdigest()
+            page_evidence["grid_suffix_sha256"] = hashlib.sha256(main_html[marker_position + len(grid_marker):].encode("utf-8")).hexdigest()
+    body_format = "html"
+    markdown_prefix = ""
+    markdown_suffix = ""
+    markdown_expected_phrases = []
+    if rel in EDITORIAL_MARKDOWN_CANARIES:
+        markdown_prefix, content_body, markdown_suffix, markdown_expected_phrases = convert_about_page_body(content_body)
+        body_format = "markdown"
+        page_evidence.update({
+            "main_sha256": "",
+            "body_sha256": "",
+            "body_format": body_format,
+            "markdown_expected_phrases": markdown_expected_phrases,
+            "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+        })
+    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
+        markdown_prefix, content_body, markdown_suffix, markdown_expected_phrases = convert_recipe_article_to_markdown(content_body)
+        body_format = "markdown"
+        page_evidence.update({
+            "body_sha256": "",
+            "body_format": body_format,
+            "markdown_expected_phrases": markdown_expected_phrases,
+            "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
+        })
     front_matter = (
         "---\n"
         f"title: {yaml_quote(title)}\n"
@@ -529,6 +912,9 @@ for source in sorted(STATIC.rglob("*.html")):
         f"og_image: {yaml_quote(parser.og_image)}\n"
         f"recipe_source: {yaml_quote(recipe_source or '')}\n"
         f"recipe_key: {yaml_quote(recipe_key or '')}\n"
+        f"body_format: {yaml_quote(body_format)}\n"
+        f"markdown_prefix_html: {yaml_quote(markdown_prefix)}\n"
+        f"markdown_suffix_html: {yaml_quote(markdown_suffix)}\n"
         f"{native_fields}"
         f"layout: {yaml_quote(layout)}\n"
         'outputs: ["HTML"]\n'
@@ -606,7 +992,7 @@ for item in recipe_pages:
 
 report = {
     "format": 3,
-    "mode": "Schema.org Recipe data supplemented from the existing Arabic renderer data; original HTML bodies byte-preserved",
+    "mode": "Native Hugo recipe bodies: structurally eligible articles as Markdown and empty legacy shells from normalized recipe data partials; other editorial bodies remain source-faithful",
     "page_count": len(pages),
     "native_layout_page_count": sum(1 for page in pages if page.get("native_layout")),
     "recipe_route_count": recipe_route_count,
@@ -616,6 +1002,10 @@ report = {
     "arabic_js_source_records": len(arabic_data),
     "data_file_count": sum(1 for _ in DATA.rglob("*.json")),
     "native_preview_count": len(native_preview_entries),
+    "recipe_markdown_body_count": sum(1 for item in recipe_pages if item.get("editorial_markdown_sha256")),
+    "recipe_data_body_count": sum(1 for page in pages if page.get("recipe_body_from_data")),
+    "recipe_index_count": sum(1 for page in pages if page.get("recipe_index_from_data")),
+    "recipe_home_grid_count": sum(1 for page in pages if page.get("recipe_home_grid_from_data")),
     "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
@@ -627,7 +1017,9 @@ report = {
 REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(
     f"Prepared {len(pages)} Hugo pages; normalized {recipe_count}/{recipe_route_count} "
-    f"recipe routes ({schema_count} Schema.org records, {fallback_count} Arabic JS supplements)."
+    f"recipe routes ({schema_count} Schema.org records, {fallback_count} Arabic JS supplements); "
+    f"recipe bodies: {report['recipe_markdown_body_count']} Markdown + "
+    f"{report['recipe_data_body_count']} native data partials."
 )
 if recipe_warnings:
     print(f"Recipe data warnings: {len(recipe_warnings)} (see .migration-report.json)")

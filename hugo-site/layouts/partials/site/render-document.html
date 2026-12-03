@@ -1,6 +1,33 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- if eq $layout "not-found" -}}
+  {{- $body = partial "site/not-found.html" $page -}}
+{{- else if eq $layout "recipe-template" -}}
+  {{- $body = partial "site/recipe-template.html" $page -}}
+{{- end -}}
+{{- if $page.Params.contact_form_from_data -}}
+  {{- $body = replace $body "<!-- HUGO-CONTACT-FORM -->" (partial "site/contact-form.html" $page) -}}
+{{- end -}}
+{{- if $page.Params.home_hero_from_data -}}
+  {{- $hero := printf "<!-- HUGO-HOME-HERO-START -->%s<!-- HUGO-HOME-HERO-END -->" (partial "site/home-hero.html" $page) -}}
+  {{- $body = replace $body "<!-- HUGO-HOME-HERO -->" $hero -}}
+{{- end -}}
+{{- with .recipe_index_cards_html -}}
+  {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" (strings.TrimSpace .) -}}
+{{- end -}}
+{{- with .recipe_body_html -}}
+  {{- $body = replaceRE `<div class="container content-page">\s*</div>` . $body -}}
+{{- end -}}
+{{- if eq ($page.Params.body_format | default "html") "markdown" -}}
+  {{- $wrapperOpen := "<div class=\"container content-page\">" -}}
+  {{- $wrapperClose := "</div>" -}}
+  {{- if eq $page.Params.page_type "recipe" -}}
+    {{- $wrapperOpen = "<article class=\"container content-page\">" -}}
+    {{- $wrapperClose = "</article>" -}}
+  {{- end -}}
+  {{- $body = printf "%s%s%s%s%s" $page.Params.markdown_prefix_html $wrapperOpen $page.Content $wrapperClose $page.Params.markdown_suffix_html -}}
+{{- end -}}
 {{- $header := printf "<!-- HUGO-SHELL-HEADER-START -->%s<!-- HUGO-SHELL-HEADER-END -->" (partial "site/header.html" $page) -}}
 {{- $footer := printf "<!-- HUGO-SHELL-FOOTER-START -->%s<!-- HUGO-SHELL-FOOTER-END -->" (partial "site/footer.html" $page) -}}
 {{- $body = replaceRE "<div data-site-header>\\s*</div>" $header $body -}}

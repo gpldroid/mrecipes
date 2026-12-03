@@ -1,0 +1,33 @@
+{{- $lang := .Params.language | default "en" -}}
+{{- $copy := dict
+  "en" (dict "eyebrow" "Good food, good mood" "title" "Make something" "accent" "delicious." "description" "Simple, reliable recipes for real life. Find your next weeknight favorite, a sweet treat, or something fresh to share." "cta" "Explore recipes" "href" "/recipes.html")
+  "ar" (dict "eyebrow" "مرحباً بكم في MRecipes" "title" "وصفات شهية لكل يوم" "description" "اكتشف وصفات منزلية واضحة وسهلة التحضير، من وجبات الفطور والغداء والعشاء إلى السلطات والحلويات والمخبوزات، مع مقادير دقيقة وخطوات تساعدك على النجاح." "cta" "تصفح جميع الوصفات" "href" "/ar/recipes.html")
+  "fr" (dict "eyebrow" "Bienvenue chez MRecipes" "title" "Des recettes savoureuses pour chaque jour" "description" "Découvrez des recettes maison simples et fiables, du petit-déjeuner au dîner, sans oublier les salades, les desserts et la pâtisserie. Des ingrédients précis et des étapes claires pour cuisiner en toute confiance." "cta" "Découvrir toutes les recettes" "href" "/fr/recipes.html")
+  "es" (dict "eyebrow" "Te damos la bienvenida a MRecipes" "title" "Recetas deliciosas para cada día" "description" "Encuentra recetas caseras sencillas y fiables para el desayuno, la comida y la cena, además de ensaladas, postres y repostería. Cantidades claras e instrucciones prácticas para cocinar con confianza." "cta" "Explorar todas las recetas" "href" "/es/recipes.html")
+  "ru" (dict "eyebrow" "Добро пожаловать в MRecipes" "title" "Вкусные рецепты на каждый день" "description" "Выбирайте простые и проверенные домашние рецепты для завтрака, обеда и ужина, а также салаты, десерты и выпечку. Точные ингредиенты и понятные инструкции помогут готовить уверенно." "cta" "Смотреть все рецепты" "href" "/ru/recipes.html")
+-}}
+{{- $t := index $copy $lang | default (index $copy "en") -}}
+{{- if eq $lang "en" -}}
+<section class="hero">
+  <div class="container">
+    <div class="hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">{{ $t.eyebrow }}</span>
+        <h1>{{ $t.title }} <em>{{ $t.accent }}</em></h1>
+        <p>{{ $t.description }}</p>
+        <a class="button" href="{{ $t.href }}">{{ $t.cta }} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-plate"></div></div>
+    </div>
+  </div>
+</section>
+{{- else -}}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">{{ $t.eyebrow }}</span>
+    <h1>{{ $t.title }}</h1>
+    <p>{{ $t.description }}</p>
+    <div><a class="button" href="{{ $t.href }}">{{ $t.cta }}</a></div>
+  </div>
+</section>
+{{- end -}}

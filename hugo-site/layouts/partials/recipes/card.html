@@ -7,12 +7,13 @@
 {{- $title := $recipe.name | default $recipe.title | default (index $fallbackTitle $lang) -}}
 {{- $category := $recipe.recipeCategory | default $recipe.category | default $recipe.cuisine | default (index $fallbackCategory $lang) -}}
 {{- $description := $recipe.description | default $recipe.summary | default $recipe.excerpt | default (index $fallbackDescription $lang) -}}
-<article class="recipe-card">
+{{- $tags := lower (printf "%s %s %s %s" $title $category $recipe.recipeCuisine $description) -}}
+<article class="recipe-card" data-recipe-card data-tags="{{ $tags }}">
   <a class="recipe-image" href="{{ $recipe.preview_url | default $recipe.url }}" aria-label="{{ $title }}">
     {{- with $image }}<img src="{{ . }}" alt="{{ $title }}" width="1200" height="900" loading="lazy" decoding="async">{{ else }}<span aria-hidden="true">🍽️</span>{{ end -}}
   </a>
   <div class="recipe-content">
-    <p class="recipe-meta"><span>{{ $category }}</span></p>
+    <p class="recipe-meta">{{ with $recipe.totalTime }}<span>{{ . }}</span>{{ end }}<span>{{ $category }}</span></p>
     <h3><a href="{{ $recipe.preview_url | default $recipe.url }}">{{ $title }}</a></h3>
     <p>{{ $description }}</p>
   </div>

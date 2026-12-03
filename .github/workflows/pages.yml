@@ -124,6 +124,7 @@ jobs:
           path: /tmp/i18n-content-audit.md
           if-no-files-found: error
           retention-days: 14
+          include-hidden-files: true
       - name: Generate responsive WebP images and JPEG fallbacks
         shell: bash
         run: |
@@ -281,6 +282,17 @@ jobs:
         run: python3 scripts/sync-site-to-hugo.py
       - name: Generate Hugo page inventory and normalized recipe data
         run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Audit editorial HTML before native content conversion
+        run: |
+          python3 scripts/audit-editorial-conversion.py --self-test
+          python3 scripts/audit-editorial-conversion.py
+      - name: Upload editorial conversion audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-editorial-conversion-audit
+          path: hugo-site/.editorial-conversion-audit.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate the unified Hugo production architecture
         run: python3 scripts/validate-hugo-architecture.py
       - name: Build source-faithful recipe taxonomy inventory
@@ -306,7 +318,7 @@ jobs:
           test -s public/sitemap.xml
           test -s public/robots.txt
           python3 - <<'PY'
-          import hashlib, json
+          import hashlib, json, html as html_lib
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text(encoding="utf-8"))
           assert report["page_count"] == 281, report["page_count"]
@@ -341,7 +353,19 @@ jobs:
               if page.get("native_layout", "").startswith("native-"):
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
-                  if page.get("main_sha256"):
+                  if page.get("body_format") == "markdown":
+                      visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", rendered))
+                      visible_text = visible_text.replace("’", "'").replace("‘", "'")
+                      visible_text = re.sub(r"\s+([,.;:!?])", r"\1", visible_text)
+                      visible_text = " ".join(visible_text.split())
+                      if not page.get("markdown_sha256"):
+                          mismatches.append((page["url"], "Markdown source fingerprint missing"))
+                      for phrase in page.get("markdown_expected_phrases", []):
+                          expected_text = phrase.replace("’", "'").replace("‘", "'")
+                          expected_text = re.sub(r"\s+([,.;:!?])", r"\1", expected_text)
+                          if " ".join(expected_text.split()) not in visible_text:
+                              mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
+                  elif page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
                       elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
@@ -380,7 +404,8 @@ jobs:
                       mismatches.append((item["url"], f"missing {marker}"))
           if mismatches:
               raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
-          print("Hugo production artifact verified: 281/281 managed routes rendered with native Hugo layouts and exact source body/main hashes; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
+          markdown_pages = sum(1 for page in report["pages"] if page.get("body_format") == "markdown")
+          print(f"Hugo production artifact verified: 281/281 managed routes rendered with native Hugo layouts; source HTML parity and {markdown_pages} Markdown canary page(s) checked; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
           PY
       - name: Test dual-host GitHub Pages project-path compatibility
         run: python3 scripts/apply-github-pages-project-path.py --self-test

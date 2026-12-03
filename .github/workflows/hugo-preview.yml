@@ -9,13 +9,27 @@ on:
       - "migration/phase-2-route-map.json"
       - "scripts/validate-content-manifest.py"
       - "scripts/build-hugo-taxonomy-inventory.py"
+      - "scripts/audit-recipe-canaries.py"
+      - "scripts/audit-recipe-structure-matrix.py"
+      - "scripts/audit-expanded-recipe-canaries.py"
+      - "scripts/audit-editorial-conversion.py"
+      - "scripts/audit-hugo-preview-accessibility.py"
+      - "scripts/smoke-hugo-preview.cjs"
   push:
     branches:
       - migration/hugo-parallel
+      - feat/native-hugo-content-migration
     paths:
       - "hugo-site/**"
       - ".github/workflows/hugo-preview.yml"
       - "migration/content-manifest.json"
+      - "migration/phase-2-route-map.json"
+      - "scripts/audit-recipe-canaries.py"
+      - "scripts/audit-recipe-structure-matrix.py"
+      - "scripts/audit-expanded-recipe-canaries.py"
+      - "scripts/audit-editorial-conversion.py"
+      - "scripts/audit-hugo-preview-accessibility.py"
+      - "scripts/smoke-hugo-preview.cjs"
 
 permissions:
   contents: read
@@ -32,12 +46,54 @@ jobs:
           extended: false
       - name: Validate canonical public content manifest
         run: python3 scripts/validate-content-manifest.py
+      - name: Audit structural variants across all recipe routes
+        run: python3 scripts/audit-recipe-structure-matrix.py
+      - name: Upload recipe structural matrix
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-recipe-structure-matrix
+          path: hugo-site/.recipe-structure-matrix.json
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+      - name: Validate FAQ, alternate Schema.org, and Arabic fallback canaries
+        run: python3 scripts/audit-expanded-recipe-canaries.py
+      - name: Preflight one recipe in all five languages
+        run: python3 scripts/audit-recipe-canaries.py
       - name: Extract structured recipe data and migrate pages
         run: python3 hugo-site/migrate_html_to_hugo.py
+      - name: Audit editorial HTML before native content conversion
+        run: |
+          python3 scripts/audit-editorial-conversion.py --self-test
+          python3 scripts/audit-editorial-conversion.py --output hugo-site/.editorial-conversion-audit.json
+      - name: Upload editorial conversion audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-editorial-conversion-audit
+          path: hugo-site/.editorial-conversion-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
       - name: Build source-faithful recipe taxonomy inventory
         run: python3 scripts/build-hugo-taxonomy-inventory.py
       - name: Build isolated Hugo output
         run: hugo --source hugo-site --destination ../hugo-preview --cleanDestinationDir
+      - name: Audit Hugo preview accessibility structure
+        run: python3 scripts/audit-hugo-preview-accessibility.py
+      - name: Upload Hugo accessibility audit
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-hugo-accessibility-audit
+          path: hugo-site/.hugo-accessibility-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+      - name: Install Chromium for browser smoke tests
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run Hugo preview browser smoke tests
+        run: node scripts/smoke-hugo-preview.cjs
       - name: Validate native Hugo preview card destinations
         run: python3 scripts/validate-hugo-preview-links.py --site-dir hugo-preview
       - name: Verify routes, recipe data recovery, and byte preservation
@@ -50,15 +106,43 @@ jobs:
           test -s hugo-preview/fr/index.html
           test -s hugo-preview/es/index.html
           test -s hugo-preview/ru/index.html
+          test -s hugo-preview/404.html
+          test -s hugo-preview/recipes/recipe-template.html
           test -s hugo-preview/sitemap.xml
           test -s hugo-preview/robots.txt
           test -d hugo-preview/assets
           test -s hugo-preview/recipes/chocolate-chip-cookies.html
           test -s hugo-preview/ar/article/chocolate-chip-cookies.html
           python3 - <<'PY'
-          import hashlib, json
+          import hashlib, json, html as html_lib, re
           from pathlib import Path
           report = json.loads(Path("hugo-site/.migration-report.json").read_text())
+          not_found = next(page for page in report["pages"] if page["url"] == "/404.html")
+          assert not_found["native_layout"] == "native-not-found", not_found
+          assert not_found["page_type"] == "not-found", not_found
+          template = next(page for page in report["pages"] if page["url"] == "/recipes/recipe-template.html")
+          assert template["native_layout"] == "native-recipe-template", template
+          assert template["page_type"] == "recipe-template", template
+          template_html = Path("hugo-preview/recipes/recipe-template.html").read_text(encoding="utf-8")
+          for marker in ("Recipe Template", "RECIPE TITLE", "Ingredients", "Instructions", "noindex,follow", "HUGO-SHELL-HEADER-START", "HUGO-SHELL-FOOTER-START"):
+              assert marker in template_html, marker
+          contact_pages = [page for page in report["pages"] if page.get("contact_form_from_data")]
+          assert len(contact_pages) == 4, len(contact_pages)
+          home_hero_pages = [page for page in report["pages"] if page.get("home_hero_from_data")]
+          assert len(home_hero_pages) == 5, len(home_hero_pages)
+          for home_page in home_hero_pages:
+              home_output = Path("hugo-preview") / home_page["url"].lstrip("/") / "index.html"
+              home_html = home_output.read_text(encoding="utf-8")
+              assert "HUGO-HOME-HERO-START" in home_html and "HUGO-HOME-HERO-END" in home_html, home_page["url"]
+              assert "<!-- HUGO-HOME-HERO -->" not in home_html, home_page["url"]
+          for contact_page in contact_pages:
+              contact_output = Path("hugo-preview") / contact_page["url"].lstrip("/")
+              contact_html = contact_output.read_text(encoding="utf-8")
+              for marker in ('data-contact-form', 'action="mailto:info@larache.xyz"', 'id="contact-name"', 'id="contact-email"', 'id="contact-topic"', 'id="contact-message"', 'data-contact-status'):
+                  assert marker in contact_html, (contact_page["url"], marker)
+          not_found_html = Path("hugo-preview/404.html").read_text(encoding="utf-8")
+          for marker in ('id="main-content"', "That page isn't on the plate.", 'href="/recipes.html"', "HUGO-SHELL-HEADER-START", "HUGO-SHELL-FOOTER-START"):
+              assert marker in not_found_html, marker
           assert report["page_count"] == 281, report["page_count"]
           assert report["native_layout_page_count"] == report["page_count"], (report["native_layout_page_count"], report["page_count"])
           assert report["recipe_route_count"] == 241, report["recipe_route_count"]
@@ -79,8 +163,16 @@ jobs:
               assert data["recipeIngredient"], recipe
               assert data["recipeInstructions"], recipe
           assert report["native_preview_count"] == 241, report["native_preview_count"]
+          assert report["recipe_index_count"] == 6, report["recipe_index_count"]
+          assert report["recipe_home_grid_count"] == 5, report["recipe_home_grid_count"]
+          assert report["recipe_markdown_body_count"] + report["recipe_data_body_count"] == report["recipe_route_count"], "Every recipe route must have a native Markdown or data-backed body"
           assert len(report["native_preview_entries"]) == 241, len(report["native_preview_entries"])
           preview_failures = []
+          markdown_recipe_canaries = 0
+          def normalize_visible(value):
+              value = html_lib.unescape(value).replace("’", "'").replace("‘", "'")
+              value = re.sub(r"\s+([,.;:!?])", r"\1", value)
+              return " ".join(value.split())
           localized = {
               "en": ("Ingredients", "Step-by-step instructions"),
               "ar": ("المكونات", "طريقة التحضير"),
@@ -94,14 +186,35 @@ jobs:
                   preview_failures.append((item["url"], "missing preview"))
                   continue
               html = preview_path.read_text(encoding="utf-8")
-              markers = ('name="robots" content="noindex,nofollow"', 'application/ld+json', *localized[item["locale"]], item["original_url"])
+              data_path = Path("hugo-site") / item["data_file"]
+              recipe_data = json.loads(data_path.read_text(encoding="utf-8"))
+              markdown = recipe_data.get("editorialMarkdown")
+              markers = ('name="robots" content="noindex,nofollow"', 'application/ld+json', item["original_url"])
+              if not markdown:
+                  markers += localized[item["locale"]]
               for marker in markers:
                   if marker not in html:
                       preview_failures.append((item["url"], f"missing marker: {marker}"))
+              if markdown:
+                  markdown_recipe_canaries += 1
+                  digest = hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+                  if digest != recipe_data.get("editorialMarkdownSha256"):
+                      preview_failures.append((item["url"], "recipe Markdown fingerprint mismatch"))
+                  rendered_text = re.sub(r"<[^>]+>", " ", html)
+                  rendered_text = normalize_visible(rendered_text)
+                  for phrase in recipe_data.get("editorialMarkdownExpectedPhrases", []):
+                      if normalize_visible(phrase) not in rendered_text:
+                          preview_failures.append((item["url"], f"recipe Markdown phrase missing: {phrase[:90]}"))
+                  image_match = re.search(r"!\[[^]]*\]\(([^)]+)\)", markdown)
+                  if image_match and html_lib.unescape(image_match.group(1)) not in html_lib.unescape(html):
+                      preview_failures.append((item["url"], "recipe Markdown image destination missing"))
+          expected_markdown_canaries = report.get("recipe_markdown_body_count", 0)
+          if markdown_recipe_canaries != expected_markdown_canaries:
+              preview_failures.append(("recipe-markdown-canaries", f"expected {expected_markdown_canaries}, found {markdown_recipe_canaries}"))
           if preview_failures:
               raise SystemExit(f"Native template preview failures: {preview_failures[:20]}")
           index_html = Path("hugo-preview/__hugo-native/index.html").read_text(encoding="utf-8")
-          assert index_html.count('<article class="recipe-card">') == 241, "Native recipe card inventory mismatch"
+          assert index_html.count('<article class="recipe-card" data-recipe-card') == 241, "Native recipe card inventory mismatch"
           mismatches = []
           import re
           def restore_shared_shell_placeholders(fragment):
@@ -127,7 +240,133 @@ jobs:
               if page.get("native_layout", "").startswith("native-"):
                   main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
                   body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
-                  if page.get("main_sha256"):
+                  if page.get("recipe_index_from_data") or page.get("recipe_home_grid_from_data"):
+                      if not main:
+                          mismatches.append((page["url"], "native recipe index main element missing"))
+                      else:
+                          locale = page["language"]
+                          recipe_dir = Path("hugo-site/generated-data/recipes") / locale
+                          recipe_files = sorted(recipe_dir.glob("*.json"))
+                          expected_urls = set()
+                          for recipe_file in recipe_files:
+                              recipe_data = json.loads(recipe_file.read_text(encoding="utf-8"))
+                              if recipe_data.get("url"):
+                                  expected_urls.add(recipe_data["url"])
+                          grid = re.search(r'<div class="recipe-grid"[^>]*data-supabase-recipes[^>]*>', main.group(0), re.I | re.S)
+                          card_count = len(re.findall(r'<article\b[^>]*\bdata-recipe-card\b', main.group(0), re.I))
+                          if not grid:
+                              mismatches.append((page["url"], "native recipe grid missing"))
+                          else:
+                              depth = 1
+                              grid_end = None
+                              for token in re.finditer(r"</?div\b[^>]*>", main.group(0)[grid.end():], re.I | re.S):
+                                  if token.group(0).startswith("</"):
+                                      depth -= 1
+                                  elif not token.group(0).rstrip().endswith("/>"):
+                                      depth += 1
+                                  if depth == 0:
+                                      grid_end = grid.end() + token.end()
+                                      break
+                              if grid_end is None:
+                                  mismatches.append((page["url"], "native recipe grid closing tag missing"))
+                              else:
+                                  prefix = main.group(0)[:grid.start()]
+                                  prefix = re.sub(
+                                      r"\s*<!-- HUGO-HOME-HERO-START -->.*?<!-- HUGO-HOME-HERO-END -->\s*",
+                                      "<!-- HUGO-HOME-HERO -->",
+                                      prefix, count=1, flags=re.I | re.S
+                                  )
+                                  prefix = re.sub(
+                                      r"\s*<!-- HUGO-HOME-HERO -->\s*",
+                                      "<!-- HUGO-HOME-HERO -->",
+                                      prefix, count=1, flags=re.I | re.S
+                                  )
+                                  suffix = main.group(0)[grid_end:]
+                                  if hashlib.sha256(prefix.encode("utf-8")).hexdigest() != page.get("grid_prefix_sha256"):
+                                      mismatches.append((page["url"], "page content before native recipe grid changed"))
+                                  if hashlib.sha256(suffix.encode("utf-8")).hexdigest() != page.get("grid_suffix_sha256"):
+                                      mismatches.append((page["url"], "page content after native recipe grid changed"))
+                          if len(expected_urls) != len(recipe_files):
+                              mismatches.append((page["url"], f"{len(recipe_files) - len(expected_urls)} recipe records missing public URLs"))
+                          if card_count != len(recipe_files):
+                              mismatches.append((page["url"], f"expected {len(recipe_files)} native recipe cards, found {card_count}"))
+                          expected_page_size = "3" if page.get("recipe_home_grid_from_data") else "8"
+                          if not grid or f'data-initial-count="{expected_page_size}"' not in grid.group(0) or f'data-page-size="{expected_page_size}"' not in grid.group(0):
+                              mismatches.append((page["url"], f"native recipe grid pagination must use {expected_page_size} items per batch"))
+                          if "<!-- HUGO-RECIPE-GRID -->" in rendered:
+                              mismatches.append((page["url"], "recipe grid insertion marker was not rendered"))
+                          if locale == "ar" and "ar-recipes.js" in rendered:
+                              mismatches.append((page["url"], "obsolete Arabic recipe data script still loaded on index"))
+                          if locale in {"fr", "es", "ru"} and "localized-home.js" in rendered:
+                              mismatches.append((page["url"], "obsolete localized recipe data script still loaded on grid page"))
+                          normalize_url = lambda value: re.sub(r"^https?://[^/]+", "", html_lib.unescape(value)).split("#", 1)[0].split("?", 1)[0]
+                          expected_urls = {normalize_url(value) for value in expected_urls}
+                          actual_urls = {
+                              normalize_url(match.group(2))
+                              for match in re.finditer(r"""<a\b[^>]*\bhref=(['"])(.*?)\1""", main.group(0), re.I | re.S)
+                          }
+                          missing_urls = sorted(expected_urls - actual_urls)
+                          if missing_urls:
+                              mismatches.append((page["url"], f"{len(missing_urls)} recipe card URLs missing from native grid"))
+                  elif page.get("recipe_body_from_data"):
+                      if not main:
+                          mismatches.append((page["url"], "data-backed recipe main element missing"))
+                      else:
+                          recipe_path = Path("hugo-site/generated-data/recipes") / f"{page['recipe_key']}.json"
+                          recipe_data = json.loads(recipe_path.read_text(encoding="utf-8"))
+                          article = re.search(r'<article class="container content-page">.*?</article>', main.group(0), re.I | re.S)
+                          if not article:
+                              mismatches.append((page["url"], "native data-backed recipe article missing"))
+                          if "ar-recipes.js" in rendered:
+                              mismatches.append((page["url"], "obsolete Arabic client recipe renderer still loaded"))
+                          if 'id="ingredients-heading"' not in main.group(0) or 'id="instructions-heading"' not in main.group(0):
+                              mismatches.append((page["url"], "native data-backed recipe section headings missing"))
+                          visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", main.group(0)))
+                          visible_text = " ".join(visible_text.replace("’", "'").split())
+                          for ingredient in recipe_data.get("recipeIngredient", []):
+                              expected = " ".join(html_lib.unescape(str(ingredient)).replace("’", "'").split())
+                              if expected and expected not in visible_text:
+                                  mismatches.append((page["url"], f"native ingredient missing: {expected[:80]}"))
+                          for step in recipe_data.get("recipeInstructions", []):
+                              expected = " ".join(html_lib.unescape(str(step.get("text", ""))).replace("’", "'").split())
+                              if expected and expected not in visible_text:
+                                  mismatches.append((page["url"], f"native instruction missing: {expected[:80]}"))
+                  elif page.get("body_format") == "markdown":
+                      visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", rendered))
+                      visible_text = visible_text.replace("’", "'").replace("‘", "'")
+                      visible_text = re.sub(r"\s+([,.;:!?])", r"\1", visible_text)
+                      visible_text = " ".join(visible_text.split())
+                      if not page.get("markdown_sha256"):
+                          mismatches.append((page["url"], "Markdown source fingerprint missing"))
+                      for phrase in page.get("markdown_expected_phrases", []):
+                          expected_text = phrase.replace("’", "'").replace("‘", "'")
+                          expected_text = re.sub(r"\s+([,.;:!?])", r"\1", expected_text)
+                          if " ".join(expected_text.split()) not in visible_text:
+                              mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
+                  elif page["url"] in {"/404.html", "/recipes/recipe-template.html", "/pages/contact.html", "/fr/pages/contact.html", "/es/pages/contact.html", "/ru/pages/contact.html"}:
+                      if not main:
+                          mismatches.append((page["url"], "specialized native page main landmark missing"))
+                      elif page["url"] == "/404.html":
+                          if "That page isn't on the plate." not in main.group(0) or 'href="/recipes.html"' not in main.group(0):
+                              mismatches.append((page["url"], "404 content or recipe recovery links changed"))
+                      elif page["url"] == "/recipes/recipe-template.html":
+                          for phrase in ["RECIPE TITLE", "Ingredients", "Instructions", "Chef's tips"]:
+                              if phrase not in main.group(0):
+                                  mismatches.append((page["url"], f"recipe authoring template placeholder missing: {phrase}"))
+                      else:
+                          form = re.search(r'<form\b[^>]*data-contact-form[^>]*>', main.group(0), re.I)
+                          if not form:
+                              mismatches.append((page["url"], "contact form missing"))
+                          else:
+                              form_tag = form.group(0)
+                              if 'action="mailto:info@larache.xyz"' not in form_tag or 'method="post"' not in form_tag:
+                                  mismatches.append((page["url"], "contact form destination or method changed"))
+                              required_fields = re.findall(r'<(?:input|select|textarea)\b[^>]*\brequired(?:\s|>|=)', main.group(0), re.I)
+                              if len(required_fields) != 4:
+                                  mismatches.append((page["url"], f"expected four required contact fields, found {len(required_fields)}"))
+                              if 'data-contact-status' not in main.group(0):
+                                  mismatches.append((page["url"], "contact form status region missing"))
+                  elif page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
                       elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
@@ -142,9 +381,15 @@ jobs:
                   mismatches.append((page["url"], "content hash differs"))
           if mismatches:
               raise SystemExit(f"HTML parity failures: {mismatches[:20]}")
+          markdown_pages = sum(1 for page in report["pages"] if page.get("body_format") == "markdown")
           print(
-              f"Verified {report['page_count']} routes byte-for-byte; "
+              f"Verified {report['page_count']} routes: source HTML parity for legacy bodies, "
+              f"semantic content parity for {markdown_pages} Markdown canary page(s); "
               f"recipe data available for {report['recipe_count']}/{report['recipe_route_count']} routes."
+          )
+          print(
+              f"Native recipe bodies: {report['recipe_markdown_body_count']} Markdown + "
+              f"{report['recipe_data_body_count']} data-backed Hugo partials."
           )
           print(
               f"Schema.org records: {report['schema_recipe_count']}; "

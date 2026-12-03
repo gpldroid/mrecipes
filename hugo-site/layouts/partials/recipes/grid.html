@@ -1,9 +1,13 @@
 {{- $records := .records -}}
 {{- $locale := .locale | default "en" -}}
 {{- $base := .base_path | default "/__hugo-native" -}}
-<div class="recipe-grid" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
+{{- $public := .public | default false -}}
+{{- $initialCount := .initial_count | default 8 -}}
+{{- $pageSize := .page_size | default 8 -}}
+<div class="recipe-grid" data-supabase-recipes data-initial-count="{{ $initialCount }}" data-page-size="{{ $pageSize }}" lang="{{ $locale }}" {{ if eq $locale "ar" }}dir="rtl"{{ else }}dir="ltr"{{ end }}>
   {{- range $slug, $recipe := $records -}}
     {{- $previewURL := printf "%s/%s/%s/" $base $locale $slug -}}
+    {{- if $public -}}{{- $previewURL = $recipe.url -}}{{- end -}}
     {{- $previewRecipe := merge $recipe (dict "language" $locale "slug" $slug "preview_url" $previewURL) -}}
     {{- partial "recipes/card.html" $previewRecipe -}}
   {{- end -}}
