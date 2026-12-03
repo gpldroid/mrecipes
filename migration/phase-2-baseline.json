@@ -5131,11 +5131,6 @@
       "gitBlobSha": "87df80b89846e129a9642192b56ce6ea3f06a773"
     },
     {
-      "path": "sitemap.xml",
-      "bytes": 16485,
-      "gitBlobSha": "3726f05c9d26c1e3885912da42ca217d6e9ad6f2"
-    },
-    {
       "path": "supabase/schema.sql",
       "bytes": 3235,
       "gitBlobSha": "1a9a85604cf7b5c88546a18d5c233e75f8be0ef5"
@@ -5417,11 +5412,6 @@
       "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
       "updatedAt": "2026-12-01"
     },
-    "sitemap.xml": {
-      "expectedGitBlobSha": "03188a48381c93e2c4680b04d6391864ec013e56",
-      "reason": "Approved generated sitemap synchronization for the migrated public route inventory.",
-      "updatedAt": "2026-12-03"
-    },
     "hugo-site/layouts/partials/recipes/data.html": {
       "expectedGitBlobSha": "5dbb1ad1b1ed40d7f149ea5efb463d8c9f517960",
       "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
@@ -5432,5 +5422,12 @@
       "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
       "updatedAt": "2026-12-03"
     }
-  }
+  },
+  "generatedFiles": [
+    {
+      "path": "sitemap.xml",
+      "validator": "scripts/validate-route-seo.py",
+      "reason": "SEO audit regenerates lastmod using the build date; validate sitemap structure, URL targets and route coverage semantically instead of pinning a date-dependent Git blob."
+    }
+  ]
 }
