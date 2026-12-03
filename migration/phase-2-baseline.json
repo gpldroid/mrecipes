@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "0db16cdf6cc746e5b04f24f48c2274318c60b98e",
-      "reason": "Approved Hugo migration: normalize source recipe data and emit native Hugo page records while retaining source route parity.",
+      "expectedGitBlobSha": "2caf0edb0ae1e45e3e8f54d993bb2ce7c3c6bb8f",
+      "reason": "Fix production validation to verify the final merged Recipe record contains ingredients and instructions while retaining visible source-section checks.",
       "updatedAt": "2026-12-03"
     },
     "hugo-site/README.md": {
