@@ -5323,9 +5323,9 @@
       "updatedAt": "2026-12-01"
     },
     "hugo-site/layouts/native-recipe-preview/list.html": {
-      "expectedGitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "df7f15ffcde1285ede746a3a861a14544111bcc7",
+      "reason": "Native Hugo preview index copy updated to render localized recipe-preview collections while retaining the noindex review-only boundary.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/native-recipe-preview/section.html": {
       "expectedGitBlobSha": "c4dd63c25ee13a4cf1f0523bec4f0727214dcd7d",
