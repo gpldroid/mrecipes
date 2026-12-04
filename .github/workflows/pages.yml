@@ -311,7 +311,7 @@ jobs:
           python3 -m venv /tmp/mrecipes-playwright-venv
           /tmp/mrecipes-playwright-venv/bin/pip install --disable-pip-version-check playwright
           /tmp/mrecipes-playwright-venv/bin/python -m playwright install --with-deps chromium
-      - name: Run browser regression against the Hugo production artifact
+      - name: Run browser regression against the static production artifact
         shell: bash
         run: |
           set -euo pipefail
@@ -351,7 +351,7 @@ jobs:
         uses: actions/configure-pages@v6
         with:
           enablement: true
-      - name: Upload Hugo site artifact
+      - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
