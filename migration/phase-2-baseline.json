@@ -5158,14 +5158,14 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "410a4e76d6e374285c76d2af5faddd1818326d95",
-      "reason": "Approved Hugo migration CI: add native template, recipe data recovery, route parity, accessibility and browser regression gates.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "f6a026d0787b0e40667ba4534c2e365f8736ac7b",
+      "reason": "Run isolated Hugo preview validation when the production Pages workflow changes, so production Hugo pipeline edits are exercised by the full route, content, accessibility and browser validation suite.",
+      "updatedAt": "2026-12-04"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "48dc511b88260558277a88c3259f8ef7f082e823",
-      "reason": "Approved Hugo production migration: build and validate the native Hugo artifact before GitHub Pages deployment.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "a740b6ba376af45c02aaf2834c2e365f8736ac7b",
+      "reason": "Fix production Hugo sequencing: generate the recipe structural matrix after syncing public files and before native content migration, preventing unsupported picture/source markup from entering Markdown canaries. The matching preview workflow is also triggered when the production workflow changes.",
+      "updatedAt": "2026-12-04"
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
