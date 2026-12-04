@@ -5,6 +5,7 @@ on:
     paths:
       - "hugo-site/**"
       - ".github/workflows/hugo-preview.yml"
+      - ".github/workflows/pages.yml"
       - "migration/content-manifest.json"
       - "migration/phase-2-route-map.json"
       - "scripts/validate-content-manifest.py"
@@ -22,6 +23,7 @@ on:
     paths:
       - "hugo-site/**"
       - ".github/workflows/hugo-preview.yml"
+      - ".github/workflows/pages.yml"
       - "migration/content-manifest.json"
       - "migration/phase-2-route-map.json"
       - "scripts/audit-recipe-canaries.py"
