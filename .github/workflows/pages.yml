@@ -280,6 +280,8 @@ jobs:
           python3 scripts/version-css-assets.py
       - name: Sync prepared public website files into Hugo
         run: python3 scripts/sync-site-to-hugo.py
+      - name: Audit structural variants across all recipe routes
+        run: python3 scripts/audit-recipe-structure-matrix.py
       - name: Generate Hugo page inventory and normalized recipe data
         run: python3 hugo-site/migrate_html_to_hugo.py
       - name: Audit editorial HTML before native content conversion
