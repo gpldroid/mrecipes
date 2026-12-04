@@ -5163,7 +5163,7 @@
       "updatedAt": "2026-12-04"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "20e5ef4fa2e35758ffeff5077083a537540c5ac5",
+      "expectedGitBlobSha": "5d27d50aa10cfc522b9d913698f84d56da51d0fa",
       "reason": "Remove the failing Hugo content migration from production deployment and publish the existing validated multilingual static HTML site directly. Hugo remains isolated to its preview workflow.",
       "updatedAt": "2026-12-04"
     },
