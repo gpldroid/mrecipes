@@ -268,174 +268,42 @@ jobs:
         run: python3 scripts/validate-hugo-design.py --self-test
       - name: Validate Hugo head metadata validator
         run: python3 scripts/validate-hugo-head-metadata.py --self-test
-      - name: Install Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "0.170.1"
-          extended: false
       - name: Version local stylesheets from their content hashes
         run: |
           set -euo pipefail
           python3 scripts/version-css-assets.py --self-test
           python3 scripts/version-css-assets.py
-      - name: Sync prepared public website files into Hugo
-        run: python3 scripts/sync-site-to-hugo.py
-      - name: Audit structural variants across all recipe routes
-        run: python3 scripts/audit-recipe-structure-matrix.py
-      - name: Generate Hugo page inventory and normalized recipe data
-        run: python3 hugo-site/migrate_html_to_hugo.py
-      - name: Audit editorial HTML before native content conversion
-        run: |
-          python3 scripts/audit-editorial-conversion.py --self-test
-          python3 scripts/audit-editorial-conversion.py
-      - name: Upload editorial conversion audit
-        uses: actions/upload-artifact@v7
-        with:
-          name: mrecipes-editorial-conversion-audit
-          path: hugo-site/.editorial-conversion-audit.json
-          if-no-files-found: error
-          retention-days: 14
-      - name: Validate the unified Hugo production architecture
-        run: python3 scripts/validate-hugo-architecture.py
-      - name: Build source-faithful recipe taxonomy inventory
-        run: python3 scripts/build-hugo-taxonomy-inventory.py
-      - name: Upload source-faithful taxonomy inventory for review
-        uses: actions/upload-artifact@v7
-        with:
-          name: mrecipes-taxonomy-inventory
-          path: hugo-site/generated-data/taxonomy-inventory.json
-          if-no-files-found: error
-          retention-days: 14
-      - name: Build production artifact with Hugo
-        run: hugo --source hugo-site --destination ../public --cleanDestinationDir
-      - name: Validate native Hugo preview card destinations
-        run: python3 scripts/validate-hugo-preview-links.py --site-dir public
-      - name: Verify Hugo production output and native recipe review pages
+      - name: Prepare static website artifact without Hugo migration
         shell: bash
         run: |
           set -euo pipefail
+          rm -rf public
+          mkdir -p public
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='docs/' \
+            --exclude='hugo-site/' \
+            --exclude='migration/' \
+            --exclude='scripts/' \
+            --exclude='supabase/' \
+            --exclude='public/' \
+            --exclude='.gitignore' \
+            --exclude='*.md' \
+            ./ public/
           test -s public/index.html
           test -s public/recipes.html
           test -s public/CNAME
           test -s public/sitemap.xml
           test -s public/robots.txt
-          python3 - <<'PY'
-          import hashlib, json, html as html_lib
-          from pathlib import Path
-          report = json.loads(Path("hugo-site/.migration-report.json").read_text(encoding="utf-8"))
-          assert report["page_count"] == 281, report["page_count"]
-          assert report["native_layout_page_count"] == report["page_count"], (report["native_layout_page_count"], report["page_count"])
-          assert report["recipe_route_count"] == 241, report["recipe_route_count"]
-          assert report["recipe_count"] == 241, report["recipe_count"]
-          assert report["data_file_count"] == 241, report["data_file_count"]
-          assert report["native_preview_count"] == 241, report["native_preview_count"]
-          assert not report["recipe_warnings"], report["recipe_warnings"]
-          mismatches = []
-          import re
-          def restore_shared_shell_placeholders(fragment):
-              fragment, header_count = re.subn(
-                  r"<!-- HUGO-SHELL-HEADER-START -->.*?<!-- HUGO-SHELL-HEADER-END -->",
-                  "<div data-site-header></div>", fragment, count=1, flags=re.I | re.S
-              )
-              fragment, footer_count = re.subn(
-                  r"<!-- HUGO-SHELL-FOOTER-START -->.*?<!-- HUGO-SHELL-FOOTER-END -->",
-                  "<div data-site-footer></div>", fragment, count=1, flags=re.I | re.S
-              )
-              if header_count != 1 or footer_count != 1:
-                  raise SystemExit(f"Expected one marked Hugo header/footer shell, found {header_count}/{footer_count}")
-              return fragment
-          for page in report["pages"]:
-              output = Path("public") / page["url"].lstrip("/")
-              if page["url"].endswith("/"):
-                  output = output / "index.html"
-              if not output.is_file():
-                  mismatches.append((page["url"], "missing"))
-                  continue
-              rendered = output.read_text(encoding="utf-8")
-              if page.get("native_layout", "").startswith("native-"):
-                  main = re.search(r"<main\b[^>]*>.*?</main\s*>", rendered, re.I | re.S)
-                  body = re.search(r"<body\b[^>]*>(.*?)</body\s*>", rendered, re.I | re.S)
-                  if page.get("body_format") == "markdown":
-                      visible_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", rendered))
-                      visible_text = visible_text.replace("’", "'").replace("‘", "'")
-                      visible_text = re.sub(r"\s+([,.;:!?])", r"\1", visible_text)
-                      visible_text = " ".join(visible_text.split())
-                      if not page.get("markdown_sha256"):
-                          mismatches.append((page["url"], "Markdown source fingerprint missing"))
-                      for phrase in page.get("markdown_expected_phrases", []):
-                          expected_text = phrase.replace("’", "'").replace("‘", "'")
-                          expected_text = re.sub(r"\s+([,.;:!?])", r"\1", expected_text)
-                          if " ".join(expected_text.split()) not in visible_text:
-                              mismatches.append((page["url"], f"Markdown content phrase missing: {phrase[:90]}"))
-                  elif page.get("main_sha256"):
-                      if not main:
-                          mismatches.append((page["url"], "native page main element missing"))
-                      elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
-                          mismatches.append((page["url"], "native page main content changed"))
-                  elif not body or hashlib.sha256(restore_shared_shell_placeholders(body.group(1)).encode("utf-8")).hexdigest() != page["body_sha256"]:
-                      mismatches.append((page["url"], "native page body content changed"))
-                  if page.get("canonical") and page["canonical"] not in rendered:
-                      mismatches.append((page["url"], "canonical URL missing from native recipe page"))
-                  if page.get("native_layout") == "native-recipe" and ('type="application/ld+json"' not in rendered or '"@type":"Recipe"' not in rendered):
-                      mismatches.append((page["url"], "normalized Recipe JSON-LD missing"))
-              elif hashlib.sha256(output.read_bytes()).hexdigest() != page["source_sha256"]:
-                  mismatches.append((page["url"], "HTML differs from prepared source"))
-          if mismatches:
-              raise SystemExit(f"Hugo production route parity failed: {mismatches[:20]}")
-          native_index = Path("public/__hugo-native/index.html")
-          assert native_index.is_file(), "Native Hugo preview index missing"
-          index_html = native_index.read_text(encoding="utf-8")
-          assert 'name="robots" content="noindex,nofollow"' in index_html
-          assert index_html.count('<article class="recipe-card">') == 241, "Native preview card inventory mismatch"
-          locale_labels = {
-              "en": ("Ingredients", "Step-by-step instructions"),
-              "ar": ("المكونات", "طريقة التحضير"),
-              "fr": ("Ingrédients", "Instructions étape par étape"),
-              "es": ("Ingredientes", "Instrucciones paso a paso"),
-              "ru": ("Ингредиенты", "Пошаговое приготовление"),
-          }
-          for item in report["native_preview_entries"]:
-              output = Path("public") / item["url"].lstrip("/") / "index.html"
-              if not output.is_file():
-                  mismatches.append((item["url"], "native preview missing"))
-                  continue
-              html = output.read_text(encoding="utf-8")
-              markers = ('name="robots" content="noindex,nofollow"', "application/ld+json", *locale_labels[item["locale"]], item["original_url"])
-              for marker in markers:
-                  if marker not in html:
-                      mismatches.append((item["url"], f"missing {marker}"))
-          if mismatches:
-              raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
-          markdown_pages = sum(1 for page in report["pages"] if page.get("body_format") == "markdown")
-          print(f"Hugo production artifact verified: 281/281 managed routes rendered with native Hugo layouts; source HTML parity and {markdown_pages} Markdown canary page(s) checked; 241/241 normalized recipes; 241 native preview pages; 241 cards; zero recipe warnings.")
-          PY
-      - name: Test dual-host GitHub Pages project-path compatibility
-        run: python3 scripts/apply-github-pages-project-path.py --self-test
-      - name: Apply dual-host GitHub Pages project-path compatibility
-        run: python3 scripts/apply-github-pages-project-path.py --site-dir public
-      - name: Inject and validate unified Hugo design system on all managed routes
-        run: python3 scripts/validate-hugo-design.py --site-dir public --inject
-      - name: Apply truthful language attributes to Hugo duplicate routes
-        run: |
-          python3 scripts/apply-hugo-locale-language.py --self-test
-          python3 scripts/apply-hugo-locale-language.py --site-dir public
-      - name: Validate Hugo final head metadata parity
-        run: python3 scripts/validate-hugo-head-metadata.py --source-dir . --site-dir public
-      - name: Validate transformed browser JavaScript
-        shell: bash
-        run: |
-          set -euo pipefail
-          while IFS= read -r -d '' file; do
-            node --check "$file"
-          done < <(find public/assets/js -type f -name '*.js' -print0)
-      - name: Exclude native Hugo review pages from the public Pages artifact
-        shell: bash
-        run: |
-          set -euo pipefail
-          # CI validates the native templates first; they are not public website routes.
-          rm -rf public/__hugo-native
-          test ! -e public/__hugo-native
-          echo "Verified: /__hugo-native/ is excluded from the GitHub Pages artifact."
+          test -s public/ar/index.html
+          test -s public/fr/index.html
+          test -s public/es/index.html
+          test -s public/ru/index.html
+          test -d public/assets
+          test -d public/recipes
+          test -d public/pages
+          echo "Static production artifact prepared from the validated multilingual HTML site."
       - name: Install Playwright Chromium for browser regression
         shell: bash
         run: |
