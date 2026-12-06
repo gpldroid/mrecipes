@@ -8,7 +8,7 @@ dataDir = "generated-data"
 # approved routes are explicit source documents with their own Hugo layouts.
 # Disable Hugo's implicit section indexes (for example /pages/) so they cannot
 # leak incomplete documents into the deploy artifact.
-disableKinds = ["taxonomy", "term", "RSS", "section"]
+disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = false
 publishDir = "../hugo-preview"
 [build]
