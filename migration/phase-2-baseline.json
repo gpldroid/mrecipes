@@ -5333,9 +5333,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/detail.html": {
-      "expectedGitBlobSha": "f9a652bd18056a863c5a7251aca4f6572718b6bb",
-      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "44150a4b40133c05c1a5b359a20d713ef8f702ee",
+      "reason": "Render structured ingredients, instructions, nutrition, and attribution sections in all native recipe previews while preserving optional editorial Markdown.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
       "expectedGitBlobSha": "f018a27cb7a5e3bd7fa5d06a735ab63634506fa6",
