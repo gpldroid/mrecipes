@@ -55,7 +55,7 @@ def main() -> int:
     if route_path.is_file():
         routes=json.loads(route_path.read_text(encoding="utf-8")).get("routes",[])
         mapped_paths=[r.get("sourcePath") for r in routes]
-        html_paths={e["path"] for e in entries if e["path"].lower().endswith(".html")}
+        html_paths={e["path"] for e in entries if e["path"].lower().endswith(".html") and not e["path"].startswith("hugo-site/")}
         if len(mapped_paths)!=len(set(mapped_paths)): route_errors.append("duplicate sourcePath entries")
         if set(mapped_paths)!=html_paths: route_errors.append(f"coverage mismatch: {len(html_paths-set(mapped_paths))} missing, {len(set(mapped_paths)-html_paths)} unexpected")
         for route in routes:
