@@ -1107,8 +1107,8 @@
       "publicPath": "/fr/article/chicken-tomato-stew.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 10625,
-      "blobSha": "5ab96f3163ce008dfee29d8263ac800ec3b44b72",
+      "sizeBytes": 10501,
+      "blobSha": "347b91f7f69c023daea37c3470939dd1876ebb6a",
       "targetHugoPermalink": "/fr/article/chicken-tomato-stew.html"
     },
     {
@@ -2133,8 +2133,8 @@
       "publicPath": "/ru/article/chicken-tomato-stew.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 14307,
-      "blobSha": "67f9b598b46d76f83344248b8e2073811bf1cf8b",
+      "sizeBytes": 14111,
+      "blobSha": "0b7bf11aecb113b333c2eb01750d3a35407578b4",
       "targetHugoPermalink": "/ru/article/chicken-tomato-stew.html"
     },
     {
