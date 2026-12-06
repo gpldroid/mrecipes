@@ -228,6 +228,25 @@ def main() -> int:
             except Exception as exc:
                 failures.append(f"{path}: {exc}")
 
+        # Exercise the layout at phone, tablet, laptop, and desktop widths.
+        try:
+            page.goto(BASE_URL + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".recipe-grid")
+            for width, expected_columns in ((320, 1), (390, 1), (768, 2), (1024, 2), (1440, 3)):
+                page.set_viewport_size({"width": width, "height": 900})
+                layout = page.evaluate("""() => ({
+                    viewport: window.innerWidth,
+                    document: document.documentElement.scrollWidth,
+                    body: document.body.scrollWidth,
+                    columns: getComputedStyle(document.querySelector('.recipe-grid')).gridTemplateColumns.split(' ').length
+                })""")
+                if max(layout["document"], layout["body"]) > width + 1:
+                    fail(f"horizontal overflow at {width}px: {layout}")
+                if layout["columns"] != expected_columns:
+                    fail(f"recipe grid at {width}px should have {expected_columns} columns: {layout}")
+        except Exception as exc:
+            failures.append(f"responsive layout regression: {exc}")
+
         # Exercise responsive navigation and the consent preference lifecycle.
         try:
             page.set_viewport_size({"width": 390, "height": 844})
