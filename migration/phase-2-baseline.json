@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "cae775c95eb9b81a644a24af1bb323ad1ec260e2",
-      "reason": "Validate data-backed Hugo page output semantically and count preview recipe cards through the stable data-recipe-card attribute.",
+      "expectedGitBlobSha": "5b3a009d15b6e315968879c91eeea9551a3e45b0",
+      "reason": "Validate dynamic Hugo page output semantically and emit Arabic native-preview heading/locale diagnostics for localized recipe rendering.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
