@@ -70,6 +70,22 @@ ARABIC_IMAGE_OVERRIDES = {
 }
 
 
+class ArticleCounter(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.count = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "article":
+            self.count += 1
+
+
+def recipe_markdown_is_safe(raw):
+    parser = ArticleCounter()
+    parser.feed(raw)
+    return parser.count <= 1
+
+
 class Metadata(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -723,7 +739,7 @@ for source in sorted(STATIC.rglob("*.html")):
                     recipe, locale, slug, route, parser.canonical,
                     recipe_source, fallback_fields, normalized_jsonld_keys
                 )
-                if rel in RECIPE_MARKDOWN_CANARIES:
+                if rel in RECIPE_MARKDOWN_CANARIES and recipe_markdown_is_safe(raw):
                     _, editorial_markdown, _, editorial_phrases = convert_recipe_article_to_markdown(raw)
                     normalized["editorialMarkdown"] = editorial_markdown
                     normalized["editorialMarkdownSha256"] = hashlib.sha256(
@@ -732,6 +748,8 @@ for source in sorted(STATIC.rglob("*.html")):
                     normalized["editorialMarkdownExpectedPhrases"] = editorial_phrases
                     record["editorial_markdown_sha256"] = normalized["editorialMarkdownSha256"]
                     record["editorial_markdown_phrase_count"] = len(editorial_phrases)
+                elif rel in RECIPE_MARKDOWN_CANARIES:
+                    record["editorial_markdown_skipped_reason"] = "nested article markup is preserved as HTML"
                 data_file = DATA / locale / f"{slug}.json"
                 data_file.parent.mkdir(parents=True, exist_ok=True)
                 data_file.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -892,7 +910,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "markdown_expected_phrases": markdown_expected_phrases,
             "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
         })
-    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
+    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES and recipe_markdown_is_safe(content_body):
         markdown_prefix, content_body, markdown_suffix, markdown_expected_phrases = convert_recipe_article_to_markdown(content_body)
         body_format = "markdown"
         page_evidence.update({
@@ -901,6 +919,8 @@ for source in sorted(STATIC.rglob("*.html")):
             "markdown_expected_phrases": markdown_expected_phrases,
             "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
         })
+    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
+        page_evidence["markdown_skipped_reason"] = "nested article markup is preserved as HTML"
     front_matter = (
         "---\n"
         f"title: {yaml_quote(title)}\n"
