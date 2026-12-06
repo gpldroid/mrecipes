@@ -968,7 +968,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not has_generated_body else "",
             "canonical": parser.canonical,
         }
-        if recipe_index_from_data or (recipe_home_grid_from_data and html_language == "en"):
+        if recipe_index_from_data:
             grid_marker = "<!-- HUGO-RECIPE-GRID -->"
             if not main_match or grid_marker not in main_match.group(0):
                 raise SystemExit(f"Recipe grid marker missing from main landmark: {route}")
