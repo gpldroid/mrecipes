@@ -258,6 +258,10 @@ def main() -> int:
             continue
 
         file_path = local_file(path)
+        draft_path = ROOT / "localization-drafts" / slug / f"{locale}.html"
+        if not file_path.is_file() and draft_path.is_file():
+            # A translation draft is deliberately not a public locale route yet.
+            continue
         parser = PageParser()
         try:
             parser.feed(file_path.read_text(encoding="utf-8"))
