@@ -964,6 +964,20 @@ for source in sorted(STATIC.rglob("*.html")):
     # Remove only in the temporary CI checkout; the committed snapshot is untouched.
     source.unlink()
 
+# The source snapshot has no approved landing pages for these five editorial
+# sections. Hugo otherwise synthesizes incomplete section index documents at
+# /pages/ and /<locale>/pages/, outside the frozen route inventory. Suppress
+# only those synthetic indexes; keep the dedicated native recipe preview
+# section enabled for its CI-only review routes.
+for section in ("pages", "ar/pages", "fr/pages", "es/pages", "ru/pages"):
+    section_dir = CONTENT / section
+    if section_dir.is_dir():
+        section_index = section_dir / "_index.md"
+        section_index.write_text(
+            "---\\nbuild:\\n  render: \"never\"\\n  list: \"never\"\\n---\\n",
+            encoding="utf-8",
+        )
+
 if len(pages) < 270:
     raise SystemExit(f"Expected at least 270 HTML pages; found {len(pages)}")
 recipe_count = sum(1 for page in pages if page["has_recipe_data"])
