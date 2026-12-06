@@ -540,7 +540,7 @@ jobs:
           assert native_index.is_file(), "Native Hugo preview index missing"
           index_html = native_index.read_text(encoding="utf-8")
           assert 'name="robots" content="noindex,nofollow"' in index_html
-          assert index_html.count('<article class="recipe-card">') == 241, "Native preview card inventory mismatch"
+          assert len(re.findall(r'<article\b[^>]*\bdata-recipe-card\b', index_html, re.I)) == 241, "Native preview card inventory mismatch"
           locale_labels = {
               "en": ("Ingredients", "Step-by-step instructions"),
               "ar": ("المكونات", "طريقة التحضير"),
