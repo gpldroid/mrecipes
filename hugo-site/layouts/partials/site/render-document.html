@@ -1,6 +1,9 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- if and (not $body) (eq $page.Params.page_type "home") -}}
+  {{- $body = $page.Content -}}
+{{- end -}}
 {{- $recipeGridHTML := .recipe_index_cards_html -}}
 {{- $isHomeRoute := or (eq $page.Params.page_type "home") (in (slice "/" "/ar/" "/fr/" "/es/" "/ru/" "/index.html" "/ar/index.html" "/fr/index.html" "/es/index.html" "/ru/index.html") $page.RelPermalink) -}}
 {{- with $page.File -}}
