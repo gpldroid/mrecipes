@@ -974,7 +974,7 @@ for section in ("pages", "ar/pages", "fr/pages", "es/pages", "ru/pages"):
     if section_dir.is_dir():
         section_index = section_dir / "_index.md"
         section_index.write_text(
-            "---\\nbuild:\\n  render: \"never\"\\n  list: \"never\"\\n---\\n",
+            "---\nbuild:\n  render: \"never\"\n  list: \"never\"\n---\n",
             encoding="utf-8",
         )
 
