@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "e266b1a512970e7e645e90627b5114bcc1ed0923",
-      "reason": "Preserve responsive picture fallbacks and keep recipe pages with nested related-article cards as source HTML instead of flattening their layout into Markdown.",
+      "expectedGitBlobSha": "f018a27cb7a5e3bd7fa5d06a735ab63634506fa6",
+      "reason": "Preserve nested recipe article markup and use semantic rather than byte-for-byte parity for page bodies intentionally generated from Hugo partials.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
