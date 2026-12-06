@@ -304,6 +304,14 @@ def main() -> int:
                 }""")
                 fail("desktop language menu did not become visible: " + str(state))
             page.mouse.click(1430, 500)
+            page.wait_for_function(
+                "() => !document.querySelector('.language-menu')?.classList.contains('is-open')",
+                timeout=3000,
+            )
+            page.wait_for_function(
+                "() => { const options = document.querySelector('.language-options'); return options && getComputedStyle(options).visibility === 'hidden' && Number(getComputedStyle(options).opacity) <= 0.01; }",
+                timeout=2000,
+            )
             if page.locator(".language-options").is_visible():
                 fail("desktop language menu did not close after outside click")
         except Exception as exc:
