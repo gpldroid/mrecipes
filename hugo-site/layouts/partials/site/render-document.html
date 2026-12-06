@@ -1,6 +1,12 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- $recipeGridHTML := .recipe_index_cards_html -}}
+{{- if and (eq $layout "home") (not $recipeGridHTML) -}}
+  {{- $locale := $page.Params.language | default "en" -}}
+  {{- $records := index hugo.Data.recipes $locale -}}
+  {{- $recipeGridHTML = partial "recipes/grid.html" (dict "records" $records "locale" $locale "public" true "initial_count" 3 "page_size" 3) -}}
+{{- end -}}
 {{- if eq $layout "not-found" -}}
   {{- $body = partial "site/not-found.html" $page -}}
 {{- else if eq $layout "recipe-template" -}}
@@ -15,7 +21,7 @@
   {{- $body = replace $body "<!-- HUGO-HOME-HERO -->" $hero -}}
 {{- end -}}
 {{- if $page.Params.home_editorial_from_data -}}
-  {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .recipe_index_cards_html) -}}
+  {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace $recipeGridHTML) -}}
   {{- $editorial := partial "site/home-editorial.html" (dict "page" $page "recipe_grid_html" $recipeGrid) -}}
   {{- $body = replace $body "<!-- HUGO-HOME-EDITORIAL -->" $editorial -}}
 {{- end -}}
@@ -23,7 +29,7 @@
   {{- $videoContent := partial "site/video-content.html" $page -}}
   {{- $body = replace $body "<!-- HUGO-VIDEO-CONTENT -->" $videoContent -}}
 {{- end -}}
-{{- with .recipe_index_cards_html -}}
+{{- with $recipeGridHTML -}}
   {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .) -}}
   {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" $recipeGrid -}}
 {{- end -}}
