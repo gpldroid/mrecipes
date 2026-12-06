@@ -466,6 +466,28 @@ jobs:
               raise SystemExit("Local Hugo artifact server did not become ready")
           PY
           MRECIPES_TEST_URL=http://127.0.0.1:8765 /tmp/mrecipes-playwright-venv/bin/python scripts/browser-smoke-tests.py
+
+          # Serve the same transformed Hugo artifact beneath /mrecipes/ and use
+          # the real GitHub Pages hostname so the project-path bootstrap is exercised.
+          mkdir -p public-project-path
+          ln -s "$PWD/public" public-project-path/mrecipes
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory public-project-path >/tmp/mrecipes-project-path-http.log 2>&1 &
+          PROJECT_SERVER_PID=$!
+          trap 'kill "$SERVER_PID" "$PROJECT_SERVER_PID" 2>/dev/null || true' EXIT
+          /tmp/mrecipes-playwright-venv/bin/python - <<'PY'
+          import time
+          import urllib.request
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8766/mrecipes/", timeout=2) as response:
+                      if response.status == 200:
+                          break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Local GitHub Pages project-path server did not become ready")
+          PY
+          MRECIPES_TEST_URL=http://gpldroid.github.io:8766/mrecipes /tmp/mrecipes-playwright-venv/bin/python scripts/browser-smoke-tests.py
       - name: Persist generated sitemap on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
