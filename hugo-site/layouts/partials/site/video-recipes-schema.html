@@ -1,0 +1,7 @@
+{{- $cards := .Site.Data.video_recipes -}}
+{{- $items := slice -}}
+{{- range $i, $card := $cards -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $card.title "url" (printf "https://mrecipes.online%s" $card.recipe_url)) -}}
+{{- end -}}
+{{- $schema := dict "@context" "https://schema.org" "@type" "ItemList" "name" "MRecipes Video Recipes" "description" "Cooking video inspiration linked to the matching written MRecipes recipes." "numberOfItems" (len $cards) "itemListElement" $items -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
