@@ -1689,8 +1689,8 @@
       "publicPath": "/hugo-site/layouts/",
       "locale": "en",
       "contentType": "other-html",
-      "bytes": 166,
-      "gitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
+      "bytes": 343,
+      "gitBlobSha": "ee9171e3a7fd58fe0e85cda788db1406170adde3",
       "targetHugoPermalink": "/hugo-site/layouts/",
       "migrationStatus": "preserve-existing-route"
     },
