@@ -5178,8 +5178,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "fb439464b4134211f538c36d5562f4c40c835e73",
-      "reason": "Syntax-check the extracted native video page JavaScript assets in the production workflow.",
+      "expectedGitBlobSha": "e765ee177e5b7c9ad35170df70f5c0a64b56e31d",
+      "reason": "Improve Hugo parity diagnostics for generated home/video routes and report mismatches before rendering source/output diffs.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
