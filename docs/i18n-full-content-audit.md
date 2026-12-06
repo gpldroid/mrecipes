@@ -248,3 +248,12 @@ The 20 localized pages in the five completed recipe sets were checked against th
 - No remaining English copies of the common section headings or byline in visible text.
 
 The translation branch is intentionally not merged yet. It is two commits behind the latest `main` documentation updates and should be synchronized before the final translation PR. The four `marry-me-chickpeas` locale files and the remaining audit backlog are still outstanding.
+
+## Continuation — 2026-12-06 (Marry Me Chickpeas)
+
+- Added the four previously missing localized files: `ar/article/marry-me-chickpeas.html`, `fr/article/marry-me-chickpeas.html`, `es/article/marry-me-chickpeas.html`, and `ru/article/marry-me-chickpeas.html`.
+- Each page contains all 14 source ingredients and the complete 7-step method in visible content and Recipe JSON-LD, plus translated introductory copy, tips, variations, serving guidance, storage/freezing notes, five FAQs, recipe notes, image alt text, title/description, Open Graph/Twitter metadata and the original author attribution.
+- Preserved the source quantities, 10-minute prep time, 20-minute cook time, 30-minute total time, and serving context. No translator credit was invented.
+- Added the six language alternates (EN, AR, FR, ES, RU and x-default), locale-correct `lang` and text direction, and self-referencing canonical URLs.
+- The four new pages deliberately use `noindex,follow` while editorial and full-site review is still in progress. They are not included in the public sitemap by this change.
+- Structural check of the generated files: 4/4 pages have valid Recipe JSON-LD, 14 ingredients, 7 instructions, six hreflang alternates, correct locale/direction and the expected noindex directive. This is not native-speaker proofreading or live browser QA.
