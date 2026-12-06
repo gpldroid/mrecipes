@@ -4,7 +4,11 @@ locale = "en"
 defaultContentLanguage = "en"
 contentDir = "generated-content"
 dataDir = "generated-data"
-disableKinds = ["taxonomy", "term", "RSS"]
+# Public section landing pages are not part of the frozen route map. All
+# approved routes are explicit source documents with their own Hugo layouts.
+# Disable Hugo's implicit section indexes (for example /pages/) so they cannot
+# leak incomplete documents into the deploy artifact.
+disableKinds = ["taxonomy", "term", "RSS", "section"]
 enableRobotsTXT = false
 publishDir = "../hugo-preview"
 [build]
