@@ -5353,8 +5353,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "ef5ed759656e5dfef7683b02006ee569dfede51a",
-      "reason": "Write the English root route to Hugo's _index.md home content file so the home template receives the preserved source body and native recipe grid.",
+      "expectedGitBlobSha": "7b60fbf972475c0db68ca52e38b867de1f086d1f",
+      "reason": "Write the English root route as Hugo home content and isolate only its newsletter section so the original recipe-grid marker and main content remain in the page.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
