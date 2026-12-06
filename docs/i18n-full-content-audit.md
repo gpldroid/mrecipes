@@ -202,11 +202,11 @@ The corrected diagnostic counts are: 78 confirmed FR/ES/RU English duplicates qu
 The Hugo homepage/video migration has now been merged into `main` and deployed. The current i18n audit artifact reports:
 
 - 4 missing localized files for `marry-me-chickpeas` (AR, FR, ES, RU).
-- 22 Arabic pages with very short stub content and no Recipe JSON-LD remain after the current branch batch.
-- 66 FR/ES/RU pages still classified as English duplicates and excluded from indexing remain after the current branch batch.
-- 58 localized pages below 55% of the English visible-text length remain after the current branch batch.
+- 21 Arabic pages with very short stub content and no Recipe JSON-LD remain after the current branch batch.
+- 63 FR/ES/RU pages still classified as English duplicates and excluded from indexing remain after the current branch batch.
+- 57 localized pages below 55% of the English visible-text length remain after the current branch batch.
 - 28 pages with detectable English residue.
-- 22 pages missing Recipe JSON-LD remain after the current branch batch.
+- 21 pages missing Recipe JSON-LD remain after the current branch batch.
 
 ### Completed on this branch
 
@@ -232,5 +232,6 @@ Do not publish a partially translated page as indexable. Preserve the original r
 - Revalidated the four restored `blueberry-muffins` translations: visible-text ratios are 72% (AR), 68% (FR), 63% (ES) and 61% (RU); each has 12 structured ingredients, 7 steps and six hreflang alternates.
 
 - Completed the `cauliflower-cheese-bake` recipe in AR/FR/ES/RU and the `chicken-tomato-stew` recipe in AR/FR/ES/RU. Both four-locale sets were checked against the English source for visible-text length, full ingredient arrays, full instruction steps, canonical URLs and six hreflang alternates.
-- The branch now contains four complete four-locale recipe sets (`blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`), totaling 16 full localized recipe pages. Four Arabic stubs and twelve English-duplicate pages have been replaced in this branch.
+- The branch now contains five complete four-locale recipe sets (`blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`, `creamy-pasta`), totaling 20 full localized recipe pages. Five Arabic stubs and fifteen English-duplicate pages have been replaced in this branch.
 - Completed `chicken-broccoli-mash` in AR/FR/ES/RU. Each page has 9 structured ingredients, 5 instruction steps, six hreflang alternates and a visible-text ratio above 90% of the English source.
+- Completed `creamy-pasta` in AR/FR/ES/RU. Each page has 9 structured ingredients, 5 instruction steps, six hreflang alternates and a visible-text ratio above 95% of the English source.
