@@ -7,6 +7,26 @@
 
 ## Why this matrix exists
 
+## Latest measured status — 2026-12-06 (PR #111 review branch)
+
+The read-only audit artifact from SEO preflight run **47667159158** reports a current sitemap of **175 URLs**: 59 EN, and 29 each in AR/FR/ES/RU. It found no missing files because the four Marry Me Chickpeas locale editions are now stored as unpublished drafts rather than absent or public placeholder routes.
+
+| Current finding | Count | Treatment |
+|---|---:|---|
+| Unpublished Marry Me Chickpeas translation drafts (AR/FR/ES/RU) | 4 | Keep outside public output pending review |
+| Newly translated pages awaiting native-language editorial review | 20 | Keep `noindex,follow`, self-canonical, no hreflang and out of sitemap |
+| Arabic stubs classified for quarantine by the SEO policy | 21 | Keep `noindex,follow`, self-canonical, no hreflang |
+| FR/ES/RU English duplicates classified for quarantine by the SEO policy | 63 | Keep `noindex,follow`, English canonical, no hreflang |
+| Localized bodies below 55% of EN visible-text length | 36 | Compare section-by-section and restore missing content |
+| Localized pages with known English-residue patterns | 30 | Translate remaining visible/schema/metadata fragments |
+| Recipe JSON-LD missing | 2 | Restore and reconcile with visible recipe content |
+| Recipe JSON-LD ingredient/step count mismatches | 22 | Reconcile schema with the source quantities and visible steps |
+
+The 20 pending-review pages are the five recipe sets `blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`, and `creamy-pasta`, each in AR/FR/ES/RU. Their translations are present in the public source tree, but the SEO builder now holds newly translated routes out of the sitemap until native-language review is explicitly recorded in `migration/translation-review-approvals.json`. The approval registry is currently empty; the 175 URLs already in the source sitemap remain grandfathered.
+
+These counts are from the PR review branch and are diagnostic, not proof of linguistic quality. The 36 short-body, 30 residue, and 22 schema-mismatch flags may overlap. Run the CI artifact again after each translation batch.
+
+
 A successful build, sitemap check, or green CI badge proves only that the tested technical rules passed. It does not prove that a recipe is fully translated, complete, accurate, or ready for search indexing.
 
 This matrix deliberately separates:
@@ -103,10 +123,10 @@ For every recipe and each of AR, FR, ES, RU, compare the localized page against 
 
 ## Next work
 
-1. Generate a current per-page report from `scripts/audit-i18n-content.py` and reconcile it with `scripts/seo_locale_policy.py`.
-2. Complete the four truly missing `marry-me-chickpeas` locale files and the 26 existing Arabic pages outside the sitemap.
-3. Review and complete the 62 short-body and 28 English-residue findings; the two groups overlap on six locale/recipe pairs.
-4. Rebuild and confirm that only complete localized pages are in the sitemap.
-5. Complete the same source-to-translation review for localized homepages, recipe indexes, and all five information/legal pages.
-6. Verify production metadata and all sitemap URLs after the Pages artifact is live.
+1. Review the 20 pending AR/FR/ES/RU pages in their native languages; approve each exact route only after end-to-end source comparison, or leave it noindex.
+2. Translate the 21 remaining Arabic stubs and 63 FR/ES/RU English duplicates; do not reindex them until approved.
+3. Resolve the 36 short-body, 30 English-residue, 2 missing-schema and 22 schema-count mismatch flags, then rerun the audit artifact.
+4. Complete native-language review and publication metadata for the four Marry Me Chickpeas drafts.
+5. Complete the same source-to-translation review for localized homepages, recipe indexes, and all information/legal pages.
+6. Verify production metadata and all sitemap URLs after the coordinated release.
 
