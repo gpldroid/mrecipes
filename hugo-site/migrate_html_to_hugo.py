@@ -868,25 +868,30 @@ for source in sorted(STATIC.rglob("*.html")):
                 content_body = content_body[:hero.start()] + "<!-- HUGO-HOME-HERO -->" + content_body[hero.end():]
                 home_hero_from_data = True
                 if html_language == "en":
-                    editorial_sections = list(re.finditer(
-                        r"""<section\b[^>]*>.*?<h2>\s*What&#39;s cooking today\?\s*</h2>.*?</section\s*>""",
+                    newsletter = re.search(
+                        r"""<div\b[^>]*\bclass=["'][^"']*\bnewsletter\b[^"']*["'][^>]*>""",
                         content_body, re.I | re.S
-                    ))
-                    if not editorial_sections:
-                        editorial_sections = list(re.finditer(
-                            r"""<section\b[^>]*>.*?<h2>\s*What's cooking today\?\s*</h2>.*?</section\s*>""",
-                            content_body, re.I | re.S
-                        ))
+                    )
+                    if not newsletter:
+                        raise SystemExit(f"Expected homepage newsletter section in {route}")
+                    section_start = content_body.rfind("<section", 0, newsletter.start())
+                    section_close = re.search(r"</section\s*>", content_body[newsletter.end():], re.I)
+                    if section_start < 0 or not section_close:
+                        raise SystemExit(f"Could not isolate homepage newsletter section in {route}")
+                    section_end = newsletter.end() + section_close.end()
+                    editorial_source = content_body[section_start:section_end]
+                    home_editorial_source_sha256 = hashlib.sha256(editorial_source.encode("utf-8")).hexdigest()
+                    content_body = content_body[:section_start] + "<!-- HUGO-HOME-EDITORIAL -->" + content_body[section_end:]
                 else:
                     editorial_sections = list(re.finditer(
                         r"""<section\b[^>]*>.*?data-latest-slider.*?</section\s*>""",
                         content_body, re.I | re.S
                     ))
-                if len(editorial_sections) != 1:
-                    raise SystemExit(f"Expected one homepage editorial section in {route}, found {len(editorial_sections)}")
-                editorial = editorial_sections[0]
-                home_editorial_source_sha256 = hashlib.sha256(editorial.group(0).encode("utf-8")).hexdigest()
-                content_body = content_body[:editorial.start()] + "<!-- HUGO-HOME-EDITORIAL -->" + content_body[editorial.end():]
+                    if len(editorial_sections) != 1:
+                        raise SystemExit(f"Expected one homepage editorial section in {route}, found {len(editorial_sections)}")
+                    editorial = editorial_sections[0]
+                    home_editorial_source_sha256 = hashlib.sha256(editorial.group(0).encode("utf-8")).hexdigest()
+                    content_body = content_body[:editorial.start()] + "<!-- HUGO-HOME-EDITORIAL -->" + content_body[editorial.end():]
                 home_editorial_from_data = True
             if html_language == "ar":
                 content_body = re.sub(
