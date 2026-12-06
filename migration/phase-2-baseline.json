@@ -5421,11 +5421,6 @@
       "expectedGitBlobSha": "b191c1c243887958bccf97094c61d99cd555e4f1",
       "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
       "updatedAt": "2026-12-03"
-    },
-    "assets/css/mrecipes-gold-wave.css": {
-      "expectedGitBlobSha": "7ce581688376929c7ead9bdff6d0ea7723e6f913",
-      "reason": "Preserve the existing homepage food hero image while consolidating the visual layer into the approved Gold Wave stylesheet.",
-      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
