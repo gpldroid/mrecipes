@@ -296,7 +296,15 @@ else mobileToolsQuery.addListener(placeHeaderTools);
 
 const closeLanguage = () => { languageMenu.classList.remove('is-open'); languageTrigger.setAttribute('aria-expanded', 'false'); };
 const openLanguage = () => { languageMenu.classList.add('is-open'); languageTrigger.setAttribute('aria-expanded', 'true'); };
-languageTrigger.addEventListener('click', () => languageMenu.classList.contains('is-open') ? closeLanguage() : openLanguage());
+languageTrigger.addEventListener('click', event => {
+  // Keep the trigger click inside the menu boundary so the document-level
+  // outside-click handler cannot immediately close the menu after opening.
+  event.preventDefault();
+  event.stopPropagation();
+  const open = !languageMenu.classList.contains('is-open');
+  languageMenu.classList.toggle('is-open', open);
+  languageTrigger.setAttribute('aria-expanded', String(open));
+});
 languageOptions.addEventListener('click', event => { if (event.target.closest('.language-option')) closeLanguage(); });
 document.addEventListener('click', event => { if (!languageMenu.contains(event.target)) closeLanguage(); });
 
