@@ -89,7 +89,11 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
             errors.append(f"prepared source canonical is invalid or unresolved: {source.canonicals[0]}")
 
     robots = {token.strip() for token in source.robots[0].split(",") if token.strip()} if len(source.robots) == 1 else set()
-    duplicate = bool(source_path and status_for_path(public_path, source_root or Path(".").resolve(), status_map) in {"stub", "duplicate"})
+    excluded_from_index = bool(
+        source_path
+        and status_for_path(public_path, source_root or Path(".").resolve(), status_map)
+        in {"stub", "duplicate"}
+    )
     if source_path:
         locale_status = status_for_path(public_path, source_root or Path(".").resolve(), status_map)
         parts = Path(public_path.lstrip("/")).parts
@@ -109,7 +113,7 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
                 f"translated page language/direction changed: source={source.html_lang!r}/{source.html_dir!r}, "
                 f"output={output.html_lang!r}/{output.html_dir!r}"
             )
-    if duplicate:
+    if excluded_from_index:
         slug = public_path.rsplit("/", 1)[-1]
         expected = f"/recipes/{slug}"
         if "noindex" not in robots or "follow" not in robots:
