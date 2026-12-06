@@ -188,11 +188,11 @@ for page in allp:
   title=trim(pending_parser.title or pending_parser.h1 or 'MRecipes recipe',60)
   raw=set_title(raw,title)
   description=trim(pending_parser.desc or f'{title}. Read the full recipe with ingredients and step-by-step instructions on MRecipes.')
-  raw=re.sub(r'<meta\\s+[^>]*name=[\"\\\']robots[\"\\\'][^>]*>','',raw,flags=re.I)
+  raw=re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>','',raw,flags=re.I)
   raw=meta(raw,'robots','noindex,follow')
   canonical=DOMAIN+path
   raw=link(raw,'canonical',canonical)
-  raw=re.sub(r'\\s*<link\\s+[^>]*rel=[\"\\\']alternate[\"\\\'][^>]*hreflang=[\"\\\'][^\"\\\']+[\"\\\'][^>]*>','',raw,flags=re.I)
+  raw=re.sub(r'\s*<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\'][^"\']+["\'][^>]*>','',raw,flags=re.I)
   raw=prop(raw,'og:url',canonical)
   raw=prop(raw,'og:description',description)
   raw=meta(raw,'twitter:description',description)
