@@ -789,6 +789,31 @@ for source in sorted(STATIC.rglob("*.html")):
                 flags=re.I | re.S,
             )
         content_body = body_match.group(1)
+        if native_recipe and re.search(r'<div class="container content-page">\s*</div>', content_body, re.I):
+            recipe_body_from_data = True
+            content_body = re.sub(
+                r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
+                "",
+                content_body,
+                flags=re.I | re.S,
+            )
+        if native_recipe:
+            layout, page_type = "native-recipe", "recipe"
+        elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
+            layout, page_type = "native-home", "home"
+        elif route == "/recipes/" or re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
+            layout, page_type = "native-recipe-index", "recipe-index"
+        elif route == "/404.html":
+            layout, page_type = "native-not-found", "not-found"
+        elif route == "/recipes/recipe-template.html":
+            layout, page_type = "native-recipe-template", "recipe-template"
+        elif route in ("/video-recipes.html", "/video-search.html"):
+            layout, page_type = "native-video", "video"
+        elif re.match(r"^/(?:pages/|(?:ar|fr|es|ru)/pages/)", route):
+            layout, page_type = "native-static", "static"
+        else:
+            layout, page_type = "native-document", "document"
+        html_language = parser.lang if parser.lang in LOCALES else locale
         if page_type == "video":
             video_content_from_data = True
             video_page_kind = "recipes" if route == "/video-recipes.html" else "search"
@@ -828,31 +853,6 @@ for source in sorted(STATIC.rglob("*.html")):
             content_body = content_body[:main_source.start()] + "<!-- HUGO-VIDEO-CONTENT -->" + content_body[main_source.end():]
             content_body = re.sub(r'<script\b(?![^>]*\bsrc=)[^>]*>.*?</script\s*>', '', content_body, flags=re.I | re.S)
             content_body = re.sub(r'<script\b[^>]*src=[\"'][^\"']*youtube-config\.js(?:\?[^\"']*)?[\"'][^>]*>\s*</script\s*>', '', content_body, flags=re.I | re.S)
-        if native_recipe and re.search(r'<div class="container content-page">\s*</div>', content_body, re.I):
-            recipe_body_from_data = True
-            content_body = re.sub(
-                r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
-                "",
-                content_body,
-                flags=re.I | re.S,
-            )
-        if native_recipe:
-            layout, page_type = "native-recipe", "recipe"
-        elif route in ("/", "/ar/", "/fr/", "/es/", "/ru/"):
-            layout, page_type = "native-home", "home"
-        elif route == "/recipes/" or re.fullmatch(r"/(?:(?:ar|fr|es|ru)/)?recipes\.html", route):
-            layout, page_type = "native-recipe-index", "recipe-index"
-        elif route == "/404.html":
-            layout, page_type = "native-not-found", "not-found"
-        elif route == "/recipes/recipe-template.html":
-            layout, page_type = "native-recipe-template", "recipe-template"
-        elif route in ("/video-recipes.html", "/video-search.html"):
-            layout, page_type = "native-video", "video"
-        elif re.match(r"^/(?:pages/|(?:ar|fr|es|ru)/pages/)", route):
-            layout, page_type = "native-static", "static"
-        else:
-            layout, page_type = "native-document", "document"
-        html_language = parser.lang if parser.lang in LOCALES else locale
         if page_type in {"recipe-index", "home"}:
             content_body = replace_recipe_grid_with_marker(content_body)
             recipe_index_from_data = page_type == "recipe-index"
