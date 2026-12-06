@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "b02891f2341c093ac94c1f03c8c2bc7346bcdb82",
-      "reason": "Validate Hugo-generated recipe and specialized page content semantically, while preserving static HTML parity and canonical/Recipe JSON-LD checks.",
+      "expectedGitBlobSha": "cae775c95eb9b81a644a24af1bb323ad1ec260e2",
+      "reason": "Validate data-backed Hugo page output semantically and count preview recipe cards through the stable data-recipe-card attribute.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
