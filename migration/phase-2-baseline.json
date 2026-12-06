@@ -5178,8 +5178,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "33004db89ebbbb4dce9beee8b5e653abe65f7e15",
-      "reason": "Improve Hugo parity diagnostics for generated home/video routes, including page metadata and rendered main markup.",
+      "expectedGitBlobSha": "486e44a3f74725f44cef801264864751b39efc49",
+      "reason": "Validate recipe-index surrounding content hashes only where those hashes are emitted; native homepage editorial partials intentionally replace their source section.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
@@ -5443,8 +5443,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/partials/site/render-document.html": {
-      "expectedGitBlobSha": "88ba1f3572abe70c23dab47021da53c7988f3c1f",
-      "reason": "Render native home/video partials, provide homepage content fallback, and emit temporary raw/rendered content diagnostics for the root home page.",
+      "expectedGitBlobSha": "757e3d85d648a8c910b36fb6185e2145e160a6f3",
+      "reason": "Render native home/video partials, preserve recipe-grid boundaries, and provide a normalized-data fallback when the selected Hugo layout omits the grid argument.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/_default/native-video.html": {
