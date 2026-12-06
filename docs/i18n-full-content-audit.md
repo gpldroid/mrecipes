@@ -224,3 +224,9 @@ The Hugo homepage/video migration has now been merged into `main` and deployed. 
 5. Re-run the audit and keep incomplete pages `noindex,follow` with the English canonical until they pass review.
 
 Do not publish a partially translated page as indexable. Preserve the original recipe quantities and methods unless the source itself is corrected and reviewed.
+
+### Additional work completed in the current batch
+
+- Replaced the Arabic `cauliflower-cheese-bake` stub with a full Arabic article.
+- Verified its visible-text length is 91% of the English source, with 10 Recipe JSON-LD ingredients, 5 HowToStep entries, RTL direction, a localized canonical URL and all six hreflang alternates.
+- Revalidated the four restored `blueberry-muffins` translations: visible-text ratios are 72% (AR), 68% (FR), 63% (ES) and 61% (RU); each has 12 structured ingredients, 7 steps and six hreflang alternates.
