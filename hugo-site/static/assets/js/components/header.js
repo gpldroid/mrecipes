@@ -335,6 +335,7 @@ document.addEventListener('click', event => {
   const open = !menu.classList.contains('is-open');
   menu.classList.toggle('is-open', open);
   trigger.setAttribute('aria-expanded', String(open));
+  trigger.dataset.languageMenuHandled = 'true';
   const options = menu.querySelector('.language-options') || document.querySelector('.language-options');
   if (options) {
     options.style.setProperty('display', open ? 'grid' : 'none', 'important');
