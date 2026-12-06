@@ -5308,9 +5308,9 @@
       "updatedAt": "2026-12-01"
     },
     "hugo-site/hugo.toml": {
-      "expectedGitBlobSha": "ef7852d0f6baa4a62b13ff5816e4cda0ba482f93",
-      "reason": "Disable unapproved implicit Hugo section index pages so the production artifact contains only the frozen 281 managed routes; prevents incomplete /pages/ section output from breaking Pages path adaptation.",
-      "updatedAt": "2026-12-06"
+      "expectedGitBlobSha": "44210914bca91300a2af4b2e00b2d576033e81dc",
+      "reason": "Approved Hugo migration: configure native multilingual Hugo output and preserved legacy permalinks.",
+      "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "f018a27cb7a5e3bd7fa5d06a735ab63634506fa6",
-      "reason": "Preserve nested recipe article markup and use semantic rather than byte-for-byte parity for page bodies intentionally generated from Hugo partials.",
+      "expectedGitBlobSha": "b64644d92203c5da90d2de34e2fb48c2c5b6d3e1",
+      "reason": "Suppress only unapproved Hugo editorial section landing pages while retaining the CI-only native recipe preview section.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
