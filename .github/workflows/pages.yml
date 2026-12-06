@@ -295,6 +295,7 @@ jobs:
         with:
           name: mrecipes-editorial-conversion-audit
           path: hugo-site/.editorial-conversion-audit.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
       - name: Validate the unified Hugo production architecture
