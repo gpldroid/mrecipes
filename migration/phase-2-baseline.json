@@ -5158,8 +5158,8 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "2ec15392faa3f45832641fb53094b7d1d3b11c04",
-      "reason": "Normalize marked Hugo-generated fragments in preview parity checks and remove recipe-grid wrapper markers without changing source prefix/suffix bytes.",
+      "expectedGitBlobSha": "7f50b289871d10753a2ab0672b933c1eda17c06f",
+      "reason": "Normalize Hugo-generated page fragments and compare recipe-index prefix/suffix bytes using explicit generated-grid boundary markers.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
