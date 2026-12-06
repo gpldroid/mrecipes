@@ -5163,9 +5163,9 @@
       "updatedAt": "2026-12-04"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a740b6ba376af45c02aaf2836a8a317e49b05bff",
-      "reason": "Fix production Hugo sequencing: generate the recipe structural matrix after syncing public files and before native content migration, preventing unsupported picture/source markup from entering Markdown canaries. The matching preview workflow is also triggered when the production workflow changes.",
-      "updatedAt": "2026-12-04"
+      "expectedGitBlobSha": "b28232614c812693f3001b7b1538a2fbfcad422f",
+      "reason": "Enable pull-request validation for the Hugo production build while preserving the existing main-branch deployment behavior.",
+      "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
