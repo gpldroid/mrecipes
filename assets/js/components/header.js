@@ -296,15 +296,19 @@ else mobileToolsQuery.addListener(placeHeaderTools);
 
 const closeLanguage = () => { languageMenu.classList.remove('is-open'); languageTrigger.setAttribute('aria-expanded', 'false'); };
 const openLanguage = () => { languageMenu.classList.add('is-open'); languageTrigger.setAttribute('aria-expanded', 'true'); };
-languageTrigger.addEventListener('click', event => {
-  // Keep the trigger click inside the menu boundary so the document-level
-  // outside-click handler cannot immediately close the menu after opening.
+// Handle the language trigger in the capture phase. This makes the state
+// transition deterministic before any document-level outside-click listeners.
+document.addEventListener('click', event => {
+  const trigger = event.target.closest?.('.language-trigger');
+  if (!trigger || !root.contains(trigger)) return;
+  const menu = trigger.closest('.language-menu');
+  if (!menu) return;
   event.preventDefault();
   event.stopPropagation();
-  const open = !languageMenu.classList.contains('is-open');
-  languageMenu.classList.toggle('is-open', open);
-  languageTrigger.setAttribute('aria-expanded', String(open));
-});
+  const open = !menu.classList.contains('is-open');
+  menu.classList.toggle('is-open', open);
+  trigger.setAttribute('aria-expanded', String(open));
+}, true);
 languageOptions.addEventListener('click', event => { if (event.target.closest('.language-option')) closeLanguage(); });
 document.addEventListener('click', event => { if (!languageMenu.contains(event.target)) closeLanguage(); });
 
