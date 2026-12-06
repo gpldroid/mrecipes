@@ -514,8 +514,8 @@ if page.get("canonical") and page["canonical"] not in rendered:
                   source_rel = Path(page["source"])
                   if source_rel.parts[:2] == ("hugo-site", "static"):
                       source_rel = Path(*source_rel.parts[2:])
-                  source_file = ROOT / source_rel
-                  output_file = PUBLIC / page["output"]
+                  source_file = source_rel
+                  output_file = Path("public") / page["output"]
                   if not source_file.is_file() or not output_file.is_file():
                       print(f"PARITY_DEBUG {failed_url}: source/output file unavailable")
                       continue
