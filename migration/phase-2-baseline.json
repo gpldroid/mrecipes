@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "5b3a009d15b6e315968879c91eeea9551a3e45b0",
-      "reason": "Validate dynamic Hugo page output semantically and emit Arabic native-preview heading/locale diagnostics for localized recipe rendering.",
+      "expectedGitBlobSha": "fb439464b4134211f538c36d5562f4c40c835e73",
+      "reason": "Syntax-check the extracted native video page JavaScript assets in the production workflow.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "1aa4bbde7cce0f99c9d076341f46e03bdf0905fb",
-      "reason": "Move the five remaining homepage editorial sections into a locale-aware Hugo partial while retaining recipe grid parity evidence.",
+      "expectedGitBlobSha": "fadcecae42266bdd039c95d1c233741292d671ff",
+      "reason": "Convert all five homepage editorial surfaces and both video page bodies into Hugo-native partial/data surfaces; generate the normalized 48-card video data model.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
@@ -5428,8 +5428,18 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/partials/site/render-document.html": {
-      "expectedGitBlobSha": "85af9cc94f23603e5633412b560c634a297f15ba",
-      "reason": "Render the locale-aware Hugo homepage editorial partial and pass the normalized recipe grid into it.",
+      "expectedGitBlobSha": "125abe7b6d97b8e7abb67ffb786a111b18395e5d",
+      "reason": "Render native homepage editorial and video content partials, and add video structured data to the shared document head.",
+      "updatedAt": "2026-12-06"
+    },
+    "hugo-site/layouts/_default/native-video.html": {
+      "expectedGitBlobSha": "f94755ab149344f186323201c0a4d29797bae01d",
+      "reason": "Attach the Hugo-generated ItemList structured data to the native video recipe page.",
+      "updatedAt": "2026-12-06"
+    },
+    "scripts/validate-hugo-architecture.py": {
+      "expectedGitBlobSha": "998b3de93dd0f7afaa9a4a3563074188102e4680",
+      "reason": "Require the native homepage and video partials and enforce the video ItemList integration.",
       "updatedAt": "2026-12-06"
     }
   },
