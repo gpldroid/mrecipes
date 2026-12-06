@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "eafec2369f3618683620a44c03718247e9d88516",
-      "reason": "Preserve responsive picture/source markup compatibility in the Hugo Markdown canary converter while retaining the original image fallback.",
+      "expectedGitBlobSha": "e266b1a512970e7e645e90627b5114bcc1ed0923",
+      "reason": "Preserve responsive picture fallbacks and keep recipe pages with nested related-article cards as source HTML instead of flattening their layout into Markdown.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
