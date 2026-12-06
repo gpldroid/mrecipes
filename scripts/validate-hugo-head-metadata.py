@@ -161,7 +161,27 @@ def main() -> int:
             path.write_text(html, encoding="utf-8")
             sample = parse_html(path)
             assert not validate_page(sample, sample, "/", {"/"})
-        print("Hugo head metadata validator self-test passed.")
+
+            # Incomplete localized recipe stubs must follow the same noindex policy
+            # as complete pages that duplicate the English source.
+            stub_root = Path(directory) / "site"
+            stub_page = stub_root / "ar" / "article" / "sample.html"
+            stub_page.parent.mkdir(parents=True)
+            stub_html = """<!doctype html><html lang="ar" dir="rtl"><head>
+            <title>وصفة تجريبية</title>
+            <meta name="description" content="وصفة عربية تجريبية تحتوي على وصف واضح ومعلومات كافية عن المكونات وطريقة التحضير.">
+            <meta name="robots" content="noindex,follow">
+            <link rel="canonical" href="https://mrecipes.online/recipes/sample.html">
+            </head><body></body></html>"""
+            stub_page.write_text(stub_html, encoding="utf-8")
+            stub_meta = parse_html(stub_page)
+            stub_errors = validate_page(
+                stub_meta, stub_meta, "/ar/article/sample.html",
+                {"/ar/article/sample.html", "/recipes/sample.html"},
+                stub_page, stub_root, {"/ar/article/sample.html": "stub"},
+            )
+            assert not stub_errors, stub_errors
+        print("Hugo head metadata validator self-test passed, including localized noindex stubs.")
         return 0
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
