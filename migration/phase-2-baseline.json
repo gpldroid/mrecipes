@@ -5263,9 +5263,9 @@
       "updatedAt": "2026-12-01"
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "e87a75855f688419ba2e3a3667d451c472ea5357",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "6959a30bc962b9e56d4795e9f832539eb26c237d",
+      "reason": "Keep the desktop and mobile language menu open on trigger activation by preventing the outside-click handler from consuming the same click.",
+      "updatedAt": "2026-12-06"
     },
     "assets/js/localized-home.js": {
       "expectedGitBlobSha": "26dd3bb70dd04cbf34b93b7ab736e1da557287ba",
