@@ -335,18 +335,24 @@ jobs:
           assert not report["recipe_warnings"], report["recipe_warnings"]
           mismatches = []
           import re
+          def restore_generated_content_placeholders(fragment):
+              replacements = [
+                  (r"<!-- HUGO-SHELL-HEADER-START -->.*?<!-- HUGO-SHELL-HEADER-END -->", "<div data-site-header></div>"),
+                  (r"<!-- HUGO-SHELL-FOOTER-START -->.*?<!-- HUGO-SHELL-FOOTER-END -->", "<div data-site-footer></div>"),
+                  (r"<!-- HUGO-HOME-HERO-START -->.*?<!-- HUGO-HOME-HERO-END -->", "<!-- HUGO-HOME-HERO -->"),
+                  (r"<!-- HUGO-CONTACT-FORM-START -->.*?<!-- HUGO-CONTACT-FORM-END -->", "<!-- HUGO-CONTACT-FORM -->"),
+                  (r"<!-- HUGO-RECIPE-GRID-START -->.*?<!-- HUGO-RECIPE-GRID-END -->", "<!-- HUGO-RECIPE-GRID -->"),
+                  (r"<!-- HUGO-RECIPE-BODY-START -->.*?<!-- HUGO-RECIPE-BODY-END -->", '<div class="container content-page"></div>'),
+              ]
+              for pattern, replacement in replacements:
+                  fragment = re.sub(pattern, replacement, fragment, count=1, flags=re.I | re.S)
+              return fragment
           def restore_shared_shell_placeholders(fragment):
-              fragment, header_count = re.subn(
-                  r"<!-- HUGO-SHELL-HEADER-START -->.*?<!-- HUGO-SHELL-HEADER-END -->",
-                  "<div data-site-header></div>", fragment, count=1, flags=re.I | re.S
-              )
-              fragment, footer_count = re.subn(
-                  r"<!-- HUGO-SHELL-FOOTER-START -->.*?<!-- HUGO-SHELL-FOOTER-END -->",
-                  "<div data-site-footer></div>", fragment, count=1, flags=re.I | re.S
-              )
+              header_count = len(re.findall(r"<!-- HUGO-SHELL-HEADER-START -->.*?<!-- HUGO-SHELL-HEADER-END -->", fragment, re.I | re.S))
+              footer_count = len(re.findall(r"<!-- HUGO-SHELL-FOOTER-START -->.*?<!-- HUGO-SHELL-FOOTER-END -->", fragment, re.I | re.S))
               if header_count != 1 or footer_count != 1:
                   raise SystemExit(f"Expected one marked Hugo header/footer shell, found {header_count}/{footer_count}")
-              return fragment
+              return restore_generated_content_placeholders(fragment)
           for page in report["pages"]:
               output = Path("public") / page["url"].lstrip("/")
               if page["url"].endswith("/"):
@@ -373,7 +379,7 @@ jobs:
                   elif page.get("main_sha256"):
                       if not main:
                           mismatches.append((page["url"], "native page main element missing"))
-                      elif hashlib.sha256(main.group(0).encode("utf-8")).hexdigest() != page["main_sha256"]:
+                      elif hashlib.sha256(restore_generated_content_placeholders(main.group(0)).encode("utf-8")).hexdigest() != page["main_sha256"]:
                           mismatches.append((page["url"], "native page main content changed"))
                   elif not body or hashlib.sha256(restore_shared_shell_placeholders(body.group(1)).encode("utf-8")).hexdigest() != page["body_sha256"]:
                       mismatches.append((page["url"], "native page body content changed"))
