@@ -199,6 +199,19 @@ def self_test() -> None:
         assert not is_untranslated_duplicate(root / "fr" / "article" / "translated.html", root)
         assert not is_english_duplicate(root / "fr" / "article" / "translated.html", root)
 
+        (root / "sitemap.xml").write_text(
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            '<url><loc>https://mrecipes.online/recipes/translated.html</loc></url></urlset>',
+            encoding="utf-8",
+        )
+        statuses = compute_locale_status_map(root)
+        assert statuses["/fr/article/translated.html"] == "pending"
+        approvals = root / "migration" / "translation-review-approvals.json"
+        approvals.parent.mkdir(parents=True, exist_ok=True)
+        approvals.write_text(json.dumps({"approved_paths": ["/fr/article/translated.html"]}), encoding="utf-8")
+        statuses = compute_locale_status_map(root)
+        assert statuses["/fr/article/translated.html"] == "translated"
+
         stub = '<main><h1>وصفة عربية</h1><p>اكتشف الوصفة بالعربية مع المقادير والخطوات والنصائح.</p></main>'
         (root / "ar" / "article" / "stub.html").write_text(stub, encoding="utf-8")
         assert is_untranslated_duplicate(root / "ar" / "article" / "stub.html", root)
