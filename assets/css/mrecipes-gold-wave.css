@@ -817,3 +817,11 @@ html[dir="rtl"] .content-page ol { padding-inline: 1.5rem 0; }
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
+
+
+/* Keep the language disclosure visible whenever its accessible open state is set. */
+.language-menu.is-open .language-options {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
