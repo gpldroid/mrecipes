@@ -174,13 +174,13 @@ def main() -> int:
             <title>وصفة تجريبية</title>
             <meta name="description" content="وصفة عربية تجريبية تحتوي على وصف واضح ومعلومات كافية عن المكونات وطريقة التحضير.">
             <meta name="robots" content="noindex,follow">
-            <link rel="canonical" href="https://mrecipes.online/recipes/sample.html">
+            <link rel="canonical" href="https://mrecipes.online/ar/article/sample.html">
             </head><body></body></html>"""
             stub_page.write_text(stub_html, encoding="utf-8")
             stub_meta = parse_html(stub_page)
             stub_errors = validate_page(
                 stub_meta, stub_meta, "/ar/article/sample.html",
-                {"/ar/article/sample.html", "/recipes/sample.html"},
+                {"/ar/article/sample.html"},
                 stub_page, stub_root, {"/ar/article/sample.html": "stub"},
             )
             assert not stub_errors, stub_errors
