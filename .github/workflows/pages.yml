@@ -342,7 +342,7 @@ jobs:
                   (r"<!-- HUGO-HOME-HERO-START -->.*?<!-- HUGO-HOME-HERO-END -->", "<!-- HUGO-HOME-HERO -->"),
                   (r"<!-- HUGO-CONTACT-FORM-START -->.*?<!-- HUGO-CONTACT-FORM-END -->", "<!-- HUGO-CONTACT-FORM -->"),
                   (r"<!-- HUGO-RECIPE-GRID-START -->.*?<!-- HUGO-RECIPE-GRID-END -->", "<!-- HUGO-RECIPE-GRID -->"),
-                  (r"<!-- HUGO-RECIPE-BODY-START -->.*?<!-- HUGO-RECIPE-BODY-END -->", '<div class="container content-page"></div>'),
+                  (r"<!-- HUGO-RECIPE-BODY-START -->.*?<!-- HUGO-RECIPE-BODY-END -->", ""),
               ]
               for pattern, replacement in replacements:
                   fragment = re.sub(pattern, replacement, fragment, count=1, flags=re.I | re.S)
