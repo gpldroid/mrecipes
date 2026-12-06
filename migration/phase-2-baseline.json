@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "b64644d92203c5da90d2de34e2fb48c2c5b6d3e1",
-      "reason": "Suppress only unapproved Hugo editorial section landing pages while retaining the CI-only native recipe preview section.",
+      "expectedGitBlobSha": "d763562a75c47e7c76e29ce737ffc424a6945610",
+      "reason": "Move the five remaining homepage editorial sections into a locale-aware Hugo partial while retaining recipe data grids.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
@@ -5425,6 +5425,11 @@
     "hugo-site/static/assets/js/components/header.js": {
       "expectedGitBlobSha": "0fa4f01c01824dc766e8647f0422b0159e4dd969",
       "reason": "Keep the Hugo-served shared-header language selector behavior and browser diagnostics synchronized.",
+      "updatedAt": "2026-12-06"
+    },
+    "hugo-site/layouts/partials/site/render-document.html": {
+      "expectedGitBlobSha": "85af9cc94f23603e5633412b560c634a297f15ba",
+      "reason": "Render the locale-aware Hugo homepage editorial partial and pass the normalized recipe grid into it.",
       "updatedAt": "2026-12-06"
     }
   },
