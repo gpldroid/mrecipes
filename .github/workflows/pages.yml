@@ -558,6 +558,10 @@ jobs:
               for marker in markers:
                   if marker not in html:
                       mismatches.append((item["url"], f"missing {marker}"))
+                      if item["locale"] == "ar":
+                          lang_match = re.search(r"<html\b[^>]*\blang=['\"]([^'\"]+)", html, re.I)
+                          headings = re.findall(r"<h2\b[^>]*>(.*?)</h2\s*>", html, re.I | re.S)
+                          print(f"NATIVE_PREVIEW_DEBUG {item['url']} lang={lang_match.group(1) if lang_match else 'missing'} headings={headings[:5]}")
           if mismatches:
               raise SystemExit(f"Hugo native preview validation failed: {mismatches[:20]}")
           markdown_pages = sum(1 for page in report["pages"] if page.get("body_format") == "markdown")
