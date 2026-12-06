@@ -5421,6 +5421,11 @@
       "expectedGitBlobSha": "3ae7dafd87953449d2705355ad72b489e4104589",
       "reason": "Pass the explicit page language into recipe data so localized ingredient and instruction headings render in the correct language.",
       "updatedAt": "2026-12-06"
+    },
+    "hugo-site/static/assets/js/components/header.js": {
+      "expectedGitBlobSha": "b4e86a5f9753a69d07ff7da19c51dff3197d3cc9",
+      "reason": "Fix the actual Hugo-served header script so the language selector opens visibly after responsive reparenting and does not conflict with outside-click handling.",
+      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
