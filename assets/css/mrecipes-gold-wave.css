@@ -708,9 +708,11 @@ html[dir="rtl"] .content-page ol { padding-inline: 1.5rem 0; }
 @media (max-width: 760px) {
   .mobile-floating-tools { display: flex; }
   .primary-nav > .language-menu { display: none; }
+  .recipes-menu { width: 100%; }
   .recipes-mega-menu {
     position: static;
-    width: min(100%, 100vw - 2rem);
+    width: 100%;
+    max-width: calc(100vw - 2rem);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: .45rem;
   }
