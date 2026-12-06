@@ -23,7 +23,7 @@ async function waitForServer() {
 async function openPage(browser, path, viewport = { width: 390, height: 844 }) {
   const page = await browser.newPage({ viewport });
   const pageErrors = [];
-  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("pageerror", error => pageErrors.push(error.stack || error.message));
   const response = await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
   assert(response && response.ok(), path + ": HTTP response not successful");
   await page.locator("main").first().waitFor({ state: "attached" });

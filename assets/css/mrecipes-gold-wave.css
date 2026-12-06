@@ -808,3 +808,20 @@ html[dir="rtl"] .content-page ol { padding-inline: 1.5rem 0; }
   .related-post-card:hover,
   .category-card:hover { transform: none !important; }
 }
+
+
+/* The homepage sidebar reduces the primary column width; keep three recipe cards
+   on wide desktop screens instead of inheriting the legacy two-column rule. */
+@media (min-width: 1200px) {
+  .home-primary .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+
+/* Keep the language disclosure visible whenever its accessible open state is set. */
+.language-menu.is-open .language-options {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}

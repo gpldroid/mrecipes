@@ -310,9 +310,39 @@ window.addEventListener('mrecipes:consent-updated', event => {
   } catch (_) {}
 });
 
-const closeLanguage = () => { languageMenu.classList.remove('is-open'); languageTrigger.setAttribute('aria-expanded', 'false'); };
-const openLanguage = () => { languageMenu.classList.add('is-open'); languageTrigger.setAttribute('aria-expanded', 'true'); };
-languageTrigger.addEventListener('click', () => languageMenu.classList.contains('is-open') ? closeLanguage() : openLanguage());
+const closeLanguage = () => {
+  languageMenu.classList.remove('is-open');
+  languageTrigger.setAttribute('aria-expanded', 'false');
+  languageOptions.style.setProperty('visibility', 'hidden', 'important');
+  languageOptions.style.setProperty('opacity', '0');
+};
+const openLanguage = () => {
+  languageMenu.classList.add('is-open');
+  languageTrigger.setAttribute('aria-expanded', 'true');
+  languageOptions.style.setProperty('display', 'grid', 'important');
+  languageOptions.style.setProperty('visibility', 'visible', 'important');
+  languageOptions.style.setProperty('opacity', '1');
+};
+// Handle activation before document-level outside-click listeners. The Hugo
+// header may reparent this menu into the mobile tools container at runtime.
+document.addEventListener('click', event => {
+  const trigger = event.target.closest?.('.language-trigger');
+  if (!trigger) return;
+  const menu = trigger.closest('.language-menu');
+  if (!menu) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const open = !menu.classList.contains('is-open');
+  menu.classList.toggle('is-open', open);
+  trigger.setAttribute('aria-expanded', String(open));
+  trigger.dataset.languageMenuHandled = 'true';
+  const options = menu.querySelector('.language-options') || document.querySelector('.language-options');
+  if (options) {
+    options.style.setProperty('display', open ? 'grid' : 'none', 'important');
+    options.style.setProperty('visibility', open ? 'visible' : 'hidden', 'important');
+    options.style.setProperty('opacity', open ? '1' : '0');
+  }
+}, true);
 languageOptions.addEventListener('click', event => { if (event.target.closest('.language-option')) closeLanguage(); });
 document.addEventListener('click', event => { if (!languageMenu.contains(event.target)) closeLanguage(); });
 

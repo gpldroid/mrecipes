@@ -61,9 +61,11 @@ def main() -> int:
                 if response is None or response.status != 200:
                     fail(f"{path}: HTTP status {None if response is None else response.status}")
                 if kind == "home" and path in {"/fr/", "/es/", "/ru/"}:
+                    # Hugo now renders localized recipe cards directly from normalized
+                    # data; the retired localized-home.js imagesReady flag is obsolete.
                     page.wait_for_function(
-                        "() => document.querySelector('.recipe-grid[data-supabase-recipes]')?.dataset.imagesReady === 'true'",
-                        timeout=30000,
+                        "() => { const grid = document.querySelector('.recipe-grid[data-supabase-recipes]'); return grid && grid.querySelectorAll('[data-recipe-card]').length > 0; }",
+                        timeout=12000,
                     )
                 page.wait_for_selector("[data-site-header] .header-inner", timeout=12000)
                 page.wait_for_selector("[data-site-footer] .site-footer", timeout=12000)
@@ -263,14 +265,53 @@ def main() -> int:
         try:
             page.set_viewport_size({"width": 1440, "height": 960})
             page.goto(BASE_URL + "/", wait_until="domcontentloaded")
+            page.wait_for_function(
+                "() => document.querySelector('[data-site-header]')?.dataset.initialized === 'true'",
+                timeout=12000,
+            )
             page.locator(".recipes-trigger").click()
             if not page.locator(".recipes-mega-menu").is_visible():
                 fail("desktop recipe mega-menu did not open")
             page.locator(".recipes-trigger").click()
             page.locator(".language-trigger").click()
+            page.wait_for_function(
+                "() => document.querySelector('.language-menu')?.classList.contains('is-open') === true",
+                timeout=3000,
+            )
+            # The shared menu animates opacity/visibility; wait for the CSS
+            # transition to finish instead of sampling its first frame.
+            page.wait_for_function(
+                "() => { const options = document.querySelector('.language-options'); return options && getComputedStyle(options).visibility === 'visible' && Number(getComputedStyle(options).opacity) >= 0.99; }",
+                timeout=2000,
+            )
             if not page.locator(".language-options").is_visible():
-                fail("desktop language menu did not open")
+                state = page.evaluate("""() => {
+                    const menu = document.querySelector('.language-menu');
+                    const trigger = document.querySelector('.language-trigger');
+                    const options = document.querySelector('.language-options');
+                    const style = options ? getComputedStyle(options) : null;
+                    return {
+                        menuClass: menu?.className,
+                        expanded: trigger?.getAttribute('aria-expanded'),
+                        display: style?.display,
+                        visibility: style?.visibility,
+                        parentClass: menu?.parentElement?.className,
+                        menuContainsOptions: menu?.contains(options),
+                        optionsParentClass: options?.parentElement?.className,
+                        optionsInlineStyle: options?.getAttribute('style'),
+                        triggerHandled: trigger?.dataset.languageMenuHandled,
+                    };
+                }""")
+                fail("desktop language menu did not become visible: " + str(state))
             page.mouse.click(1430, 500)
+            page.wait_for_function(
+                "() => !document.querySelector('.language-menu')?.classList.contains('is-open')",
+                timeout=3000,
+            )
+            page.wait_for_function(
+                "() => { const options = document.querySelector('.language-options'); return options && getComputedStyle(options).visibility === 'hidden' && Number(getComputedStyle(options).opacity) <= 0.01; }",
+                timeout=2000,
+            )
             if page.locator(".language-options").is_visible():
                 fail("desktop language menu did not close after outside click")
         except Exception as exc:

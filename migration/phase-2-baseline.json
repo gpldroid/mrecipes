@@ -5263,9 +5263,9 @@
       "updatedAt": "2026-12-01"
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "e87a75855f688419ba2e3a3667d451c472ea5357",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "f574191f170909c21484060d2e1cca64a1435abb",
+      "reason": "Keep legacy shared-header language selector behavior and browser diagnostics synchronized.",
+      "updatedAt": "2026-12-06"
     },
     "assets/js/localized-home.js": {
       "expectedGitBlobSha": "26dd3bb70dd04cbf34b93b7ab736e1da557287ba",
@@ -5333,13 +5333,13 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/detail.html": {
-      "expectedGitBlobSha": "f9a652bd18056a863c5a7251aca4f6572718b6bb",
-      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "44150a4b40133c05c1a5b359a20d713ef8f702ee",
+      "reason": "Render structured ingredients, instructions, nutrition, and attribution sections in all native recipe previews while preserving optional editorial Markdown.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "f018a27cb7a5e3bd7fa5d06a735ab63634506fa6",
-      "reason": "Preserve nested recipe article markup and use semantic rather than byte-for-byte parity for page bodies intentionally generated from Hugo partials.",
+      "expectedGitBlobSha": "b64644d92203c5da90d2de34e2fb48c2c5b6d3e1",
+      "reason": "Suppress only unapproved Hugo editorial section landing pages while retaining the CI-only native recipe preview section.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
@@ -5420,6 +5420,11 @@
     "hugo-site/layouts/partials/recipes/lookup.html": {
       "expectedGitBlobSha": "3ae7dafd87953449d2705355ad72b489e4104589",
       "reason": "Pass the explicit page language into recipe data so localized ingredient and instruction headings render in the correct language.",
+      "updatedAt": "2026-12-06"
+    },
+    "hugo-site/static/assets/js/components/header.js": {
+      "expectedGitBlobSha": "0fa4f01c01824dc766e8647f0422b0159e4dd969",
+      "reason": "Keep the Hugo-served shared-header language selector behavior and browser diagnostics synchronized.",
       "updatedAt": "2026-12-06"
     }
   },

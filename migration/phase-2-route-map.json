@@ -1749,8 +1749,8 @@
       "publicPath": "/hugo-site/layouts/partials/recipes/detail.html",
       "locale": "en",
       "contentType": "other-html",
-      "bytes": 2475,
-      "gitBlobSha": "f9a652bd18056a863c5a7251aca4f6572718b6bb",
+      "bytes": 2465,
+      "gitBlobSha": "44150a4b40133c05c1a5b359a20d713ef8f702ee",
       "targetHugoPermalink": "/hugo-site/layouts/partials/recipes/detail.html",
       "migrationStatus": "preserve-existing-route"
     },
