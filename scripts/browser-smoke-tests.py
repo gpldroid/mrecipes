@@ -244,6 +244,18 @@ def main() -> int:
                     fail(f"horizontal overflow at {width}px: {layout}")
                 if layout["columns"] != expected_columns:
                     fail(f"recipe grid at {width}px should have {expected_columns} columns: {layout}")
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto(BASE_URL + "/ar/", wait_until="domcontentloaded")
+            rtl_layout = page.evaluate("""() => ({
+                direction: document.documentElement.dir,
+                viewport: window.innerWidth,
+                document: document.documentElement.scrollWidth,
+                body: document.body.scrollWidth
+            })""")
+            if rtl_layout["direction"] != "rtl":
+                fail(f"Arabic homepage direction should be RTL: {rtl_layout}")
+            if max(rtl_layout["document"], rtl_layout["body"]) > 391:
+                fail(f"Arabic mobile homepage overflows horizontally: {rtl_layout}")
         except Exception as exc:
             failures.append(f"responsive layout regression: {exc}")
 
