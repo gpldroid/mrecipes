@@ -5353,8 +5353,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "fadcecae42266bdd039c95d1c233741292d671ff",
-      "reason": "Convert all five homepage editorial surfaces and both video page bodies into Hugo-native partial/data surfaces; generate the normalized 48-card video data model.",
+      "expectedGitBlobSha": "7abda65fce6441be43ca8f50572e783e28eae445",
+      "reason": "Extract homepage editorial sections into locale-aware Hugo partials while keeping recipe-grid generation inside the same replacement section.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
