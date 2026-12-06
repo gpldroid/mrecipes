@@ -498,7 +498,7 @@ jobs:
                       if not body or hashlib.sha256(restore_shared_shell_placeholders(body.group(1)).encode("utf-8")).hexdigest() != page["body_sha256"]:
                           mismatches.append((page["url"], "native page body content changed"))
                   
-if page.get("canonical") and page["canonical"] not in rendered:
+                  if page.get("canonical") and page["canonical"] not in rendered:
                       mismatches.append((page["url"], "canonical URL missing from native recipe page"))
                   if page.get("native_layout") == "native-recipe" and ('type="application/ld+json"' not in rendered or '"@type":"Recipe"' not in rendered):
                       mismatches.append((page["url"], "normalized Recipe JSON-LD missing"))
