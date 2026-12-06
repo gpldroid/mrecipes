@@ -26,6 +26,12 @@ on:
       - "index.html"
       - "recipes.html"
       - "sitemap.xml"
+      - "scripts/**"
+      - "migration/**"
+      - "hugo-site/**"
+      - "localization-drafts/**"
+      - ".github/workflows/**"
+      - "docs/**"
   push:
     branches:
       - migration/hugo-parallel
