@@ -163,9 +163,9 @@ def main() -> int:
                 if is_noindex_locale_route:
                     robots = (page.locator('meta[name="robots"]').get_attribute("content") or "").casefold()
                     expected_canonical = (
-                        "https://mrecipes.online" + path
-                        if locale_status == "pending"
-                        else "https://mrecipes.online/recipes/" + path.rsplit("/", 1)[-1]
+                        "https://mrecipes.online/recipes/" + path.rsplit("/", 1)[-1]
+                        if locale_status == "duplicate"
+                        else "https://mrecipes.online" + path
                     )
                     if "noindex" not in robots or "follow" not in robots:
                         fail(f"{path}: localized stub/duplicate/pending route must remain noindex,follow")
