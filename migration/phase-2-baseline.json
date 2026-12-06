@@ -2526,6 +2526,11 @@
       "gitBlobSha": "12ef01bb709c74d0330dc69c32cffc664cc07dc2"
     },
     {
+      "path": "hugo-site/layouts/_default/native-video.html",
+      "bytes": 291,
+      "gitBlobSha": "f94755ab149344f186323201c0a4d29797bae01d"
+    },
+    {
       "path": "hugo-site/layouts/_default/raw-document.html",
       "bytes": 385,
       "gitBlobSha": "22bdb6dcd0936ca3cb144609528554f33a2e7ee2"
@@ -2579,6 +2584,11 @@
       "path": "hugo-site/layouts/partials/recipes/structured-data.html",
       "bytes": 563,
       "gitBlobSha": "e356c8c5b98445652ceba5b8ef394bb53c263ee3"
+    },
+    {
+      "path": "hugo-site/layouts/partials/site/render-document.html",
+      "bytes": 3377,
+      "gitBlobSha": "125abe7b6d97b8e7abb67ffb786a111b18395e5d"
     },
     {
       "path": "hugo-site/migrate_html_to_hugo.py",
@@ -5109,6 +5119,11 @@
       "path": "scripts/sync-site-to-hugo.py",
       "bytes": 1970,
       "gitBlobSha": "b1e9d05189d7ff8e4519d86bec675869fc27f5f5"
+    },
+    {
+      "path": "scripts/validate-hugo-architecture.py",
+      "bytes": 4311,
+      "gitBlobSha": "998b3de93dd0f7afaa9a4a3563074188102e4680"
     },
     {
       "path": "scripts/validate-hugo-preview-links.py",
