@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-04"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "b28232614c812693f3001b7b1538a2fbfcad422f",
-      "reason": "Enable pull-request validation for the Hugo production build while preserving the existing main-branch deployment behavior.",
+      "expectedGitBlobSha": "cd44ef6b71f7adf5f78cd396f5aa0b6ba3892311",
+      "reason": "Enable pull-request validation and exercise the transformed Hugo artifact on both the custom-domain root and the GitHub Pages /mrecipes/ project path.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
