@@ -278,6 +278,12 @@ def main() -> int:
                 "() => document.querySelector('.language-menu')?.classList.contains('is-open') === true",
                 timeout=3000,
             )
+            # The shared menu animates opacity/visibility; wait for the CSS
+            # transition to finish instead of sampling its first frame.
+            page.wait_for_function(
+                "() => { const options = document.querySelector('.language-options'); return options && getComputedStyle(options).visibility === 'visible' && Number(getComputedStyle(options).opacity) >= 0.99; }",
+                timeout=2000,
+            )
             if not page.locator(".language-options").is_visible():
                 state = page.evaluate("""() => {
                     const menu = document.querySelector('.language-menu');
