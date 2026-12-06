@@ -5378,7 +5378,7 @@
       "updatedAt": "2026-12-03"
     },
     "migration/content-manifest.json": {
-      "expectedGitBlobSha": "80475d19ac9ef5efa0c38e250404fd282124207c",
+      "expectedGitBlobSha": "890ebe2df02424f4ac4232a483c3a9ad70582f2c",
       "reason": "Refresh the generated public content manifest to match the approved route-map blob hashes and file sizes.",
       "updatedAt": "2026-12-06"
     },
