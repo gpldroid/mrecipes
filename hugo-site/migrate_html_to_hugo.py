@@ -792,21 +792,21 @@ for source in sorted(STATIC.rglob("*.html")):
         if page_type == "video":
             video_content_from_data = True
             video_page_kind = "recipes" if route == "/video-recipes.html" else "search"
-            main_source = re.search(r"<main\\b[^>]*>.*?</main\\s*>", content_body, re.I | re.S)
+            main_source = re.search(r"<main\b[^>]*>.*?</main\s*>", content_body, re.I | re.S)
             if not main_source:
                 raise SystemExit(f"Expected one main landmark for native video page {route}")
             if route == "/video-recipes.html":
-                card_html = re.findall(r"<article\\b(?=[^>]*\\bdata-video-card)[^>]*>.*?</article\\s*>", main_source.group(0), re.I | re.S)
+                card_html = re.findall(r"<article\b(?=[^>]*\bdata-video-card)[^>]*>.*?</article\s*>", main_source.group(0), re.I | re.S)
                 if len(card_html) != 48:
                     raise SystemExit(f"Expected 48 video recipe cards, found {len(card_html)}")
                 for position, card in enumerate(card_html, start=1):
-                    opening = re.match(r"<article\\b[^>]*>", card, re.I | re.S).group(0)
-                    title_match = re.search(r"<h2>\\s*<a\\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>\\s*</h2>", card, re.I | re.S)
+                    opening = re.match(r"<article\b[^>]*>", card, re.I | re.S).group(0)
+                    title_match = re.search(r"<h2>\s*<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>\s*</h2>", card, re.I | re.S)
                     credit_match = re.search(r'<p class="video-credit">(.*?)</p>', card, re.I | re.S)
-                    meta_match = re.search(r'<div class="recipe-meta">\\s*<span>(.*?)</span>\\s*<span>(.*?)</span>', card, re.I | re.S)
+                    meta_match = re.search(r'<div class="recipe-meta">\s*<span>(.*?)</span>\s*<span>(.*?)</span>', card, re.I | re.S)
                     watch_match = re.search(r'<span class="video-watch-link[^\"]*">(.*?)</span>', card, re.I | re.S)
                     embed_match = re.search(r'/embed/([A-Za-z0-9_-]{11})', card)
-                    iframe_title_match = re.search(r'<iframe\\b[^>]*title=[\"']([^\"']*)[\"']', card, re.I | re.S)
+                    iframe_title_match = re.search(r'<iframe\b[^>]*title=[\"']([^\"']*)[\"']', card, re.I | re.S)
                     if not title_match or not credit_match or not meta_match or not watch_match:
                         raise SystemExit(f"Incomplete video recipe card at position {position}")
                     video_recipe_cards.append({
@@ -819,15 +819,15 @@ for source in sorted(STATIC.rglob("*.html")):
                         "watch_label": html_lib.unescape(re.sub(r"<[^>]+>", "", watch_match.group(1))).strip(),
                         "embed_id": embed_match.group(1) if embed_match else "",
                         "iframe_title": html_lib.unescape(iframe_title_match.group(1)).strip() if iframe_title_match else "",
-                        "hidden": bool(re.search(r"\\bhidden(?:\\s|>)", opening, re.I)),
+                        "hidden": bool(re.search(r"\bhidden(?:\s|>)", opening, re.I)),
                     })
                 head_html = re.sub(
-                    r'<script\\b[^>]*type=[\"']application/ld\\+json[\"'][^>]*>.*?</script\\s*>',
+                    r'<script\b[^>]*type=[\"']application/ld\+json[\"'][^>]*>.*?</script\s*>',
                     '', head_html, flags=re.I | re.S
                 )
             content_body = content_body[:main_source.start()] + "<!-- HUGO-VIDEO-CONTENT -->" + content_body[main_source.end():]
-            content_body = re.sub(r'<script\\b(?![^>]*\\bsrc=)[^>]*>.*?</script\\s*>', '', content_body, flags=re.I | re.S)
-            content_body = re.sub(r'<script\\b[^>]*src=[\"'][^\"']*youtube-config\\.js(?:\\?[^\"']*)?[\"'][^>]*>\\s*</script\\s*>', '', content_body, flags=re.I | re.S)
+            content_body = re.sub(r'<script\b(?![^>]*\bsrc=)[^>]*>.*?</script\s*>', '', content_body, flags=re.I | re.S)
+            content_body = re.sub(r'<script\b[^>]*src=[\"'][^\"']*youtube-config\.js(?:\?[^\"']*)?[\"'][^>]*>\s*</script\s*>', '', content_body, flags=re.I | re.S)
         if native_recipe and re.search(r'<div class="container content-page">\s*</div>', content_body, re.I):
             recipe_body_from_data = True
             content_body = re.sub(
