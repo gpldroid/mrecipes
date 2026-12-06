@@ -5443,8 +5443,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/partials/site/render-document.html": {
-      "expectedGitBlobSha": "66f5c20c92222a777c60b94dd89d5b3b73e1feb4",
-      "reason": "Render native home/video partials, preserve recipe-grid boundary markers, and provide a normalized-data fallback when Hugo selects a home/list layout without passing the grid.",
+      "expectedGitBlobSha": "d00cffa7a73baf007c24ab03b0b4f460b3ad07cf",
+      "reason": "Render native home/video partials, preserve grid boundaries, and supply the normalized grid fallback based on the page's generated home type.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/_default/native-video.html": {
