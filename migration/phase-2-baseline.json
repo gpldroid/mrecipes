@@ -5421,16 +5421,6 @@
       "expectedGitBlobSha": "3ae7dafd87953449d2705355ad72b489e4104589",
       "reason": "Pass the explicit page language into recipe data so localized ingredient and instruction headings render in the correct language.",
       "updatedAt": "2026-12-06"
-    },
-    "assets/css/mrecipes-gold-wave.css": {
-      "expectedGitBlobSha": "fb523b9b7ca84b9961df94ee4a12b453af42fc17",
-      "reason": "Fix the wide-desktop Hugo homepage recipe grid to retain the approved three-column layout after the legacy stylesheet cascade.",
-      "updatedAt": "2026-12-06"
-    },
-    "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "0c934c10f88e428d627e6788d8897fa7acfa78db",
-      "reason": "Update browser regression expectations to validate Hugo-native localized recipe cards and wait for asynchronous shared-header initialization before interaction checks.",
-      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
