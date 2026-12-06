@@ -184,7 +184,24 @@ def main() -> int:
                 stub_page, stub_root, {"/ar/article/sample.html": "stub"},
             )
             assert not stub_errors, stub_errors
-        print("Hugo head metadata validator self-test passed, including localized noindex stubs.")
+
+            pending_page = stub_root / "fr" / "article" / "pending.html"
+            pending_page.parent.mkdir(parents=True)
+            pending_html = """<!doctype html><html lang="fr" dir="ltr"><head>
+            <title>Recette en attente de relecture</title>
+            <meta name="description" content="Une recette française complète en attente de relecture éditoriale dans sa langue avant publication et indexation.">
+            <meta name="robots" content="noindex,follow">
+            <link rel="canonical" href="https://mrecipes.online/fr/article/pending.html">
+            </head><body></body></html>"""
+            pending_page.write_text(pending_html, encoding="utf-8")
+            pending_meta = parse_html(pending_page)
+            pending_errors = validate_page(
+                pending_meta, pending_meta, "/fr/article/pending.html",
+                {"/fr/article/pending.html"}, pending_page, stub_root,
+                {"/fr/article/pending.html": "pending"},
+            )
+            assert not pending_errors, pending_errors
+        print("Hugo head metadata validator self-test passed, including stubs and pending editorial-review pages.")
         return 0
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
