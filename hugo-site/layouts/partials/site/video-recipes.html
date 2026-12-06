@@ -1,0 +1,65 @@
+{{- $cards := .Site.Data.video_recipes -}}
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Cook, watch, and learn</span>
+      <h1>Video Recipes</h1>
+      <p>Explore video inspiration for all {{ len $cards }} recipes in the MRecipes collection. Watch selected YouTube creator videos, discover more tutorials, and open the matching written recipe.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="video-recipes-intro">
+        <p>Browse the recipe video collection or search YouTube directly for cooking tutorials. Search results are filtered to videos that support in-page embedding and can be played here without sending you to YouTube.</p>
+        <form class="recipe-search-form video-search-form" action="/video-search.html" method="get" role="search">
+          <label class="visually-hidden" for="video-recipe-search">Search YouTube recipe videos</label>
+          <input id="video-recipe-search" name="q" type="search" placeholder="Enter any recipe title" autocomplete="off" required>
+          <button class="button" type="submit">Search videos</button>
+          <button class="button button-secondary" type="reset">Clear</button>
+        </form>
+        <p class="video-search-status" aria-live="polite">Search YouTube and watch matching cooking videos directly on MRecipes.</p>
+        <p class="video-recipes-count" data-video-count aria-live="polite">Showing 8 of {{ len $cards }} recipes</p>
+      </div>
+      <div class="recipe-grid video-recipes-grid">
+        {{- range $cards -}}
+          <article class="recipe-card video-recipe-card" data-video-card{{ if .hidden }} hidden{{ end }}{{ if .embed_id }} data-embedded-video{{ end }}>
+            {{- if .embed_id -}}
+              <div class="video-card-media">
+                <div class="video-frame">
+                  <iframe src="https://www.youtube-nocookie.com/embed/{{ .embed_id }}" title="{{ .iframe_title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+            {{- else -}}
+              <div class="video-card-media video-unavailable-media"><span>Video not yet available for in-page playback</span></div>
+            {{- end -}}
+            <div class="recipe-content">
+              <div class="recipe-meta"><span>{{ .meta_label }}</span><span>{{ .meta_status }}</span></div>
+              <h2><a href="{{ .recipe_url }}">{{ .title }}</a></h2>
+              <p class="video-credit">{{ .credit }}</p>
+              <div class="video-card-actions">
+                <span class="video-watch-link{{ if not .embed_id }} video-unavailable-label{{ end }}">{{ .watch_label }}</span>
+                <a class="video-recipe-link" href="{{ .recipe_url }}">View recipe</a>
+              </div>
+            </div>
+          </article>
+        {{- end -}}
+      </div>
+      <div class="load-more-wrap"><button class="load-more-btn" type="button" data-load-more-videos>Load More Videos</button></div>
+    </div>
+  </section>
+  <section class="section video-seo-faq">
+    <div class="container">
+      <h2>About the MRecipes Video Recipe Collection</h2>
+      <p>This directory helps home cooks find visual cooking guidance for popular dinners, breakfasts, desserts, vegetarian dishes, and quick meals. Every card links to its matching MRecipes recipe page for ingredients and written instructions.</p>
+      <h2>Frequently Asked Questions</h2>
+      <h3>Are these videos owned by MRecipes?</h3>
+      <p>No. Videos remain hosted by their original YouTube publishers, but verified videos play here in the embedded YouTube player. MRecipes does not send visitors to YouTube search pages to play a video.</p>
+      <h3>Can I read the written recipe?</h3>
+      <p>Yes. Select “View recipe” on any card to open the matching MRecipes recipe page.</p>
+      <h3>Why do some search results not appear?</h3>
+      <p>The search only returns public videos that YouTube marks as embeddable and playable on external websites. A creator may disable embedding, or a video may be restricted in your region.</p>
+      <p>Browse the <a href="/recipes.html">complete recipe collection</a> or return to the <a href="/">MRecipes homepage</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="/assets/js/video-recipes.js" defer></script>
