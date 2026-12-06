@@ -1,6 +1,21 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- if and (not $body) (eq $page.Params.page_type "home") -}}
+  {{- $body = $page.Content -}}
+{{- end -}}
+{{- $recipeGridHTML := .recipe_index_cards_html -}}
+{{- $isHomeRoute := or (eq $page.Params.page_type "home") (in (slice "/" "/ar/" "/fr/" "/es/" "/ru/" "/index.html" "/ar/index.html" "/fr/index.html" "/es/index.html" "/ru/index.html") $page.RelPermalink) -}}
+{{- with $page.File -}}
+  {{- if in (slice "index.html" "ar/index.html" "fr/index.html" "es/index.html" "ru/index.html") .Path -}}
+    {{- $isHomeRoute = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $isHomeRoute (not $recipeGridHTML) -}}
+  {{- $locale := $page.Params.language | default "en" -}}
+  {{- $records := index hugo.Data.recipes $locale -}}
+  {{- $recipeGridHTML = partial "recipes/grid.html" (dict "records" $records "locale" $locale "public" true "initial_count" 3 "page_size" 3) -}}
+{{- end -}}
 {{- if eq $layout "not-found" -}}
   {{- $body = partial "site/not-found.html" $page -}}
 {{- else if eq $layout "recipe-template" -}}
@@ -14,7 +29,16 @@
   {{- $hero := printf "<!-- HUGO-HOME-HERO-START -->%s<!-- HUGO-HOME-HERO-END -->" (partial "site/home-hero.html" $page) -}}
   {{- $body = replace $body "<!-- HUGO-HOME-HERO -->" $hero -}}
 {{- end -}}
-{{- with .recipe_index_cards_html -}}
+{{- if $page.Params.home_editorial_from_data -}}
+  {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace $recipeGridHTML) -}}
+  {{- $editorial := partial "site/home-editorial.html" (dict "page" $page "recipe_grid_html" $recipeGrid) -}}
+  {{- $body = replace $body "<!-- HUGO-HOME-EDITORIAL -->" $editorial -}}
+{{- end -}}
+{{- if $page.Params.video_content_from_data -}}
+  {{- $videoContent := partial "site/video-content.html" $page -}}
+  {{- $body = replace $body "<!-- HUGO-VIDEO-CONTENT -->" $videoContent -}}
+{{- end -}}
+{{- with $recipeGridHTML -}}
   {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .) -}}
   {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" $recipeGrid -}}
 {{- end -}}
@@ -39,6 +63,6 @@
 {{- $body = replaceRE "<div data-site-footer>\\s*</div>" $footer $body -}}
 {{- $bodyOpen := replaceRE "^<body\\b" (printf "<body data-page-type=\"%s\"" $layout) $page.Params.body_open_html -}}
 {{ $page.Params.html_open_html | safeHTML }}
-{{ $page.Params.head_open_html | safeHTML }}{{ $page.Params.head_html | safeHTML }}{{ partial "site/design-assets.html" $page }}{{ with .recipe }}{{ partial "recipes/structured-data.html" . }}{{ end }}</head>
+{{ $page.Params.head_open_html | safeHTML }}{{ $page.Params.head_html | safeHTML }}{{ partial "site/design-assets.html" $page }}{{ with .recipe }}{{ partial "recipes/structured-data.html" . }}{{ end }}{{ with .video_structured_data }}{{ . | safeHTML }}{{ end }}</head>
 {{ $bodyOpen | safeHTML }}{{ $body | safeHTML }}</body>
 </html>

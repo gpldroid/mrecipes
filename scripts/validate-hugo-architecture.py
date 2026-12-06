@@ -51,6 +51,11 @@ def main() -> int:
             errors.append(f"{layout} bypasses the shared Hugo document renderer")
         if layout == "native-recipe" and 'partial "recipes/data.html"' not in content:
             errors.append("Recipe layout does not load the normalized Hugo recipe data model")
+        if layout == "native-video" and "video-recipes-schema.html" not in content:
+            errors.append("Video layout does not load native ItemList structured data")
+    for partial in ("home-editorial.html", "video-content.html", "video-recipes.html", "video-search.html", "video-recipes-schema.html"):
+        if not (LAYOUTS / "partials" / "site" / partial).is_file():
+            errors.append(f"Missing native Hugo page partial: site/{partial}")
 
     header = LAYOUTS / "partials/site/header.html"
     footer = LAYOUTS / "partials/site/footer.html"

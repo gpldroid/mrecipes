@@ -5,4 +5,11 @@
     {{- errorf "Incomplete normalized recipe data for %s" .RelPermalink -}}
   {{- end -}}
 {{- end -}}
-{{- .RawContent | safeHTML -}}
+{{- $sourcePath := "" -}}
+{{- with .File -}}{{- $sourcePath = .Path -}}{{- end -}}
+{{- $isHome := or (eq .Params.page_type "home") (in (slice "/" "/ar/" "/fr/" "/es/" "/ru/" "/index.html" "/ar/index.html" "/fr/index.html" "/es/index.html" "/ru/index.html") .RelPermalink) (in (slice "index.html.md" "ar/index.html.md" "fr/index.html.md" "es/index.html.md" "ru/index.html.md") $sourcePath) -}}
+{{- if $isHome -}}
+  {{- partial "site/render-document.html" (dict "page" . "layout" "home") -}}
+{{- else -}}
+  {{- .RawContent | safeHTML -}}
+{{- end -}}

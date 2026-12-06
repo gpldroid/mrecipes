@@ -1,0 +1,95 @@
+{{- $page := .page -}}
+{{- $locale := $page.Params.language | default "en" -}}
+{{- if eq $locale "en" -}}
+<section class="section">
+  <div class="container">
+    <div class="newsletter">
+      <div>
+        <h2>What's cooking today?</h2>
+        <p>Browse the collection and find a new favorite to make this week.</p>
+      </div>
+      <a class="button button-light" href="/recipes.html">Find your recipe →</a>
+    </div>
+  </div>
+</section>
+{{- else if eq $locale "ar" -}}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div><h2>أحدث الوصفات</h2><p>أفكار لذيذة ومتنوعة لتجد وصفة تناسب يومك.</p></div>
+    </div>
+    <div class="latest-slider" data-latest-slider aria-label="أحدث الوصفات">
+      <div class="latest-slider-heading">
+        <h3>أحدث الوصفات</h3>
+        <p>ثلاث أفكار جديدة من تصنيفات متنوعة.</p>
+        <div class="latest-slider-controls">
+          <button type="button" data-slider-prev aria-label="الوصفات السابقة" disabled>‹</button>
+          <button type="button" data-slider-next aria-label="الوصفات التالية">›</button>
+        </div>
+      </div>
+      <div class="latest-slider-viewport" data-slider-viewport tabindex="0"><div class="latest-slider-track" data-slider-track></div></div>
+    </div>
+    {{ .recipe_grid_html | safeHTML }}
+  </div>
+</section>
+{{- else if eq $locale "fr" -}}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div><h2>Les dernières recettes</h2><p>Des idées variées et gourmandes pour trouver votre prochain plat préféré.</p></div>
+    </div>
+    <div class="latest-slider" data-latest-slider aria-label="Les dernières recettes">
+      <div class="latest-slider-heading">
+        <h3>Les dernières recettes</h3>
+        <p>Trois idées récentes de catégories variées.</p>
+        <div class="latest-slider-controls">
+          <button type="button" data-slider-prev aria-label="Recettes précédentes" disabled>‹</button>
+          <button type="button" data-slider-next aria-label="Recettes suivantes">›</button>
+        </div>
+      </div>
+      <div class="latest-slider-viewport" data-slider-viewport tabindex="0"><div class="latest-slider-track" data-slider-track></div></div>
+    </div>
+    {{ .recipe_grid_html | safeHTML }}
+  </div>
+</section>
+{{- else if eq $locale "es" -}}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div><h2>Las recetas más recientes</h2><p>Ideas variadas y sabrosas para encontrar tu próximo plato favorito.</p></div>
+    </div>
+    <div class="latest-slider" data-latest-slider aria-label="Últimas recetas">
+      <div class="latest-slider-heading">
+        <h3>Últimas recetas</h3>
+        <p>Tres ideas recientes de distintas categorías.</p>
+        <div class="latest-slider-controls">
+          <button type="button" data-slider-prev aria-label="Recetas anteriores" disabled>‹</button>
+          <button type="button" data-slider-next aria-label="Recetas siguientes">›</button>
+        </div>
+      </div>
+      <div class="latest-slider-viewport" data-slider-viewport tabindex="0"><div class="latest-slider-track" data-slider-track></div></div>
+    </div>
+    {{ .recipe_grid_html | safeHTML }}
+  </div>
+</section>
+{{- else if eq $locale "ru" -}}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div><h2>Новые рецепты</h2><p>Разнообразные идеи, чтобы найти любимое блюдо на сегодня.</p></div>
+    </div>
+    <div class="latest-slider" data-latest-slider aria-label="Новые рецепты">
+      <div class="latest-slider-heading">
+        <h3>Новые рецепты</h3>
+        <p>Три свежие идеи из разных категорий.</p>
+        <div class="latest-slider-controls">
+          <button type="button" data-slider-prev aria-label="Предыдущие рецепты" disabled>‹</button>
+          <button type="button" data-slider-next aria-label="Следующие рецепты">›</button>
+        </div>
+      </div>
+      <div class="latest-slider-viewport" data-slider-viewport tabindex="0"><div class="latest-slider-track" data-slider-track></div></div>
+    </div>
+    {{ .recipe_grid_html | safeHTML }}
+  </div>
+</section>
+{{- end -}}

@@ -54,11 +54,12 @@ def main() -> int:
     mapped_paths=[]
     if route_path.is_file():
         routes=json.loads(route_path.read_text(encoding="utf-8")).get("routes",[])
-        mapped_paths=[r.get("sourcePath") for r in routes]
-        html_paths={e["path"] for e in entries if e["path"].lower().endswith(".html")}
-        if len(mapped_paths)!=len(set(mapped_paths)): route_errors.append("duplicate sourcePath entries")
+        if len([r.get("sourcePath") for r in routes])!=len(set(r.get("sourcePath") for r in routes)): route_errors.append("duplicate sourcePath entries")
+        public_routes=[r for r in routes if not str(r.get("sourcePath", "")).startswith("hugo-site/")]
+        mapped_paths=[r.get("sourcePath") for r in public_routes]
+        html_paths={e["path"] for e in entries if e["path"].lower().endswith(".html") and not e["path"].startswith("hugo-site/")}
         if set(mapped_paths)!=html_paths: route_errors.append(f"coverage mismatch: {len(html_paths-set(mapped_paths))} missing, {len(set(mapped_paths)-html_paths)} unexpected")
-        for route in routes:
+        for route in public_routes:
             if route.get("publicPath")!=route.get("targetHugoPermalink"):
                 route_errors.append(f"permalink changed for {route.get('sourcePath')}"); break
     else: route_errors.append("route map missing")

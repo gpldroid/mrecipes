@@ -1,0 +1,29 @@
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Watch and learn</span>
+      <h1>Cooking Video Search</h1>
+      <p>Find the latest cooking tutorials for any recipe and watch them here without leaving MRecipes.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <form class="recipe-search-form video-search-form" id="youtube-video-search-form" action="/video-search.html" method="get" role="search">
+        <label class="visually-hidden" for="youtube-video-query">Search for a recipe or cooking video</label>
+        <input id="youtube-video-query" name="q" type="search" placeholder="What recipe are you looking for?" autocomplete="off" required>
+        <button class="button" type="submit">Search videos</button>
+      </form>
+      <div class="video-search-heading">
+        <h2 id="video-search-title">Latest cooking videos</h2>
+        <p id="video-search-status" role="status" aria-live="polite">Loading the latest cooking videos…</p>
+      </div>
+      <div class="recipe-grid video-recipes-grid video-search-results-grid" id="youtube-video-results" aria-live="polite"></div>
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="youtube-load-more" type="button" hidden>Loading More</button>
+      </div>
+      <p><a href="/video-recipes.html">Browse the complete MRecipes video collection</a> · <a href="/recipes.html">Explore written recipes</a></p>
+    </div>
+  </section>
+</main>
+<script src="/assets/js/youtube-config.js"></script>
+<script src="/assets/js/video-search.js" defer></script>

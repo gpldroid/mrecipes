@@ -2526,6 +2526,11 @@
       "gitBlobSha": "12ef01bb709c74d0330dc69c32cffc664cc07dc2"
     },
     {
+      "path": "hugo-site/layouts/_default/native-video.html",
+      "bytes": 291,
+      "gitBlobSha": "f94755ab149344f186323201c0a4d29797bae01d"
+    },
+    {
       "path": "hugo-site/layouts/_default/raw-document.html",
       "bytes": 385,
       "gitBlobSha": "22bdb6dcd0936ca3cb144609528554f33a2e7ee2"
@@ -2579,6 +2584,11 @@
       "path": "hugo-site/layouts/partials/recipes/structured-data.html",
       "bytes": 563,
       "gitBlobSha": "e356c8c5b98445652ceba5b8ef394bb53c263ee3"
+    },
+    {
+      "path": "hugo-site/layouts/partials/site/render-document.html",
+      "bytes": 3377,
+      "gitBlobSha": "125abe7b6d97b8e7abb67ffb786a111b18395e5d"
     },
     {
       "path": "hugo-site/migrate_html_to_hugo.py",
@@ -5111,6 +5121,11 @@
       "gitBlobSha": "b1e9d05189d7ff8e4519d86bec675869fc27f5f5"
     },
     {
+      "path": "scripts/validate-hugo-architecture.py",
+      "bytes": 4311,
+      "gitBlobSha": "998b3de93dd0f7afaa9a4a3563074188102e4680"
+    },
+    {
       "path": "scripts/validate-hugo-preview-links.py",
       "bytes": 3805,
       "gitBlobSha": "a22f56ba34f9ecd1bfc033e11fdbbd739ab2812c"
@@ -5158,13 +5173,13 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "7f50b289871d10753a2ab0672b933c1eda17c06f",
-      "reason": "Normalize Hugo-generated page fragments and compare recipe-index prefix/suffix bytes using explicit generated-grid boundary markers.",
+      "expectedGitBlobSha": "b7861bbf196d17132759637035ce5763a30f78f1",
+      "reason": "Keep byte-level grid parity for unchanged recipe-index pages; validate generated homepage grids and native video pages through their semantic output contracts.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "5b3a009d15b6e315968879c91eeea9551a3e45b0",
-      "reason": "Validate dynamic Hugo page output semantically and emit Arabic native-preview heading/locale diagnostics for localized recipe rendering.",
+      "expectedGitBlobSha": "486e44a3f74725f44cef801264864751b39efc49",
+      "reason": "Validate recipe-index surrounding content hashes only where those hashes are emitted; native homepage editorial partials intentionally replace their source section.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
@@ -5313,9 +5328,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
-      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "ee9171e3a7fd58fe0e85cda788db1406170adde3",
+      "reason": "Pass normalized locale-specific recipe cards into the shared renderer for all native Hugo homepages.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/native-recipe-preview/list.html": {
       "expectedGitBlobSha": "df7f15ffcde1285ede746a3a861a14544111bcc7",
@@ -5338,8 +5353,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "b64644d92203c5da90d2de34e2fb48c2c5b6d3e1",
-      "reason": "Suppress only unapproved Hugo editorial section landing pages while retaining the CI-only native recipe preview section.",
+      "expectedGitBlobSha": "7b60fbf972475c0db68ca52e38b867de1f086d1f",
+      "reason": "Write the English root route as Hugo home content and isolate only its newsletter section so the original recipe-grid marker and main content remain in the page.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
@@ -5425,6 +5440,26 @@
     "hugo-site/static/assets/js/components/header.js": {
       "expectedGitBlobSha": "0fa4f01c01824dc766e8647f0422b0159e4dd969",
       "reason": "Keep the Hugo-served shared-header language selector behavior and browser diagnostics synchronized.",
+      "updatedAt": "2026-12-06"
+    },
+    "hugo-site/layouts/partials/site/render-document.html": {
+      "expectedGitBlobSha": "757e3d85d648a8c910b36fb6185e2145e160a6f3",
+      "reason": "Render native home/video partials, preserve recipe-grid boundaries, and provide a normalized-data fallback when the selected Hugo layout omits the grid argument.",
+      "updatedAt": "2026-12-06"
+    },
+    "hugo-site/layouts/_default/native-video.html": {
+      "expectedGitBlobSha": "f94755ab149344f186323201c0a4d29797bae01d",
+      "reason": "Attach the Hugo-generated ItemList structured data to the native video recipe page.",
+      "updatedAt": "2026-12-06"
+    },
+    "scripts/validate-hugo-architecture.py": {
+      "expectedGitBlobSha": "998b3de93dd0f7afaa9a4a3563074188102e4680",
+      "reason": "Require the native homepage and video partials and enforce the video ItemList integration.",
+      "updatedAt": "2026-12-06"
+    },
+    "hugo-site/layouts/_default/raw-document.html": {
+      "expectedGitBlobSha": "432773c7cbe61ae47ba179b31330a9f56ac7248d",
+      "reason": "Route homepage fallbacks through the native renderer so normalized recipe grids and data-driven homepage partials render even when Hugo selects the raw-document layout.",
       "updatedAt": "2026-12-06"
     }
   },

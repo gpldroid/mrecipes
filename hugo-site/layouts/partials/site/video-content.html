@@ -1,0 +1,5 @@
+{{- if eq .Params.video_page_kind "recipes" -}}
+  {{- partial "site/video-recipes.html" . -}}
+{{- else if eq .Params.video_page_kind "search" -}}
+  {{- partial "site/video-search.html" . -}}
+{{- end -}}
