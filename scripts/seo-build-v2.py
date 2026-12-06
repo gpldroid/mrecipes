@@ -157,7 +157,7 @@ for page in allp:
   title_parser=P(); title_parser.feed(raw)
   raw=set_title(raw, title_parser.h1 or title_parser.title)
   slug=path.rsplit('/',1)[-1]
-  canonical=DOMAIN+'/recipes/'+slug
+  canonical=DOMAIN+'/recipes/'+slug if status == 'duplicate' else DOMAIN+path
   source_path=ROOT/'recipes'/slug
   source_parser=P()
   if source_path.is_file(): source_parser.feed(source_path.read_text(encoding='utf-8'))
