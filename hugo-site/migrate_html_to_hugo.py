@@ -757,7 +757,7 @@ for source in sorted(STATIC.rglob("*.html")):
                 record["data_file"] = data_file.relative_to(ROOT).as_posix()
         recipe_pages.append(record)
 
-    target = CONTENT / (rel + ".md")
+    target = CONTENT / ("_index.md" if route == "/" else rel + ".md")
     target.parent.mkdir(parents=True, exist_ok=True)
     native_recipe = bool(recipe_key)
     layout = "raw-document"
