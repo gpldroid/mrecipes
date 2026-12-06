@@ -5456,11 +5456,6 @@
       "expectedGitBlobSha": "998b3de93dd0f7afaa9a4a3563074188102e4680",
       "reason": "Require the native homepage and video partials and enforce the video ItemList integration.",
       "updatedAt": "2026-12-06"
-    },
-    "scripts/validate-phase-2-baseline.py": {
-      "expectedGitBlobSha": "4b7c9544e46057901e6b4db7adce2c083885bef3",
-      "reason": "Compare only public root HTML source routes against the route map; Hugo layout templates are tracked files, not public routes.",
-      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
