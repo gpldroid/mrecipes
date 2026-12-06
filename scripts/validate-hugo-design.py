@@ -160,6 +160,7 @@ def validate(site: Path, pages: list[dict]) -> int:
         ".recipe-ingredients", ".related-recipes-grid", ".related-recipe-card",
         ".related-posts__grid", ".related-post-card", ".footer-social", ".category-grid",
         ".recipes-mega-menu", ".language-options", ".mobile-floating-tools",
+        ".cookie-consent", ".brand-logo-footer",
         "@media(max-width:760px)", 'html[dir="rtl"]', "prefers-reduced-motion",
     ]
     for token in required_gold_css:
