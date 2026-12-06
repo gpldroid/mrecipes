@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "4e2e25ce9cb275ec9ed4bd12cd28edb17bbca3d9",
-      "reason": "Enable dual-host browser checks, restore Hugo-generated fragments, and provide precise source-versus-output diagnostics for remaining route parity differences.",
+      "expectedGitBlobSha": "aa12d6ea141888515a57b7332806100c311fe6ed",
+      "reason": "Validate data-backed recipe grids, recipe bodies, 404, authoring template, and contact forms semantically; retain byte-for-byte parity only for unchanged static page content.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
