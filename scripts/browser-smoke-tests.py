@@ -270,7 +270,7 @@ def main() -> int:
             page.locator(".language-trigger").click()
             if not page.locator(".language-options").is_visible():
                 fail("desktop language menu did not open")
-            page.locator("h1").click()
+            page.mouse.click(1430, 500)
             if page.locator(".language-options").is_visible():
                 fail("desktop language menu did not close after outside click")
         except Exception as exc:
