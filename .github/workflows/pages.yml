@@ -390,6 +390,36 @@ jobs:
               elif hashlib.sha256(output.read_bytes()).hexdigest() != page["source_sha256"]:
                   mismatches.append((page["url"], "HTML differs from prepared source"))
           if mismatches:
+              import difflib
+              print("HUGO_PARITY_DEBUG_BEGIN")
+              for failed_url, reason in mismatches[:6]:
+                  page = next((item for item in report["pages"] if item["url"] == failed_url), None)
+                  if not page:
+                      continue
+                  source_rel = Path(page["source"])
+                  if source_rel.parts[:2] == ("hugo-site", "static"):
+                      source_rel = Path(*source_rel.parts[2:])
+                  source_file = ROOT / source_rel
+                  output_file = PUBLIC / page["output"]
+                  if not source_file.is_file() or not output_file.is_file():
+                      print(f"PARITY_DEBUG {failed_url}: source/output file unavailable")
+                      continue
+                  source_html = source_file.read_text(encoding="utf-8")
+                  output_html = output_file.read_text(encoding="utf-8")
+                  if page.get("main_sha256"):
+                      source_match = re.search(r"<main\\b[^>]*>.*?</main\\s*>", source_html, re.I | re.S)
+                      output_match = re.search(r"<main\\b[^>]*>.*?</main\\s*>", output_html, re.I | re.S)
+                      source_fragment = source_match.group(0) if source_match else ""
+                      output_fragment = restore_generated_content_placeholders(output_match.group(0)) if output_match else ""
+                  else:
+                      source_match = re.search(r"<body\\b[^>]*>(.*?)</body\\s*>", source_html, re.I | re.S)
+                      output_match = re.search(r"<body\\b[^>]*>(.*?)</body\\s*>", output_html, re.I | re.S)
+                      source_fragment = source_match.group(1) if source_match else ""
+                      output_fragment = restore_shared_shell_placeholders(output_match.group(1)) if output_match else ""
+                  diff = list(difflib.unified_diff(source_fragment.splitlines(), output_fragment.splitlines(), fromfile="source", tofile="rendered", n=2))
+                  print(f"PARITY_DEBUG {failed_url} {reason} source={len(source_fragment)} rendered={len(output_fragment)}")
+                  print("\\n".join(diff[:60]))
+              print("HUGO_PARITY_DEBUG_END")
               raise SystemExit(f"Hugo production route parity failed: {mismatches[:20]}")
           native_index = Path("public/__hugo-native/index.html")
           assert native_index.is_file(), "Native Hugo preview index missing"
