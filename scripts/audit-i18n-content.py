@@ -95,6 +95,9 @@ def route_for(locale: str, slug: str) -> str:
 def classify_unlisted_page(locale: str, slug: str, root: Path = ROOT) -> tuple[str | None, str, str]:
     """Distinguish a missing file from an existing route omitted from the sitemap."""
     rel = route_for(locale, slug)
+    draft = root / "localization-drafts" / slug / f"{locale}.html"
+    if draft.is_file():
+        return None, "draft", draft.read_text(encoding="utf-8")
     path = root / rel
     if not path.is_file():
         return None, "missing", ""
@@ -161,6 +164,7 @@ def main() -> int:
     schema_mismatch_pages = 0
     schema_missing_pages = 0
     outside_sitemap_pages = 0
+    draft_pages = 0
 
     for slug in sorted(recipe_paths):
         source_path = ROOT / recipe_paths[slug].get("en", route_for("en", slug))
@@ -178,6 +182,11 @@ def main() -> int:
                 if page_state == "quarantined":
                     quarantined_pages += 1
                     print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | 0 | 0 | QUARANTINED English duplicate; noindex, canonical EN |")
+                    continue
+                if page_state == "draft":
+                    draft_pages += 1
+                    draft_schema = recipe_schema(page_html)
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | {len(draft_schema.get('recipeIngredient', []))} | {len(draft_schema.get('recipeInstructions', []))} | DRAFT; not a public route |")
                     continue
                 if page_state == "missing":
                     missing_pages += 1
@@ -241,6 +250,7 @@ def main() -> int:
     print("## Summary")
     print()
     print(f"- Missing localized article files: **{missing_pages}**")
+    print(f"- Unpublished localized review drafts outside public routes: **{draft_pages}**")
     print(f"- Existing localized pages outside the sitemap (not confirmed English duplicates): **{outside_sitemap_pages}**")
     print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
