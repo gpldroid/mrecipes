@@ -2,8 +2,9 @@
 
 ## Production build contract
 
-- Hugo is the only production site generator and build engine.
+- Hugo is the only production static-site generator and the only engine that renders the site's HTML pages.
 - The production Pages workflow installs Hugo, builds from `hugo-site/`, and deploys the resulting static artifact.
+- Python and Node scripts may preprocess assets, validate content, or perform post-build URL compatibility checks; they must not generate a parallel set of site pages or introduce another static-site generator.
 - Public HTML is not deployed from a second generator or a parallel hand-maintained build pipeline.
 - `hugo-site/layouts/partials/site/render-document.html` is the shared document renderer. It composes the shared header, footer, design assets, and page body.
 - The GitHub Pages path compatibility pass is a post-build URL transformation of the Hugo artifact; it is not a separate build system.
