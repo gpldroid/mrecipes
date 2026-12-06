@@ -201,6 +201,9 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
             features.append("alternate-recipe-properties")
     if parser.image_missing_alt:
         features.append("missing-image-alt")
+    nested_article_count = max(0, parser.tags.get("article", 0) - 1)
+    if nested_article_count:
+        features.append("nested-article-markup")
     if not features:
         features.append("standard-recipe")
     return {
@@ -223,7 +226,7 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
         "status": "pass",
         "markdownArticleTags": article_tags,
         "markdownUnsupportedTags": markdown_unsupported_tags,
-        "markdownCandidate": bool(article_match) and bool(article_body.strip()) and not markdown_unsupported_tags,
+        "markdownCandidate": bool(article_match) and bool(article_body.strip()) and not markdown_unsupported_tags and parser.tags.get("article", 0) <= 1,
     }
 
 
