@@ -290,6 +290,10 @@ def main() -> int:
                         display: style?.display,
                         visibility: style?.visibility,
                         parentClass: menu?.parentElement?.className,
+                        menuContainsOptions: menu?.contains(options),
+                        optionsParentClass: options?.parentElement?.className,
+                        optionsInlineStyle: options?.getAttribute('style'),
+                        triggerHandled: trigger?.dataset.languageMenuHandled,
                     };
                 }""")
                 fail("desktop language menu did not become visible: " + str(state))
