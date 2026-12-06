@@ -508,6 +508,7 @@ jobs:
                   mismatches.append((page["url"], "HTML differs from prepared source"))
           if mismatches:
               import difflib
+              print("HUGO_PARITY_MISMATCHES", mismatches[:20])
               print("HUGO_PARITY_DEBUG_BEGIN")
               for failed_url, reason in mismatches[:6]:
                   page = next((item for item in report["pages"] if item["url"] == failed_url), None)
@@ -517,7 +518,10 @@ jobs:
                   if source_rel.parts[:2] == ("hugo-site", "static"):
                       source_rel = Path(*source_rel.parts[2:])
                   source_file = source_rel
-                  output_file = Path("public") / page["output"]
+                  output_rel = page["url"].lstrip("/")
+                  if not output_rel or page["url"].endswith("/"):
+                      output_rel = output_rel + "index.html"
+                  output_file = Path("public") / output_rel
                   if not source_file.is_file() or not output_file.is_file():
                       print(f"PARITY_DEBUG {failed_url}: source/output file unavailable")
                       continue
