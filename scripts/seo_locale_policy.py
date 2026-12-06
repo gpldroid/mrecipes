@@ -9,6 +9,8 @@ from difflib import SequenceMatcher
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
 
 LOCALES = {"ar", "fr", "es", "ru"}
 DUPLICATE_SIMILARITY = 0.90
@@ -103,6 +105,29 @@ def locale_recipe_status(page: Path, root: Path) -> str:
 
 
 def compute_locale_status_map(root: Path) -> dict[str, str]:
+    """Classify content and hold new translations out of indexing until editorial approval."""
+    indexed_paths: set[str] = set()
+    sitemap = root / "sitemap.xml"
+    if sitemap.is_file():
+        try:
+            tree = ET.parse(sitemap)
+            indexed_paths = {
+                urlparse(node.text.strip()).path
+                for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+                if node.text and node.text.strip()
+            }
+        except (OSError, ET.ParseError):
+            indexed_paths = set()
+
+    approval_file = root / "migration" / "translation-review-approvals.json"
+    approved_paths: set[str] = set()
+    if approval_file.is_file():
+        try:
+            payload = json.loads(approval_file.read_text(encoding="utf-8"))
+            approved_paths = set(payload.get("approved_paths", []))
+        except (OSError, ValueError, TypeError):
+            approved_paths = set()
+
     statuses: dict[str, str] = {}
     for locale in sorted(LOCALES):
         article_dir = root / locale / "article"
@@ -110,7 +135,10 @@ def compute_locale_status_map(root: Path) -> dict[str, str]:
             continue
         for page in sorted(article_dir.glob("*.html")):
             public_path = "/" + page.relative_to(root).as_posix()
-            statuses[public_path] = locale_recipe_status(page, root)
+            status = locale_recipe_status(page, root)
+            if status == "translated" and public_path not in indexed_paths and public_path not in approved_paths:
+                status = "pending"
+            statuses[public_path] = status
     return statuses
 
 
@@ -119,7 +147,7 @@ def load_locale_status_map(root: Path) -> dict[str, str]:
     if status_file.is_file():
         try:
             payload = json.loads(status_file.read_text(encoding="utf-8"))
-            if isinstance(payload, dict) and all(value in {"translated", "duplicate", "stub"} for value in payload.values()):
+            if isinstance(payload, dict) and all(value in {"translated", "duplicate", "stub", "pending"} for value in payload.values()):
                 return {str(key): str(value) for key, value in payload.items()}
         except (OSError, ValueError, TypeError):
             pass
