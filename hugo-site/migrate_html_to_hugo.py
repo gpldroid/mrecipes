@@ -827,17 +827,17 @@ for source in sorted(STATIC.rglob("*.html")):
                 home_hero_from_data = True
                 if html_language == "en":
                     editorial_sections = list(re.finditer(
-                        r"""<section\\b[^>]*>.*?<h2>\\s*What&#39;s cooking today\\?\\s*</h2>.*?</section\\s*>""",
+                        r"""<section\b[^>]*>.*?<h2>\s*What&#39;s cooking today\?\s*</h2>.*?</section\s*>""",
                         content_body, re.I | re.S
                     ))
                     if not editorial_sections:
                         editorial_sections = list(re.finditer(
-                            r"""<section\\b[^>]*>.*?<h2>\\s*What's cooking today\\?\\s*</h2>.*?</section\\s*>""",
+                            r"""<section\b[^>]*>.*?<h2>\s*What's cooking today\?\s*</h2>.*?</section\s*>""",
                             content_body, re.I | re.S
                         ))
                 else:
                     editorial_sections = list(re.finditer(
-                        r"""<section\\b[^>]*>.*?data-latest-slider.*?</section\\s*>""",
+                        r"""<section\b[^>]*>.*?data-latest-slider.*?</section\s*>""",
                         content_body, re.I | re.S
                     ))
                 if len(editorial_sections) != 1:
