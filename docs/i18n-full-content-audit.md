@@ -202,11 +202,11 @@ The corrected diagnostic counts are: 78 confirmed FR/ES/RU English duplicates qu
 The Hugo homepage/video migration has now been merged into `main` and deployed. The current i18n audit artifact reports:
 
 - 4 missing localized files for `marry-me-chickpeas` (AR, FR, ES, RU).
-- 26 Arabic pages with very short stub content and no Recipe JSON-LD.
-- 78 FR/ES/RU pages still classified as English duplicates and excluded from indexing.
-- 62 localized pages below 55% of the English visible-text length.
+- 24 Arabic pages with very short stub content and no Recipe JSON-LD remain after the current branch batch.
+- 75 FR/ES/RU pages still classified as English duplicates and excluded from indexing remain after the current branch batch.
+- 60 localized pages below 55% of the English visible-text length remain after the current branch batch.
 - 28 pages with detectable English residue.
-- 26 pages missing Recipe JSON-LD.
+- 24 pages missing Recipe JSON-LD remain after the current branch batch.
 
 ### Completed on this branch
 
