@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-04"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "3f58c8db35ca1ad032e13ddea1c325173830946d",
-      "reason": "Enable pull-request validation, exercise the GitHub Pages project path in Playwright, and preserve hidden editorial audit artifacts in CI.",
+      "expectedGitBlobSha": "7a44510c3426afd97f8d68f906ee2efed0d6f904",
+      "reason": "Enable PR validation, dual-host browser coverage, hidden audit artifact uploads, and parity checks that restore Hugo-generated content placeholders before comparing source HTML.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
