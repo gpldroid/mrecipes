@@ -5173,7 +5173,7 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "3f8b1234c6b5791881e948e8731c880f7c20e5e7",
+      "expectedGitBlobSha": "4a9a50a21c75aba3e1b5b42ece710ff049a5f11d",
       "reason": "Fix Hugo PR preview workflow to synchronize the current public source snapshot before migration; trigger previews on public HTML and asset changes.",
       "updatedAt": "2026-12-06"
     },
