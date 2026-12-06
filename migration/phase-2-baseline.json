@@ -5308,9 +5308,9 @@
       "updatedAt": "2026-12-01"
     },
     "hugo-site/hugo.toml": {
-      "expectedGitBlobSha": "44210914bca91300a2af4b2e00b2d576033e81dc",
-      "reason": "Approved Hugo migration: configure native multilingual Hugo output and preserved legacy permalinks.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "ef7852d0f6baa4a62b13ff5816e4cda0ba482f93",
+      "reason": "Disable unapproved implicit Hugo section index pages so the production artifact contains only the frozen 281 managed routes; prevents incomplete /pages/ section output from breaking Pages path adaptation.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/index.html": {
       "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
