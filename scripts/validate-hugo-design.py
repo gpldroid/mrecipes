@@ -19,6 +19,12 @@ LEGACY_ASSETS = (
 )
 
 
+def matches_asset(path: str, asset: str) -> bool:
+    normalized = path.lstrip("/")
+    target = asset.lstrip("/")
+    return normalized == target or normalized.endswith("/" + target)
+
+
 class Stylesheets(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -35,11 +41,11 @@ class Stylesheets(HTMLParser):
         path = urlsplit(href).path
         if "stylesheet" not in rel:
             return
-        if path == STRUCTURE_ASSET or path.endswith(STRUCTURE_ASSET):
+        if matches_asset(path, STRUCTURE_ASSET):
             self.structure_matches.append(href)
-        if path == GOLD_ASSET or path.endswith(GOLD_ASSET):
+        if matches_asset(path, GOLD_ASSET):
             self.gold_matches.append(href)
-        if any(path == asset or path.endswith(asset) for asset in LEGACY_ASSETS):
+        if any(matches_asset(path, asset) for asset in LEGACY_ASSETS):
             self.legacy_matches.append(href)
 
 
@@ -78,7 +84,7 @@ def self_test() -> None:
     for href, expected in [
         (STRUCTURE_ASSET, 1),
         ("/mrecipes" + STRUCTURE_ASSET, 1),
-        (STRUCTURE_ASSET.lstrip("/"), 0),
+        (STRUCTURE_ASSET.lstrip("/"), 1),
         ("/assets/other.css", 0),
     ]:
         parser = Stylesheets()
