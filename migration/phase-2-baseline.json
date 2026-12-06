@@ -5443,8 +5443,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/partials/site/render-document.html": {
-      "expectedGitBlobSha": "04eaf3e8ef6f3b8dca0f0b29b390222982b00dca",
-      "reason": "Render native home/video partials, preserve recipe-grid boundaries, and generate locale-specific homepage grids from route paths if a selected Hugo home/list layout omits the grid argument.",
+      "expectedGitBlobSha": "7b98348ec37232ceb8e1f68cd27d4bbed198ea31",
+      "reason": "Render native home/video partials, preserve recipe-grid boundaries, and generate locale-specific home grids when either route metadata or source path identifies a homepage.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/_default/native-video.html": {
