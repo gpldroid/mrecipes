@@ -76,10 +76,16 @@ def main() -> int:
                 legacy_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"], link[rel="stylesheet"][href*="mrecipes-modern.css"], link[rel="stylesheet"][href*="dark-gold.css"]')
                 if structure_links.count() != 1 or gold_links.count() != 1 or legacy_links.count() != 0:
                     fail(f"{path}: expected one Hugo structure sheet, one Gold Wave sheet, and no legacy theme sheets; found {structure_links.count()}/{gold_links.count()}/{legacy_links.count()}")
-                structure_response = page.request.get(BASE_URL + "/assets/css/hugo-page-system.css")
-                gold_response = page.request.get(BASE_URL + "/assets/css/mrecipes-gold-wave.css")
-                if not structure_response.ok or not gold_response.ok:
-                    fail(f"{path}: Hugo design stylesheet failed: structure={structure_response.status}, gold-wave={gold_response.status}")
+                design_statuses = page.evaluate("""async () => {
+                    const urls = [
+                        "/assets/css/hugo-page-system.css",
+                        "/assets/css/mrecipes-gold-wave.css"
+                    ];
+                    const responses = await Promise.all(urls.map(url => fetch(url, { cache: "no-store" })));
+                    return responses.map(response => response.status);
+                }""")
+                if design_statuses != [200, 200]:
+                    fail(f"{path}: Hugo design stylesheet failed: HTTP statuses={design_statuses}")
                 design_tokens = page.evaluate("""() => ({
                     gold: getComputedStyle(document.documentElement).getPropertyValue('--mr-gold').trim(),
                     black: getComputedStyle(document.documentElement).getPropertyValue('--mr-black').trim()
