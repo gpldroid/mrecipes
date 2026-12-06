@@ -5183,9 +5183,9 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
-      "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
-      "reason": "Approved CI and inventory hardening changes in PR #99.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "cc8c678efaa70907fe10245a694761e2621fd7c4",
+      "reason": "Run and upload the read-only multilingual completeness audit as a CI artifact for each pull request.",
+      "updatedAt": "2026-12-06"
     },
     "assets/css/main.css": {
       "expectedGitBlobSha": "da07d6c0513d2ff3b72b2bd8c924d1d326d81952",
@@ -5388,9 +5388,9 @@
       "updatedAt": "2026-12-03"
     },
     "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "49ff33c77d8a7b82ea503836ef76aceb4cc4e561",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "9ca2d4223a4c0f050212319bb8be90e0ca0b5815",
+      "reason": "Recognize staged multilingual translation drafts separately from genuinely missing public locale pages in the read-only audit.",
+      "updatedAt": "2026-12-06"
     },
     "scripts/enhance-recipe-schema.py": {
       "expectedGitBlobSha": "22ca2a73825394885cec272ce9cae184ccea7e31",
