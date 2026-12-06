@@ -2,7 +2,7 @@
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
 {{- $recipeGridHTML := .recipe_index_cards_html -}}
-{{- if and (eq $page.Params.page_type "home") (not $recipeGridHTML) -}}
+{{- if and (in (slice "/" "/ar/" "/fr/" "/es/" "/ru/") $page.RelPermalink) (not $recipeGridHTML) -}}
   {{- $locale := $page.Params.language | default "en" -}}
   {{- $records := index hugo.Data.recipes $locale -}}
   {{- $recipeGridHTML = partial "recipes/grid.html" (dict "records" $records "locale" $locale "public" true "initial_count" 3 "page_size" 3) -}}
