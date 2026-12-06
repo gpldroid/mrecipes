@@ -5418,8 +5418,8 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/lookup.html": {
-      "expectedGitBlobSha": "686a1291b0991ef2c904bd779768a8021b7d05f5",
-      "reason": "Propagate the locale encoded in each recipe key into the Hugo recipe record so translated labels render correctly on localized recipe pages.",
+      "expectedGitBlobSha": "3ae7dafd87953449d2705355ad72b489e4104589",
+      "reason": "Pass the explicit page language into recipe data so localized ingredient and instruction headings render in the correct language.",
       "updatedAt": "2026-12-06"
     }
   },
