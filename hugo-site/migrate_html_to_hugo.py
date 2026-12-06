@@ -1057,7 +1057,7 @@ if len(video_recipe_cards) != 48:
     raise SystemExit(f"Expected 48 normalized video recipe cards; found {len(video_recipe_cards)}")
 video_data_file = ROOT / "generated-data" / "video_recipes.json"
 video_data_file.parent.mkdir(parents=True, exist_ok=True)
-video_data_file.write_text(json.dumps(video_recipe_cards, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+video_data_file.write_text(json.dumps(video_recipe_cards, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 if len(pages) < 270:
     raise SystemExit(f"Expected at least 270 HTML pages; found {len(pages)}")
