@@ -5338,9 +5338,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "2caf0edb0ae1e45e3e8f54d993bb2ce7c3c6bb8f",
-      "reason": "Fix production validation to verify the final merged Recipe record contains ingredients and instructions while retaining visible source-section checks.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "eafec2369f3618683620a44c03718247e9d88516",
+      "reason": "Preserve responsive picture/source markup compatibility in the Hugo Markdown canary converter while retaining the original image fallback.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
       "expectedGitBlobSha": "4b2fda21e80db9a417d7c4ee511db6a18d02f311",
