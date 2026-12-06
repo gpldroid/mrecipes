@@ -5418,14 +5418,14 @@
       "updatedAt": "2026-12-01"
     },
     "scripts/validate-i18n.py": {
-      "expectedGitBlobSha": "9b4e824bcf78bb09bb45e543afe2dd8c55f730f1",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "45e9b657c1bfed205b7b9b57a1e364033fb30190",
+      "reason": "Validate pending-review locale routes as noindex self-canonical pages and recognize unpublished locale drafts.",
+      "updatedAt": "2026-12-06"
     },
     "scripts/validate-recipe-structured-data.py": {
-      "expectedGitBlobSha": "d4bcb21ef1febc62c33acca8224167c185e1d8e0",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "3798ae2d79ed9f29d223de324c4ad4199bd17d07",
+      "reason": "Apply the indexing policy canonical rules to stubs, true duplicates and pending editorial-review translations while validating Recipe JSON-LD.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/partials/recipes/data.html": {
       "expectedGitBlobSha": "5dbb1ad1b1ed40d7f149ea5efb463d8c9f517960",
