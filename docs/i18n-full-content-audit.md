@@ -196,3 +196,31 @@ PR #73 is merged. SEO preflight run #587 passed, and the Pages build and deploy 
 The audit classifier now checks the localized file on disk before calling a route absent from the sitemap missing. The corrected PR #79 report found 4 truly missing files: `marry-me-chickpeas` in AR, FR, ES, and RU. It also found 26 existing Arabic article files outside the sitemap, which were previously misclassified as missing. Those pages are short/incomplete and have no Recipe JSON-LD; they must be completed and reviewed before indexing.
 
 The corrected diagnostic counts are: 78 confirmed FR/ES/RU English duplicates quarantined (26 per locale); 62 short-body flags (AR 35, FR 9, ES 9, RU 9); 28 English-residue flags (AR 9, FR 7, ES 6, RU 6); 26 missing Arabic Recipe JSON-LD records; and zero ingredient/step count mismatches among records that actually exist. Short-body and English-residue flags overlap on six locale/recipe pairs. These are heuristic triage findings, not editorial certification.
+
+## Continuation — 2026-12-06
+
+The Hugo homepage/video migration has now been merged into `main` and deployed. The current i18n audit artifact reports:
+
+- 4 missing localized files for `marry-me-chickpeas` (AR, FR, ES, RU).
+- 26 Arabic pages with very short stub content and no Recipe JSON-LD.
+- 78 FR/ES/RU pages still classified as English duplicates and excluded from indexing.
+- 62 localized pages below 55% of the English visible-text length.
+- 28 pages with detectable English residue.
+- 26 pages missing Recipe JSON-LD.
+
+### Completed on this branch
+
+- Restored full `blueberry-muffins` recipe pages for AR, FR, ES and RU from the earlier translation work.
+- Checked each page against the English recipe: all four include 15 Recipe JSON-LD ingredients and 7 HowToStep entries.
+- Added the complete five-language hreflang set plus x-default to each restored page.
+- Kept this work on `i18n/full-content-translation-audit`, rebased to the current `main` after the Hugo migration merge.
+
+### Next translation batches
+
+1. Create and review the four missing `marry-me-chickpeas` pages, preserving the source quantities, cooking times and seven-step method.
+2. Replace the 26 Arabic stubs with full recipe translations and complete Recipe JSON-LD.
+3. Translate the 78 English duplicates in controlled batches; remove duplicate status only after full content and metadata checks pass.
+4. Review the 62 short pages and 28 residue pages against their English sources.
+5. Re-run the audit and keep incomplete pages `noindex,follow` with the English canonical until they pass review.
+
+Do not publish a partially translated page as indexable. Preserve the original recipe quantities and methods unless the source itself is corrected and reviewed.
