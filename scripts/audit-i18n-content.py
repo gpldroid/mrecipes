@@ -17,6 +17,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
+from seo_locale_policy import locale_recipe_status
+
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP = ROOT / "sitemap.xml"
 DOMAIN = "https://mrecipes.online"
@@ -108,6 +110,9 @@ def classify_unlisted_page(locale: str, slug: str, root: Path = ROOT) -> tuple[s
         expected_canonical = DOMAIN + "/recipes/" + slug + ".html"
         if "noindex" in robots.lower() and canonical == expected_canonical:
             return None, "quarantined", html
+    policy_state = locale_recipe_status(path, root)
+    if policy_state in {"stub", "duplicate"}:
+        return None, f"policy_{policy_state}", html
     return rel, "outside_sitemap", html
 
 
@@ -159,6 +164,7 @@ def main() -> int:
     print("|---|---|---:|---:|---:|---:|---|")
     missing_pages = 0
     quarantined_pages = 0
+    policy_quarantined_pages = 0
     low_text_pages = 0
     residue_pages = 0
     schema_mismatch_pages = 0
@@ -181,7 +187,13 @@ def main() -> int:
                 rel, page_state, page_html = classify_unlisted_page(locale, slug)
                 if page_state == "quarantined":
                     quarantined_pages += 1
-                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | 0 | 0 | QUARANTINED English duplicate; noindex, canonical EN |")
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | 0 | 0 | ALREADY QUARANTINED; noindex, canonical EN |")
+                    continue
+                if page_state in {"policy_stub", "policy_duplicate"}:
+                    policy_quarantined_pages += 1
+                    state = "stub" if page_state == "policy_stub" else "English duplicate"
+                    action = "self-canonical" if page_state == "policy_stub" else "English canonical"
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | {len(recipe_schema(page_html).get('recipeIngredient', []))} | {len(recipe_schema(page_html).get('recipeInstructions', []))} | POLICY {state}; seo-build-v2 applies noindex,follow + {action} |")
                     continue
                 if page_state == "draft":
                     draft_pages += 1
@@ -252,7 +264,8 @@ def main() -> int:
     print(f"- Missing localized article files: **{missing_pages}**")
     print(f"- Unpublished localized review drafts outside public routes: **{draft_pages}**")
     print(f"- Existing localized pages outside the sitemap (not confirmed English duplicates): **{outside_sitemap_pages}**")
-    print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
+    print(f"- Pages already quarantined in source HTML: **{quarantined_pages}**")
+    print(f"- Unlisted stubs/English duplicates classified for quarantine by SEO build policy: **{policy_quarantined_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
     print(f"- Localized pages with known English-residue patterns: **{residue_pages}**")
     print(f"- Recipe JSON-LD missing: **{schema_missing_pages}**")
