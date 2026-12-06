@@ -1,1 +1,5 @@
-{{ partial "site/render-document.html" (dict "page" . "layout" "video") }}
+{{- $videoStructuredData := "" -}}
+{{- if eq .Params.video_page_kind "recipes" -}}
+  {{- $videoStructuredData = partial "site/video-recipes-schema.html" . -}}
+{{- end -}}
+{{ partial "site/render-document.html" (dict "page" . "layout" "video" "video_structured_data" $videoStructuredData) }}
