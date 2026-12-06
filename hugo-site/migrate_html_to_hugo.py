@@ -641,6 +641,7 @@ DATA.mkdir(parents=True, exist_ok=True)
 REPORT.parent.mkdir(parents=True, exist_ok=True)
 arabic_data = load_arabic_recipe_data()
 pages, skipped, recipe_pages, recipe_warnings = [], [], [], []
+video_recipe_cards = []
 
 for source in sorted(STATIC.rglob("*.html")):
     rel = source.relative_to(STATIC).as_posix()
@@ -770,6 +771,8 @@ for source in sorted(STATIC.rglob("*.html")):
     home_hero_from_data = False
     home_editorial_from_data = False
     home_editorial_source_sha256 = ""
+    video_content_from_data = False
+    video_page_kind = ""
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -786,6 +789,45 @@ for source in sorted(STATIC.rglob("*.html")):
                 flags=re.I | re.S,
             )
         content_body = body_match.group(1)
+        if page_type == "video":
+            video_content_from_data = True
+            video_page_kind = "recipes" if route == "/video-recipes.html" else "search"
+            main_source = re.search(r"<main\\b[^>]*>.*?</main\\s*>", content_body, re.I | re.S)
+            if not main_source:
+                raise SystemExit(f"Expected one main landmark for native video page {route}")
+            if route == "/video-recipes.html":
+                card_html = re.findall(r"<article\\b(?=[^>]*\\bdata-video-card)[^>]*>.*?</article\\s*>", main_source.group(0), re.I | re.S)
+                if len(card_html) != 48:
+                    raise SystemExit(f"Expected 48 video recipe cards, found {len(card_html)}")
+                for position, card in enumerate(card_html, start=1):
+                    opening = re.match(r"<article\\b[^>]*>", card, re.I | re.S).group(0)
+                    title_match = re.search(r"<h2>\\s*<a\\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>\\s*</h2>", card, re.I | re.S)
+                    credit_match = re.search(r'<p class="video-credit">(.*?)</p>', card, re.I | re.S)
+                    meta_match = re.search(r'<div class="recipe-meta">\\s*<span>(.*?)</span>\\s*<span>(.*?)</span>', card, re.I | re.S)
+                    watch_match = re.search(r'<span class="video-watch-link[^\"]*">(.*?)</span>', card, re.I | re.S)
+                    embed_match = re.search(r'/embed/([A-Za-z0-9_-]{11})', card)
+                    iframe_title_match = re.search(r'<iframe\\b[^>]*title=[\"']([^\"']*)[\"']', card, re.I | re.S)
+                    if not title_match or not credit_match or not meta_match or not watch_match:
+                        raise SystemExit(f"Incomplete video recipe card at position {position}")
+                    video_recipe_cards.append({
+                        "position": position,
+                        "title": html_lib.unescape(re.sub(r"<[^>]+>", "", title_match.group(2))).strip(),
+                        "recipe_url": html_lib.unescape(title_match.group(1)).strip(),
+                        "credit": html_lib.unescape(re.sub(r"<[^>]+>", "", credit_match.group(1))).strip(),
+                        "meta_label": html_lib.unescape(re.sub(r"<[^>]+>", "", meta_match.group(1))).strip(),
+                        "meta_status": html_lib.unescape(re.sub(r"<[^>]+>", "", meta_match.group(2))).strip(),
+                        "watch_label": html_lib.unescape(re.sub(r"<[^>]+>", "", watch_match.group(1))).strip(),
+                        "embed_id": embed_match.group(1) if embed_match else "",
+                        "iframe_title": html_lib.unescape(iframe_title_match.group(1)).strip() if iframe_title_match else "",
+                        "hidden": bool(re.search(r"\\bhidden(?:\\s|>)", opening, re.I)),
+                    })
+                head_html = re.sub(
+                    r'<script\\b[^>]*type=[\"']application/ld\\+json[\"'][^>]*>.*?</script\\s*>',
+                    '', head_html, flags=re.I | re.S
+                )
+            content_body = content_body[:main_source.start()] + "<!-- HUGO-VIDEO-CONTENT -->" + content_body[main_source.end():]
+            content_body = re.sub(r'<script\\b(?![^>]*\\bsrc=)[^>]*>.*?</script\\s*>', '', content_body, flags=re.I | re.S)
+            content_body = re.sub(r'<script\\b[^>]*src=[\"'][^\"']*youtube-config\\.js(?:\\?[^\"']*)?[\"'][^>]*>\\s*</script\\s*>', '', content_body, flags=re.I | re.S)
         if native_recipe and re.search(r'<div class="container content-page">\s*</div>', content_body, re.I):
             recipe_body_from_data = True
             content_body = re.sub(
@@ -891,6 +933,8 @@ for source in sorted(STATIC.rglob("*.html")):
             f"contact_form_from_data: {str(contact_form_from_data).lower()}\n"
             f"home_hero_from_data: {str(home_hero_from_data).lower()}\n"
             f"home_editorial_from_data: {str(home_editorial_from_data).lower()}\n"
+            f"video_content_from_data: {str(video_content_from_data).lower()}\n"
+            f"video_page_kind: {yaml_quote(video_page_kind)}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
@@ -904,6 +948,7 @@ for source in sorted(STATIC.rglob("*.html")):
             contact_form_from_data,
             home_hero_from_data,
             home_editorial_from_data,
+            video_content_from_data,
             layout in {"native-not-found", "native-recipe-template"},
         ))
         page_evidence = {
@@ -916,6 +961,9 @@ for source in sorted(STATIC.rglob("*.html")):
             "home_hero_from_data": home_hero_from_data,
             "home_editorial_from_data": home_editorial_from_data,
             "home_editorial_source_sha256": home_editorial_source_sha256,
+            "video_content_from_data": video_content_from_data,
+            "video_page_kind": video_page_kind,
+            "video_card_count": len(video_recipe_cards) if route == "/video-recipes.html" else 0,
             "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not has_generated_body else "",
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not has_generated_body else "",
             "canonical": parser.canonical,
@@ -1005,6 +1053,12 @@ for section in ("pages", "ar/pages", "fr/pages", "es/pages", "ru/pages"):
             encoding="utf-8",
         )
 
+if len(video_recipe_cards) != 48:
+    raise SystemExit(f"Expected 48 normalized video recipe cards; found {len(video_recipe_cards)}")
+video_data_file = ROOT / "generated-data" / "video_recipes.json"
+video_data_file.parent.mkdir(parents=True, exist_ok=True)
+video_data_file.write_text(json.dumps(video_recipe_cards, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+
 if len(pages) < 270:
     raise SystemExit(f"Expected at least 270 HTML pages; found {len(pages)}")
 recipe_count = sum(1 for page in pages if page["has_recipe_data"])
@@ -1075,6 +1129,8 @@ report = {
     "recipe_index_count": sum(1 for page in pages if page.get("recipe_index_from_data")),
     "recipe_home_grid_count": sum(1 for page in pages if page.get("recipe_home_grid_from_data")),
     "home_editorial_count": sum(1 for page in pages if page.get("home_editorial_from_data")),
+    "video_content_count": sum(1 for page in pages if page.get("video_content_from_data")),
+    "video_recipe_card_count": len(video_recipe_cards),
     "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
