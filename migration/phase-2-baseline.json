@@ -5263,8 +5263,8 @@
       "updatedAt": "2026-12-01"
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "421c0eb6275abb5cc1b0f691cc8c0ad517830b13",
-      "reason": "Toggle the language selector after responsive reparenting by resolving its options from the activated menu or document.",
+      "expectedGitBlobSha": "f574191f170909c21484060d2e1cca64a1435abb",
+      "reason": "Keep legacy shared-header language selector behavior and browser diagnostics synchronized.",
       "updatedAt": "2026-12-06"
     },
     "assets/js/localized-home.js": {
@@ -5423,8 +5423,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/static/assets/js/components/header.js": {
-      "expectedGitBlobSha": "b4e86a5f9753a69d07ff7da19c51dff3197d3cc9",
-      "reason": "Fix the actual Hugo-served header script so the language selector opens visibly after responsive reparenting and does not conflict with outside-click handling.",
+      "expectedGitBlobSha": "0fa4f01c01824dc766e8647f0422b0159e4dd969",
+      "reason": "Keep the Hugo-served shared-header language selector behavior and browser diagnostics synchronized.",
       "updatedAt": "2026-12-06"
     }
   },
