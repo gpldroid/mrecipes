@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Inject and verify the shared Hugo design stylesheet in the final Pages artifact."""
+"""Inject and verify the Hugo page structure and single Gold Wave visual system."""
 from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -8,26 +9,44 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-import posixpath
 
-ASSET = "/assets/css/hugo-redesign.css"
-GOLD_ASSET = "/assets/css/dark-gold.css"
+STRUCTURE_ASSET = "/assets/css/hugo-page-system.css"
+GOLD_ASSET = "/assets/css/mrecipes-gold-wave.css"
+LEGACY_ASSETS = (
+    "/assets/css/hugo-redesign.css",
+    "/assets/css/mrecipes-modern.css",
+    "/assets/css/dark-gold.css",
+)
+
+
+def matches_asset(path: str, asset: str) -> bool:
+    normalized = path.lstrip("/")
+    target = asset.lstrip("/")
+    return normalized == target or normalized.endswith("/" + target)
+
 
 class Stylesheets(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.matches = []
+        self.structure_matches = []
         self.gold_matches = []
+        self.legacy_matches = []
+
     def handle_starttag(self, tag, attrs):
         if tag.lower() != "link":
             return
         values = dict(attrs)
         rel = {part.lower() for part in values.get("rel", "").split()}
-        href = urlsplit(values.get("href", "")).path
-        if "stylesheet" in rel and (href == ASSET or href == ASSET.lstrip("/") or href.endswith(ASSET)):
-            self.matches.append(values.get("href", ""))
-        if "stylesheet" in rel and (href == GOLD_ASSET or href == GOLD_ASSET.lstrip("/") or href.endswith(GOLD_ASSET)):
-            self.gold_matches.append(values.get("href", ""))
+        href = values.get("href", "")
+        path = urlsplit(href).path
+        if "stylesheet" not in rel:
+            return
+        if matches_asset(path, STRUCTURE_ASSET):
+            self.structure_matches.append(href)
+        if matches_asset(path, GOLD_ASSET):
+            self.gold_matches.append(href)
+        if any(matches_asset(path, asset) for asset in LEGACY_ASSETS):
+            self.legacy_matches.append(href)
 
 
 class SharedShell(HTMLParser):
@@ -38,6 +57,7 @@ class SharedShell(HTMLParser):
         self.headers = 0
         self.footers = 0
         self.body_types = []
+
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         classes = set(values.get("class", "").split())
@@ -52,24 +72,35 @@ class SharedShell(HTMLParser):
         if tag.lower() == "body":
             self.body_types.append(values.get("data-page-type", ""))
 
+
 def output_path(site: Path, route: str) -> Path:
     target = site / route.lstrip("/")
     if route.endswith("/") or target.is_dir():
         target = target / "index.html"
     return target
 
+
 def self_test() -> None:
-    for href, expected in [(ASSET, 1), ("/mrecipes"+ASSET, 1), (ASSET.lstrip("/"), 1), ("/assets/other.css", 0)]:
+    for href, expected in [
+        (STRUCTURE_ASSET, 1),
+        ("/mrecipes" + STRUCTURE_ASSET, 1),
+        (STRUCTURE_ASSET.lstrip("/"), 1),
+        ("/assets/other.css", 0),
+    ]:
         parser = Stylesheets()
         parser.feed(f'<html><head><link rel="stylesheet" href="{href}?v=test"></head></html>')
-        assert len(parser.matches) == expected
+        assert len(parser.structure_matches) == expected
     gold = Stylesheets()
-    gold.feed("<html><head><link rel=\"stylesheet\" href=\"" + GOLD_ASSET + "?v=test\"></head></html>")
+    gold.feed(f'<link rel="stylesheet" href="{GOLD_ASSET}?v=test">')
     assert len(gold.gold_matches) == 1
+    legacy = Stylesheets()
+    legacy.feed('<link rel="stylesheet" href="/assets/css/dark-gold.css">')
+    assert len(legacy.legacy_matches) == 1
     shell = SharedShell()
     shell.feed('<div data-site-header><header class="site-header"></header></div><div data-site-footer><footer class="site-footer"></footer></div>')
     assert (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) == (1, 1, 1, 1)
-    print("Hugo design validator self-test passed.")
+    print("Hugo Gold Wave design validator self-test passed.")
+
 
 def inject(site: Path, pages: list[dict]) -> int:
     changed = 0
@@ -83,57 +114,59 @@ def inject(site: Path, pages: list[dict]) -> int:
         html = target.read_text(encoding="utf-8")
         parser = Stylesheets()
         parser.feed(html)
-        if len(parser.matches) > 1:
-            raise SystemExit(f"{route}: duplicate unified design stylesheets before injection")
-        if len(parser.matches) == 1:
-            continue
-        rel_asset = posixpath.relpath(ASSET.lstrip("/"), posixpath.dirname(route.lstrip("/")) or ".")
-        tag = f'<link rel="stylesheet" href="{rel_asset}?v=20261129-2">'
-        if re.search(r"</head\s*>", html, re.IGNORECASE):
-            html, count = re.subn(r"</head\s*>", tag + "</head>", html, count=1, flags=re.IGNORECASE)
-        else:
-            raise SystemExit(f"{route}: cannot inject design stylesheet; closing head tag is missing")
-        target.write_text(html, encoding="utf-8")
-        changed += 1
-    print(f"Injected unified Hugo design stylesheet into {changed}/{len(pages)} final routes.")
+        if len(parser.structure_matches) > 1 or len(parser.gold_matches) > 1:
+            raise SystemExit(f"{route}: duplicate Hugo design stylesheet before injection")
+        tags = []
+        if not parser.structure_matches:
+            tags.append(f'<link rel="stylesheet" href="{STRUCTURE_ASSET}">')
+        if not parser.gold_matches:
+            tags.append(f'<link rel="stylesheet" href="{GOLD_ASSET}">')
+        if tags:
+            if not re.search(r"</head\s*>", html, re.IGNORECASE):
+                raise SystemExit(f"{route}: cannot inject design stylesheets; closing head tag is missing")
+            html = re.sub(r"</head\s*>", "".join(tags) + "</head>", html, count=1, flags=re.IGNORECASE)
+            target.write_text(html, encoding="utf-8")
+            changed += 1
+    print(f"Injected Hugo structure and Gold Wave stylesheets into {changed}/{len(pages)} final routes.")
     return changed
+
 
 def validate(site: Path, pages: list[dict]) -> int:
     errors = []
-    css_path = site / ASSET.lstrip("/")
-    if not css_path.is_file():
-        errors.append(f"Missing design stylesheet: {css_path}")
-        css = ""
+    structure_path = site / STRUCTURE_ASSET.lstrip("/")
+    if not structure_path.is_file():
+        errors.append(f"Missing Hugo page structure stylesheet: {structure_path}")
+        structure_css = ""
     else:
-        css = css_path.read_text(encoding="utf-8")
-    required_css = [
-        "--mr-ink:", "--mr-paper:", "--mr-green:", "--mr-paprika:",
-        ".hero-panel", ".recipe-card", ".content-page", ".site-footer",
-        ".mobile-tab-bar", ".recipe-article-layout", "@media(max-width:760px)",
-        "@media(max-width:430px)", "html[dir=rtl]", "prefers-reduced-motion",
-        "html[data-theme=dark]",
+        structure_css = structure_path.read_text(encoding="utf-8")
+    required_structure_css = [
+        "--mr-page-max", "--mr-reading-max", ".home-content-layout",
+        ".recipe-grid", ".recipe-card", ".content-page", ".section",
+        "@media (max-width: 640px)", "prefers-reduced-motion",
     ]
-    for token in required_css:
-        if token not in css:
-            errors.append(f"Design stylesheet is missing required system rule: {token}")
-    gold_css_path = site / GOLD_ASSET.lstrip("/")
-    if not gold_css_path.is_file():
-        errors.append(f"Missing Dark & Gold stylesheet: {gold_css_path}")
+    for token in required_structure_css:
+        if token not in structure_css:
+            errors.append(f"Hugo page structure is missing required rule: {token}")
+
+    gold_path = site / GOLD_ASSET.lstrip("/")
+    if not gold_path.is_file():
+        errors.append(f"Missing MRecipes Gold Wave stylesheet: {gold_path}")
         gold_css = ""
     else:
-        gold_css = gold_css_path.read_text(encoding="utf-8")
+        gold_css = gold_path.read_text(encoding="utf-8")
     required_gold_css = [
-        ".recipe-card:focus-within",
-        ".recipe-card .recipe-image:after",
-        ".recipe-content h3",
-        ".related-recipes-grid",
-        ".related-recipe-card",
-        ".related-posts__grid",
-        ".related-post-card",
+        "--mr-black", "--mr-gold", ".hero-panel", ".site-header",
+        ".recipe-card", ".recipe-article-layout", ".content-page",
+        ".recipe-ingredients", ".related-recipes-grid", ".related-recipe-card",
+        ".related-posts__grid", ".related-post-card", ".footer-social", ".category-grid",
+        ".recipes-mega-menu", ".language-options", ".mobile-floating-tools",
+        ".cookie-consent", ".brand-logo-footer",
+        "@media(max-width:760px)", 'html[dir="rtl"]', "prefers-reduced-motion",
     ]
     for token in required_gold_css:
         if token not in gold_css:
-            errors.append(f"Dark & Gold stylesheet is missing recipe-card rule: {token}")
+            errors.append(f"Gold Wave stylesheet is missing required rule: {token}")
+
     checked = 0
     for page in pages:
         route = page.get("url", "")
@@ -147,10 +180,12 @@ def validate(site: Path, pages: list[dict]) -> int:
         html = target.read_text(encoding="utf-8")
         parser = Stylesheets()
         parser.feed(html)
-        if len(parser.matches) != 1:
-            errors.append(f"{route}: expected exactly one unified design stylesheet, found {len(parser.matches)}")
+        if len(parser.structure_matches) != 1:
+            errors.append(f"{route}: expected exactly one Hugo page structure stylesheet, found {len(parser.structure_matches)}")
         if len(parser.gold_matches) != 1:
-            errors.append(f"{route}: expected exactly one Dark & Gold stylesheet, found {len(parser.gold_matches)}")
+            errors.append(f"{route}: expected exactly one Gold Wave stylesheet, found {len(parser.gold_matches)}")
+        if parser.legacy_matches:
+            errors.append(f"{route}: legacy competing theme stylesheet(s) remain: {parser.legacy_matches}")
         shell = SharedShell()
         shell.feed(html)
         if (shell.header_roots, shell.footer_roots, shell.headers, shell.footers) != (1, 1, 1, 1):
@@ -159,17 +194,19 @@ def validate(site: Path, pages: list[dict]) -> int:
         if shell.body_types != [expected_type]:
             errors.append(f"{route}: expected Hugo page type {expected_type!r}, found {shell.body_types}")
         checked += 1
+
     if errors:
         print("\n".join("ERROR: " + item for item in errors))
         return 1
-    print(f"Unified Hugo design verified: stylesheet present exactly once on {checked}/{len(pages)} managed routes.")
+    print(f"Hugo Gold Wave design verified: one structural stylesheet and one visual stylesheet on {checked}/{len(pages)} managed routes; no legacy theme layers.")
     return 0
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--site-dir", type=Path, default=Path("public"))
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--inject", action="store_true", help="Inject the shared stylesheet into final Hugo output before verification.")
+    parser.add_argument("--inject", action="store_true", help="Inject the Hugo structure and Gold Wave stylesheets into final output before verification.")
     args = parser.parse_args()
     if args.self_test:
         self_test()

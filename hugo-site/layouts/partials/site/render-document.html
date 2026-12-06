@@ -7,17 +7,22 @@
   {{- $body = partial "site/recipe-template.html" $page -}}
 {{- end -}}
 {{- if $page.Params.contact_form_from_data -}}
-  {{- $body = replace $body "<!-- HUGO-CONTACT-FORM -->" (partial "site/contact-form.html" $page) -}}
+  {{- $contactForm := printf "<!-- HUGO-CONTACT-FORM-START -->%s<!-- HUGO-CONTACT-FORM-END -->" (partial "site/contact-form.html" $page) -}}
+  {{- $body = replace $body "<!-- HUGO-CONTACT-FORM -->" $contactForm -}}
 {{- end -}}
 {{- if $page.Params.home_hero_from_data -}}
   {{- $hero := printf "<!-- HUGO-HOME-HERO-START -->%s<!-- HUGO-HOME-HERO-END -->" (partial "site/home-hero.html" $page) -}}
   {{- $body = replace $body "<!-- HUGO-HOME-HERO -->" $hero -}}
 {{- end -}}
 {{- with .recipe_index_cards_html -}}
-  {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" (strings.TrimSpace .) -}}
+  {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .) -}}
+  {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" $recipeGrid -}}
 {{- end -}}
 {{- with .recipe_body_html -}}
-  {{- $body = replaceRE `<div class="container content-page">\s*</div>` . $body -}}
+  {{- $recipeBody := printf "<!-- HUGO-RECIPE-BODY-START -->%s<!-- HUGO-RECIPE-BODY-END -->" . -}}
+  {{- $recipeBodyReplacement := printf "$1%s$2$3" $recipeBody -}}
+  {{- $body = replaceRE `(<div class="container content-page">)(\s*)(</div>)` $recipeBodyReplacement $body -}}
+  {{- $body = replaceRE `(<article class="container content-page">)(\s*)(</article>)` $recipeBodyReplacement $body -}}
 {{- end -}}
 {{- if eq ($page.Params.body_format | default "html") "markdown" -}}
   {{- $wrapperOpen := "<div class=\"container content-page\">" -}}

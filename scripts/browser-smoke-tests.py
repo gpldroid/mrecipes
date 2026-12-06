@@ -40,7 +40,7 @@ def fail(message: str) -> None:
 def main() -> int:
     failures: list[str] = []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--host-resolver-rules=MAP gpldroid.github.io 127.0.0.1"])
         page = browser.new_page(viewport={"width": 1440, "height": 960})
         page.set_viewport_size({"width": 1440, "height": 960})
         page_errors: list[str] = []
@@ -71,19 +71,27 @@ def main() -> int:
                     fail(f"{path}: expected three accessible social sharing links")
                 if page.locator("[data-theme-toggle]").count() != 0:
                     fail(f"{path}: obsolete theme toggle should not appear in the fixed Dark & Gold theme")
-                design_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"]')
-                gold_links = page.locator('link[rel="stylesheet"][href*="dark-gold.css"]')
-                if design_links.count() != 1 or gold_links.count() != 1:
-                    fail(f"{path}: expected one Hugo base stylesheet and one Dark & Gold stylesheet; found {design_links.count()}/{gold_links.count()}")
-                gold_response = page.request.get(BASE_URL + "/assets/css/dark-gold.css")
-                if not gold_response.ok:
-                    fail(f"{path}: Dark & Gold stylesheet returned HTTP {gold_response.status}")
+                structure_links = page.locator('link[rel="stylesheet"][href*="hugo-page-system.css"]')
+                gold_links = page.locator('link[rel="stylesheet"][href*="mrecipes-gold-wave.css"]')
+                legacy_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"], link[rel="stylesheet"][href*="mrecipes-modern.css"], link[rel="stylesheet"][href*="dark-gold.css"]')
+                if structure_links.count() != 1 or gold_links.count() != 1 or legacy_links.count() != 0:
+                    fail(f"{path}: expected one Hugo structure sheet, one Gold Wave sheet, and no legacy theme sheets; found {structure_links.count()}/{gold_links.count()}/{legacy_links.count()}")
+                design_statuses = page.evaluate("""async () => {
+                    const urls = [
+                        "/assets/css/hugo-page-system.css",
+                        "/assets/css/mrecipes-gold-wave.css"
+                    ];
+                    const responses = await Promise.all(urls.map(url => fetch(url, { cache: "no-store" })));
+                    return responses.map(response => response.status);
+                }""")
+                if design_statuses != [200, 200]:
+                    fail(f"{path}: Hugo design stylesheet failed: HTTP statuses={design_statuses}")
                 design_tokens = page.evaluate("""() => ({
-                    green: getComputedStyle(document.documentElement).getPropertyValue('--mr-green').trim(),
-                    paper: getComputedStyle(document.documentElement).getPropertyValue('--mr-paper').trim()
+                    gold: getComputedStyle(document.documentElement).getPropertyValue('--mr-gold').trim(),
+                    black: getComputedStyle(document.documentElement).getPropertyValue('--mr-black').trim()
                 })""")
-                if design_tokens["green"] != "#d6b45a" or design_tokens["paper"] != "#101010":
-                    fail(f"{path}: Dark & Gold design tokens are not active: {design_tokens}")
+                if design_tokens["gold"] != "#d8ad3e" or design_tokens["black"] != "#101010":
+                    fail(f"{path}: Gold Wave design tokens are not active: {design_tokens}")
                 if kind == "home" and path == "/":
                     page.wait_for_selector(".hero-panel", state="visible")
                     hero_image = page.locator(".hero-plate").evaluate("(node) => getComputedStyle(node).backgroundImage")
@@ -102,15 +110,10 @@ def main() -> int:
                             borderTopColor: style.borderTopColor
                         };
                     }""")
-                    # The current Dark & Gold + Glassmorphism design intentionally uses
-                    # a translucent surface; do not pin this regression check to the
-                    # pre-glass opaque RGB value.
                     if not footer_surface["background"] or footer_surface["background"] == "rgba(0, 0, 0, 0)":
-                        fail(f"{path}: Dark & Gold footer surface is missing: {footer_surface}")
-                    if "blur(" not in footer_surface["backdropFilter"]:
-                        fail(f"{path}: Glassmorphism footer blur is not active: {footer_surface}")
+                        fail(f"{path}: Gold Wave footer surface is missing: {footer_surface}")
                     if not footer_surface["borderTopColor"]:
-                        fail(f"{path}: Dark & Gold footer separator is missing: {footer_surface}")
+                        fail(f"{path}: Gold Wave footer separator is missing: {footer_surface}")
                 expected_page_type = {"home": "home", "recipe": "recipe", "duplicate": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")
                 if actual_page_type != expected_page_type:
@@ -225,6 +228,54 @@ def main() -> int:
             except Exception as exc:
                 failures.append(f"{path}: {exc}")
 
+        # Exercise the layout at phone, tablet, laptop, and desktop widths.
+        try:
+            page.goto(BASE_URL + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".recipe-grid")
+            for width, expected_columns in ((320, 1), (390, 1), (768, 2), (1024, 2), (1440, 3)):
+                page.set_viewport_size({"width": width, "height": 900})
+                layout = page.evaluate("""() => ({
+                    viewport: window.innerWidth,
+                    document: document.documentElement.scrollWidth,
+                    body: document.body.scrollWidth,
+                    columns: getComputedStyle(document.querySelector('.recipe-grid')).gridTemplateColumns.split(' ').length
+                })""")
+                if max(layout["document"], layout["body"]) > width + 1:
+                    fail(f"horizontal overflow at {width}px: {layout}")
+                if layout["columns"] != expected_columns:
+                    fail(f"recipe grid at {width}px should have {expected_columns} columns: {layout}")
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto(BASE_URL + "/ar/", wait_until="domcontentloaded")
+            rtl_layout = page.evaluate("""() => ({
+                direction: document.documentElement.dir,
+                viewport: window.innerWidth,
+                document: document.documentElement.scrollWidth,
+                body: document.body.scrollWidth
+            })""")
+            if rtl_layout["direction"] != "rtl":
+                fail(f"Arabic homepage direction should be RTL: {rtl_layout}")
+            if max(rtl_layout["document"], rtl_layout["body"]) > 391:
+                fail(f"Arabic mobile homepage overflows horizontally: {rtl_layout}")
+        except Exception as exc:
+            failures.append(f"responsive layout regression: {exc}")
+
+        # Exercise the desktop recipe and language dropdown states.
+        try:
+            page.set_viewport_size({"width": 1440, "height": 960})
+            page.goto(BASE_URL + "/", wait_until="domcontentloaded")
+            page.locator(".recipes-trigger").click()
+            if not page.locator(".recipes-mega-menu").is_visible():
+                fail("desktop recipe mega-menu did not open")
+            page.locator(".recipes-trigger").click()
+            page.locator(".language-trigger").click()
+            if not page.locator(".language-options").is_visible():
+                fail("desktop language menu did not open")
+            page.mouse.click(1430, 500)
+            if page.locator(".language-options").is_visible():
+                fail("desktop language menu did not close after outside click")
+        except Exception as exc:
+            failures.append(f"desktop dropdown regression: {exc}")
+
         # Exercise responsive navigation and the consent preference lifecycle.
         try:
             page.set_viewport_size({"width": 390, "height": 844})
@@ -239,6 +290,10 @@ def main() -> int:
             toggle.click()
             if "is-open" not in (page.locator(".primary-nav").get_attribute("class") or ""):
                 fail("mobile navigation did not open")
+            page.locator(".recipes-trigger").click()
+            if not page.locator(".recipes-mega-menu").is_visible():
+                fail("mobile recipe mega-menu did not open")
+            page.locator(".recipes-trigger").click()
             toggle.click()
             if "is-open" in (page.locator(".primary-nav").get_attribute("class") or ""):
                 fail("mobile navigation did not close")

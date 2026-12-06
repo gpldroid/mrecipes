@@ -1769,8 +1769,8 @@
       "publicPath": "/hugo-site/layouts/partials/recipes/lookup.html",
       "locale": "en",
       "contentType": "other-html",
-      "bytes": 376,
-      "gitBlobSha": "b191c1c243887958bccf97094c61d99cd555e4f1",
+      "bytes": 519,
+      "gitBlobSha": "3ae7dafd87953449d2705355ad72b489e4104589",
       "targetHugoPermalink": "/hugo-site/layouts/partials/recipes/lookup.html",
       "migrationStatus": "preserve-existing-route"
     },

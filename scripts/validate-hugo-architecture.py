@@ -15,6 +15,8 @@ EXPECTED = {
     "native-video": "video",
     "native-static": "static",
     "native-document": "document",
+    "native-not-found": "not-found",
+    "native-recipe-template": "recipe-template",
 }
 
 def main() -> int:
@@ -76,7 +78,7 @@ def main() -> int:
     if errors:
         print("\n".join("ERROR: " + error for error in errors))
         return 1
-    print("Hugo architecture validated: one shared renderer, six dedicated page layouts, shared localized shell, and 281 managed routes.")
+    print("Hugo architecture validated: one shared renderer, eight dedicated page layouts, shared localized shell, and 281 managed routes.")
     return 0
 
 if __name__ == "__main__":

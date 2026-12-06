@@ -5158,14 +5158,14 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "f6a026d0787b0e40667ba4534c2e365f8736ac7b",
-      "reason": "Run isolated Hugo preview validation when the production Pages workflow changes, so production Hugo pipeline edits are exercised by the full route, content, accessibility and browser validation suite.",
-      "updatedAt": "2026-12-04"
+      "expectedGitBlobSha": "7f50b289871d10753a2ab0672b933c1eda17c06f",
+      "reason": "Normalize Hugo-generated page fragments and compare recipe-index prefix/suffix bytes using explicit generated-grid boundary markers.",
+      "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "a740b6ba376af45c02aaf2836a8a317e49b05bff",
-      "reason": "Fix production Hugo sequencing: generate the recipe structural matrix after syncing public files and before native content migration, preventing unsupported picture/source markup from entering Markdown canaries. The matching preview workflow is also triggered when the production workflow changes.",
-      "updatedAt": "2026-12-04"
+      "expectedGitBlobSha": "5b3a009d15b6e315968879c91eeea9551a3e45b0",
+      "reason": "Validate dynamic Hugo page output semantically and emit Arabic native-preview heading/locale diagnostics for localized recipe rendering.",
+      "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "dd0b9480b35f9e1969644b841e29bcc1a6ce22b4",
@@ -5338,9 +5338,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "2caf0edb0ae1e45e3e8f54d993bb2ce7c3c6bb8f",
-      "reason": "Fix production validation to verify the final merged Recipe record contains ingredients and instructions while retaining visible source-section checks.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "f018a27cb7a5e3bd7fa5d06a735ab63634506fa6",
+      "reason": "Preserve nested recipe article markup and use semantic rather than byte-for-byte parity for page bodies intentionally generated from Hugo partials.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
       "expectedGitBlobSha": "4b2fda21e80db9a417d7c4ee511db6a18d02f311",
@@ -5418,9 +5418,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/lookup.html": {
-      "expectedGitBlobSha": "b191c1c243887958bccf97094c61d99cd555e4f1",
-      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "3ae7dafd87953449d2705355ad72b489e4104589",
+      "reason": "Pass the explicit page language into recipe data so localized ingredient and instruction headings render in the correct language.",
+      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [

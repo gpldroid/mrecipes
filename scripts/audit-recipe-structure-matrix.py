@@ -20,7 +20,7 @@ ROUTE_MAP = ROOT / "migration" / "phase-2-route-map.json"
 OUTPUT = ROOT / "hugo-site" / ".recipe-structure-matrix.json"
 LOCALES = ("en", "ar", "fr", "es", "ru")
 STANDARD_RECIPE_KEYS = {"recipeingredient", "recipeinstructions", "recipecategory", "recipecuisine", "recipeyield"}
-MARKDOWN_ARTICLE_TAGS = {"article", "div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+MARKDOWN_ARTICLE_TAGS = {"article", "div", "section", "span", "code", "figure", "figcaption", "picture", "source", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
 
 
 def norm(value: str) -> str:
@@ -201,6 +201,9 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
             features.append("alternate-recipe-properties")
     if parser.image_missing_alt:
         features.append("missing-image-alt")
+    nested_article_count = max(0, parser.tags.get("article", 0) - 1)
+    if nested_article_count:
+        features.append("nested-article-markup")
     if not features:
         features.append("standard-recipe")
     return {
@@ -223,7 +226,7 @@ def inspect(route: dict[str, Any]) -> dict[str, Any]:
         "status": "pass",
         "markdownArticleTags": article_tags,
         "markdownUnsupportedTags": markdown_unsupported_tags,
-        "markdownCandidate": bool(article_match) and bool(article_body.strip()) and not markdown_unsupported_tags,
+        "markdownCandidate": bool(article_match) and bool(article_body.strip()) and not markdown_unsupported_tags and parser.tags.get("article", 0) <= 1,
     }
 
 

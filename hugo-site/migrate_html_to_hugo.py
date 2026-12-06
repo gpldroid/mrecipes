@@ -70,6 +70,22 @@ ARABIC_IMAGE_OVERRIDES = {
 }
 
 
+class ArticleCounter(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.count = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "article":
+            self.count += 1
+
+
+def recipe_markdown_is_safe(raw):
+    parser = ArticleCounter()
+    parser.feed(raw)
+    return parser.count <= 1
+
+
 class Metadata(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -495,7 +511,7 @@ def convert_recipe_article_to_markdown(raw):
         match = container
         fragment = container.group(2)
     tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
-    allowed = {"div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+    allowed = {"div", "section", "span", "code", "figure", "figcaption", "picture", "source", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
     unsupported = sorted(tags - allowed)
     if unsupported:
         raise SystemExit(f"Refusing recipe Markdown conversion; unsupported article tags: {unsupported}")
@@ -567,7 +583,7 @@ def convert_recipe_article_to_markdown(raw):
 def test_recipe_editorial_converter():
     fixture = (
         '<article class="container content-page">'
-        '<figure><img src="/cake.webp" alt="Apple cake"><figcaption>Fresh <strong>apple</strong> cake</figcaption></figure>'
+        '<figure><picture><source srcset="/cake-480.webp 480w, /cake-1200.webp 1200w" type="image/webp"><img src="/cake.webp" alt="Apple cake"></picture><figcaption>Fresh <strong>apple</strong> cake</figcaption></figure>'
         '<p>Intro with <strong>care</strong>.</p><h2>Ingredients</h2>'
         '<p>Measure first.</p><ul><li>2 apples</li></ul>'
         '<h2>Method</h2><ol><li>Mix and bake.</li></ol>'
@@ -723,7 +739,7 @@ for source in sorted(STATIC.rglob("*.html")):
                     recipe, locale, slug, route, parser.canonical,
                     recipe_source, fallback_fields, normalized_jsonld_keys
                 )
-                if rel in RECIPE_MARKDOWN_CANARIES:
+                if rel in RECIPE_MARKDOWN_CANARIES and recipe_markdown_is_safe(raw):
                     _, editorial_markdown, _, editorial_phrases = convert_recipe_article_to_markdown(raw)
                     normalized["editorialMarkdown"] = editorial_markdown
                     normalized["editorialMarkdownSha256"] = hashlib.sha256(
@@ -732,6 +748,8 @@ for source in sorted(STATIC.rglob("*.html")):
                     normalized["editorialMarkdownExpectedPhrases"] = editorial_phrases
                     record["editorial_markdown_sha256"] = normalized["editorialMarkdownSha256"]
                     record["editorial_markdown_phrase_count"] = len(editorial_phrases)
+                elif rel in RECIPE_MARKDOWN_CANARIES:
+                    record["editorial_markdown_skipped_reason"] = "nested article markup is preserved as HTML"
                 data_file = DATA / locale / f"{slug}.json"
                 data_file.parent.mkdir(parents=True, exist_ok=True)
                 data_file.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -855,6 +873,14 @@ for source in sorted(STATIC.rglob("*.html")):
             f"body_open_html: {yaml_quote(body_open.group(0))}\n"
         )
         main_match = re.search(r"<main\b[^>]*>.*?</main\s*>", content_body, re.I | re.S)
+        has_generated_body = any((
+            recipe_body_from_data,
+            recipe_index_from_data,
+            recipe_home_grid_from_data,
+            contact_form_from_data,
+            home_hero_from_data,
+            layout in {"native-not-found", "native-recipe-template"},
+        ))
         page_evidence = {
             "native_layout": layout,
             "page_type": page_type,
@@ -863,8 +889,8 @@ for source in sorted(STATIC.rglob("*.html")):
             "recipe_home_grid_from_data": recipe_home_grid_from_data,
             "contact_form_from_data": contact_form_from_data,
             "home_hero_from_data": home_hero_from_data,
-            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not (recipe_index_from_data or recipe_home_grid_from_data) else "",
-            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
+            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not has_generated_body else "",
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not has_generated_body else "",
             "canonical": parser.canonical,
         }
         if recipe_index_from_data or recipe_home_grid_from_data:
@@ -892,7 +918,7 @@ for source in sorted(STATIC.rglob("*.html")):
             "markdown_expected_phrases": markdown_expected_phrases,
             "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
         })
-    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
+    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES and recipe_markdown_is_safe(content_body):
         markdown_prefix, content_body, markdown_suffix, markdown_expected_phrases = convert_recipe_article_to_markdown(content_body)
         body_format = "markdown"
         page_evidence.update({
@@ -901,6 +927,8 @@ for source in sorted(STATIC.rglob("*.html")):
             "markdown_expected_phrases": markdown_expected_phrases,
             "markdown_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest(),
         })
+    elif native_recipe and rel in RECIPE_MARKDOWN_CANARIES:
+        page_evidence["markdown_skipped_reason"] = "nested article markup is preserved as HTML"
     front_matter = (
         "---\n"
         f"title: {yaml_quote(title)}\n"

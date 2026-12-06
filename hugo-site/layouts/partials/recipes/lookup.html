@@ -3,6 +3,10 @@
   {{- $localeRecipes := index hugo.Data.recipes (index $parts 0) -}}
   {{- if $localeRecipes -}}
     {{- $recipe := index $localeRecipes (index $parts 1) -}}
-    {{- if $recipe -}}{{- $recipe | jsonify -}}{{- else -}}{}{{- end -}}
+    {{- if $recipe -}}
+      {{- $locale := .Params.language | default (index $parts 0) -}}
+      {{- $recipe = merge $recipe (dict "locale" $locale) -}}
+      {{- $recipe | jsonify -}}
+    {{- else -}}{}{{- end -}}
   {{- else -}}{}{{- end -}}
 {{- else -}}{}{{- end -}}
