@@ -14,6 +14,10 @@
   {{- $hero := printf "<!-- HUGO-HOME-HERO-START -->%s<!-- HUGO-HOME-HERO-END -->" (partial "site/home-hero.html" $page) -}}
   {{- $body = replace $body "<!-- HUGO-HOME-HERO -->" $hero -}}
 {{- end -}}
+{{- if $page.Params.home_editorial_from_data -}}
+  {{- $editorial := partial "site/home-editorial.html" (dict "page" $page "recipe_grid_html" .recipe_index_cards_html) -}}
+  {{- $body = replace $body "<!-- HUGO-HOME-EDITORIAL -->" $editorial -}}
+{{- end -}}
 {{- with .recipe_index_cards_html -}}
   {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .) -}}
   {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" $recipeGrid -}}
