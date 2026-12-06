@@ -226,12 +226,14 @@ jobs:
               robots=p.meta.get('robots','').lower()
               robot_tokens={token.strip() for token in robots.split(',') if token.strip()}
               locale_status=recipe_locale_status(page)
-              if locale_status in {'stub','duplicate'}:
-                  expected_duplicate_canonical='https://mrecipes.online/recipes/'+page.name
+              if locale_status in {'stub','duplicate','pending'}:
+                  rel=page.as_posix()
+                  expected_path='/' if rel=='index.html' else ('/'+rel[:-10].strip('/')+'/' if rel.endswith('/index.html') else '/'+rel)
+                  expected_noindex_canonical=('https://mrecipes.online/recipes/'+page.name) if locale_status=='duplicate' else ('https://mrecipes.online'+expected_path)
                   if 'noindex' not in robot_tokens or 'follow' not in robot_tokens or 'index' in robot_tokens or 'nofollow' in robot_tokens:
-                      errors.append(f'{label}: localized stub/duplicate must be noindex,follow')
-                  if p.canon != [expected_duplicate_canonical]:
-                      errors.append(f'{label}: localized stub/duplicate must canonicalize to {expected_duplicate_canonical}')
+                      errors.append(f'{label}: localized {locale_status} page must be noindex,follow')
+                  if p.canon != [expected_noindex_canonical]:
+                      errors.append(f'{label}: localized {locale_status} canonical must be {expected_noindex_canonical}')
               else:
                   if 'noindex' in robot_tokens or 'nofollow' in robot_tokens or 'index' not in robot_tokens or 'follow' not in robot_tokens:
                       errors.append(f'{label}: indexable page robots must allow index,follow')
@@ -258,7 +260,7 @@ jobs:
               if len(urls)!=len(set(urls)): errors.append('sitemap: duplicate URLs')
               # Require every eligible HTML page to be represented in the sitemap, and
               # reject sitemap entries that do not map to a real HTML page.
-              expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and recipe_locale_status(p) not in {'stub','duplicate'}}
+              expected={page_url_path(p) for p in html_files if p.name!='404.html' and p.as_posix()!='recipes/recipe-template.html' and recipe_locale_status(p) not in {'stub','duplicate','pending'}}
               actual=set(urls)
               for missing in sorted(expected-actual): errors.append(f'sitemap: missing eligible HTML page {missing}')
               for extra in sorted(actual-expected): errors.append(f'sitemap: URL has no eligible HTML page {extra}')

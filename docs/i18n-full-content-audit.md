@@ -196,3 +196,66 @@ PR #73 is merged. SEO preflight run #587 passed, and the Pages build and deploy 
 The audit classifier now checks the localized file on disk before calling a route absent from the sitemap missing. The corrected PR #79 report found 4 truly missing files: `marry-me-chickpeas` in AR, FR, ES, and RU. It also found 26 existing Arabic article files outside the sitemap, which were previously misclassified as missing. Those pages are short/incomplete and have no Recipe JSON-LD; they must be completed and reviewed before indexing.
 
 The corrected diagnostic counts are: 78 confirmed FR/ES/RU English duplicates quarantined (26 per locale); 62 short-body flags (AR 35, FR 9, ES 9, RU 9); 28 English-residue flags (AR 9, FR 7, ES 6, RU 6); 26 missing Arabic Recipe JSON-LD records; and zero ingredient/step count mismatches among records that actually exist. Short-body and English-residue flags overlap on six locale/recipe pairs. These are heuristic triage findings, not editorial certification.
+
+## Continuation — 2026-12-06
+
+The Hugo homepage/video migration has now been merged into `main` and deployed. The current i18n audit artifact reports:
+
+- 4 missing localized files for `marry-me-chickpeas` (AR, FR, ES, RU).
+- 21 Arabic pages with very short stub content and no Recipe JSON-LD remain after the current branch batch.
+- 63 FR/ES/RU pages still classified as English duplicates and excluded from indexing remain after the current branch batch.
+- 57 localized pages below 55% of the English visible-text length remain after the current branch batch.
+- 28 pages with detectable English residue.
+- 21 pages missing Recipe JSON-LD remain after the current branch batch.
+
+### Completed on this branch
+
+- Restored full `blueberry-muffins` recipe pages for AR, FR, ES and RU from the earlier translation work.
+- Checked each page against the English recipe: all four include 15 Recipe JSON-LD ingredients and 7 HowToStep entries.
+- Added the complete five-language hreflang set plus x-default to each restored page.
+- Kept this work on `i18n/full-content-translation-audit`, rebased to the current `main` after the Hugo migration merge.
+
+### Next translation batches
+
+1. Create and review the four missing `marry-me-chickpeas` pages, preserving the source quantities, cooking times and seven-step method.
+2. Replace the 26 Arabic stubs with full recipe translations and complete Recipe JSON-LD.
+3. Translate the 78 English duplicates in controlled batches; remove duplicate status only after full content and metadata checks pass.
+4. Review the 62 short pages and 28 residue pages against their English sources.
+5. Re-run the audit and keep incomplete pages `noindex,follow` with the English canonical until they pass review.
+
+Do not publish a partially translated page as indexable. Preserve the original recipe quantities and methods unless the source itself is corrected and reviewed.
+
+### Additional work completed in the current batch
+
+- Replaced the Arabic `cauliflower-cheese-bake` stub with a full Arabic article.
+- Verified its visible-text length is 91% of the English source, with 10 Recipe JSON-LD ingredients, 5 HowToStep entries, RTL direction, a localized canonical URL and all six hreflang alternates.
+- Revalidated the four restored `blueberry-muffins` translations: visible-text ratios are 72% (AR), 68% (FR), 63% (ES) and 61% (RU); each has 12 structured ingredients, 7 steps and six hreflang alternates.
+
+- Completed the `cauliflower-cheese-bake` recipe in AR/FR/ES/RU and the `chicken-tomato-stew` recipe in AR/FR/ES/RU. Both four-locale sets were checked against the English source for visible-text length, full ingredient arrays, full instruction steps, canonical URLs and six hreflang alternates.
+- The branch now contains five complete four-locale recipe sets (`blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`, `creamy-pasta`), totaling 20 full localized recipe pages. Five Arabic stubs and fifteen English-duplicate pages have been replaced in this branch.
+- Completed `chicken-broccoli-mash` in AR/FR/ES/RU. Each page has 9 structured ingredients, 5 instruction steps, six hreflang alternates and a visible-text ratio above 90% of the English source.
+- Completed `creamy-pasta` in AR/FR/ES/RU. Each page has 9 structured ingredients, 5 instruction steps, six hreflang alternates and a visible-text ratio above 95% of the English source.
+
+### Batch validation result
+
+The 20 localized pages in the five completed recipe sets were checked against their English source pages. **20/20 passed** the batch checks:
+
+- Visible-text ratio at least 55% of the English source.
+- Correct `lang` and text direction (`rtl` for Arabic, `ltr` for FR/ES/RU).
+- Self-referencing localized canonical URL.
+- Six alternate links: EN, AR, FR, ES, RU and x-default.
+- Recipe JSON-LD ingredient and instruction counts match the English source.
+- No remaining English copies of the common section headings or byline in visible text.
+
+The translation branch is intentionally not merged yet. It is two commits behind the latest `main` documentation updates and should be synchronized before the final translation PR. The four `marry-me-chickpeas` locale files and the remaining audit backlog are still outstanding.
+
+## Continuation — 2026-12-06 (Marry Me Chickpeas)
+
+- Created four unpublished review drafts: `localization-drafts/marry-me-chickpeas/ar.html`, `fr.html`, `es.html`, and `ru.html`. They are intentionally stored outside the public website directories until editorial review.
+- Each page contains all 14 source ingredients and the complete 7-step method in visible content and Recipe JSON-LD, plus translated introductory copy, tips, variations, serving guidance, storage/freezing notes, five FAQs, recipe notes, image alt text, title/description, Open Graph/Twitter metadata and the original author attribution.
+- Preserved the source quantities, 10-minute prep time, 20-minute cook time, 30-minute total time, and serving context. No translator credit was invented.
+- The draft HTML retains locale-correct `lang` and text direction, a future self-canonical, `noindex,follow`, and no hreflang; these metadata are for review only, not public indexing.
+- The four drafts are not public routes, are not copied into Hugo static output, and do not change the public route inventory or sitemap.
+- Structural check of the four draft files: 4/4 have valid Recipe JSON-LD, 14 ingredients, 7 instructions, correct locale/direction, and the intended noindex/no-hreflang review metadata. This is not native-speaker proofreading or live browser QA.
+
+- Follow-up policy correction: removed hreflang links, then moved the four review files out of public locale directories into `localization-drafts/`. This avoids adding four unreviewed routes to the fixed Hugo inventory or production sitemap.

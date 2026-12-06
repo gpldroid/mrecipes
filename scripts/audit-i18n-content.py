@@ -17,6 +17,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
+from seo_locale_policy import locale_recipe_status
+
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP = ROOT / "sitemap.xml"
 DOMAIN = "https://mrecipes.online"
@@ -95,6 +97,9 @@ def route_for(locale: str, slug: str) -> str:
 def classify_unlisted_page(locale: str, slug: str, root: Path = ROOT) -> tuple[str | None, str, str]:
     """Distinguish a missing file from an existing route omitted from the sitemap."""
     rel = route_for(locale, slug)
+    draft = root / "localization-drafts" / slug / f"{locale}.html"
+    if draft.is_file():
+        return None, "draft", draft.read_text(encoding="utf-8")
     path = root / rel
     if not path.is_file():
         return None, "missing", ""
@@ -105,6 +110,11 @@ def classify_unlisted_page(locale: str, slug: str, root: Path = ROOT) -> tuple[s
         expected_canonical = DOMAIN + "/recipes/" + slug + ".html"
         if "noindex" in robots.lower() and canonical == expected_canonical:
             return None, "quarantined", html
+    policy_state = locale_recipe_status(path, root)
+    if policy_state in {"stub", "duplicate"}:
+        return None, f"policy_{policy_state}", html
+    if policy_state == "translated":
+        return None, "pending_review", html
     return rel, "outside_sitemap", html
 
 
@@ -156,11 +166,14 @@ def main() -> int:
     print("|---|---|---:|---:|---:|---:|---|")
     missing_pages = 0
     quarantined_pages = 0
+    policy_quarantined_pages = 0
+    pending_review_pages = 0
     low_text_pages = 0
     residue_pages = 0
     schema_mismatch_pages = 0
     schema_missing_pages = 0
     outside_sitemap_pages = 0
+    draft_pages = 0
 
     for slug in sorted(recipe_paths):
         source_path = ROOT / recipe_paths[slug].get("en", route_for("en", slug))
@@ -177,7 +190,23 @@ def main() -> int:
                 rel, page_state, page_html = classify_unlisted_page(locale, slug)
                 if page_state == "quarantined":
                     quarantined_pages += 1
-                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | 0 | 0 | QUARANTINED English duplicate; noindex, canonical EN |")
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | 0 | 0 | ALREADY QUARANTINED; noindex, canonical EN |")
+                    continue
+                if page_state in {"policy_stub", "policy_duplicate"}:
+                    policy_quarantined_pages += 1
+                    state = "stub" if page_state == "policy_stub" else "English duplicate"
+                    action = "self-canonical" if page_state == "policy_stub" else "English canonical"
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | {len(recipe_schema(page_html).get('recipeIngredient', []))} | {len(recipe_schema(page_html).get('recipeInstructions', []))} | POLICY {state}; seo-build-v2 applies noindex,follow + {action} |")
+                    continue
+                if page_state == "draft":
+                    draft_pages += 1
+                    draft_schema = recipe_schema(page_html)
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | {len(draft_schema.get('recipeIngredient', []))} | {len(draft_schema.get('recipeInstructions', []))} | DRAFT; not a public route |")
+                    continue
+                if page_state == "pending_review":
+                    pending_review_pages += 1
+                    pending_schema = recipe_schema(page_html)
+                    print(f"| {slug} | {locale.upper()} | {len(visible_text(page_html))} | — | {len(pending_schema.get('recipeIngredient', []))} | {len(pending_schema.get('recipeInstructions', []))} | PENDING EDITORIAL REVIEW; noindex, self-canonical, no hreflang |")
                     continue
                 if page_state == "missing":
                     missing_pages += 1
@@ -241,8 +270,11 @@ def main() -> int:
     print("## Summary")
     print()
     print(f"- Missing localized article files: **{missing_pages}**")
+    print(f"- Unpublished localized review drafts outside public routes: **{draft_pages}**")
     print(f"- Existing localized pages outside the sitemap (not confirmed English duplicates): **{outside_sitemap_pages}**")
-    print(f"- Existing FR/ES/RU English duplicates correctly quarantined from indexing: **{quarantined_pages}**")
+    print(f"- Pages already quarantined in source HTML: **{quarantined_pages}**")
+    print(f"- Unlisted stubs/English duplicates classified for quarantine by SEO build policy: **{policy_quarantined_pages}**")
+    print(f"- Complete-looking translations held for native-language editorial review: **{pending_review_pages}**")
     print(f"- Localized bodies below {MIN_TEXT_RATIO:.0%} of the English visible-text length: **{low_text_pages}**")
     print(f"- Localized pages with known English-residue patterns: **{residue_pages}**")
     print(f"- Recipe JSON-LD missing: **{schema_missing_pages}**")

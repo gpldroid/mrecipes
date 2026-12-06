@@ -41,6 +41,9 @@ def locale_status(path):
 
 def untranslated_duplicate(path):
  return locale_status(path) in ('stub', 'duplicate')
+
+def pending_editorial_review(path):
+ return locale_status(path) == 'pending'
 def set_title(raw, value):
  value=re.sub(r'\s+', ' ', value).strip()
  if not value: return raw
@@ -145,7 +148,7 @@ allp=pages()
 LOCALE_STATUS.clear()
 LOCALE_STATUS.update(compute_locale_status_map(ROOT))
 (ROOT/".seo-locale-status.json").write_text(json.dumps(LOCALE_STATUS, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-existing={pathof(p) for p in allp if not untranslated_duplicate(pathof(p))}
+existing={pathof(p) for p in allp if not untranslated_duplicate(pathof(p)) and not pending_editorial_review(pathof(p))}
 for page in allp:
  raw=page.read_text(encoding='utf-8'); path=pathof(page)
  if untranslated_duplicate(path):
@@ -154,7 +157,7 @@ for page in allp:
   title_parser=P(); title_parser.feed(raw)
   raw=set_title(raw, title_parser.h1 or title_parser.title)
   slug=path.rsplit('/',1)[-1]
-  canonical=DOMAIN+'/recipes/'+slug
+  canonical=DOMAIN+'/recipes/'+slug if status == 'duplicate' else DOMAIN+path
   source_path=ROOT/'recipes'/slug
   source_parser=P()
   if source_path.is_file(): source_parser.feed(source_path.read_text(encoding='utf-8'))
@@ -171,6 +174,23 @@ for page in allp:
   raw=re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>','',raw,flags=re.I)
   raw=meta(raw,'robots','noindex,follow')
   raw=meta(raw,'description',description)
+  raw=link(raw,'canonical',canonical)
+  raw=re.sub(r'\s*<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\'][^"\']+["\'][^>]*>','',raw,flags=re.I)
+  raw=prop(raw,'og:url',canonical)
+  raw=prop(raw,'og:description',description)
+  raw=meta(raw,'twitter:description',description)
+  page.write_text(raw,encoding='utf-8')
+  continue
+ if pending_editorial_review(path):
+  k=locale(path); direction=LOCALES[k][3]
+  pending_parser=P(); pending_parser.feed(raw)
+  raw=set_html_language(raw,k,direction)
+  title=trim(pending_parser.title or pending_parser.h1 or 'MRecipes recipe',60)
+  raw=set_title(raw,title)
+  description=trim(pending_parser.desc or f'{title}. Read the full recipe with ingredients and step-by-step instructions on MRecipes.')
+  raw=re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>','',raw,flags=re.I)
+  raw=meta(raw,'robots','noindex,follow')
+  canonical=DOMAIN+path
   raw=link(raw,'canonical',canonical)
   raw=re.sub(r'\s*<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\'][^"\']+["\'][^>]*>','',raw,flags=re.I)
   raw=prop(raw,'og:url',canonical)
@@ -202,7 +222,7 @@ for page in allp:
 urls=[]
 for p in allp:
  path=pathof(p)
- if path=='/recipes/recipe-template.html' or untranslated_duplicate(path):continue
+ if path=='/recipes/recipe-template.html' or untranslated_duplicate(path) or pending_editorial_review(path):continue
  urls.append(path)
 today=datetime.date.today().isoformat(); out=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in sorted(set(urls)): out += ['  <url>',f'    <loc>{DOMAIN}{escape(u)}</loc>',f'    <lastmod>{today}</lastmod>','  </url>']

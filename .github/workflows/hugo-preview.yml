@@ -16,6 +16,22 @@ on:
       - "scripts/audit-editorial-conversion.py"
       - "scripts/audit-hugo-preview-accessibility.py"
       - "scripts/smoke-hugo-preview.cjs"
+      - "ar/**"
+      - "es/**"
+      - "fr/**"
+      - "ru/**"
+      - "recipes/**"
+      - "pages/**"
+      - "assets/**"
+      - "index.html"
+      - "recipes.html"
+      - "sitemap.xml"
+      - "scripts/**"
+      - "migration/**"
+      - "hugo-site/**"
+      - "localization-drafts/**"
+      - ".github/workflows/**"
+      - "docs/**"
   push:
     branches:
       - migration/hugo-parallel
@@ -48,6 +64,8 @@ jobs:
           extended: false
       - name: Validate canonical public content manifest
         run: python3 scripts/validate-content-manifest.py
+      - name: Sync prepared public website files into Hugo
+        run: python3 scripts/sync-site-to-hugo.py
       - name: Audit structural variants across all recipe routes
         run: python3 scripts/audit-recipe-structure-matrix.py
       - name: Upload recipe structural matrix

@@ -27,6 +27,15 @@ jobs:
           python3 scripts/update-content-inventory.py --check
           python3 scripts/validate-content-manifest.py
           python3 scripts/validate-phase-2-baseline.py
+      - name: Audit multilingual content completeness
+        run: python3 scripts/audit-i18n-content.py > /tmp/mrecipes-i18n-content-audit.md
+      - name: Upload multilingual content audit report
+        uses: actions/upload-artifact@v7
+        with:
+          name: mrecipes-multilingual-content-audit
+          path: /tmp/mrecipes-i18n-content-audit.md
+          if-no-files-found: error
+          retention-days: 14
       # Audit the same generated metadata state used by the production Pages build.
       - name: Build SEO metadata and validate locale inventory
         run: |
