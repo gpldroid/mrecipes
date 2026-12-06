@@ -5328,9 +5328,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/index.html": {
-      "expectedGitBlobSha": "953e150465402d49e7046cc2c038512dd15079ef",
-      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "ee9171e3a7fd58fe0e85cda788db1406170adde3",
+      "reason": "Pass normalized locale-specific recipe cards into the shared renderer for all native Hugo homepages.",
+      "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/native-recipe-preview/list.html": {
       "expectedGitBlobSha": "df7f15ffcde1285ede746a3a861a14544111bcc7",
@@ -5443,8 +5443,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/partials/site/render-document.html": {
-      "expectedGitBlobSha": "125abe7b6d97b8e7abb67ffb786a111b18395e5d",
-      "reason": "Render native homepage editorial and video content partials, and add video structured data to the shared document head.",
+      "expectedGitBlobSha": "eef39d1ddc4f94542ccc55a3d16796fd720cc58b",
+      "reason": "Render native homepage editorial and video partials, preserve generated recipe-grid boundary markers, and add video structured data.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/layouts/_default/native-video.html": {
