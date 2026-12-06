@@ -15,7 +15,8 @@
   {{- $body = replace $body "<!-- HUGO-HOME-HERO -->" $hero -}}
 {{- end -}}
 {{- if $page.Params.home_editorial_from_data -}}
-  {{- $editorial := partial "site/home-editorial.html" (dict "page" $page "recipe_grid_html" .recipe_index_cards_html) -}}
+  {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .recipe_index_cards_html) -}}
+  {{- $editorial := partial "site/home-editorial.html" (dict "page" $page "recipe_grid_html" $recipeGrid) -}}
   {{- $body = replace $body "<!-- HUGO-HOME-EDITORIAL -->" $editorial -}}
 {{- end -}}
 {{- if $page.Params.video_content_from_data -}}
