@@ -1199,8 +1199,8 @@
       "publicPath": "/fr/article/chicken-tomato-stew.html",
       "locale": "fr",
       "contentType": "recipe-detail",
-      "bytes": 10625,
-      "gitBlobSha": "5ab96f3163ce008dfee29d8263ac800ec3b44b72",
+      "bytes": 10501,
+      "gitBlobSha": "347b91f7f69c023daea37c3470939dd1876ebb6a",
       "targetHugoPermalink": "/fr/article/chicken-tomato-stew.html",
       "migrationStatus": "preserve-existing-route"
     },
@@ -5269,8 +5269,8 @@
       "publicPath": "/ru/article/chicken-tomato-stew.html",
       "locale": "ru",
       "contentType": "recipe-detail",
-      "bytes": 14307,
-      "gitBlobSha": "67f9b598b46d76f83344248b8e2073811bf1cf8b",
+      "bytes": 14111,
+      "gitBlobSha": "0b7bf11aecb113b333c2eb01750d3a35407578b4",
       "targetHugoPermalink": "/ru/article/chicken-tomato-stew.html",
       "migrationStatus": "preserve-existing-route"
     },
