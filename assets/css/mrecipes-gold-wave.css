@@ -32,6 +32,19 @@ a:hover { color:#fff0a8; }
 /* Navigation menus: explicit open/closed states for keyboard and pointer use. */
 .recipes-menu,
 .language-menu { position: relative; min-width: 0; }
+.language-menu {
+  border: 0!important;
+  background: transparent!important;
+  box-shadow: none!important;
+  -webkit-backdrop-filter: none!important;
+  backdrop-filter: none!important;
+}
+.primary-nav.is-open {
+  border: 1px solid var(--mr-gold-line)!important;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #211f1a, #141310)!important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.52)!important;
+}
 .recipes-trigger {
   padding: .58rem .78rem;
   border: 1px solid var(--mr-gold-line)!important;
