@@ -229,3 +229,14 @@ See `docs/i18n-full-content-audit.md` for the existing audit findings and editor
 - [ ] Build and inspect the isolated Hugo preview for EN/AR/FR/ES/RU before expanding the component system.
 - [ ] Implement the homepage as locale-aware section partials in a noindex preview, then verify content, links, images, and source-body parity.
 - [ ] Apply the same staged approach to taxonomy, static/editorial, and video page families.
+
+## Release update — 2026-12-06
+
+- [x] Fix localized SEO metadata validation for `stub` and `duplicate` recipe pages; add a regression self-test (PR #110).
+- [x] Migrate all five localized homepage surfaces and both video pages to native Hugo partials without changing public route paths (PR #109).
+- [x] Validate homepage recipe grids, video page controls/scripts and video Recipe ItemList JSON-LD in the isolated Hugo preview.
+- [x] Complete the post-merge GitHub Pages build and deployment for commit `7ff6f3185f78212c61aa8438e8ce7d9f89171c6c` (workflow [47658181582](https://github.com/gpldroid/mrecipes/actions/runs/47658181582)).
+- [ ] Investigate the three external PR checks for redirect rules, header rules and Pages changes; the GitHub Pages deployment itself succeeded.
+- [ ] Finish the full-content translation branch `i18n/full-content-translation-audit`, re-run the multilingual audit, and merge only after all translated pages pass content, JSON-LD, canonical and hreflang checks.
+- [ ] Capture desktop/mobile visual comparisons across EN/AR/FR/ES/RU, including RTL and long headings.
+- [ ] Continue native partial decomposition for recipe detail, taxonomy and static/editorial page families in small verified batches; do not claim those families are complete yet.
