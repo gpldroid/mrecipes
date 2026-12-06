@@ -5456,6 +5456,11 @@
       "expectedGitBlobSha": "998b3de93dd0f7afaa9a4a3563074188102e4680",
       "reason": "Require the native homepage and video partials and enforce the video ItemList integration.",
       "updatedAt": "2026-12-06"
+    },
+    "hugo-site/layouts/_default/raw-document.html": {
+      "expectedGitBlobSha": "432773c7cbe61ae47ba179b31330a9f56ac7248d",
+      "reason": "Route homepage fallbacks through the native renderer so normalized recipe grids and data-driven homepage partials render even when Hugo selects the raw-document layout.",
+      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
