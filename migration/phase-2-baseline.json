@@ -5158,9 +5158,9 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "f6a026d0787b0e40667ba4534c2e365f8736ac7b",
-      "reason": "Run isolated Hugo preview validation when the production Pages workflow changes, so production Hugo pipeline edits are exercised by the full route, content, accessibility and browser validation suite.",
-      "updatedAt": "2026-12-04"
+      "expectedGitBlobSha": "09d706d02125322852e7ee8bd022948b39402f48",
+      "reason": "Keep preview parity checks aligned with Hugo's marked generated fragments for home hero, recipe grids, contact forms, recipe bodies, and the shared shell.",
+      "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
       "expectedGitBlobSha": "4b270aa8cfbbbc2b9b05666c4f2000d4894907f1",
