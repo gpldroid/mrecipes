@@ -311,7 +311,7 @@ const openLanguage = () => {
 // transition deterministic before any document-level outside-click listeners.
 document.addEventListener('click', event => {
   const trigger = event.target.closest?.('.language-trigger');
-  if (!trigger || !root.contains(trigger)) return;
+  if (!trigger) return;
   const menu = trigger.closest('.language-menu');
   if (!menu) return;
   event.preventDefault();
@@ -319,7 +319,7 @@ document.addEventListener('click', event => {
   const open = !menu.classList.contains('is-open');
   menu.classList.toggle('is-open', open);
   trigger.setAttribute('aria-expanded', String(open));
-  const options = menu.querySelector('.language-options');
+  const options = menu.querySelector('.language-options') || document.querySelector('.language-options');
   if (options) {
     options.style.setProperty('display', open ? 'grid' : 'none', 'important');
     options.style.setProperty('visibility', open ? 'visible' : 'hidden', 'important');
