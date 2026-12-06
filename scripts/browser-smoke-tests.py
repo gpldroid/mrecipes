@@ -71,19 +71,21 @@ def main() -> int:
                     fail(f"{path}: expected three accessible social sharing links")
                 if page.locator("[data-theme-toggle]").count() != 0:
                     fail(f"{path}: obsolete theme toggle should not appear in the fixed Dark & Gold theme")
-                design_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"]')
-                gold_links = page.locator('link[rel="stylesheet"][href*="dark-gold.css"]')
-                if design_links.count() != 1 or gold_links.count() != 1:
-                    fail(f"{path}: expected one Hugo base stylesheet and one Dark & Gold stylesheet; found {design_links.count()}/{gold_links.count()}")
-                gold_response = page.request.get(BASE_URL + "/assets/css/dark-gold.css")
-                if not gold_response.ok:
-                    fail(f"{path}: Dark & Gold stylesheet returned HTTP {gold_response.status}")
+                structure_links = page.locator('link[rel="stylesheet"][href*="hugo-page-system.css"]')
+                gold_links = page.locator('link[rel="stylesheet"][href*="mrecipes-gold-wave.css"]')
+                legacy_links = page.locator('link[rel="stylesheet"][href*="hugo-redesign.css"], link[rel="stylesheet"][href*="mrecipes-modern.css"], link[rel="stylesheet"][href*="dark-gold.css"]')
+                if structure_links.count() != 1 or gold_links.count() != 1 or legacy_links.count() != 0:
+                    fail(f"{path}: expected one Hugo structure sheet, one Gold Wave sheet, and no legacy theme sheets; found {structure_links.count()}/{gold_links.count()}/{legacy_links.count()}")
+                structure_response = page.request.get(BASE_URL + "/assets/css/hugo-page-system.css")
+                gold_response = page.request.get(BASE_URL + "/assets/css/mrecipes-gold-wave.css")
+                if not structure_response.ok or not gold_response.ok:
+                    fail(f"{path}: Hugo design stylesheet failed: structure={structure_response.status}, gold-wave={gold_response.status}")
                 design_tokens = page.evaluate("""() => ({
-                    green: getComputedStyle(document.documentElement).getPropertyValue('--mr-green').trim(),
-                    paper: getComputedStyle(document.documentElement).getPropertyValue('--mr-paper').trim()
+                    gold: getComputedStyle(document.documentElement).getPropertyValue('--mr-gold').trim(),
+                    black: getComputedStyle(document.documentElement).getPropertyValue('--mr-black').trim()
                 })""")
-                if design_tokens["green"] != "#d6b45a" or design_tokens["paper"] != "#101010":
-                    fail(f"{path}: Dark & Gold design tokens are not active: {design_tokens}")
+                if design_tokens["gold"] != "#d8ad3e" or design_tokens["black"] != "#101010":
+                    fail(f"{path}: Gold Wave design tokens are not active: {design_tokens}")
                 if kind == "home" and path == "/":
                     page.wait_for_selector(".hero-panel", state="visible")
                     hero_image = page.locator(".hero-plate").evaluate("(node) => getComputedStyle(node).backgroundImage")
@@ -102,15 +104,10 @@ def main() -> int:
                             borderTopColor: style.borderTopColor
                         };
                     }""")
-                    # The current Dark & Gold + Glassmorphism design intentionally uses
-                    # a translucent surface; do not pin this regression check to the
-                    # pre-glass opaque RGB value.
                     if not footer_surface["background"] or footer_surface["background"] == "rgba(0, 0, 0, 0)":
-                        fail(f"{path}: Dark & Gold footer surface is missing: {footer_surface}")
-                    if "blur(" not in footer_surface["backdropFilter"]:
-                        fail(f"{path}: Glassmorphism footer blur is not active: {footer_surface}")
+                        fail(f"{path}: Gold Wave footer surface is missing: {footer_surface}")
                     if not footer_surface["borderTopColor"]:
-                        fail(f"{path}: Dark & Gold footer separator is missing: {footer_surface}")
+                        fail(f"{path}: Gold Wave footer separator is missing: {footer_surface}")
                 expected_page_type = {"home": "home", "recipe": "recipe", "duplicate": "recipe", "index": "recipe-index", "information": "static", "video": "video"}[kind]
                 actual_page_type = page.locator("body").get_attribute("data-page-type")
                 if actual_page_type != expected_page_type:
