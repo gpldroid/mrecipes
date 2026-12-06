@@ -95,15 +95,16 @@ def main() -> int:
         parts = path.relative_to(ROOT).parts
         localized = len(parts) == 3 and parts[0] in LOCALES and parts[1] == "article"
         status = status_for_path("/" + path.relative_to(ROOT).as_posix(), ROOT, STATUS_MAP) if localized else "translated"
-        if status in {"stub", "duplicate"}:
-            expected_lang = parts[0] if status == "stub" else "en"
+        if status in {"stub", "duplicate", "pending"}:
+            expected_lang = "en" if status == "duplicate" else parts[0]
             slug = parts[2]
-            expected_canonical = DOMAIN + f"/recipes/{slug}"
-            if page.language != expected_lang and not (status == "stub" and page.language in {parts[0], "en"}):
+            expected_canonical = DOMAIN + f"/recipes/{slug}" if status == "duplicate" else DOMAIN + "/" + path.relative_to(ROOT).as_posix()
+            if page.language != expected_lang and not (status == "stub" and page.language == "en"):
                 errors.append(f"{path}: noindex locale page html lang={page.language!r}, expected {expected_lang!r}")
             if page.canonical != expected_canonical:
                 errors.append(f"{path}: noindex locale canonical should be {expected_canonical!r}, found {page.canonical!r}")
-            continue
+            if status in {"stub", "duplicate"}:
+                continue
 
         expected_locale = "en" if status == "duplicate" else (parts[0] if localized else "en")
         if page.language != expected_locale:
