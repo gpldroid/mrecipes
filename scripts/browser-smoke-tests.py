@@ -274,8 +274,25 @@ def main() -> int:
                 fail("desktop recipe mega-menu did not open")
             page.locator(".recipes-trigger").click()
             page.locator(".language-trigger").click()
+            page.wait_for_function(
+                "() => document.querySelector('.language-menu')?.classList.contains('is-open') === true",
+                timeout=3000,
+            )
             if not page.locator(".language-options").is_visible():
-                fail("desktop language menu did not open")
+                state = page.evaluate("""() => {
+                    const menu = document.querySelector('.language-menu');
+                    const trigger = document.querySelector('.language-trigger');
+                    const options = document.querySelector('.language-options');
+                    const style = options ? getComputedStyle(options) : null;
+                    return {
+                        menuClass: menu?.className,
+                        expanded: trigger?.getAttribute('aria-expanded'),
+                        display: style?.display,
+                        visibility: style?.visibility,
+                        parentClass: menu?.parentElement?.className,
+                    };
+                }""")
+                fail("desktop language menu did not become visible: " + str(state))
             page.mouse.click(1430, 500)
             if page.locator(".language-options").is_visible():
                 fail("desktop language menu did not close after outside click")
