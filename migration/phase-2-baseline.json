@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "aa12d6ea141888515a57b7332806100c311fe6ed",
-      "reason": "Validate data-backed recipe grids, recipe bodies, 404, authoring template, and contact forms semantically; retain byte-for-byte parity only for unchanged static page content.",
+      "expectedGitBlobSha": "4af55c8afcbc5026d880689554125a8759353173",
+      "reason": "Validate Hugo-generated page types semantically and retain source/output diagnostics for static byte-parity mismatches.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
