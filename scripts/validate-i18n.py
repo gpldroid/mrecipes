@@ -198,7 +198,7 @@ def main() -> int:
             continue
         kind, slug = page_kind(path)
         status = localized_recipe_status.get(path)
-        if kind == "recipe" and status in {"stub", "duplicate"}:
+        if kind == "recipe" and status in {"stub", "duplicate", "pending"}:
             errors.append(f"{path}: noindex localized recipe must not appear in sitemap (status={status}).")
             continue
 
@@ -245,8 +245,8 @@ def main() -> int:
             if alternate_url not in {DOMAIN + p for p in sitemap_paths}:
                 errors.append(f"{path}: hreflang={alternate_locale!r} points outside the sitemap: {alternate_url}.")
 
-    # Localized stubs and English duplicates stay out of the sitemap but retain
-    # a useful noindex,follow page with an English canonical.
+    # Stubs, true English duplicates, and translations awaiting native review stay out
+    # of the sitemap while retaining a useful noindex,follow page.
     translated_slugs: dict[str, set[str]] = {locale: set() for locale in LOCALES if locale != "en"}
     for path, status in sorted(localized_recipe_status.items()):
         locale = locale_for(path)
@@ -264,25 +264,28 @@ def main() -> int:
         except (OSError, UnicodeDecodeError) as exc:
             errors.append(f"{path}: cannot read noindex recipe page ({exc}).")
             continue
-        expected_lang = "en" if status == "duplicate" else parser.lang
-        if status == "stub" and parser.lang not in {locale, "en"}:
-            errors.append(f"{path}: stub html lang={parser.lang!r}; expected {locale!r} or 'en'.")
-        elif status == "duplicate" and parser.lang != expected_lang:
+        if status == "duplicate" and parser.lang != "en":
             errors.append(f"{path}: English duplicate html lang={parser.lang!r}; expected 'en'.")
-        expected_canonical = DOMAIN + f"/recipes/{slug}.html"
-        if not local_file(f"/recipes/{slug}.html").is_file():
+        elif status in {"stub", "pending"} and parser.lang not in {locale, "en"}:
+            errors.append(f"{path}: {status} html lang={parser.lang!r}; expected {locale!r} or 'en'.")
+        expected_canonical = (
+            DOMAIN + f"/recipes/{slug}.html"
+            if status == "duplicate"
+            else DOMAIN + path
+        )
+        if status == "duplicate" and not local_file(f"/recipes/{slug}.html").is_file():
             errors.append(f"{path}: English canonical target does not exist.")
         if parser.lang == "ar" and parser.direction != "rtl":
             errors.append(f"{path}: Arabic noindex page must declare dir=\"rtl\".")
         if parser.lang != "ar" and parser.direction == "rtl":
             errors.append(f"{path}: non-Arabic noindex page unexpectedly declares dir=\"rtl\".")
         if parser.canonicals != [expected_canonical]:
-            errors.append(f"{path}: noindex recipe canonical should be {expected_canonical}; found {parser.canonicals}.")
+            errors.append(f"{path}: noindex {status} canonical should be {expected_canonical}; found {parser.canonicals}.")
         robots = {token.strip() for token in parser.robots.split(",") if token.strip()}
         if "noindex" not in robots or "follow" not in robots:
             errors.append(f"{path}: localized stub/duplicate must declare noindex,follow.")
         if parser.alternates:
-            errors.append(f"{path}: noindex stub/duplicate must not publish hreflang alternates.")
+            errors.append(f"{path}: noindex {status} page must not publish hreflang alternates.")
         if not parser.title or not parser.description:
             errors.append(f"{path}: noindex stub/duplicate is missing title or description.")
 
