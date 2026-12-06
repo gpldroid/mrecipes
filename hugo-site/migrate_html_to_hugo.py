@@ -495,7 +495,7 @@ def convert_recipe_article_to_markdown(raw):
         match = container
         fragment = container.group(2)
     tags = {tag.lower() for tag in re.findall(r"</?([a-zA-Z][\w:-]*)\b", fragment)}
-    allowed = {"div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+    allowed = {"div", "section", "span", "code", "figure", "figcaption", "picture", "source", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
     unsupported = sorted(tags - allowed)
     if unsupported:
         raise SystemExit(f"Refusing recipe Markdown conversion; unsupported article tags: {unsupported}")
@@ -567,7 +567,7 @@ def convert_recipe_article_to_markdown(raw):
 def test_recipe_editorial_converter():
     fixture = (
         '<article class="container content-page">'
-        '<figure><img src="/cake.webp" alt="Apple cake"><figcaption>Fresh <strong>apple</strong> cake</figcaption></figure>'
+        '<figure><picture><source srcset="/cake-480.webp 480w, /cake-1200.webp 1200w" type="image/webp"><img src="/cake.webp" alt="Apple cake"></picture><figcaption>Fresh <strong>apple</strong> cake</figcaption></figure>'
         '<p>Intro with <strong>care</strong>.</p><h2>Ingredients</h2>'
         '<p>Measure first.</p><ul><li>2 apples</li></ul>'
         '<h2>Method</h2><ol><li>Mix and bake.</li></ol>'
