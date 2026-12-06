@@ -5178,8 +5178,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "486e44a3f74725f44cef801264864751b39efc49",
-      "reason": "Validate recipe-index surrounding content hashes only where those hashes are emitted; native homepage editorial partials intentionally replace their source section.",
+      "expectedGitBlobSha": "6dc6f4f3e115c00170fc85a65eb00a570482dba3",
+      "reason": "Make the production Pages validator respect the editorial-review noindex state and keep pending translations outside the sitemap.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
@@ -5508,8 +5508,8 @@
       "updatedAt": "2026-12-06"
     },
     "fr/article/chicken-tomato-stew.html": {
-      "expectedGitBlobSha": "5ab96f3163ce008dfee29d8263ac800ec3b44b72",
-      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "expectedGitBlobSha": "347b91f7f69c023daea37c3470939dd1876ebb6a",
+      "reason": "Approved metadata-only refinement: shorten localized meta/OG/Twitter descriptions to the required SEO length without changing recipe content.",
       "updatedAt": "2026-12-06"
     },
     "es/article/chicken-tomato-stew.html": {
@@ -5518,8 +5518,8 @@
       "updatedAt": "2026-12-06"
     },
     "ru/article/chicken-tomato-stew.html": {
-      "expectedGitBlobSha": "67f9b598b46d76f83344248b8e2073811bf1cf8b",
-      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "expectedGitBlobSha": "0b7bf11aecb113b333c2eb01750d3a35407578b4",
+      "reason": "Approved metadata-only refinement: shorten localized meta/OG/Twitter descriptions to the required SEO length without changing recipe content.",
       "updatedAt": "2026-12-06"
     },
     "ar/article/chicken-broccoli-mash.html": {
