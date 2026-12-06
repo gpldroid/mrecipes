@@ -5263,8 +5263,8 @@
       "updatedAt": "2026-12-01"
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "8530c3b2795a4de6781bcd5b956fc89d4c3b8582",
-      "reason": "Handle language menu activation in the capture phase so outside-click handling cannot suppress the open state.",
+      "expectedGitBlobSha": "6dec6b548aad1bbd17c161f6123515d007cc1c2c",
+      "reason": "Make language-menu visibility explicit on open and close, alongside accessible expanded state and capture-phase trigger handling.",
       "updatedAt": "2026-12-06"
     },
     "assets/js/localized-home.js": {
