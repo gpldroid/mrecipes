@@ -414,8 +414,8 @@
       "publicPath": "/ar/article/roasted-vegetable-salad.html",
       "locale": "ar",
       "type": "recipe-detail",
-      "sizeBytes": 1263,
-      "blobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37",
+      "sizeBytes": 13808,
+      "blobSha": "891feb7fdb296bb6afe7898999e1a3cc5ae1ec1d",
       "targetHugoPermalink": "/ar/article/roasted-vegetable-salad.html"
     },
     {
@@ -909,8 +909,8 @@
       "publicPath": "/es/article/roasted-vegetable-salad.html",
       "locale": "es",
       "type": "recipe-detail",
-      "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "sizeBytes": 10929,
+      "blobSha": "2456b1f073710985543c88b0c2effe187c5caeef",
       "targetHugoPermalink": "/es/article/roasted-vegetable-salad.html"
     },
     {
@@ -1404,8 +1404,8 @@
       "publicPath": "/fr/article/roasted-vegetable-salad.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "sizeBytes": 11536,
+      "blobSha": "823eeaf3b6d9a8b47642589d729b56be61976855",
       "targetHugoPermalink": "/fr/article/roasted-vegetable-salad.html"
     },
     {
@@ -2430,8 +2430,8 @@
       "publicPath": "/ru/article/roasted-vegetable-salad.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 7377,
-      "blobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "sizeBytes": 15545,
+      "blobSha": "11d0f0c3df539e1790c5e0b9fc2e0ca748a119e2",
       "targetHugoPermalink": "/ru/article/roasted-vegetable-salad.html"
     },
     {
