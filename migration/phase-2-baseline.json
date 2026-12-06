@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-06",
   "repository": "gpldroid/mrecipes",
   "baselineCommit": "6859d4efe5f4f79c86a0016283b6d4b01053bfc0",
   "baselineTreeSha": "77e4a5b3d81c6f121120922f106db42d06a42d00",
@@ -5460,6 +5460,106 @@
     "hugo-site/layouts/_default/raw-document.html": {
       "expectedGitBlobSha": "432773c7cbe61ae47ba179b31330a9f56ac7248d",
       "reason": "Route homepage fallbacks through the native renderer so normalized recipe grids and data-driven homepage partials render even when Hugo selects the raw-document layout.",
+      "updatedAt": "2026-12-06"
+    },
+    "ar/article/blueberry-muffins.html": {
+      "expectedGitBlobSha": "249f7150d2c90a68cd1d6d8d64a3036a539b2b0a",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "fr/article/blueberry-muffins.html": {
+      "expectedGitBlobSha": "54df489d16779a99e02e4648120dd5c0ad03207b",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "es/article/blueberry-muffins.html": {
+      "expectedGitBlobSha": "aee3ef79917667a294fe281f736fb68789665c24",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ru/article/blueberry-muffins.html": {
+      "expectedGitBlobSha": "ff9dcf0afcaa0126a7d5e7751421fd77d0ff363e",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ar/article/cauliflower-cheese-bake.html": {
+      "expectedGitBlobSha": "f010dbbebadfe7f60005dcdc20d12cf651c622ce",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "fr/article/cauliflower-cheese-bake.html": {
+      "expectedGitBlobSha": "135f9e9de0453410ab1b403a6f81d58adb7513b9",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "es/article/cauliflower-cheese-bake.html": {
+      "expectedGitBlobSha": "3f4f54d35ffbbaadf0b7ee96b15ff1986694cd4b",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ru/article/cauliflower-cheese-bake.html": {
+      "expectedGitBlobSha": "2ddb963365cbf87f03e9ae1d700258db711f8afc",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ar/article/chicken-tomato-stew.html": {
+      "expectedGitBlobSha": "c1042b655f8ff02ae5b7378fda452dc5d2300838",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "fr/article/chicken-tomato-stew.html": {
+      "expectedGitBlobSha": "5ab96f3163ce008dfee29d8263ac800ec3b44b72",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "es/article/chicken-tomato-stew.html": {
+      "expectedGitBlobSha": "9cae9efdae434392e6b376f48d0bb708bc1d6976",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ru/article/chicken-tomato-stew.html": {
+      "expectedGitBlobSha": "67f9b598b46d76f83344248b8e2073811bf1cf8b",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ar/article/chicken-broccoli-mash.html": {
+      "expectedGitBlobSha": "c851bcc1f0b3848b8374a32003b719148bfd6591",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "fr/article/chicken-broccoli-mash.html": {
+      "expectedGitBlobSha": "33bd54589dc1c653072ff99eda72a27276870756",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "es/article/chicken-broccoli-mash.html": {
+      "expectedGitBlobSha": "631c979ab162f010c9994c00fb0d47ad4180fed4",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ru/article/chicken-broccoli-mash.html": {
+      "expectedGitBlobSha": "92da37d518d7133b0bf34a864874177aff859c15",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ar/article/creamy-pasta.html": {
+      "expectedGitBlobSha": "3646dc6f42470e790b8bbe20dadda33231182960",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "fr/article/creamy-pasta.html": {
+      "expectedGitBlobSha": "7759acafe9a2e392d8c2b0e53481c4202ac2f857",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "es/article/creamy-pasta.html": {
+      "expectedGitBlobSha": "bed84312bc7390e513f39ee0df834c033857385e",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ru/article/creamy-pasta.html": {
+      "expectedGitBlobSha": "c9f6019d22c690bc14e0bb26656b203423397478",
+      "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
       "updatedAt": "2026-12-06"
     }
   },
