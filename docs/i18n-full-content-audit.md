@@ -235,3 +235,16 @@ Do not publish a partially translated page as indexable. Preserve the original r
 - The branch now contains five complete four-locale recipe sets (`blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`, `creamy-pasta`), totaling 20 full localized recipe pages. Five Arabic stubs and fifteen English-duplicate pages have been replaced in this branch.
 - Completed `chicken-broccoli-mash` in AR/FR/ES/RU. Each page has 9 structured ingredients, 5 instruction steps, six hreflang alternates and a visible-text ratio above 90% of the English source.
 - Completed `creamy-pasta` in AR/FR/ES/RU. Each page has 9 structured ingredients, 5 instruction steps, six hreflang alternates and a visible-text ratio above 95% of the English source.
+
+### Batch validation result
+
+The 20 localized pages in the five completed recipe sets were checked against their English source pages. **20/20 passed** the batch checks:
+
+- Visible-text ratio at least 55% of the English source.
+- Correct `lang` and text direction (`rtl` for Arabic, `ltr` for FR/ES/RU).
+- Self-referencing localized canonical URL.
+- Six alternate links: EN, AR, FR, ES, RU and x-default.
+- Recipe JSON-LD ingredient and instruction counts match the English source.
+- No remaining English copies of the common section headings or byline in visible text.
+
+The translation branch is intentionally not merged yet. It is two commits behind the latest `main` documentation updates and should be synchronized before the final translation PR. The four `marry-me-chickpeas` locale files and the remaining audit backlog are still outstanding.
