@@ -5388,8 +5388,8 @@
       "updatedAt": "2026-12-03"
     },
     "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "9ca2d4223a4c0f050212319bb8be90e0ca0b5815",
-      "reason": "Recognize staged multilingual translation drafts separately from genuinely missing public locale pages in the read-only audit.",
+      "expectedGitBlobSha": "f6c99ab641863c7e8e2b590bd05316e23a3788f7",
+      "reason": "Classify sitemap-excluded localized stubs and English duplicates using the same content-aware SEO policy that transforms production metadata.",
       "updatedAt": "2026-12-06"
     },
     "scripts/enhance-recipe-schema.py": {
