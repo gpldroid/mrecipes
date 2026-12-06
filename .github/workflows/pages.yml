@@ -147,6 +147,8 @@ jobs:
           node --check assets/js/components/footer.js
           node --check assets/js/main.js
           node --check assets/js/ar-recipes.js
+          node --check assets/js/video-recipes.js
+          node --check assets/js/video-search.js
           python3 <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
