@@ -26,6 +26,7 @@ A machine classifier may identify obvious stubs or English duplicates, but it ca
 | Complete and editorially approved | `index,follow` | Self | Include | Only real, equivalent approved pages |
 | Incomplete but temporarily public for review | `noindex,follow` | Self unless it is a true duplicate | Exclude | Omit |
 | English duplicate | `noindex,follow` | Matching English source | Exclude | Omit |
+| Translated but awaiting native-language editorial approval | `noindex,follow` | Self | Exclude | Omit |
 | Missing translation | No public placeholder | None | Exclude | Omit |
 
 Do not block a public noindex review page in robots.txt; crawlers must be able to see the directive. Prefer keeping unpublished drafts out of the production artifact entirely.
