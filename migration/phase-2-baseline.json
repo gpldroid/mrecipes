@@ -5263,8 +5263,8 @@
       "updatedAt": "2026-12-01"
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "6959a30bc962b9e56d4795e9f832539eb26c237d",
-      "reason": "Keep the desktop and mobile language menu open on trigger activation by preventing the outside-click handler from consuming the same click.",
+      "expectedGitBlobSha": "8530c3b2795a4de6781bcd5b956fc89d4c3b8582",
+      "reason": "Handle language menu activation in the capture phase so outside-click handling cannot suppress the open state.",
       "updatedAt": "2026-12-06"
     },
     "assets/js/localized-home.js": {
