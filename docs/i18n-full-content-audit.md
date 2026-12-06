@@ -259,3 +259,11 @@ The translation branch is intentionally not merged yet. It is two commits behind
 - Structural check of the four draft files: 4/4 have valid Recipe JSON-LD, 14 ingredients, 7 instructions, correct locale/direction, and the intended noindex/no-hreflang review metadata. This is not native-speaker proofreading or live browser QA.
 
 - Follow-up policy correction: removed hreflang links, then moved the four review files out of public locale directories into `localization-drafts/`. This avoids adding four unreviewed routes to the fixed Hugo inventory or production sitemap.
+
+## Continuation — 2026-12-06 (translation batch 2)
+
+- Replaced the Arabic stub and FR/ES/RU English duplicates for `roasted-vegetable-salad` with full Arabic, French, Spanish and Russian translations.
+- Each locale includes 12 ingredients, 6 ordered cooking steps, translated introduction, serving guidance, storage, five FAQs, recipe notes, metadata, image alt text and Recipe JSON-LD.
+- Preserved the source recipe's four servings, 15-minute prep, 25-minute roast, 220 °C oven temperature, 20–25 minute roasting range, optional feta and original image/author credit.
+- Set localized `lang`/direction, self-canonical and `noindex,follow`; removed hreflang while the four translations await native-language editorial approval. The editorial approval registry remains the gate for sitemap inclusion.
+- Source-level validation: all four pages exceed 130% of the English visible-text length, contain the expected 12 schema ingredients and 6 schema steps, and have no detected English section-heading residue.
