@@ -5418,9 +5418,9 @@
       "updatedAt": "2026-12-03"
     },
     "hugo-site/layouts/partials/recipes/lookup.html": {
-      "expectedGitBlobSha": "b191c1c243887958bccf97094c61d99cd555e4f1",
-      "reason": "Approved native Hugo migration: preserve the existing public route while updating its Hugo-rendered HTML/layout implementation; validation covers route parity and browser behavior.",
-      "updatedAt": "2026-12-03"
+      "expectedGitBlobSha": "686a1291b0991ef2c904bd779768a8021b7d05f5",
+      "reason": "Propagate the locale encoded in each recipe key into the Hugo recipe record so translated labels render correctly on localized recipe pages.",
+      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
