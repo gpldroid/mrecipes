@@ -9,20 +9,20 @@
 
 ## Latest measured status — 2026-12-06 (PR #111 review branch)
 
-The read-only audit artifact from Pages build audit run **47668499286** reports a current sitemap of **179 URLs**: 63 EN, and 29 each in AR/FR/ES/RU. It found no missing files because the four Marry Me Chickpeas locale editions are now stored as unpublished drafts rather than absent or public placeholder routes.
+The read-only source audit artifact from SEO preflight run **47668841833** and the post-build Pages audit artifact from run **47668499286** report a current sitemap of **179 URLs**: 63 EN, and 29 each in AR/FR/ES/RU. It found no missing files because the four Marry Me Chickpeas locale editions are now stored as unpublished drafts rather than absent or public placeholder routes.
 
 | Current finding | Count | Treatment |
 |---|---:|---|
 | Unpublished Marry Me Chickpeas translation drafts (AR/FR/ES/RU) | 4 | Keep outside public output pending review |
 | Newly translated pages awaiting native-language editorial review | 20 | Keep `noindex,follow`, self-canonical, no hreflang and out of sitemap |
 | Arabic stubs classified for quarantine by the SEO policy | 21 | Keep `noindex,follow`, self-canonical, no hreflang |
-| FR/ES/RU English duplicates already quarantined in source HTML | 63 | Keep `noindex,follow`, English canonical, no hreflang |
+| FR/ES/RU English duplicates classified for quarantine by policy | 63 | Build emits `noindex,follow`, English canonical, no hreflang |
 | Localized bodies below 55% of EN visible-text length | 36 | Compare section-by-section and restore missing content |
 | Localized pages with known English-residue patterns | 26 | Translate remaining visible/schema/metadata fragments |
-| Recipe JSON-LD missing | 0 | None in the latest audit |
-| Recipe JSON-LD ingredient/step count mismatches | 0 | None in the latest audit |
+| Recipe JSON-LD missing in raw source | 2 | Build enhancement supplies it; reconcile source schema where appropriate |
+| Recipe JSON-LD ingredient/step count mismatches in raw source | 22 | Build output passed structured-data validation after enhancement; reconcile source values |
 
-The audit classified 63 localized pages as already quarantined in source HTML and another 21 Arabic stubs for quarantine by the SEO build policy (84 excluded pages total). The 20 pending-review pages are the five recipe sets `blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`, and `creamy-pasta`, each in AR/FR/ES/RU. Their translations are present in the public source tree, but the SEO builder now holds newly translated routes out of the sitemap until native-language review is explicitly recorded in `migration/translation-review-approvals.json`. The approval registry is currently empty; the 179 URLs already in the source sitemap remain grandfathered.
+The raw-source audit classified all 84 unlisted stubs/English duplicates for quarantine by the SEO build policy (21 Arabic stubs and 63 FR/ES/RU duplicates). The post-build audit confirms the SEO transform emits the required noindex/canonical treatment. The 20 pending-review pages are the five recipe sets `blueberry-muffins`, `cauliflower-cheese-bake`, `chicken-tomato-stew`, `chicken-broccoli-mash`, and `creamy-pasta`, each in AR/FR/ES/RU. Their translations are present in the public source tree, but the SEO builder now holds newly translated routes out of the sitemap until native-language review is explicitly recorded in `migration/translation-review-approvals.json`. The approval registry is currently empty; the 179 URLs already in the source sitemap remain grandfathered.
 
 These counts are from the PR review branch and are diagnostic, not proof of linguistic quality. The 36 short-body, 30 residue, and 22 schema-mismatch flags may overlap. Run the CI artifact again after each translation batch.
 
