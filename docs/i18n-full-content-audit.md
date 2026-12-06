@@ -251,11 +251,11 @@ The translation branch is intentionally not merged yet. It is two commits behind
 
 ## Continuation — 2026-12-06 (Marry Me Chickpeas)
 
-- Added the four previously missing localized files: `ar/article/marry-me-chickpeas.html`, `fr/article/marry-me-chickpeas.html`, `es/article/marry-me-chickpeas.html`, and `ru/article/marry-me-chickpeas.html`.
+- Created four unpublished review drafts: `localization-drafts/marry-me-chickpeas/ar.html`, `fr.html`, `es.html`, and `ru.html`. They are intentionally stored outside the public website directories until editorial review.
 - Each page contains all 14 source ingredients and the complete 7-step method in visible content and Recipe JSON-LD, plus translated introductory copy, tips, variations, serving guidance, storage/freezing notes, five FAQs, recipe notes, image alt text, title/description, Open Graph/Twitter metadata and the original author attribution.
 - Preserved the source quantities, 10-minute prep time, 20-minute cook time, 30-minute total time, and serving context. No translator credit was invented.
-- Added locale-correct `lang` and text direction and self-referencing canonical URLs. Per `TRANSLATION_INDEXING_POLICY.md`, the incomplete review pages omit hreflang, remain `noindex,follow`, and stay out of the sitemap until editorial approval.
-- The four new pages deliberately use `noindex,follow` while editorial and full-site review is still in progress. They are not included in the public sitemap by this change.
-- Structural check of the generated files: 4/4 pages have valid Recipe JSON-LD, 14 ingredients, 7 instructions, no hreflang alternates (as required for incomplete review pages), correct locale/direction and the expected noindex directive. This is not native-speaker proofreading or live browser QA.
+- The draft HTML retains locale-correct `lang` and text direction, a future self-canonical, `noindex,follow`, and no hreflang; these metadata are for review only, not public indexing.
+- The four drafts are not public routes, are not copied into Hugo static output, and do not change the public route inventory or sitemap.
+- Structural check of the four draft files: 4/4 have valid Recipe JSON-LD, 14 ingredients, 7 instructions, correct locale/direction, and the intended noindex/no-hreflang review metadata. This is not native-speaker proofreading or live browser QA.
 
-- Follow-up policy correction: removed all hreflang links from the four `marry-me-chickpeas` review pages. The indexing policy explicitly requires incomplete pages to omit hreflang and remain outside the sitemap until editorial approval. Self-canonical and `noindex,follow` are retained.
+- Follow-up policy correction: removed hreflang links, then moved the four review files out of public locale directories into `localization-drafts/`. This avoids adding four unreviewed routes to the fixed Hugo inventory or production sitemap.
