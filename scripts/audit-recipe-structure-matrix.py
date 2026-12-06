@@ -20,7 +20,7 @@ ROUTE_MAP = ROOT / "migration" / "phase-2-route-map.json"
 OUTPUT = ROOT / "hugo-site" / ".recipe-structure-matrix.json"
 LOCALES = ("en", "ar", "fr", "es", "ru")
 STANDARD_RECIPE_KEYS = {"recipeingredient", "recipeinstructions", "recipecategory", "recipecuisine", "recipeyield"}
-MARKDOWN_ARTICLE_TAGS = {"article", "div", "section", "span", "code", "figure", "figcaption", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
+MARKDOWN_ARTICLE_TAGS = {"article", "div", "section", "span", "code", "figure", "figcaption", "picture", "source", "img", "h2", "h3", "p", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br"}
 
 
 def norm(value: str) -> str:
