@@ -1,6 +1,12 @@
 {{- $page := .page -}}
 {{- $layout := .layout | default "document" -}}
 {{- $body := $page.RawContent -}}
+{{- if eq $page.Params.page_type "home" -}}
+  {{- $sourceFile := "" -}}
+  {{- with $page.File -}}{{- $sourceFile = .Path -}}{{- end -}}
+  {{- $homeDebug := printf "<!-- HUGO_HOME_DEBUG raw=%d content=%d file=%s rel=%s -->" (len $page.RawContent) (len $page.Content) $sourceFile $page.RelPermalink -}}
+  {{- $body = printf "%s%s" $homeDebug $body -}}
+{{- end -}}
 {{- if and (not $body) (eq $page.Params.page_type "home") -}}
   {{- $body = $page.Content -}}
 {{- end -}}
