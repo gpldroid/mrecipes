@@ -22,6 +22,7 @@
   {{- $recipeBody := printf "<!-- HUGO-RECIPE-BODY-START -->%s<!-- HUGO-RECIPE-BODY-END -->" . -}}
   {{- $recipeBodyReplacement := printf "$1%s$2$3" $recipeBody -}}
   {{- $body = replaceRE `(<div class="container content-page">)(\s*)(</div>)` $recipeBodyReplacement $body -}}
+  {{- $body = replaceRE `(<article class="container content-page">)(\s*)(</article>)` $recipeBodyReplacement $body -}}
 {{- end -}}
 {{- if eq ($page.Params.body_format | default "html") "markdown" -}}
   {{- $wrapperOpen := "<div class=\"container content-page\">" -}}
