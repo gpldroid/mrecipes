@@ -831,7 +831,7 @@ for source in sorted(STATIC.rglob("*.html")):
                     meta_match = re.search(r'<div class="recipe-meta">\s*<span>(.*?)</span>\s*<span>(.*?)</span>', card, re.I | re.S)
                     watch_match = re.search(r'<span class="video-watch-link[^\"]*">(.*?)</span>', card, re.I | re.S)
                     embed_match = re.search(r'/embed/([A-Za-z0-9_-]{11})', card)
-                    iframe_title_match = re.search(r'<iframe\b[^>]*title=[\"']([^\"']*)[\"']', card, re.I | re.S)
+                    iframe_title_match = re.search(r"""<iframe\b[^>]*title=["']([^"']*)["']""", card, re.I | re.S)
                     if not title_match or not credit_match or not meta_match or not watch_match:
                         raise SystemExit(f"Incomplete video recipe card at position {position}")
                     video_recipe_cards.append({
@@ -847,12 +847,12 @@ for source in sorted(STATIC.rglob("*.html")):
                         "hidden": bool(re.search(r"\bhidden(?:\s|>)", opening, re.I)),
                     })
                 head_html = re.sub(
-                    r'<script\b[^>]*type=[\"']application/ld\+json[\"'][^>]*>.*?</script\s*>',
+                    r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>.*?</script\s*>""",
                     '', head_html, flags=re.I | re.S
                 )
             content_body = content_body[:main_source.start()] + "<!-- HUGO-VIDEO-CONTENT -->" + content_body[main_source.end():]
             content_body = re.sub(r'<script\b(?![^>]*\bsrc=)[^>]*>.*?</script\s*>', '', content_body, flags=re.I | re.S)
-            content_body = re.sub(r'<script\b[^>]*src=[\"'][^\"']*youtube-config\.js(?:\?[^\"']*)?[\"'][^>]*>\s*</script\s*>', '', content_body, flags=re.I | re.S)
+            content_body = re.sub(r"""<script\b[^>]*src=["'][^"']*youtube-config\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""", "", content_body, flags=re.I | re.S)
         if page_type in {"recipe-index", "home"}:
             content_body = replace_recipe_grid_with_marker(content_body)
             recipe_index_from_data = page_type == "recipe-index"
