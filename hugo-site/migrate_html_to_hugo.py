@@ -768,6 +768,8 @@ for source in sorted(STATIC.rglob("*.html")):
     recipe_home_grid_from_data = False
     contact_form_from_data = False
     home_hero_from_data = False
+    home_editorial_from_data = False
+    home_editorial_source_sha256 = ""
     html_open = re.search(r"<html\b[^>]*>", raw, re.I)
     head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", raw, re.I | re.S)
     head_open = re.search(r"<head\b[^>]*>", raw, re.I)
@@ -823,6 +825,27 @@ for source in sorted(STATIC.rglob("*.html")):
                 hero = hero_sections[0]
                 content_body = content_body[:hero.start()] + "<!-- HUGO-HOME-HERO -->" + content_body[hero.end():]
                 home_hero_from_data = True
+                if html_language == "en":
+                    editorial_sections = list(re.finditer(
+                        r"""<section\\b[^>]*>.*?<h2>\\s*What&#39;s cooking today\\?\\s*</h2>.*?</section\\s*>""",
+                        content_body, re.I | re.S
+                    ))
+                    if not editorial_sections:
+                        editorial_sections = list(re.finditer(
+                            r"""<section\\b[^>]*>.*?<h2>\\s*What's cooking today\\?\\s*</h2>.*?</section\\s*>""",
+                            content_body, re.I | re.S
+                        ))
+                else:
+                    editorial_sections = list(re.finditer(
+                        r"""<section\\b[^>]*>.*?data-latest-slider.*?</section\\s*>""",
+                        content_body, re.I | re.S
+                    ))
+                if len(editorial_sections) != 1:
+                    raise SystemExit(f"Expected one homepage editorial section in {route}, found {len(editorial_sections)}")
+                editorial = editorial_sections[0]
+                home_editorial_source_sha256 = hashlib.sha256(editorial.group(0).encode("utf-8")).hexdigest()
+                content_body = content_body[:editorial.start()] + "<!-- HUGO-HOME-EDITORIAL -->" + content_body[editorial.end():]
+                home_editorial_from_data = True
             if html_language == "ar":
                 content_body = re.sub(
                     r"""<script\b[^>]*src=["'][^"']*ar-recipes\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>""",
@@ -867,6 +890,7 @@ for source in sorted(STATIC.rglob("*.html")):
             f"recipe_home_grid_from_data: {str(recipe_home_grid_from_data).lower()}\n"
             f"contact_form_from_data: {str(contact_form_from_data).lower()}\n"
             f"home_hero_from_data: {str(home_hero_from_data).lower()}\n"
+            f"home_editorial_from_data: {str(home_editorial_from_data).lower()}\n"
             f"html_open_html: {yaml_quote(html_open_tag)}\n"
             f"head_open_html: {yaml_quote(head_open.group(0))}\n"
             f"head_html: {yaml_quote(head_html)}\n"
@@ -879,6 +903,7 @@ for source in sorted(STATIC.rglob("*.html")):
             recipe_home_grid_from_data,
             contact_form_from_data,
             home_hero_from_data,
+            home_editorial_from_data,
             layout in {"native-not-found", "native-recipe-template"},
         ))
         page_evidence = {
@@ -889,11 +914,13 @@ for source in sorted(STATIC.rglob("*.html")):
             "recipe_home_grid_from_data": recipe_home_grid_from_data,
             "contact_form_from_data": contact_form_from_data,
             "home_hero_from_data": home_hero_from_data,
+            "home_editorial_from_data": home_editorial_from_data,
+            "home_editorial_source_sha256": home_editorial_source_sha256,
             "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not has_generated_body else "",
             "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not has_generated_body else "",
             "canonical": parser.canonical,
         }
-        if recipe_index_from_data or recipe_home_grid_from_data:
+        if recipe_index_from_data or (recipe_home_grid_from_data and not home_editorial_from_data):
             grid_marker = "<!-- HUGO-RECIPE-GRID -->"
             if not main_match or grid_marker not in main_match.group(0):
                 raise SystemExit(f"Recipe grid marker missing from main landmark: {route}")
@@ -1033,7 +1060,7 @@ for item in recipe_pages:
 
 report = {
     "format": 3,
-    "mode": "Native Hugo recipe bodies: structurally eligible articles as Markdown and empty legacy shells from normalized recipe data partials; other editorial bodies remain source-faithful",
+    "mode": "Native Hugo page surfaces: normalized recipe data, Markdown editorial bodies, data-driven homepage editorial sections, and native video page partials; only approved interactive embeds remain in dedicated templates.",
     "page_count": len(pages),
     "native_layout_page_count": sum(1 for page in pages if page.get("native_layout")),
     "recipe_route_count": recipe_route_count,
@@ -1047,6 +1074,7 @@ report = {
     "recipe_data_body_count": sum(1 for page in pages if page.get("recipe_body_from_data")),
     "recipe_index_count": sum(1 for page in pages if page.get("recipe_index_from_data")),
     "recipe_home_grid_count": sum(1 for page in pages if page.get("recipe_home_grid_from_data")),
+    "home_editorial_count": sum(1 for page in pages if page.get("home_editorial_from_data")),
     "native_preview_entries": native_preview_entries,
     "normalized_jsonld_key_count": sum(len(item["normalized_jsonld_keys"]) for item in recipe_pages),
     "html_fallback_route_count": sum(1 for item in recipe_pages if item["recipe_source"] and "html" in item["recipe_source"]),
