@@ -18,6 +18,10 @@
   {{- $editorial := partial "site/home-editorial.html" (dict "page" $page "recipe_grid_html" .recipe_index_cards_html) -}}
   {{- $body = replace $body "<!-- HUGO-HOME-EDITORIAL -->" $editorial -}}
 {{- end -}}
+{{- if $page.Params.video_content_from_data -}}
+  {{- $videoContent := partial "site/video-content.html" $page -}}
+  {{- $body = replace $body "<!-- HUGO-VIDEO-CONTENT -->" $videoContent -}}
+{{- end -}}
 {{- with .recipe_index_cards_html -}}
   {{- $recipeGrid := printf "<!-- HUGO-RECIPE-GRID-START -->%s<!-- HUGO-RECIPE-GRID-END -->" (strings.TrimSpace .) -}}
   {{- $body = replace $body "<!-- HUGO-RECIPE-GRID -->" $recipeGrid -}}
@@ -43,6 +47,6 @@
 {{- $body = replaceRE "<div data-site-footer>\\s*</div>" $footer $body -}}
 {{- $bodyOpen := replaceRE "^<body\\b" (printf "<body data-page-type=\"%s\"" $layout) $page.Params.body_open_html -}}
 {{ $page.Params.html_open_html | safeHTML }}
-{{ $page.Params.head_open_html | safeHTML }}{{ $page.Params.head_html | safeHTML }}{{ partial "site/design-assets.html" $page }}{{ with .recipe }}{{ partial "recipes/structured-data.html" . }}{{ end }}</head>
+{{ $page.Params.head_open_html | safeHTML }}{{ $page.Params.head_html | safeHTML }}{{ partial "site/design-assets.html" $page }}{{ with .recipe }}{{ partial "recipes/structured-data.html" . }}{{ end }}{{ with .video_structured_data }}{{ . | safeHTML }}{{ end }}</head>
 {{ $bodyOpen | safeHTML }}{{ $body | safeHTML }}</body>
 </html>
