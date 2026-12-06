@@ -247,6 +247,23 @@ def main() -> int:
         except Exception as exc:
             failures.append(f"responsive layout regression: {exc}")
 
+        # Exercise the desktop recipe and language dropdown states.
+        try:
+            page.set_viewport_size({"width": 1440, "height": 960})
+            page.goto(BASE_URL + "/", wait_until="domcontentloaded")
+            page.locator(".recipes-trigger").click()
+            if not page.locator(".recipes-mega-menu").is_visible():
+                fail("desktop recipe mega-menu did not open")
+            page.locator(".recipes-trigger").click()
+            page.locator(".language-trigger").click()
+            if not page.locator(".language-options").is_visible():
+                fail("desktop language menu did not open")
+            page.locator("h1").click()
+            if page.locator(".language-options").is_visible():
+                fail("desktop language menu did not close after outside click")
+        except Exception as exc:
+            failures.append(f"desktop dropdown regression: {exc}")
+
         # Exercise responsive navigation and the consent preference lifecycle.
         try:
             page.set_viewport_size({"width": 390, "height": 844})
@@ -261,6 +278,10 @@ def main() -> int:
             toggle.click()
             if "is-open" not in (page.locator(".primary-nav").get_attribute("class") or ""):
                 fail("mobile navigation did not open")
+            page.locator(".recipes-trigger").click()
+            if not page.locator(".recipes-mega-menu").is_visible():
+                fail("mobile recipe mega-menu did not open")
+            page.locator(".recipes-trigger").click()
             toggle.click()
             if "is-open" in (page.locator(".primary-nav").get_attribute("class") or ""):
                 fail("mobile navigation did not close")
