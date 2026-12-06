@@ -40,7 +40,7 @@ def fail(message: str) -> None:
 def main() -> int:
     failures: list[str] = []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--host-resolver-rules=MAP gpldroid.github.io 127.0.0.1"])
         page = browser.new_page(viewport={"width": 1440, "height": 960})
         page.set_viewport_size({"width": 1440, "height": 960})
         page_errors: list[str] = []
