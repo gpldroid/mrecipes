@@ -121,7 +121,7 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
             errors.append(f"prepared source {locale_status} recipe must be noindex,follow")
         if canonical_path != expected:
             errors.append(f"prepared source {locale_status} canonical should be {expected}, found {canonical_path}")
-        if locale_status == "pending" and source.hreflang:
+        if locale_status == "pending" and output.hreflang:
             errors.append("pending editorial-review page must omit hreflang alternates")
     elif "index" not in robots or "follow" not in robots or "noindex" in robots or "nofollow" in robots:
         errors.append("prepared source robots must allow index,follow")
