@@ -873,6 +873,14 @@ for source in sorted(STATIC.rglob("*.html")):
             f"body_open_html: {yaml_quote(body_open.group(0))}\n"
         )
         main_match = re.search(r"<main\b[^>]*>.*?</main\s*>", content_body, re.I | re.S)
+        has_generated_body = any((
+            recipe_body_from_data,
+            recipe_index_from_data,
+            recipe_home_grid_from_data,
+            contact_form_from_data,
+            home_hero_from_data,
+            layout in {"native-not-found", "native-recipe-template"},
+        ))
         page_evidence = {
             "native_layout": layout,
             "page_type": page_type,
@@ -881,8 +889,8 @@ for source in sorted(STATIC.rglob("*.html")):
             "recipe_home_grid_from_data": recipe_home_grid_from_data,
             "contact_form_from_data": contact_form_from_data,
             "home_hero_from_data": home_hero_from_data,
-            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not (recipe_index_from_data or recipe_home_grid_from_data) else "",
-            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not (recipe_index_from_data or recipe_home_grid_from_data) else "",
+            "main_sha256": hashlib.sha256(main_match.group(0).encode("utf-8")).hexdigest() if main_match and not has_generated_body else "",
+            "body_sha256": hashlib.sha256(content_body.encode("utf-8")).hexdigest() if not has_generated_body else "",
             "canonical": parser.canonical,
         }
         if recipe_index_from_data or recipe_home_grid_from_data:
