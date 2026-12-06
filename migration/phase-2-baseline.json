@@ -5338,8 +5338,8 @@
       "updatedAt": "2026-12-06"
     },
     "hugo-site/migrate_html_to_hugo.py": {
-      "expectedGitBlobSha": "d763562a75c47e7c76e29ce737ffc424a6945610",
-      "reason": "Move the five remaining homepage editorial sections into a locale-aware Hugo partial while retaining recipe data grids.",
+      "expectedGitBlobSha": "1aa4bbde7cce0f99c9d076341f46e03bdf0905fb",
+      "reason": "Move the five remaining homepage editorial sections into a locale-aware Hugo partial while retaining recipe grid parity evidence.",
       "updatedAt": "2026-12-06"
     },
     "hugo-site/README.md": {
