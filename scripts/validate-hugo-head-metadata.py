@@ -92,7 +92,7 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
     excluded_from_index = bool(
         source_path
         and status_for_path(public_path, source_root or Path(".").resolve(), status_map)
-        in {"stub", "duplicate"}
+        in {"stub", "duplicate", "pending"}
     )
     if source_path:
         locale_status = status_for_path(public_path, source_root or Path(".").resolve(), status_map)
@@ -101,13 +101,13 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
         if locale_status == "duplicate":
             if output.html_lang != "en" or output.html_dir != "ltr":
                 errors.append(f"English duplicate language must be en/ltr; found {output.html_lang!r}/{output.html_dir!r}")
-        elif locale_status == "stub":
+        elif locale_status in {"stub", "pending"}:
             allowed_langs = {route_locale, source.html_lang} - {""}
             if output.html_lang not in allowed_langs:
-                errors.append(f"noindex stub language must be one of {sorted(allowed_langs)}; found {output.html_lang!r}")
+                errors.append(f"noindex {locale_status} language must be one of {sorted(allowed_langs)}; found {output.html_lang!r}")
             expected_dir = "rtl" if output.html_lang == "ar" else "ltr"
             if output.html_dir != expected_dir:
-                errors.append(f"noindex stub direction must be {expected_dir!r}; found {output.html_dir!r}")
+                errors.append(f"noindex {locale_status} direction must be {expected_dir!r}; found {output.html_dir!r}")
         elif output.html_lang != source.html_lang or output.html_dir != source.html_dir:
             errors.append(
                 f"translated page language/direction changed: source={source.html_lang!r}/{source.html_dir!r}, "
@@ -115,11 +115,14 @@ def validate_page(source: HeadMetadata, output: HeadMetadata, public_path: str, 
             )
     if excluded_from_index:
         slug = public_path.rsplit("/", 1)[-1]
-        expected = f"/recipes/{slug}"
+        locale_status = status_for_path(public_path, source_root or Path(".").resolve(), status_map)
+        expected = f"/recipes/{slug}" if locale_status == "duplicate" else public_path
         if "noindex" not in robots or "follow" not in robots:
-            errors.append("prepared source duplicate recipe must be noindex,follow")
+            errors.append(f"prepared source {locale_status} recipe must be noindex,follow")
         if canonical_path != expected:
-            errors.append(f"prepared source duplicate canonical should be {expected}, found {canonical_path}")
+            errors.append(f"prepared source {locale_status} canonical should be {expected}, found {canonical_path}")
+        if locale_status == "pending" and source.hreflang:
+            errors.append("pending editorial-review page must omit hreflang alternates")
     elif "index" not in robots or "follow" not in robots or "noindex" in robots or "nofollow" in robots:
         errors.append("prepared source robots must allow index,follow")
 
