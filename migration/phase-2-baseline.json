@@ -5389,7 +5389,7 @@
     },
     "scripts/audit-i18n-content.py": {
       "expectedGitBlobSha": "4557da128c4aa1d5625d5887c17a55d33e8721cb",
-      "reason": "Report pending editorial-review translations separately from stubs, duplicates, and truly missing files.",
+      "reason": "Report draft, pending-review, policy-quarantined, and truly missing locale pages as distinct audit states.",
       "updatedAt": "2026-12-06"
     },
     "scripts/enhance-recipe-schema.py": {
@@ -5408,8 +5408,8 @@
       "updatedAt": "2026-12-01"
     },
     "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "72c0803a61bb49d3f9aead5801b2e6357c3357a1",
-      "reason": "Honor the explicit native-language review gate: new translated routes stay noindex and out of sitemap until approved.",
+      "expectedGitBlobSha": "07c0cf6a4215d08c03b5b6d2bc013f74c73d5ef7",
+      "reason": "Honor explicit native-language editorial review before adding new localized routes to the sitemap; keep pending pages noindex and self-canonical.",
       "updatedAt": "2026-12-06"
     },
     "scripts/seo-geo-keywords.py": {
