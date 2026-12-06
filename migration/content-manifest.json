@@ -72,8 +72,8 @@
       "publicPath": "/ar/article/blueberry-muffins.html",
       "locale": "ar",
       "type": "recipe-detail",
-      "sizeBytes": 1385,
-      "blobSha": "36e5953a37d36f805fc1ca8b193bbe14e2fa8fe3",
+      "sizeBytes": 20828,
+      "blobSha": "249f7150d2c90a68cd1d6d8d64a3036a539b2b0a",
       "targetHugoPermalink": "/ar/article/blueberry-muffins.html"
     },
     {
@@ -81,8 +81,8 @@
       "publicPath": "/ar/article/cauliflower-cheese-bake.html",
       "locale": "ar",
       "type": "recipe-detail",
-      "sizeBytes": 1271,
-      "blobSha": "a695ee46429531fc6c862a3a2bfab0207c4ef588",
+      "sizeBytes": 12494,
+      "blobSha": "f010dbbebadfe7f60005dcdc20d12cf651c622ce",
       "targetHugoPermalink": "/ar/article/cauliflower-cheese-bake.html"
     },
     {
@@ -90,8 +90,8 @@
       "publicPath": "/ar/article/chicken-broccoli-mash.html",
       "locale": "ar",
       "type": "recipe-detail",
-      "sizeBytes": 1422,
-      "blobSha": "67f2bbe19158ae8b899bc773e50b7729e484c8f1",
+      "sizeBytes": 12646,
+      "blobSha": "c851bcc1f0b3848b8374a32003b719148bfd6591",
       "targetHugoPermalink": "/ar/article/chicken-broccoli-mash.html"
     },
     {
@@ -117,8 +117,8 @@
       "publicPath": "/ar/article/chicken-tomato-stew.html",
       "locale": "ar",
       "type": "recipe-detail",
-      "sizeBytes": 1362,
-      "blobSha": "f27f41ece44004018e47b937cda9ac8caeab3732",
+      "sizeBytes": 12408,
+      "blobSha": "c1042b655f8ff02ae5b7378fda452dc5d2300838",
       "targetHugoPermalink": "/ar/article/chicken-tomato-stew.html"
     },
     {
@@ -171,8 +171,8 @@
       "publicPath": "/ar/article/creamy-pasta.html",
       "locale": "ar",
       "type": "recipe-detail",
-      "sizeBytes": 1230,
-      "blobSha": "1d9556c2759fff0e35e22fa7bdf6d62b56fb5ecb",
+      "sizeBytes": 12249,
+      "blobSha": "3646dc6f42470e790b8bbe20dadda33231182960",
       "targetHugoPermalink": "/ar/article/creamy-pasta.html"
     },
     {
@@ -567,8 +567,8 @@
       "publicPath": "/es/article/blueberry-muffins.html",
       "locale": "es",
       "type": "recipe-detail",
-      "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8",
+      "sizeBytes": 13244,
+      "blobSha": "aee3ef79917667a294fe281f736fb68789665c24",
       "targetHugoPermalink": "/es/article/blueberry-muffins.html"
     },
     {
@@ -576,8 +576,8 @@
       "publicPath": "/es/article/cauliflower-cheese-bake.html",
       "locale": "es",
       "type": "recipe-detail",
-      "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298",
+      "sizeBytes": 10192,
+      "blobSha": "3f4f54d35ffbbaadf0b7ee96b15ff1986694cd4b",
       "targetHugoPermalink": "/es/article/cauliflower-cheese-bake.html"
     },
     {
@@ -585,8 +585,8 @@
       "publicPath": "/es/article/chicken-broccoli-mash.html",
       "locale": "es",
       "type": "recipe-detail",
-      "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e",
+      "sizeBytes": 10289,
+      "blobSha": "631c979ab162f010c9994c00fb0d47ad4180fed4",
       "targetHugoPermalink": "/es/article/chicken-broccoli-mash.html"
     },
     {
@@ -612,8 +612,8 @@
       "publicPath": "/es/article/chicken-tomato-stew.html",
       "locale": "es",
       "type": "recipe-detail",
-      "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381",
+      "sizeBytes": 10018,
+      "blobSha": "9cae9efdae434392e6b376f48d0bb708bc1d6976",
       "targetHugoPermalink": "/es/article/chicken-tomato-stew.html"
     },
     {
@@ -666,8 +666,8 @@
       "publicPath": "/es/article/creamy-pasta.html",
       "locale": "es",
       "type": "recipe-detail",
-      "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6",
+      "sizeBytes": 9676,
+      "blobSha": "bed84312bc7390e513f39ee0df834c033857385e",
       "targetHugoPermalink": "/es/article/creamy-pasta.html"
     },
     {
@@ -1062,8 +1062,8 @@
       "publicPath": "/fr/article/blueberry-muffins.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8",
+      "sizeBytes": 13882,
+      "blobSha": "54df489d16779a99e02e4648120dd5c0ad03207b",
       "targetHugoPermalink": "/fr/article/blueberry-muffins.html"
     },
     {
@@ -1071,8 +1071,8 @@
       "publicPath": "/fr/article/cauliflower-cheese-bake.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298",
+      "sizeBytes": 10626,
+      "blobSha": "135f9e9de0453410ab1b403a6f81d58adb7513b9",
       "targetHugoPermalink": "/fr/article/cauliflower-cheese-bake.html"
     },
     {
@@ -1080,8 +1080,8 @@
       "publicPath": "/fr/article/chicken-broccoli-mash.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e",
+      "sizeBytes": 10918,
+      "blobSha": "33bd54589dc1c653072ff99eda72a27276870756",
       "targetHugoPermalink": "/fr/article/chicken-broccoli-mash.html"
     },
     {
@@ -1107,8 +1107,8 @@
       "publicPath": "/fr/article/chicken-tomato-stew.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381",
+      "sizeBytes": 10625,
+      "blobSha": "5ab96f3163ce008dfee29d8263ac800ec3b44b72",
       "targetHugoPermalink": "/fr/article/chicken-tomato-stew.html"
     },
     {
@@ -1161,8 +1161,8 @@
       "publicPath": "/fr/article/creamy-pasta.html",
       "locale": "fr",
       "type": "recipe-detail",
-      "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6",
+      "sizeBytes": 10119,
+      "blobSha": "7759acafe9a2e392d8c2b0e53481c4202ac2f857",
       "targetHugoPermalink": "/fr/article/creamy-pasta.html"
     },
     {
@@ -2088,8 +2088,8 @@
       "publicPath": "/ru/article/blueberry-muffins.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 16242,
-      "blobSha": "ab88f72694730fe71f7b770f38fed2a2cc7547e8",
+      "sizeBytes": 19360,
+      "blobSha": "ff9dcf0afcaa0126a7d5e7751421fd77d0ff363e",
       "targetHugoPermalink": "/ru/article/blueberry-muffins.html"
     },
     {
@@ -2097,8 +2097,8 @@
       "publicPath": "/ru/article/cauliflower-cheese-bake.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 7209,
-      "blobSha": "4901ce36cf10e661c834550a3cf2e8722d979298",
+      "sizeBytes": 14627,
+      "blobSha": "2ddb963365cbf87f03e9ae1d700258db711f8afc",
       "targetHugoPermalink": "/ru/article/cauliflower-cheese-bake.html"
     },
     {
@@ -2106,8 +2106,8 @@
       "publicPath": "/ru/article/chicken-broccoli-mash.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 7398,
-      "blobSha": "9c9dcafc0b9358f4aeb3536d517df50e8b979e2e",
+      "sizeBytes": 14435,
+      "blobSha": "92da37d518d7133b0bf34a864874177aff859c15",
       "targetHugoPermalink": "/ru/article/chicken-broccoli-mash.html"
     },
     {
@@ -2133,8 +2133,8 @@
       "publicPath": "/ru/article/chicken-tomato-stew.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 7214,
-      "blobSha": "106e28d477c817ff16bf5e8c8e90bab638791381",
+      "sizeBytes": 14307,
+      "blobSha": "67f9b598b46d76f83344248b8e2073811bf1cf8b",
       "targetHugoPermalink": "/ru/article/chicken-tomato-stew.html"
     },
     {
@@ -2187,8 +2187,8 @@
       "publicPath": "/ru/article/creamy-pasta.html",
       "locale": "ru",
       "type": "recipe-detail",
-      "sizeBytes": 7015,
-      "blobSha": "1e83a9c56e683a20e3c3d95b439cc74cfe0a37a6",
+      "sizeBytes": 13586,
+      "blobSha": "c9f6019d22c690bc14e0bb26656b203423397478",
       "targetHugoPermalink": "/ru/article/creamy-pasta.html"
     },
     {
