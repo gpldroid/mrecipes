@@ -299,3 +299,14 @@ The Hugo production build retained `CNAME` and passed 281/281 byte-identical HTM
 - The latest recorded live metadata audit still reported 235 issues across 281 routes. Keep SEO acceptance open until final Hugo artifact metadata is compared with the SEO-prepared source and cache-busted live checks confirm the result.
 - Root HTML/assets remain upstream content sources synchronized into Hugo during the canonical Pages workflow. The body-preservation strategy is intentional; do not describe all editorial bodies as fully decomposed into native Hugo content.
 - Continue with Hugo 0.170.1 as the only production generator. See `SEO_BUILD_HANDOFF.md` and `docs/MAINTENANCE_ROADMAP.md` for build and release steps.
+
+## Homepage/video partials and localized SEO validation — 2026-12-06
+
+- PR #110 merged into `main` as `f5e6cea6b2791d59866f6e936576150fbcb3c5dc`. The localized SEO metadata validator now treats both `stub` and `duplicate` pages as excluded from indexing and has a regression self-test for stub pages.
+- PR #109 merged into `main` as `7ff6f3185f78212c61aa8438e8ce7d9f89171c6c`. The five locale homepages and both video pages now use native Hugo partials for their page-specific sections.
+- The migration keeps the English homepage source in Hugo's root home content file, isolates only its newsletter section, and preserves the recipe-grid marker when localized editorial sections are replaced.
+- The preview validator checks recipe-index byte parity where source fragments remain unchanged, and semantic contracts for generated home grids and native video pages. Video recipe pages must expose their cards, load-more control, JavaScript and ItemList JSON-LD; video search pages must expose the form, results, load-more control and search script.
+- Post-merge production workflow [47658181582](https://github.com/gpldroid/mrecipes/actions/runs/47658181582) completed successfully, including build and GitHub Pages deployment. The workflow validated the 281 managed routes and 241 normalized recipe records.
+- Three external PR checks named `Redirect rules`, `Header rules` and `Pages changed` were red but did not block the merge. Keep their provider/configuration as a follow-up item; do not treat them as GitHub Pages deployment failures.
+- Full multilingual content remediation remains in progress on `i18n/full-content-translation-audit`. The current branch restores four complete blueberry-muffins translations and one full Arabic cauliflower-cheese-bake translation. The four marry-me-chickpeas locale files and the remaining short/duplicate/residue pages are not yet complete or merged.
+- Do not describe the entire editorial site as decomposed into native partials. This release covers homepage and video page-specific surfaces only; recipe-detail, taxonomy and broader editorial decomposition remain separate tasks.
