@@ -5173,8 +5173,8 @@
       "updatedAt": "2026-12-01"
     },
     ".github/workflows/hugo-preview.yml": {
-      "expectedGitBlobSha": "b7861bbf196d17132759637035ce5763a30f78f1",
-      "reason": "Keep byte-level grid parity for unchanged recipe-index pages; validate generated homepage grids and native video pages through their semantic output contracts.",
+      "expectedGitBlobSha": "3f8b1234c6b5791881e948e8731c880f7c20e5e7",
+      "reason": "Fix Hugo PR preview workflow to synchronize the current public source snapshot before migration; trigger previews on public HTML and asset changes.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
@@ -5308,8 +5308,8 @@
       "updatedAt": "2026-12-06"
     },
     "docs/i18n-full-content-audit.md": {
-      "expectedGitBlobSha": "259dbbd73fdedcb9fb8fd51e842fcc19659a1c6d",
-      "reason": "Record the current multilingual translation audit and completed localized content batches.",
+      "expectedGitBlobSha": "abb956883eb72c286a35c378cdad2b4d0296b68b",
+      "reason": "Record the staged multilingual localization audit and unpublished recipe translation drafts.",
       "updatedAt": "2026-12-06"
     },
     "docs/MAINTENANCE_ROADMAP.md": {
