@@ -5163,8 +5163,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "81e3092c5174ad2b275535536e475ff91caef39f",
-      "reason": "Enable PR and dual-host browser coverage, upload hidden audit files, restore Hugo-generated fragments, and emit focused source/rendered HTML diffs for parity diagnostics.",
+      "expectedGitBlobSha": "4e2e25ce9cb275ec9ed4bd12cd28edb17bbca3d9",
+      "reason": "Enable dual-host browser checks, restore Hugo-generated fragments, and provide precise source-versus-output diagnostics for remaining route parity differences.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
