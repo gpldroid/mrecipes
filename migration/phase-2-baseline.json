@@ -5178,8 +5178,8 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "ae80cc31716078b5e2cf5c806b33e70bdcaba558",
-      "reason": "Validate recipe-index surrounding content hashes only where those hashes are emitted; native homepage editorial partials intentionally replace their source section.",
+      "expectedGitBlobSha": "33004db89ebbbb4dce9beee8b5e653abe65f7e15",
+      "reason": "Improve Hugo parity diagnostics for generated home/video routes, including page metadata and rendered main markup.",
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/seo-audit.yml": {
