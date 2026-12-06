@@ -5263,8 +5263,8 @@
       "updatedAt": "2026-12-01"
     },
     "assets/js/components/header.js": {
-      "expectedGitBlobSha": "6dec6b548aad1bbd17c161f6123515d007cc1c2c",
-      "reason": "Make language-menu visibility explicit on open and close, alongside accessible expanded state and capture-phase trigger handling.",
+      "expectedGitBlobSha": "421c0eb6275abb5cc1b0f691cc8c0ad517830b13",
+      "reason": "Toggle the language selector after responsive reparenting by resolving its options from the activated menu or document.",
       "updatedAt": "2026-12-06"
     },
     "assets/js/localized-home.js": {
