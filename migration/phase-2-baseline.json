@@ -5388,8 +5388,8 @@
       "updatedAt": "2026-12-03"
     },
     "scripts/audit-i18n-content.py": {
-      "expectedGitBlobSha": "f6c99ab641863c7e8e2b590bd05316e23a3788f7",
-      "reason": "Classify sitemap-excluded localized stubs and English duplicates using the same content-aware SEO policy that transforms production metadata.",
+      "expectedGitBlobSha": "4557da128c4aa1d5625d5887c17a55d33e8721cb",
+      "reason": "Report pending editorial-review translations separately from stubs, duplicates, and truly missing files.",
       "updatedAt": "2026-12-06"
     },
     "scripts/enhance-recipe-schema.py": {
@@ -5408,9 +5408,9 @@
       "updatedAt": "2026-12-01"
     },
     "scripts/seo-build-v2.py": {
-      "expectedGitBlobSha": "8a6fee5092e6aee127823e6f421125e395255966",
-      "reason": "Pre-existing Phase 2 implementation update verified on main during CI compatibility remediation.",
-      "updatedAt": "2026-12-01"
+      "expectedGitBlobSha": "72c0803a61bb49d3f9aead5801b2e6357c3357a1",
+      "reason": "Honor the explicit native-language review gate: new translated routes stay noindex and out of sitemap until approved.",
+      "updatedAt": "2026-12-06"
     },
     "scripts/seo-geo-keywords.py": {
       "expectedGitBlobSha": "8776b1b6ed74097d91d80e57085d770590cbe860",
