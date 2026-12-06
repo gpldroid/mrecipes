@@ -5561,11 +5561,6 @@
       "expectedGitBlobSha": "c9f6019d22c690bc14e0bb26656b203423397478",
       "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
       "updatedAt": "2026-12-06"
-    },
-    "scripts/browser-smoke-tests.py": {
-      "expectedGitBlobSha": "209348fcce8a09dea7717d5c7b9451e1e0bdd9cb",
-      "reason": "Keep the browser smoke duplicate-route fixture aligned with the recipe now fully translated; test quarantine behavior against a retained English duplicate instead.",
-      "updatedAt": "2026-12-06"
     }
   },
   "generatedFiles": [
