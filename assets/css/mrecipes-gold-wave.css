@@ -29,6 +29,12 @@ a:hover { color:#fff0a8; }
 .header-search button svg { display:block; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .menu-toggle,.language-trigger { flex:0 0 auto; border:1px solid var(--mr-gold-line)!important; background:#1d1b17!important; color:#f0d16c!important; }
 .hero { padding:clamp(1.25rem,3vw,2.4rem) 0 1.8rem; }
+.hero-plate {
+  background: url('/assets/images/recipehub/chicken-dinner-plate.webp') center/cover no-repeat;
+  border: 8px solid rgba(222,181,68,.48);
+  filter: saturate(1.08);
+  box-shadow: 0 26px 58px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,240,160,.28);
+}
 .hero-panel { position:relative; isolation:isolate; overflow:hidden; min-height:clamp(310px,37vw,450px); padding:clamp(1.7rem,5vw,4.7rem); border:1px solid rgba(233,195,88,.44)!important; border-radius:5px!important; background:radial-gradient(ellipse at 18% 22%,rgba(255,255,255,.055),transparent 32%),radial-gradient(ellipse at 76% 80%,rgba(223,181,65,.10),transparent 36%),linear-gradient(115deg,#171716 0%,#22201b 58%,#111110 100%)!important; box-shadow:0 25px 58px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.08)!important; }
 .hero-panel:before { content:""; position:absolute; z-index:-1; right:-8%; bottom:-36%; width:76%; height:92%; border-top:clamp(9px,1.5vw,18px) solid #e7c34d; border-radius:58% 0 0 0; transform:rotate(-10deg); box-shadow:0 -8px 0 -3px #fff0a0,0 -17px 0 -7px #a87925,0 -26px 0 -12px rgba(255,255,255,.85); opacity:.98; pointer-events:none; }
 .hero-panel:after { content:""; position:absolute; z-index:-1; inset:12px; border:1px solid rgba(232,195,94,.18); border-radius:2px; pointer-events:none; }
