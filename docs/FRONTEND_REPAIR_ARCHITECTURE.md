@@ -17,7 +17,7 @@ The stylesheet responsibilities are intentionally separated:
 2. `assets/css/hugo-page-system.css` provides Hugo page composition and responsive page layouts.
 3. `assets/css/mrecipes-gold-wave.css` is the sole visual identity layer: black/charcoal surfaces, gold accents, and the shared MRecipes Gold Wave look.
 
-The shared Hugo partial `hugo-site/layouts/partials/site/design-assets.html` loads the page-system stylesheet followed by the Gold Wave stylesheet. Competing visual themes (`hugo-redesign.css`, `mrecipes-modern.css`, and `dark-gold.css`) must not be loaded by managed pages.
+The shared Hugo partial `hugo-site/layouts/partials/site/design-assets.html` loads the page-system stylesheet followed by the Gold Wave stylesheet. Competing visual themes (`hugo-redesign.css`, `mrecipes-modern.css`, and `dark-gold.css`) have been retired and removed; the design validator rejects any future references to those names.
 
 CSS assets are versioned by content hash during the Pages workflow so browsers do not retain stale styles after deployment.
 
@@ -49,6 +49,7 @@ Before merging frontend changes, the Pages workflow should:
 - Run Playwright smoke tests across all five locales, recipe pages, index pages, static pages, and video pages.
 - Exercise mobile navigation and cookie-consent preferences.
 - Check both the custom-domain and GitHub Pages project-path behavior.
+- Check responsive layout at 320, 390, 768, 1024, and 1440 pixels, including Arabic RTL on mobile.
 
 ## Visual QA acceptance checklist
 
