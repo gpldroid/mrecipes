@@ -429,8 +429,8 @@
       "publicPath": "/ar/article/roasted-vegetable-salad.html",
       "locale": "ar",
       "contentType": "recipe-detail",
-      "bytes": 1263,
-      "gitBlobSha": "9a165ede783f7b6f8d11e5a9e7aaf858233cba37",
+      "bytes": 13808,
+      "gitBlobSha": "891feb7fdb296bb6afe7898999e1a3cc5ae1ec1d",
       "targetHugoPermalink": "/ar/article/roasted-vegetable-salad.html",
       "migrationStatus": "preserve-existing-route"
     },
@@ -979,8 +979,8 @@
       "publicPath": "/es/article/roasted-vegetable-salad.html",
       "locale": "es",
       "contentType": "recipe-detail",
-      "bytes": 7377,
-      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "bytes": 10929,
+      "gitBlobSha": "2456b1f073710985543c88b0c2effe187c5caeef",
       "targetHugoPermalink": "/es/article/roasted-vegetable-salad.html",
       "migrationStatus": "preserve-existing-route"
     },
@@ -1529,8 +1529,8 @@
       "publicPath": "/fr/article/roasted-vegetable-salad.html",
       "locale": "fr",
       "contentType": "recipe-detail",
-      "bytes": 7377,
-      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "bytes": 11536,
+      "gitBlobSha": "823eeaf3b6d9a8b47642589d729b56be61976855",
       "targetHugoPermalink": "/fr/article/roasted-vegetable-salad.html",
       "migrationStatus": "preserve-existing-route"
     },
@@ -5599,8 +5599,8 @@
       "publicPath": "/ru/article/roasted-vegetable-salad.html",
       "locale": "ru",
       "contentType": "recipe-detail",
-      "bytes": 7377,
-      "gitBlobSha": "4cc8e7dc6eaf07881f86bcac28dfa3dc9c384f88",
+      "bytes": 15545,
+      "gitBlobSha": "11d0f0c3df539e1790c5e0b9fc2e0ca748a119e2",
       "targetHugoPermalink": "/ru/article/roasted-vegetable-salad.html",
       "migrationStatus": "preserve-existing-route"
     },

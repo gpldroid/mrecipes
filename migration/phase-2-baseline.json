@@ -5308,7 +5308,7 @@
       "updatedAt": "2026-12-06"
     },
     "docs/i18n-full-content-audit.md": {
-      "expectedGitBlobSha": "abb956883eb72c286a35c378cdad2b4d0296b68b",
+      "expectedGitBlobSha": "9a2d402b167025ba299e0b028c124f988432aa54",
       "reason": "Record the staged multilingual localization audit and unpublished recipe translation drafts.",
       "updatedAt": "2026-12-06"
     },
@@ -5378,7 +5378,7 @@
       "updatedAt": "2026-12-03"
     },
     "migration/content-manifest.json": {
-      "expectedGitBlobSha": "890ebe2df02424f4ac4232a483c3a9ad70582f2c",
+      "expectedGitBlobSha": "e28ada5236b501045ce420bc6b05e815ae7a6bd0",
       "reason": "Refresh the generated public content manifest to match the approved route-map blob hashes and file sizes.",
       "updatedAt": "2026-12-06"
     },
@@ -5560,6 +5560,26 @@
     "ru/article/creamy-pasta.html": {
       "expectedGitBlobSha": "c9f6019d22c690bc14e0bb26656b203423397478",
       "reason": "Approved complete localized recipe translation: restored full article content, translated metadata and Recipe JSON-LD while preserving source recipe quantities and method.",
+      "updatedAt": "2026-12-06"
+    },
+    "ar/article/roasted-vegetable-salad.html": {
+      "expectedGitBlobSha": "891feb7fdb296bb6afe7898999e1a3cc5ae1ec1d",
+      "reason": "Full localized translation of the existing public recipe route; preserves original ingredient quantities, cooking temperature/times, recipe image, author attribution and Recipe JSON-LD. Held noindex until native-language review.",
+      "updatedAt": "2026-12-06"
+    },
+    "fr/article/roasted-vegetable-salad.html": {
+      "expectedGitBlobSha": "823eeaf3b6d9a8b47642589d729b56be61976855",
+      "reason": "Full localized translation of the existing public recipe route; preserves original ingredient quantities, cooking temperature/times, recipe image, author attribution and Recipe JSON-LD. Held noindex until native-language review.",
+      "updatedAt": "2026-12-06"
+    },
+    "es/article/roasted-vegetable-salad.html": {
+      "expectedGitBlobSha": "2456b1f073710985543c88b0c2effe187c5caeef",
+      "reason": "Full localized translation of the existing public recipe route; preserves original ingredient quantities, cooking temperature/times, recipe image, author attribution and Recipe JSON-LD. Held noindex until native-language review.",
+      "updatedAt": "2026-12-06"
+    },
+    "ru/article/roasted-vegetable-salad.html": {
+      "expectedGitBlobSha": "11d0f0c3df539e1790c5e0b9fc2e0ca748a119e2",
+      "reason": "Full localized translation of the existing public recipe route; preserves original ingredient quantities, cooking temperature/times, recipe image, author attribution and Recipe JSON-LD. Held noindex until native-language review.",
       "updatedAt": "2026-12-06"
     }
   },
