@@ -5178,9 +5178,9 @@
       "updatedAt": "2026-12-06"
     },
     ".github/workflows/pages.yml": {
-      "expectedGitBlobSha": "6dc6f4f3e115c00170fc85a65eb00a570482dba3",
-      "reason": "Make the production Pages validator respect the editorial-review noindex state and keep pending translations outside the sitemap.",
-      "updatedAt": "2026-12-06"
+      "expectedGitBlobSha": "566d06a460579803c1048a2c4d94991c51ce4a4d",
+      "reason": "Keep production artifact validation strict while distinguishing transient GitHub-hosted runner DNS failures from build and deployment failures.",
+      "updatedAt": "2026-12-13"
     },
     ".github/workflows/seo-audit.yml": {
       "expectedGitBlobSha": "cc8c678efaa70907fe10245a694761e2621fd7c4",
